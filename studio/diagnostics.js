@@ -111,6 +111,32 @@ function paintEvents(log){
   events.replaceChildren(...rows);
   if(!rows.length)events.textContent='Waiting for the first frame…';
 }
+function renderDebrief(stats,replay){
+  if(!$('debrief').open)return;
+  write('debriefScope',(replay?'Whole recording':'Current session')+
+    ' · Across vehicles. Fuel use and losses add up observed drops in percentage points. Repairs and recharges can take totals above 100. Gaps over one second are excluded.');
+  const pts=n=>valid(n)?measure(n*100,'pts',1):'—';
+  const facts=[['Airborne',clockText(stats.flying)],['Quantum',clockText(stats.quantum)],
+    ['Combat mode',clockText(stats.combat)],['Combat shield loss',pts(stats.combatShields)],
+    ['Combat health loss',pts(stats.combatHealth)],['Total health loss',pts(stats.loss)],['Lowest shields',percent(stats.lowest)],
+    ['Hydrogen used',pts(stats.h2)],['QT fuel used',pts(stats.qfuel)],['Peak load',measure(stats.peak,'G',1)],
+    ['Landings',stats.landings],['Last touchdown',measure(stats.descent,'m/s',1)]];
+  for(const [key,title] of [['driving','Driving'],['mining','Mining mode'],['salvage','Salvage mode']])
+    if(stats[key])facts.push([title,clockText(stats[key])]);
+  const list=$('debriefFacts');
+  if(list.children.length!==facts.length){
+    list.replaceChildren(...facts.map(()=>{
+      const item=document.createElement('div');
+      item.append(document.createElement('dt'),document.createElement('dd'));return item;
+    }));
+  }
+  facts.forEach(([name,value],i)=>{
+    const item=list.children[i];
+    if(item.firstChild.textContent!==name)item.firstChild.textContent=name;
+    if(item.lastChild.textContent!==String(value))item.lastChild.textContent=value;
+  });
+}
+$('debrief').ontoggle=()=>renderDiagnostics();
 function renderDiagnostics(){
   if(!diag.open)return;
   const p=playback,source=p?p.meta.source:fixture?'simulator':'game';
@@ -128,6 +154,7 @@ function renderDiagnostics(){
   }
   const point=p?.points[p.cursor],s=recent||{},q=s.qt,f=s.flight,d=point?.d??liveDecision;
   const log=p?.events??liveLog;
+  renderDebrief(log.stats,!!p);
   const sourceStatus=s.status==='online',inTransit=q?.state===3||q?.state===4;
   const match=inTransit?index.resolve(q.dest,d?.at?.system):null;
   const target=inTransit?placeName(q.dest):'';

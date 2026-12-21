@@ -36,6 +36,7 @@ var files = Directory.EnumerateFiles(Path.Combine(root, "Models"), "*.glb", Sear
     .ToDictionary(f => "/" + Path.GetRelativePath(root, f).Replace('\\','/'));
 var recorder = new FlightRecorder(test);
 var pins = new InstrumentPins(test);
+var display = new DisplayStore(test);
 var live = new Receiver(test,recorder);
 app.Use(async (ctx, next) => {
     var req = ctx.Request;
@@ -90,6 +91,8 @@ app.MapGet("/api/diagnostics", () => Results.Json(live.Diagnostics()));
 app.MapGet("/api/instruments", pins.Read);
 app.MapPost("/api/instruments", pins.Save);
 app.MapDelete("/api/instruments", pins.Remove);
+app.MapGet("/api/display", display.Read);
+app.MapPost("/api/display", (Func<HttpContext,Task<IResult>>)display.Save);
 app.MapPost("/api/record/start", live.StartRecording);
 app.MapPost("/api/record/stop", live.StopRecording);
 app.MapGet("/api/flights", recorder.Library);
@@ -328,6 +331,7 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
         }
         return new {
             seat=actor?.HasOperatorMode==true?(int?)actor.OperatorMode:null,
+            lights=ship.LightsEnabled,doors=(int?)ship.Doors?.OpenState,locks=(int?)ship.Doors?.LockState,
             master=(int?)ship.MasterMode?.Mode,spooled=ship.MasterMode?.Spooled,
             health=ship.HasHealth?Ratio(ship.Health):null,
             shield=ship.Shields==null?null:Ratio(ship.Shields.Level),
@@ -360,6 +364,7 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
             streamFrame=received,intervalMs,
             gameTimeMs=f.Header.GameTimeUnixMs,shipClass=ship?.ClassName,
             role=(int?)actor?.CrewRole, seated=actor?.Locomotion==ActorLocomotionState.Seated,
+            operatorMode=actor?.HasOperatorMode==true?(int?)actor.OperatorMode:null,
             places=actor?.Location?.Hierarchy.Select(Location).ToArray(),
             mission=Tracked(actor?.TrackedContract),performance=Performance(f.Game?.Debug),
             vitals=vitals==null&&env==null?null:new {

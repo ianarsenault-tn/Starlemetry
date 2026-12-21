@@ -65,8 +65,9 @@ def run(browser):
     text('pinCount','5 / 6')
     click('resetPins');click('closeMetrics')
     click('advance');click('advance')
-    assert keys()[:3]==['after','deadline','progress'],keys()
-    text('h2','08:40')
+    assert keys()==['qfuel','h2','speed','shield','hull','boost'],keys()
+    text('arrivalBalance','08:40')
+    text('missionTime','Due in 08:50')
     expect(item('space')).to_have_attribute('data-loaded','Models/microTech.glb')
     page.wait_for_timeout(450)
     for w,h in [(320,680),(390,844),(720,844),(844,390),(1024,768),(1280,720),(1440,900),(2100,900)]:

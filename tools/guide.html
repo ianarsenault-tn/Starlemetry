@@ -13,7 +13,7 @@ header{padding-block:42px 24px;display:flex;align-items:center;justify-content:s
 header img{width:min(45vw,240px);display:block}
 header span{font:600 12px monospace;text-transform:uppercase;letter-spacing:.15em;color:#7adff8}
 aside{position:sticky;top:0;background:#051320;border-block:1px solid #204363}
-nav{display:flex;flex-wrap:wrap;gap:0 clamp(12px,2.5vw,30px);align-items:center}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 10px;align-items:center}
 nav a{font-size:15px;white-space:nowrap;font-weight:600;text-decoration:none;padding:13px 0}
 a{color:#52dfff;text-underline-offset:4px}
 a:hover{color:white;text-decoration:underline}
@@ -28,7 +28,8 @@ ul,ol{padding-left:1.35em}
 main{padding-bottom:70px;overflow-wrap:anywhere}
 main img{max-width:100%;height:auto;display:block;box-sizing:border-box;border:1px solid #285272;border-radius:12px;margin-block:24px}
 code{font:15px/1.4 Consolas,monospace;background:#102941;border-radius:4px;color:#cfefff;padding:2px 5px}
-@media(max-width:830px){:root{font-size:16px;scroll-padding-top:88px}nav{display:grid;grid-template-columns:repeat(4,auto);gap:3px 10px;padding-block:6px}nav a{font-size:clamp(12px,3.55vw,14px);padding:3px 0}header{padding-block:24px}header span{font-size:10px}h1{margin-top:22px}}
+@media(max-width:830px){:root{font-size:16px;scroll-padding-top:120px}nav{display:grid;grid-template-columns:repeat(4,auto);gap:3px 10px;padding-block:6px}nav a{font-size:clamp(12px,3.55vw,14px);padding:3px 0}header{padding-block:24px}header span{font-size:10px}h1{margin-top:22px}}
+@media(max-width:355px){:root{scroll-padding-top:142px}nav{grid-template-columns:repeat(3,auto)}}
 @media print{:root,body{background:white;color:#172e43}h1,h2,strong,code,a{color:#071a31;background:none}header,aside{display:none}}
 </style>
 </head>
@@ -40,6 +41,8 @@ code{font:15px/1.4 Consolas,monospace;background:#102941;border-radius:4px;color
 <a href="#connect-to-star-citizen">Connect</a>
 <a href="#close-starlemetry">Exit</a>
 <a href="#user-guide">User guide</a>
+<a href="#add-a-character-portrait">Portrait</a>
+<a href="#drive-mine-and-salvage">Vehicles</a>
 <a href="#give-each-ship-its-own-instruments">Ship layouts</a>
 <a href="#record-and-replay">Recorder</a>
 <a href="#features">Features</a>

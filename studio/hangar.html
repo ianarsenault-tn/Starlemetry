@@ -7,7 +7,10 @@
     <section id="fleetLibrary">
       <div class="findShip">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
-        <input type="search" id="shipSearch" placeholder="Search ships or classes" aria-label="Find a ship" autocomplete="off">
+        <input type="search" id="shipSearch" placeholder="Search fleet" aria-label="Find a ship or vehicle" autocomplete="off">
+        <select id="fleetType" aria-label="Fleet type">
+          <option value="all">All</option><option value="1">Ships</option><option value="2">Ground</option><option value="3">Gravlev</option>
+        </select>
       </div>
       <div class="fleetMeta"><span id="shipCount"></span><span>Alpha 5.0</span></div>
       <div id="shipList" role="group" aria-label="Ship catalog"></div>
@@ -32,7 +35,7 @@
           <div><span class="label">Beam</span><b></b></div>
           <div><span class="label">Height</span><b></b></div>
         </div>
-        <button class="primary" id="tryShip">Test this ship <span aria-hidden="true">→</span></button>
+        <button class="primary" id="tryShip"><b id="testLabel">Test this ship</b> <span aria-hidden="true">→</span></button>
       </footer>
       <div id="modelCaption"><span id="holoNote">Hologram · Approximate dimensions</span>
         <a id="reviewShip" href="Ship-review.html" target="_blank" rel="noopener noreferrer">Compare models

@@ -1,6 +1,44 @@
 // Shared by live diagnostics and the offline flight reader. Times are monotonic
 // milliseconds since the start of the session, independent of the game clock.
+// Sum observed changes within continuous segments. Never bridge a seat change,
+// a refuel, a missing channel or a stream outage with an inferred reading.
+function flightSummary(){
+  const stats={h2:null,qfuel:null,loss:null,lowest:null,peak:null,landings:0,descent:null,
+    flying:0,quantum:0,combat:0,combatHealth:null,combatShields:null,mining:0,salvage:0,driving:0};
+  let prior=null,lastContact=null;
+  const finite=Number.isFinite;
+  function push(s,d,t){
+    if(s.status!=='online'||d.mode==='standby'){prior=null;return;}
+    const f=s.flight||{},x=s.systems||{},id=[s.shipClass||s.ship,s.vehicleType,s.role].join('|');
+    const now={id,t,h2:f.h2,qfuel:f.qfuel,loss:x.health,shield:x.shield,activity:d.activity,
+      flying:s.vehicleType===1&&f.landed===false,quantum:d.mode==='quantum',combat:d.phase==='combat',
+      driving:[2,3].includes(s.vehicleType)&&f.speed>.1};
+    if(finite(x.shield))stats.lowest=Math.min(stats.lowest??1,x.shield);
+    if(finite(f.g))stats.peak=Math.max(stats.peak??0,Math.abs(f.g));
+    if(d.phase==='touchdown'&&d.contact&&lastContact!==d.contact){
+      lastContact=d.contact;stats.landings++;
+      stats.descent=d.contact.vsi;
+    }
+    if(prior&&id===prior.id&&t>=prior.t&&t-prior.t<=1000&&!(s.intervalMs>1000)){
+      const ms=t-prior.t;
+      for(const key of ['flying','quantum','combat','driving'])if(prior[key])stats[key]+=ms;
+      if(prior.activity)stats[prior.activity]+=ms;
+      function accumulate(key,metric=key){
+        if(finite(prior[key])&&finite(now[key])&&Math.min(prior[key],now[key])>=0&&Math.max(prior[key],now[key])<=1)
+          stats[metric]=(stats[metric]??0)+Math.max(0,prior[key]-now[key]);
+      }
+      for(const key of ['h2','qfuel','loss'])accumulate(key);
+      if(prior.combat||now.combat){
+        accumulate('loss','combatHealth');
+        accumulate('shield','combatShields');
+      }
+    }
+    prior=now;
+  }
+  return {stats,push};
+}
 function flightEvents(index,limit=300,fromViewer=false){
+  const summary=flightSummary();
   const entries=[],unmatched=new Map(),touchdowns=[];
   let previous='',lastSequence=null,lastFrame=null,lastTime=null,lost=false,issue='';
   let gaps=0,interruptions=0,revision=0;
@@ -10,6 +48,7 @@ function flightEvents(index,limit=300,fromViewer=false){
     revision++;
   }
   function push(s,d,t){
+    summary.push(s,d,t);
     if(s.status!=='online'){
       if(!lost){
         interruptions++;lost=true;
@@ -39,7 +78,7 @@ function flightEvents(index,limit=300,fromViewer=false){
     const tag=[d.mode,d.phase,d.reason,loc,target,s.ship].join('|');
     if(tag!==previous){
       const title={align:'Alignment',quantum:'Quantum travel',flight:d.reason,landed:d.reason,
-        approach:'Approach · '+d.reason,standby:d.reason}[d.mode];
+        approach:'Approach · '+d.reason,standby:d.reason,operations:d.reason}[d.mode];
       if(d.phase==='touchdown'&&d.contact){
         if(touchdowns.at(-1)?.contact!==d.contact){
           touchdowns.push({t,loc,contact:d.contact});
@@ -70,7 +109,7 @@ function flightEvents(index,limit=300,fromViewer=false){
     if(next&&next!==issue)add(t,'Missing readings',next,true);
     issue=next;
   }
-  return {push,entries,unmatched,touchdowns,get revision(){return revision;},get gaps(){return gaps;},
+  return {push,entries,unmatched,touchdowns,stats:summary.stats,get revision(){return revision;},get gaps(){return gaps;},
     get interruptions(){return interruptions;},get issue(){return issue;}};
 }
 
@@ -94,7 +133,7 @@ function validateSample(s){
   if(m!=null&&(!record(m)||!str(m.title)||!str(m.objective)||![m.done,m.total,m.ends].every(number)))invalidFlight();
   if(env!=null&&(!record(env)||!bool(env.eva)||!bool(env.air)||![env.temp,env.pressure,env.gravity].every(number)))invalidFlight();
   if(sys!=null){
-    if(!record(sys)||![sys.seat,sys.master,sys.health,sys.shield].every(number)||!bool(sys.spooled)||
+    if(!record(sys)||![sys.seat,sys.master,sys.health,sys.shield,sys.doors,sys.locks].every(number)||!bool(sys.spooled)||!bool(sys.lights)||
       !mapOf(sys.power,bool)||!mapOf(sys.alerts,number)||
       (sys.faces!=null&&(!Array.isArray(sys.faces)||sys.faces.length>16||!sys.faces.every(number))))invalidFlight();
     const w=sys.weapons;
@@ -105,7 +144,7 @@ function validateSample(s){
   if(s.streamFrame!=null&&(!Number.isSafeInteger(s.streamFrame)||s.streamFrame<1)||
     s.intervalMs!=null&&(!Number.isSafeInteger(s.intervalMs)||s.intervalMs<0))invalidFlight();
   if(typeof s.seq!=='string'||!/^\d{1,20}$/.test(s.seq)||!str(s.ship)||!str(s.shipClass)||
-    ![s.game,s.gameTimeMs,s.role,s.vehicleType].every(number)||!bool(s.seated)||
+    ![s.game,s.gameTimeMs,s.role,s.vehicleType,s.operatorMode].every(number)||!bool(s.seated)||
     (s.places!=null&&(!Array.isArray(s.places)||s.places.length>64||!s.places.every(place)))||
     (q!=null&&(!record(q)||![q.state,q.eta,q.meters,q.spool,q.calibration].every(number)||(q.dest!=null&&!place(q.dest))))||
     (f!=null&&(!record(f)||![f.radar,f.msl,f.vsi,f.speed,f.heading,f.density,f.gear,f.vtol,f.boost,f.h2,f.qfuel].every(number)||

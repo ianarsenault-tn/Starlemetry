@@ -11,6 +11,7 @@ studio/node_modules/
 flight-*.ndjson
 *.ndjson
 instruments.json
+display.json
 .env
 .env.*
 dist/

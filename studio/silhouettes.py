@@ -168,6 +168,13 @@ class Layout:
             self.box(a,r,y+.012,l,.008,w*.047,paint,s*w*.45)
             self.box(a,r+s*l*.44,y+.016,l*.025,.004,w*.66,pale)
             self.box(a,r+s*l*.33,y-.034,.021,.032,w,alloy)
+            # Extend the deck truss to the ends of the landing surface.
+            for j in range(6):
+                start=r+l*(j/6-.5)
+                self.beam(at(a,start,y-.01 if j%2 else y-.05,s*w*.46),
+                          at(a,start+l/6,y-.05 if j%2 else y-.01,s*w*.46),.004,alloy)
+            self.box(a,r+s*l*.48,y+.026,.007,.029,.007,steel,w*.46)
+            self.box(a,r+s*l*.48,y+.042,.006,.004,.006,red,w*.46,2)
 
     def halfplates(self,r,y,gap=.29,phase=0,width=.138):
         for a in (phase,phase+pi):

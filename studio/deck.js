@@ -117,6 +117,22 @@ function landingDisplay(s,d){
   else text=v>.15?'Climbing':'Level flight';
   $('instruments').dataset.level=level;
   write('cue',text);
+  const final=body.classList.contains('finalApproach');
+  // A separate margin already calls out a fast descent. Keep any other
+  // warnings, including lost readings and critical alerts, above the dial.
+  const ready=final&&f.gear===3&&!alert&&valid(v)&&level!=='danger';
+  visible('gearReady',ready);
+  visible('fieldAltitude',final);
+  if(final){
+    write('fieldMsl',measure(f.msl,'m'));
+    write('approachTag','Final approach');
+    write('trigger','Gear '+gearName(f.gear));
+    write('sinkLabel',!valid(v)?'Descent alert':fast?'Above descent limit':v>0?'Climbing':'Within limit');
+    write('sinkDelta',fast?measure(-v-descentLimit,'m/s',1):!valid(v)?'—':measure(descentLimit,'m/s',1));
+    write('adjustFinal',fast?'Your alert is set to '+measure(descentLimit,'m/s',1):'Adjust descent alert');
+    $('sinkAdvice').classList.toggle('over',fast);
+    write('projectionLabel','Est. to terrain');
+  }
 }
 const powerChannels=[['plant','Power plants'],['engines','Engines'],['shields','Shield generators'],
   ['emitters','Shield emitters'],['cooling','Cooling'],['sensors','Sensors'],['weapons','Weapons'],

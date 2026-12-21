@@ -8,23 +8,31 @@
 - **Adaptive instruments** fill unpinned slots with readings for the current phase. Missing data shows a dash. Estimates are labeled.
 - **Approach** combines radar height, vertical speed, a descent alert, estimated time to surface, optional altitude callouts and recent touchdown readings.
 - **Ship condition** shows a rotatable hologram with available shields, health, power, warnings, weapons and countermeasures.
+- **Preflight** flags open doors, unlocked access, inactive systems and low fuel on the pad.
+- **Damage monitor** shows the last two seconds of shield and vehicle health changes in percentage points. Directional losses appear when the game reports shield faces. Incoming weapon type is unavailable.
+- **Final approach** enlarges the descent dial at 100 m and shows the difference from your chosen descent limit.
+- **Mining and salvage** show observed mode time and available vehicle data. Time in mode includes idle time. Material yield and laser power are unavailable.
+- **Character portrait** lets you crop a local screenshot, display it on foot and in the cockpit, hide it or remove it.
 
 ## Instrument categories
 
 - **Flight** includes speed, G load, boost, flight controls, fuel, fuel estimates, gear, VTOL, heading, radar height, vertical speed, estimated closure and air density.
 - **Combat** includes shield level, weakest face, recharge estimates, hull condition, ready guns, weapon slots, decoys and noise.
+- **Vehicle** includes speed in km/h, door and lock state, exterior lights, seat mode and time in mode.
 - **Mission** includes the tracked contract and objective, progress, deadline, estimated margin after a jump, ETA and range.
 - **Vitals** includes health, blood oxygen, heart rate, temperature, hunger, hydration, radiation and local conditions.
 - **Performance** includes client and server FPS, latency, packet loss, GPU time and video memory. Enable the optional debug data in the game.
 
 ## Explore and review
 
-- **3D atlas** includes 237 modeled destinations in Stanton, Pyro and Nyx, including labeled preview and retired entries. The fleet uses 178 holographic models, with shared artwork for some editions. Models are illustrative.
+- **3D atlas** includes 237 modeled destinations in Stanton, Pyro and Nyx, including labeled preview and retired entries. Worlds feature varied relief and atmospheric lighting. Stations have illuminated structures and beacons.
+- **Fleet** includes 178 spacecraft models and 40 ground, suit and gravlev holograms covering 53 vehicle entries. Some editions share models. Artwork is illustrative.
 - **Test flight** lets you rehearse a route and check layouts without a game connection.
 - **Diagnostics** shows frame age, update rate, gaps, repeated frames and flight events.
+- **Flight debrief** summarizes time by activity, fuel use, combat losses, peak load and landings for the current session or a full recording.
 - **Flight recorder** stores selected telemetry locally on request. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.
 - **Exit** disconnects all dashboards using the launcher and shuts it down. **Save & exit** finishes an active recording first.
-- **Motion settings** include Minimal, Immersive and Cinematic. Altitude audio starts muted.
+- **Motion settings** include Minimal, Immersive and Cinematic with subtle star and station lighting effects. Rendering quality is independently adjustable. Altitude audio starts muted.
 
 ## Compatibility
 

@@ -16,11 +16,19 @@ def run():
     refs=json.loads((ROOT/'studio/ship-references.json').read_bytes())
     scans=refs['models']
     assert keys==set(refs['classes']) and set(refs['classes'].values())==set(scans)
-    assert set(scans)=={p.stem for p in (ROOT/'Models/Fleet').glob('*.glb')}
     assert set(scans)==set(json.loads((ROOT/'studio/ship-previews.json').read_bytes()))
+    vehicles=json.loads((ROOT/'studio/ground-vehicles.json').read_bytes())
+    ground={row['scan'] for row in vehicles}
+    assert set(audit['excluded'])<={str(row.get('matrix')) for row in vehicles}
+    assert len(vehicles)==len({row['id'] for row in vehicles})==53
+    assert not keys.intersection(row['id'] for row in vehicles)
+    assert len(ground)==40 and ground==set(json.loads((ROOT/'studio/ground-previews.json').read_bytes()))
+    assert set(scans)|ground=={p.stem for p in (ROOT/'Models/Fleet').glob('*.glb')}
+    refs['classes'].update({row['id']:row['scan'] for row in vehicles})
+    print('PASS',len(vehicles),'vehicle classes and',len(ground),'ground designs',flush=True)
     import gzip,base64,hashlib
     digests=set()
-    for code,info in scans.items():
+    for code in sorted(set(scans)|ground):
         name=f'Models/Fleet/{code}.glb'
         raw=(ROOT/name).read_bytes()
         assert raw[:4]==b'glTF' and int.from_bytes(raw[8:12],'little')==len(raw)
@@ -31,8 +39,10 @@ def run():
         pack=(ROOT/'Offline'/name).with_suffix('.js').read_text('ascii')
         file,blob=json.loads('['+pack.removeprefix('window.downlinkModel(').removesuffix(');')+']')
         assert name==file and gzip.decompress(base64.b64decode(blob))==raw
-        assert info['pictures'] and refs['classes'][info['primary']]==code
-    print('PASS',len(scans),'surveys,',len(digests),'distinct payloads with equivalent offline files',flush=True)
+        if code in scans:
+            info=scans[code]
+            assert info['pictures'] and refs['classes'][info['primary']]==code
+    print('PASS',len(scans)+len(ground),'surveys,',len(digests),'distinct payloads with equivalent offline files',flush=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=['--enable-unsafe-swiftshader','--disable-background-networking','--disable-extensions'])
         page=browser.new_page(viewport=dict(width=1280,height=900))
@@ -73,6 +83,6 @@ def run():
         for i in range(0,len(rows),32):
             count=page.evaluate('rows=>window.drawRows(rows)',rows[i:i+32])
         browser.close()
-        assert count==len(scans) and not errors, errors[:4]
-        print('PASS',len(fleet),'class renders,',count,'side and 3D projections with no WebGL errors')
+        assert count==len(scans)+len(ground) and not errors, errors[:4]
+        print('PASS',len(fleet)+len(vehicles),'class renders,',count,'side and 3D projections with no WebGL errors')
 if __name__=='__main__':run()

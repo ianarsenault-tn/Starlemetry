@@ -127,8 +127,24 @@ class Hull(Layout):
             self.box(a,r+x*scale,h+y*scale,w*scale,z*scale,d*scale,c,t*scale,p)
         b(0,0,0,.132,.056,.106,self.skin)
         b(.023,-.023,0,.157,.024,.125,shadow)
-        b(.066,0,0,.003,.034,.081,black)
+        # Recessed pressure doors and a projecting porch. Keep the interior
+        # dark, with the jambs lighting the apron from either side.
+        b(.067,0,0,.004,.041,.084,black)
+        for j in range(6):
+            b(.069,.013-j*.005,0,.001,.0038,.071,'212f40')
+        b(.078,.021,0,.029,.004,.102,shadow)
+        b(.09,.024,0,.005,.006,.106,light)
+        for j in range(7):
+            b(.082,.026,(j-3)*.012,.021,.003,.008,titanium)
+            b(.083,.019,(j-3)*.012,.006,.002,.007,self.window,1.15)
         for i in (-1,1):
+            b(.077,.001,.043*i,.026,.038,.008,shadow)
+            b(.089,0,.04*i,.003,.03,.003,cyan,1.35)
+            b(.12,-.024,.044*i,.056,.01,.006,shadow)
+            for j in range(4):
+                b(.095+j*.014,-.017,.041*i,.009,.004,.004,self.stripe)
+            b(.145,-.01,.043*i,.003,.011,.003,light)
+            b(.145,-.004,.043*i,.0035,.0035,.0035,red,2)
             b(0,0,.054*i,.156,.062,.015,steel)
             b(-.012,.035,.051*i,.112,.009,.022,light)
             b(.038,.039,.051*i,.024,.003,.022,self.stripe)
@@ -137,6 +153,9 @@ class Hull(Layout):
             for j in range(5):
                 b(.072+j*.013,-.014,i*.030,.006,.003,.0027,amber if j%2 else white,1.5)
         b(.101,-.017,0,.093,.004,.087,steel)
+        for j in range(5):
+            b(.093+j*.011,-.014,0,.006,.001,.0026,white,.65)
+        b(.136,-.014,0,.002,.001,.051,self.stripe)
         b(.068,.018,0,.008,.003,.080,white,1.5)
         for j in range(8):
             b(-.057+j*.013,.032,0,.009,self.r.uniform(.007,.023),.064,self.r.choice(self.metals))
@@ -166,6 +185,23 @@ class Hull(Layout):
             self.hoop(r-.004,y-.014,.006,.006,self.skin,begin,end,194)
             mid=a+da*.5
             # Flush orange markings, service insets, cap lights.
+            if width>.155:
+                # Offset roof vents, recessed utility racks and observation galleries.
+                rr=inner+.081
+                self.box(mid,rr,y+.042,.038,.013,r*da*.57,shadow)
+                self.box(mid,rr,y+.049,.033,.005,r*da*.55,self.skin)
+                for j in range(5):
+                    t=(j-2)*r*da*.091
+                    self.box(mid,rr+.018,y+.047,.003,.004,r*da*.059,
+                             amber if (j+i)%5==1 else white,t,lit=.92 if (i+j)%3 else .16)
+                    self.box(mid,rr,y+.053,.026,.003,.002,steel,t)
+                if i%4==0:
+                    self.beacon(mid,rr,y+.052,1,.039)
+                    self.box(mid,rr-.017,y+.061,.008,.023,.014,light)
+                if i%4==2:
+                    self.box(mid,rr+.038,y+.038,.022,.014,.044,black)
+                    for j in range(5):
+                        self.box(mid,rr+.038,y+.047,.019,.004,.004,titanium,(j-2)*.008)
             if i%5==1 or i==panels-2:
                 self.arc([(r-.067,y+.011),(r-.025,y+.004),(r-.025,y+.011),(r-.067,y+.011+.036*.042/(width-.09))],
                         a+.07*da,a+.83*da,self.stripe,180)

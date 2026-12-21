@@ -18,13 +18,15 @@ function orbitLight(){
   texture.needsUpdate=true;
   return texture;
 }
-function metal(){
+function metal(beaconTime){
   const material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.49,roughness:.5});
   material.onBeforeCompile=sh=>{
+    sh.uniforms.beaconTime=beaconTime;
     sh.vertexShader='attribute float portLight; varying float power; varying vec3 localPos,localN;\n'+sh.vertexShader
       .replace('#include <begin_vertex>','#include <begin_vertex>\nlocalPos=position;localN=normal;power=portLight;');
     sh.fragmentShader=`
       varying float power;
+      uniform float beaconTime;
       varying vec3 localPos,localN;
       float varPanel(vec2 v){
         vec3 p=fract(v.xyx*vec3(.1031,.1030,.0973));
@@ -82,7 +84,8 @@ function metal(){
         float vein=varPanel(floor(uv*79.));
         diffuseColor.rgb*=.51+.36*grain+.29*vein+.28*fleck;
       }else{
-        diffuseColor.rgb*=clamp(panel-cuts,.18,1.4);
+        float soot=strata(localPos*19.)*.18;
+        diffuseColor.rgb*=clamp(panel-cuts-soot+.06,.16,1.4);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.136,.14,.15),paint*age*.27);
       }
     `).replace('#include <roughnessmap_fragment>',`
@@ -102,8 +105,12 @@ function metal(){
       #include <emissivemap_fragment>
       totalEmissiveRadiance += metalColor*max(power,0.)*2.7;
       if(abs(power-1.19)<.001)totalEmissiveRadiance=vec3(1.45,.016,.005);
-      float cabin=step(.86,fleck)*step(.52,seed)*step(.76,fract(sub.x))*step(.85,fract(sub.y));
-      totalEmissiveRadiance+=vec3(.38,.59,.7)*cabin*step(.001,1.-nrm.y)*step(.42,fwidth(sub.x))*step(0.,power);
+      if(power>1.8&&beaconTime>0.)totalEmissiveRadiance*=.13+1.65*pow(.5+.5*cos(beaconTime*3.5),9.);
+      vec2 pane=fract(major*vec2(7.,3.));
+      float cabin=step(.22,pane.x)*step(pane.x,.76)*step(.61,pane.y)*step(pane.y,.81);
+      float fade=1.-smoothstep(.28,1.2,fwidth(major.x)*7.);
+      vec3 lightTint=mix(vec3(.84,.46,.18),vec3(.29,.59,.84),step(.51,fleck));
+      totalEmissiveRadiance+=lightTint*cabin*fade*step(.81,seed)*step(.15,1.-nrm.y)*step(0.,power);
     `);
   };
   return material;
@@ -127,15 +134,19 @@ function createShipyard(canvas,gl){
   fill.position.set(.5,-.46,-.97);
   scene.add(star,fill,new THREE.HemisphereLight(0xafc2dd,0x88a9de,.24));
   scene.environment=orbitLight();scene.environmentIntensity=.89;
-  const hull=metal();
+  const beaconTime={value:0};
+  const hull=metal(beaconTime);
   const glow=new THREE.ShaderMaterial({
-    uniforms:{height:{value:0}},
+    uniforms:{height:{value:0},beaconTime},
     vertexShader:`
       attribute vec3 lightColor;
       varying vec3 tint;
       uniform float height;
+      uniform float beaconTime;
+      attribute float beacon;
       void main(){
         tint=lightColor;
+        if(beacon>.5&&beaconTime>0.)tint*=.08+1.8*pow(.5+.5*cos(beaconTime*3.5),9.);
         vec4 p=modelViewMatrix*vec4(position,1.);
         gl_Position=projectionMatrix*p;
         gl_Position.z-=.001;
@@ -167,17 +178,19 @@ function createShipyard(canvas,gl){
     geometry.setIndex(values(prim.indices));
     const mesh=new THREE.Mesh(geometry,hull);
     mesh.castShadow=true;mesh.receiveShadow=true;
-    const points=[],colors=[];
+    const points=[],colors=[],beacons=[];
     for(let i=0;i<pos.count;i++){
       if(light.getX(i)<1.23)continue;
       // Emissive boxes are baked with 24 face vertices per module.
       points.push(pos.getX(i),pos.getY(i),pos.getZ(i));
+      beacons.push(light.getX(i)>1.8?1:0);
       colors.push(Math.sqrt(color.getX(i)),Math.sqrt(color.getY(i)),Math.sqrt(color.getZ(i)));
       i+=23;
     }
     const lamps=new THREE.BufferGeometry();
     lamps.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
     lamps.setAttribute('lightColor',new THREE.Float32BufferAttribute(colors,3));
+    lamps.setAttribute('beacon',new THREE.Float32BufferAttribute(beacons,1));
     mesh.add(new THREE.Points(lamps,glow));
     return {mesh,dispose(){scene.remove(mesh);geometry.dispose();lamps.dispose();}};
   }
@@ -194,6 +207,8 @@ function createShipyard(canvas,gl){
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     star.position.set(-.91*Math.cos(light),.43,.91*Math.sin(light)).multiplyScalar(4);
     glow.uniforms.height.value=canvas.height*zoom;
+    beaconTime.value=state.time||0;
+    star.castShadow=state.detail!==0;
     model.mesh.rotation.set(pitch,angle,tilt,'ZXY');
     if(!model.mesh.parent)scene.add(model.mesh);
     renderer.setViewport(0,0,canvas.width,canvas.height);

@@ -7,7 +7,7 @@ Already extracted the ZIP? Start with [First launch](#first-launch). To finish a
 ## Download and extract
 
 1. On your gaming PC, make sure you have **64-bit Windows (x64)**, about **2 GB of free space** and a current version of **Edge or Chrome** with WebGL 2. The Windows package includes the runtime and 3D models.
-2. Sign in to GitHub with an account that can access this private repository. Open [Starlemetry Releases](https://github.com/ianarsenault-tn/Starlemetry/releases) and expand **Assets** under the newest Windows beta.
+2. Open [Starlemetry Releases](https://github.com/ianarsenault-tn/Starlemetry/releases) and expand **Assets** under the newest Windows beta.
 3. Download **Starlemetry-Windows-x64.zip**. The **Source code** archives are for developers. The small **.sha256** file is an optional checksum. See [Check the download](#check-the-download) if you want to verify the ZIP before opening it.
 4. Open **File Explorer → Downloads**, right-click the ZIP and select **Extract All**. Choose a folder you can write to, such as **Documents**, then select **Extract**. Wait for extraction to finish.
 5. Open the extracted **Starlemetry** folder. You should see **Starlemetry.exe**, **START HERE.html**, **Resources** and **Notices** together. Windows may hide file extensions. Look for **Starlemetry** with the type **Application**.
@@ -34,15 +34,17 @@ Keep these files together. To move Starlemetry, move the whole extracted folder.
 
 ![The Game telemetry dialog with an empty passphrase field and the Connect locally button](screenshots/connect-locally.jpg)
 
-**Check the connection.** Look for **Live** at the top of the dashboard. Select **Diagnostics** or press **D** in the tab. If **Fresh frames** keeps increasing, data is arriving. Press **Esc** to close the panel.
+**Check the connection.** Look for **Live** at the top of the dashboard. Move the pointer to the top edge to reveal **Diagnostics** or press **D** in the tab. If **Fresh frames** keeps increasing, data is arriving. Press **Esc** to close the panel. **Demo** means the readings are simulated.
 
-**Take the pilot seat.** Enter the game world. On foot, look for local conditions and vitals. Pilot a spaceship to see flight instruments. The dashboard switches views automatically as you fly.
+**Take the controls.** Enter the game world. On foot, look for local conditions and vitals. Pilot a spaceship to see flight instruments or drive a ground vehicle to see driving information. The dashboard follows the vehicle and seat mode reported by the game.
+
+**Personalize the display.** Open **Flight settings**. To add a character portrait, paste a screenshot with **Ctrl+V** or select **Choose image**. Drag and zoom to frame your character, then select **Save portrait**. Turn **Show character portrait** off to hide it. Choose **Economy** under **Rendering quality** if you want to reduce GPU use.
 
 The [official telemetry guide](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/) shows the game settings. Starlemetry uses the [CIG sc-5.0.4 SDK](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4) for Star Citizen Alpha 5.0.0.
 
 ## Close Starlemetry
 
-1. Switch to the Starlemetry tab. Close any open panel with **Esc**. Select the amber **Exit** button at the far right of the top bar. On narrow screens it shows just the power symbol.
+1. Switch to the Starlemetry tab. Close any open panel with **Esc**. Select **Exit** at the far right of the top bar. On narrow screens it shows just the power symbol.
 2. Choose **Exit Starlemetry** to disconnect every dashboard using this launcher and stop the launcher. If a flight is recording, choose **Save & exit** to finish the file first. **Cancel** keeps the session running.
 3. The launcher window closes. If your browser leaves a **Launcher closed** page open, close that tab with **Ctrl+W**. Star Citizen stays open.
 
@@ -63,7 +65,7 @@ Open **Starlemetry.exe** once, use the new browser tab and reconnect with the cu
 - **Check key.** Copy the current game telemetry passphrase and connect again. Regenerating the passphrase disconnects existing telemetry sessions.
 - **Bridge offline.** Check the launcher window. Use its current address or start the launcher again if it has closed.
 - **Blank planet or ship.** Check that **Resources** is intact and that the browser supports WebGL 2 with hardware acceleration enabled.
-- **No ship instruments.** Check that you are piloting a spacecraft. Walking, riding as a passenger and driving a ground vehicle use the shared layout. Press **I** to check the selected ship and its pins.
+- **No ship instruments.** Check that you are piloting a spacecraft. On foot, the shared layout applies. Drivers and operators get vehicle readings when available. Press **I** to check the selected ship and its pins.
 
 ## Check the download
 
@@ -73,6 +75,6 @@ The beta launcher is unsigned. Download it from the project release page and fol
 
 Close Starlemetry before updating. Extract the new ZIP into a fresh folder and launch the new executable. Keep the old folder until you have confirmed the new version opens correctly.
 
-Press **Win+R**, enter `%LOCALAPPDATA%\Starlemetry` and press **Enter** to find saved layouts in `instruments.json` and recordings in `Flights`. Back up this folder before changing it. If layouts fail to load, close Starlemetry and rename `instruments.json` in the original folder to start fresh. You can restore it later.
+Press **Win+R**, enter `%LOCALAPPDATA%\Starlemetry` and press **Enter**. This folder contains layouts in `instruments.json`, the optional portrait and display settings in `display.json` and recordings in `Flights`. Back up this folder before changing it. If layouts fail to load, close Starlemetry and rename `instruments.json` in the original folder to start fresh. You can restore it later.
 
-To uninstall, close Starlemetry and remove the extracted application folder. Your layouts and flights remain in the separate local data folder.
+To uninstall, close Starlemetry and remove the extracted application folder. Your layouts, display settings, saved portrait and flights remain in the separate local data folder.
