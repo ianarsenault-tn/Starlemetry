@@ -17,7 +17,7 @@ assert.equal(step(12000,{gear:3,radar:50,vsi:3}).phase,'cruise');
 assert.equal(step(12100,air).phase,'approach');
 const landed=step(12150,pad);
 assert.equal(landed.phase,'touchdown');
-assert.deepEqual(landed.contact,{t:12150,age:50,vsi:-2.8,speed:4,gear:3});
+assert.deepEqual(landed.contact,{t:12150,age:50,radar:0,vsi:-2.8,speed:4,gear:3});
 assert.equal(step(13150,pad).contact,landed.contact);
 assert.equal(step(24150,pad).phase,'parked');
 step(24200,air);
@@ -49,6 +49,92 @@ step(41500,{},jump);
 assert.equal(step(41600,{},there).phase,'arrival');
 assert.equal(step(51600,{},there).phase,'cruise');
 console.log('PASS threat hold, landing and jump priority, aborted travel and location-confirmed arrival');
+
+const flightEvents=vm.runInNewContext(['flight','recordings'].map(file=>
+  readFileSync(require.resolve('../studio/'+file+'.js'),'utf8')).join('\n')+'\nflightEvents');
+const log=flightEvents(index,300,true);
+const landing=flightDirector(index);
+let sequence=0;
+function atPad(t,f,seat=3){
+  const s={...pilot,systems:{seat},flight:{landed:false,...f},seq:String(++sequence)};
+  const d=landing.step(s,t);
+  log.push(s,d,t);
+  return d;
+}
+atPad(0,air);
+const first=atPad(50,pad);
+for(let t=100;t<=3000;t+=50){
+  const bouncing=t>=900&&t<2000;
+  const result=atPad(t,bouncing?{gear:3,radar:1,vsi:t<1400?1:-1}:pad);
+  assert.equal(result.phase,'touchdown');
+  assert.equal(result.contact,first.contact);
+}
+assert.equal(log.touchdowns.length,1);
+assert.equal(log.entries.filter(e=>e.label==='Touchdown').length,1);
+assert.equal(log.entries.some(e=>e.label==='Combat'),false);
+assert.equal(atPad(3050,{gear:3,vsi:2},2).phase,'takeoff');
+// Elevated pads can be well above the terrain even at rest.
+landing.reset();
+atPad(0,{...air,radar:65});
+atPad(50,{...pad,radar:64});
+assert.equal(atPad(100,{gear:3,radar:65},2).phase,'touchdown');
+assert.equal(atPad(150,{gear:3,radar:80},2).phase,'takeoff');
+for(const flight of [{gear:4},{gear:1},{gear:3,vsi:10},{gear:3,radar:20}]){
+  landing.reset();
+  atPad(0,air);
+  atPad(50,pad);
+  assert.equal(atPad(100,flight,2).phase,'takeoff');
+}
+landing.reset();
+atPad(0,air);
+atPad(50,pad);
+for(let t=100;t<2550;t+=50)assert.equal(atPad(t,{gear:3,vsi:2},2).phase,'touchdown');
+assert.equal(atPad(2550,{gear:3,vsi:2},2).phase,'takeoff');
+console.log('PASS touchdown stays stable through a bounce, records once and releases on liftoff');
+
+const events=flightEvents(index,300,true);
+function event(t,seq,streamFrame,intervalMs){
+  const s=seq?{...pilot,seq:String(seq),flight:air,streamFrame,intervalMs}:{status:'stale'};
+  events.push(s,director.step(s,t),t);
+}
+event(0,100,1,null);
+event(45,102,2,45);
+event(110,105,3,65);
+event(410,109,5,50); // The tab missed one update, the stream was steady.
+assert.equal(events.gaps,0);
+assert.equal(events.entries.filter(e=>e.label==='Viewer gap').length,1);
+event(420,115,6,300); // Immediate delivery to the tab after a real pause.
+assert.equal(events.gaps,1);
+event(2421);
+event(2450,203,7,null);
+assert.equal(events.interruptions,1);
+assert.equal(events.gaps,1);
+event(2460,1,8,null);
+assert.equal(events.entries.filter(e=>e.label==='Sequence restarted').length,1);
+event(2510,6);
+event(2759,8);
+assert.equal(events.gaps,1);
+event(3009,9);
+assert.equal(events.gaps,2);
+console.log('PASS steady multi-step sequence, tab skip, pause, outage, sequence restart and old flight timestamps');
+
+const surfaceIndex=directory([{name:'Wala',alias:[],system:'Stanton',
+  surface:{tag:'Stanton3b',sites:['Wiley Flats','ArcCorp Mining Area 045']}}]);
+const surface=flightDirector(surfaceIndex);
+function waypoint(t,name,qt){
+  const places=[{name:'Stanton'},{name:'Wala'}];
+  if(name)places.push({name});
+  return surface.step({...pilot,places,flight:{landed:false,gear:1},qt},t);
+}
+const toWiley={state:4,dest:{name:'Wiley Flats'}};
+assert.equal(waypoint(0,null,toWiley).model.name,'Wala');
+assert.equal(waypoint(50,null).phase,'cruise');
+assert.equal(waypoint(100,'ArcCorp Mining Area 045').phase,'cruise');
+assert.equal(waypoint(150,'Wiley Flats').phase,'arrival');
+assert.equal(waypoint(200,'Wiley Flats',toWiley).target,'Wiley Flats');
+assert.equal(waypoint(250,'Wiley Flats').phase,'cruise');
+assert.equal(waypoint(300,null,{state:4,dest:{name:'Unknown'}}).model,null);
+console.log('PASS same-moon flight needs the right site for arrival, no origin art for unknown targets');
 
 const descent=descentWindow();
 const sample=(t,r=100-t/500,v=-2)=>descent.sample({radar:r,vsi:v},t);

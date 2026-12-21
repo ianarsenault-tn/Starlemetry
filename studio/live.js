@@ -375,6 +375,7 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
     $('fill').style.width=percent(q.calibration);
     if(!d.target)note='No named destination in this frame.';
     else if(!e)note='Destination reported by the game. No matching model.';
+    else if(d.site)note='Surface destination  /  '+e.name+'  ·  '+e.system;
     else if(![e.name,e.system+' '+e.code].map(normalize).includes(normalize(d.target)))note='Displaying '+e.name;
     else note=e.kind+(e.status?' · '+e.status:'')+'  /  '+e.system;
   }else if(phase==='surface'){

@@ -47,6 +47,7 @@ python -B checks/flight_deck.py
 python -B checks/motion.py
 python -B checks/hangar.py
 python -B checks/catalog_check.py
+python -B checks/surface.py
 python -B checks/ship_models.py
 python -B checks/ship_review.py
 python -B checks/station_review.py

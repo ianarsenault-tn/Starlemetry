@@ -30,7 +30,9 @@ On foot, look for breathable air, gravity, temperature and vitals. Once you pilo
 
 Use **Ship systems → Inspect** to rotate the hologram. A single shield bubble has no directional hit information. An individual weapon pin follows its slot in the reported weapon list. Loadout changes can put a different weapon in that slot.
 
-During a jump, look for the target, remaining distance and ETA. A destination model appears when the name resolves. Arrival depends on a location update. During descent, use radar height and vertical speed together. **Est. to surface** depends on consistent recent samples and cannot identify your assigned hangar. A touchdown reading is the last available sample before contact.
+During alignment and quantum travel, the dashboard keeps the destination name visible. A jump to **Wiley Flats** shows **Wala**, the moon it sits on. Stations such as Port Tressler keep their own models. If the game reports an unknown or ambiguous name, the model clears. Open **Diagnostics** to compare **Destination** and **Atlas match**.
+
+During descent, use radar height and vertical speed together. **Est. to surface** depends on consistent recent samples and cannot identify your assigned hangar. A touchdown reading is the last available sample before contact. The display holds that reading through a brief bounce so you can judge the landing.
 
 ## Tune the display
 
@@ -43,6 +45,8 @@ With Starlemetry focused, **F** toggles full screen, **R** resets the camera, **
 1. Connect to the game, press **D** and check **Fresh frames**. Select **Start recording** and look for the red **REC** timer. Keep the console open.
 2. Select **REC** or press **D** and select **Stop & save**. Open **Saved flights**. **Disconnect & replay** ends the live connection.
 3. Pause, scrub or change playback speed. Use **Jump to event** to inspect a landing or signal interruption. **Exit replay** returns to the atlas. Reconnect to resume live telemetry.
+
+**Gaps** counts pauses of 250 milliseconds to 2 seconds between fresh updates. A longer pause counts as a signal loss. Skips in the game’s sequence numbers are common during normal flight. A **Viewer gap** means this browser tab missed an update the launcher received.
 
 Recording starts only when requested. Flights under `%LOCALAPPDATA%\Starlemetry\Flights` contain your ship, route and selected telemetry. Treat them as private. Use **Open file** for a saved flight. Back up a flight before deleting its file in File Explorer. The launcher keeps the passphrase in memory during the connection and excludes it from recordings and layouts.
 

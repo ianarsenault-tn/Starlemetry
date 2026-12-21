@@ -22,7 +22,7 @@ The launcher serves the dashboard on the gaming PC. The app reads telemetry and 
 
 ## Project status
 
-This beta targets Alpha 5.0.0 with the [official SDK sc-5.0.4](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4). Automated checks exercise the browser and local launcher with synthetic SDK frames. A live Star Citizen flight is still unverified.
+This beta targets Alpha 5.0.0 with the [official SDK sc-5.0.4](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4). A live Star Citizen flight confirmed on-foot telemetry, quantum travel and landing.
 
 The [build guide](docs/BUILD.md) explains how to restore the model library from a release, rebuild and run the tests. The [technical reference](REFERENCE.md) covers flight logic, estimates, diagnostics and storage. See [model credits and sources](SOURCES.md), [third-party notices](docs/NOTICE.md), [SDK terms](sdk/LICENSE) and [trademark guidance](sdk/TRADEMARKS.md).
 

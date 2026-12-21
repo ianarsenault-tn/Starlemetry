@@ -34,6 +34,11 @@ for parent,names in [('Hurston','Arial Aberdeen Magda Ita'),('Crusader','Cellin 
               'Pyro 5'+chr(97+i) if parent=='Pyro V' else '',parent=parent,
               desc='Impacts have left deep craters across Adir. Fine dust hangs above its rocky terrain.' if name=='Adir' else '')
 world('Delamar','Nyx','Asteroid','Nyx','544d49',parent='Nyx',desc='Levski occupies an old mining complex carved into the rock of this airless asteroid.')
+# Surface sites use the art of their parent body while keeping their own names.
+surface=json.loads((HERE/'surface-sites.json').read_text('utf8'))['bodies']
+assert surface.keys() <= {body['name'] for body in entries}
+for body in entries:
+    if body['name'] in surface:body['surface']=surface[body['name']]
 for i,e in enumerate(entries[:13]):
     e['alias'] += [e['system']+' '+e['code'],e['system']+' '+str((i if i<4 else i-4 if i<10 else i-10)+1)]
     e['moons']=[m['name'] for m in entries if m['parent']==e['name']]

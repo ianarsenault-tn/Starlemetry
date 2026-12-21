@@ -194,3 +194,8 @@ body.hasReadings #statusBar .readingSlot:first-of-type b{font-size:clamp(18px,1.
  #pinOrder{grid-template-columns:repeat(3,minmax(0,1fr))}
  body.hasReadings #statusBar{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* Let the entire atmosphere warning fit after padding and the pin icon. */
+.readingSlot[data-metric=air] button{container-type:inline-size}
+body.hasReadings #statusBar .readingSlot[data-metric=air] button b{
+  font-size:min(16cqi,clamp(14px,1.7vw,34px))
+}

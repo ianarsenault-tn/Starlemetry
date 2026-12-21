@@ -216,12 +216,16 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
             if(sequence==seq){repeats++;return false;}
             var now=Environment.TickCount64;
             CheckStale(now);
-            // Duplicates are stale updates. A lower number can mean a fresh game process.
-            if(sequence is ulong prior && seq>prior && seq-prior>1)gaps++;
-            if(sequence>seq)ForgetContract();
+            // The game builds frames faster than it streams them. Measure time
+            // between fresh deliveries, not jumps in the SDK sequence number.
+            // CheckStale and Status have already counted any signal loss.
+            var restarted=sequence>seq;
+            long? intervalMs=streaming&&!restarted?now-last:null;
+            if(intervalMs>=250)gaps++;
+            if(restarted)ForgetContract();
             sequence=seq;received++;last=now;streaming=true;
             arrivals.Enqueue(now);Trim(now);
-            json=JsonSerializer.Serialize(Extract(frame));
+            json=JsonSerializer.Serialize(Extract(frame,intervalMs));
             recorder.Sample(now,json,true);
             return true;
         }
@@ -323,13 +327,14 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
             }
         };
     }
-    private object Extract(TelemetryStreamResponse f) {
+    private object Extract(TelemetryStreamResponse f,long? intervalMs) {
         var ship=f.Vehicle?.State;var drive=ship?.QuantumTravel;var flight=ship?.Flight;
         var s=flight?.State;var i=flight?.Instruments;var actor=f.Actor?.State;
         var env=f.Actor?.Environment;var vitals=f.Actor?.Vitals;
         var settings=flight?.Settings;
         return new {
             status="online",seq=f.Header.Sequence.ToString(),game=(int?)f.Game?.State,
+            streamFrame=received,intervalMs,
             gameTimeMs=f.Header.GameTimeUnixMs,shipClass=ship?.ClassName,
             role=(int?)actor?.CrewRole, seated=actor?.Locomotion==ActorLocomotionState.Seated,
             places=actor?.Location?.Hierarchy.Select(Location).ToArray(),

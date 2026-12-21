@@ -152,7 +152,7 @@ function renderDiagnostics(){
   write('meterGear',gearName(f?.gear)+'  /  '+vtolName(f?.vtol));
   write('meterDrive',['—','Off','Idle','Aligning','Traveling','Cooldown'][q?.state]||'—');
   write('meterTarget',target||(inTransit?'Unnamed target':'—'));write('meterId',q?.dest?.id||'—');
-  write('meterMatch',match?match.name+(match.system?' · '+match.system:''):target?'No model found':'—');
+  write('meterMatch',match?match.name+(match.system?' · '+match.system:'')+(d?.site?' · Surface':''):target?'No model found':'—');
   $('meterMatch').className=match?'ok':target?'warn':'';
   write('meterSpool',percent(q?.spool)+'  /  '+percent(q?.calibration));
   write('meterETA',eta(q?.eta)+'  /  '+(q?.meters>=1000?measure(q.meters/1000,'km',1):measure(q?.meters,'m')));

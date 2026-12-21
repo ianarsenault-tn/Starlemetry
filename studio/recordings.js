@@ -2,7 +2,7 @@
 // milliseconds since the start of the session, independent of the game clock.
 function flightEvents(index,limit=300,fromViewer=false){
   const entries=[],unmatched=new Map(),touchdowns=[];
-  let previous='',lastSequence=null,lost=false,issue='';
+  let previous='',lastSequence=null,lastFrame=null,lastTime=null,lost=false,issue='';
   let gaps=0,interruptions=0,revision=0;
   function add(t,label,detail='',warning=false){
     entries.push({t,label,detail,warning});
@@ -15,17 +15,25 @@ function flightEvents(index,limit=300,fromViewer=false){
         interruptions++;lost=true;
         add(t,'Signal lost',s.status==='stale'?'No new frames for 2 seconds':'Stream interrupted',true);
       }
-      previous=issue='';return;
+      previous=issue='';lastFrame=lastTime=null;return;
     }
     if(lost){lost=false;add(t,'Signal restored');}
     if(lastSequence!==null&&s.seq!==lastSequence){
-      const delta=BigInt(s.seq)-BigInt(lastSequence);
-      if(delta>1n){
-        gaps++;add(t,fromViewer?'Viewer gap':'Sequence gap',(delta-1n).toString()+(fromViewer?' skipped in this tab':' skipped'),true);
+      const restarted=BigInt(s.seq)<BigInt(lastSequence);
+      if(restarted)add(t,'Sequence restarted',s.seq);
+      else if(lastTime!==null){
+        // A bridge frame is a distinct delivery, not a frame built by the game.
+        // Old flight files have only their monotonic recording timestamps.
+        const interval=s.intervalMs===undefined?t-lastTime:s.intervalMs;
+        if(interval>=250&&interval<=2000){
+          gaps++;add(t,'Stream gap',interval+' ms between updates',true);
+        }
+        if(fromViewer&&lastFrame!==null&&s.streamFrame>lastFrame+1){
+          add(t,'Viewer gap',(s.streamFrame-lastFrame-1)+' missed in this tab',true);
+        }
       }
-      if(delta<0n)add(t,'Sequence restarted',s.seq);
     }
-    lastSequence=s.seq;
+    lastSequence=s.seq;lastFrame=s.streamFrame??null;lastTime=t;
     const loc=placeName(d.at.place),q=s.qt,qt=q?.state===3||q?.state===4;
     const target=qt?placeName(q.dest):'';
     const tag=[d.mode,d.phase,d.reason,loc,target,s.ship].join('|');
@@ -94,6 +102,8 @@ function validateSample(s){
     if(w?.mounts!=null&&(!Array.isArray(w.mounts)||w.mounts.length>512||
       !w.mounts.every(g=>record(g)&&str(g.name)&&[g.ready,g.powered,g.selected].every(bool))))invalidFlight();
   }
+  if(s.streamFrame!=null&&(!Number.isSafeInteger(s.streamFrame)||s.streamFrame<1)||
+    s.intervalMs!=null&&(!Number.isSafeInteger(s.intervalMs)||s.intervalMs<0))invalidFlight();
   if(typeof s.seq!=='string'||!/^\d{1,20}$/.test(s.seq)||!str(s.ship)||!str(s.shipClass)||
     ![s.game,s.gameTimeMs,s.role,s.vehicleType].every(number)||!bool(s.seated)||
     (s.places!=null&&(!Array.isArray(s.places)||s.places.length>64||!s.places.every(place)))||
