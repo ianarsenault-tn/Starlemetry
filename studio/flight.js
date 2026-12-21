@@ -3,44 +3,75 @@ function normalize(s){
   return String(s??'').normalize('NFKD').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
 }
 function directory(catalog){
-  const names=new Map();
+  const names=new Map(),sites=new Map();
+  function register(table,value,entry){
+    const key=normalize(value);
+    if(!key)return;
+    if(!table.has(key))table.set(key,new Set());
+    table.get(key).add(entry);
+  }
   for(const entry of catalog){
     const all=[entry.name,...entry.alias];
     if(entry.style){
       all.push(entry.name+' Station');
       if(entry.name.endsWith(' Station'))all.push(entry.name.slice(0,-8));
     }
-    for(const value of all){
-      const key=normalize(value);
-      if(!key)continue;
-      if(!names.has(key))names.set(key,new Set());
-      names.get(key).add(entry);
+    for(const value of all)register(names,value,entry);
+  }
+  for(const entry of catalog){
+    for(const name of entry.surface?.sites||[]){
+      const qualified=[entry.name+name,name+entry.name,entry.surface.tag+name];
+      // Some orbital platforms are classified as outposts in the location data.
+      const dedicated=find(names,{name},entry.system);
+      if(dedicated?.style){
+        for(const value of qualified)register(names,value,dedicated);
+        continue;
+      }
+      const site={model:entry,system:entry.system,key:normalize(name)};
+      for(const value of [name,...qualified])register(sites,value,site);
     }
   }
-  function resolve(place,system){
+  function find(table,place,system,parent){
     if(!place)return null;
     for(const value of [place.id,place.name]){
       const key=normalize(value);
       if(!key)continue;
-      const found=names.get(key);
+      const found=table.get(key);
       if(found?.size===1)return [...found][0];
       if(found){
+        if(parent){
+          const nearby=[...found].filter(e=>e.model===parent);
+          if(nearby.length===1)return nearby[0];
+        }
         const here=[...found].filter(e=>e.system===system);
         if(here.length===1)return here[0];
       }
     }
     return null;
   }
+  function destination(place,system,parent){
+    const exact=find(names,place,system);
+    if(exact?.style)return {model:exact,site:null};
+    const local=find(sites,place,system,parent);
+    if(local&&(!exact||exact===local.model))return {model:local.model,site:local.key};
+    return {model:exact,site:null};
+  }
+  function resolve(place,system){return destination(place,system).model;}
   function locate(places=[]){
     const list=(places||[]).filter(Boolean);
     const first=list[0];
     const system=['Stanton','Pyro','Nyx'].find(s=>[first?.id,first?.name].some(v=>
       [normalize(s),normalize(s+' system'),normalize(s+' star system')].includes(normalize(v))));
-    let model=null;
-    for(const item of list)model=resolve(item,system)||model;
-    return {system:system||model?.system,model,place:list.at(-1)};
+    let model=null,site=null;
+    for(const item of list){
+      // Only the location hierarchy can qualify a shared name this way.
+      // A jump destination need not be on the body we're leaving.
+      const match=destination(item,system,model);
+      if(match.model){model=match.model;site=match.site;}
+    }
+    return {system:system||model?.system,model,site,place:list.at(-1)};
   }
-  return {resolve,locate};
+  return {resolve,locate,destination};
 }
 const placeName=p=>p?.name?.trim()||p?.id?.trim()||'';
 function radarOf(f){
@@ -166,19 +197,21 @@ function flightDirector(index){
     if(identity!==id){reset();identity=id;}
     const q=s.qt,f=s.flight,sys=s.systems;
     if(q?.state===3||q?.state===4){
-      const model=index.resolve(q.dest,at.system),target=placeName(q.dest);
-      const same=travel?.target===target&&travel.model===model;
-      const elsewhere=!!model&&!!at.model&&at.model!==model;
-      travel=q.state===4&&target&&model?{target,model,t,departed:elsewhere||(same&&travel.departed)}:null;
+      const {model,site}=index.destination(q.dest,at.system),target=placeName(q.dest);
+      const same=travel?.target===target&&travel.model===model&&travel.site===site;
+      const elsewhere=!!model&&!!at.model&&(at.model!==model||!!site&&at.site!==site);
+      travel=q.state===4&&target&&model?{target,model,site,t,departed:elsewhere||(same&&travel.departed)}:null;
       clear();window.clear();last=contact=lift=arrival=null;threatUntil=0;
       const mode=q.state===3?'align':'quantum';
-      return {mode,phase:mode,at,model,target,reason:'Quantum drive'};
+      return {mode,phase:mode,at,model,site,target,reason:'Quantum drive'};
     }
     // Drive cooldown alone also occurs after a cancelled jump. Wait for the
     // location hierarchy to confirm that the destination has actually changed.
     if(travel){
       if(t-travel.t>8000)travel=null;
-      else if(travel.departed&&at.model===travel.model){arrival={model:travel.model,t};travel=null;}
+      else if(travel.departed&&at.model===travel.model&&(!travel.site||travel.site===at.site)){
+        arrival={model:travel.model,t};travel=null;
+      }
     }
     if(arrival&&(t-arrival.t>=10000||at.model!==arrival.model))arrival=null;
     const base={at,model:at.model};
@@ -192,17 +225,24 @@ function flightDirector(index){
     const descending=radar!==null&&radar>0&&radar<1500&&Number.isFinite(f.vsi)&&f.vsi<-.6;
     const recent=last&&t>=last.t&&t-last.t<=1000;
     const estimate=window.sample(f,t);
-    if(f.landed===true){
+    // A brief loss of ground contact with the gear down is common on uneven
+    // terrain. Keep the first sample and summary through a small bounce.
+    // Bound the hold from first contact, never from the latest bounce.
+    const settling=contact&&last?.landed===true&&t>=contact.t&&t-contact.t<2500&&
+      f.landed===false&&f.gear!==1&&f.gear!==4&&
+      !(Number.isFinite(f.vsi)&&f.vsi>8)&&!(radar!==null&&radar>(contact.radar??0)+15);
+    const landed=settling?true:f.landed;
+    if(landed===true){
       if(recent&&last.landed===false){
-        contact={t,vsi:last.vsi,speed:last.speed,gear:last.gear,age:t-last.t};
+        contact={t,radar,vsi:last.vsi,speed:last.speed,gear:last.gear,age:t-last.t};
       }
       lift=arrival=travel=null;
       clear();threatUntil=0;
-    }else if(f.landed===false&&recent&&last.landed===true){
+    }else if(landed===false&&recent&&last.landed===true){
       lift={t,gearUp:!down};contact=null;clear();
     }
-    last={t,landed:f.landed,vsi:f.vsi,speed:f.speed,gear:f.gear};
-    if(f.landed){
+    last={t,landed,vsi:f.vsi,speed:f.speed,gear:f.gear};
+    if(landed){
       const touchdown=contact&&t-contact.t<12000;
       return {...base,mode:'landed',phase:touchdown?'touchdown':'parked',
         reason:touchdown?'Touchdown':'On pad',contact};

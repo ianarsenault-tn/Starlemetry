@@ -28,7 +28,9 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
             if(phase=="auth")throw new RpcException(new Status(StatusCode.Unauthenticated,""));
             if(phase=="version")throw new RpcException(new Status(StatusCode.Unimplemented,""));
             if(phase=="offline")throw new RpcException(new Status(StatusCode.Unavailable,""));
-            if(phase=="gap"&&previous!="gap")sequence+=3;
+            // A healthy SDK stream can advance several sequence IDs in 50 ms.
+            if(phase=="stride")sequence+=2;
+            if(phase=="gap"&&previous!="gap")await Task.Delay(300,ctx.CancellationToken);
             if(phase!="frozen")sequence++;
             await responseStream.WriteAsync(Frame(phase,sequence,phase!=previous));
             previous=phase;
@@ -110,12 +112,12 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
             s.Gear=(VehicleComponentDeploymentState)(phase=="gear"?2:phase is "landed" or "low"?3:1);
             s.Vtol=(VehicleComponentDeploymentState)3;
         }else if(phase is "aborted" or "arrived")q.State=(QuantumTravelState)5;
-        else if(phase is not ("cruise" or "other" or "rover" or "frozen" or "gap")){
+        else if(phase is not ("cruise" or "other" or "rover" or "frozen" or "gap" or "stride")){
             q.State=(QuantumTravelState)(phase=="align"?3:4);
             q.Destination=phase switch {
                 "station" or "metrics" or "revision" or "late"=>Place("Port Tressler"),"nyx"=>Place("Pyro Gateway"),
                 "unknown"=>Place("<img src=x> Prospect 77"),"null"=>null,"city"=>Place("New Babbage"),
-                "pyro"=>Place("Monox"), "lagrange"=>Place("HUR-L1"), "hidden"=>Place("Azure Station"),
+                "wiley"=>Place("Wiley Flats"),"pyro"=>Place("Monox"), "lagrange"=>Place("HUR-L1"), "hidden"=>Place("Azure Station"),
                 _=>Place("microTech")
             };
             q.CalibrationRatio=.77f;q.SpoolRatio=.92f;

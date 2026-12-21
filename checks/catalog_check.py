@@ -49,6 +49,39 @@ for(const [number,name,short,system] of rows){
 assert.equal(index.resolve({name:'Pyro Gateway'}),null);
 assert.equal(index.resolve({name:'A site near Hurston'}),null);
 assert.equal(index.resolve({name:'GrimHEX'}).name,'Grim HEX');
+assert.equal(index.resolve({name:'Wiley Flats'}).name,'Wala');
+assert.equal(index.resolve({id:'Stanton3b_Wiley_Flats',name:'Localized'}).name,'Wala');
+assert.equal(index.resolve({name:'ArcCorp Mining Area 045'}).name,'Wala');
+assert.equal(index.resolve({name:'Bueno Ravine'}).name,'Bloom');
+assert.equal(index.resolve({name:'Outpost 54'},'Stanton'),null);
+assert.equal(index.resolve({name:'Outpost 54 (Aberdeen)'}).name,'Aberdeen');
+assert.equal(index.destination({name:'Port Tressler'}).site,null);
+assert.equal(index.destination({name:'Lamina OLP (Daymar)'}).model.name,'Lamina OLP');
+assert.equal(index.destination({name:'Lamina OLP (Daymar)'}).site,null);
+const local=index.locate([{name:'Stanton'},{name:'Aberdeen'},{name:'Outpost 54'}]);
+assert.equal(local.site,index.destination({name:'Outpost 54 (Aberdeen)'}).site);
+assert.ok(local.site);
+assert.equal(index.resolve({name:'Wiley Flats Lookout'}),null);
+const bodies=entries.filter(e=>e.surface);
+const shared=new Map();
+let total=0,custom=0;
+for(const e of bodies){
+  for(const name of e.surface.sites){
+    const dedicated=entries.find(entry=>entry.name===name&&entry.style);
+    if(dedicated)custom++;
+    assert.equal(index.resolve({name:name+' ('+e.name+')'}),dedicated||e,name);
+    assert.equal(index.resolve({id:e.surface.tag+'_'+name}),dedicated||e,name);
+    if(!shared.has(name))shared.set(name,[]);
+    shared.get(name).push(e);
+    total++;
+  }
+}
+for(const [name,matches] of shared){
+  const model=index.resolve({name});
+  if(model?.style)continue; // A dedicated model takes priority.
+  assert.equal(model,matches.length===1?matches[0]:null,name);
+}
+console.log('PASS',total-custom,'surface mappings across',bodies.length,'bodies,',custom,'dedicated platforms and shared names');
 assert.equal(index.resolve({id:'microTech',name:'localized name'}).name,'microTech');
 const d=flightDirector(index);
 const s={status:'online',game:3,role:1,seated:true,vehicleType:1,ship:'test',flight:{vsi:-5,gear:1,radar:0}};

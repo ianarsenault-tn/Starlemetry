@@ -3,6 +3,7 @@
 ## Flight deck
 
 - **Automatic views** follow the pilot from walking and takeoff through cruise, combat, quantum travel and landing.
+- **Quantum destinations** keep the site name on screen and show the planet or moon for known surface locations. Stations with their own models keep them.
 - **Per-ship layouts** save six ordered slots, with a shared fallback and independent layouts for variants. Set up a ship in advance or save one while flying.
 - **Adaptive instruments** fill unpinned slots with readings for the current phase. Missing data shows a dash. Estimates are labeled.
 - **Approach** combines radar height, vertical speed, a descent alert, estimated time to surface, optional altitude callouts and recent touchdown readings.
