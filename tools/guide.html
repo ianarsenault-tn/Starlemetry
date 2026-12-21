@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Starlemetry · Player guide</title>
+<link rel="icon" type="image/svg+xml" href="GUIDE_ICON">
 <style>
-:root{color-scheme:dark;scroll-padding-top:90px;background:#030c17;font:17px/1.65 "Segoe UI",system-ui,sans-serif;color:#bed2e3}
+:root{color-scheme:dark;scroll-padding-top:68px;background:#030c17;font:17px/1.65 "Segoe UI",system-ui,sans-serif;color:#bed2e3}
 body{margin:0;background:radial-gradient(ellipse 900px 700px at 90% 0,#103652,transparent)}
 header,main,nav{max-width:825px;padding:0 5vw;margin:auto}
 header{padding-block:42px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 header img{width:min(45vw,240px);display:block}
 header span{font:600 12px monospace;text-transform:uppercase;letter-spacing:.15em;color:#7adff8}
-aside{position:sticky;top:0;background:#051320f5;border-block:1px solid #204363}
-nav{display:flex;gap:clamp(12px,3vw,34px);align-items:center;overflow:auto}
+aside{position:sticky;top:0;background:#051320;border-block:1px solid #204363}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(12px,2.5vw,30px);align-items:center}
 nav a{font-size:15px;white-space:nowrap;font-weight:600;text-decoration:none;padding:13px 0}
 a{color:#52dfff;text-underline-offset:4px}
 a:hover{color:white;text-decoration:underline}
@@ -20,14 +21,14 @@ h1,h2,strong{color:#edf8ff}
 h1{margin:42px 0 18px;font:600 clamp(30px,5vw,48px)/1.1 "Segoe UI",sans-serif;letter-spacing:-.04em}
 h1:not(:first-child){padding-top:32px;border-top:1px solid #275170}
 h2{margin:32px 0 10px;font-size:23px;line-height:1.3;letter-spacing:-.015em}
-h2:target{color:#52dfff}
+h2:target{color:#52dfff}nav a[href="#close-starlemetry"]{color:#ffc270}
 li{padding-left:6px;margin-bottom:10px}
 li::marker{color:#50ddff;font-weight:bold}
 ul,ol{padding-left:1.35em}
 main{padding-bottom:70px;overflow-wrap:anywhere}
-main img{width:100%;display:block;box-sizing:border-box;border:1px solid #285272;border-radius:12px;margin-block:24px}
+main img{max-width:100%;height:auto;display:block;box-sizing:border-box;border:1px solid #285272;border-radius:12px;margin-block:24px}
 code{font:15px/1.4 Consolas,monospace;background:#102941;border-radius:4px;color:#cfefff;padding:2px 5px}
-@media(max-width:620px){:root{font-size:16px;scroll-padding-top:110px}nav{flex-wrap:wrap;gap:3px 16px;padding-block:6px}nav a{font-size:14px;padding:3px 0}header{padding-block:24px}header span{font-size:10px}h1{margin-top:22px}}
+@media(max-width:830px){:root{font-size:16px;scroll-padding-top:88px}nav{display:grid;grid-template-columns:repeat(4,auto);gap:3px 10px;padding-block:6px}nav a{font-size:clamp(12px,3.55vw,14px);padding:3px 0}header{padding-block:24px}header span{font-size:10px}h1{margin-top:22px}}
 @media print{:root,body{background:white;color:#172e43}h1,h2,strong,code,a{color:#071a31;background:none}header,aside{display:none}}
 </style>
 </head>
@@ -35,7 +36,9 @@ code{font:15px/1.4 Consolas,monospace;background:#102941;border-radius:4px;color
 <header><img alt="Starlemetry" src="LOGO_URL"><span>Player guide</span></header>
 <aside><nav aria-label="Guide sections">
 <a href="#install-starlemetry">Install</a>
+<a href="#first-launch">First launch</a>
 <a href="#connect-to-star-citizen">Connect</a>
+<a href="#close-starlemetry">Exit</a>
 <a href="#user-guide">User guide</a>
 <a href="#give-each-ship-its-own-instruments">Ship layouts</a>
 <a href="#record-and-replay">Recorder</a>

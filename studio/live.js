@@ -458,8 +458,76 @@ $('leave').onclick=async()=>{
   try{await post('disconnect');$('connect').close();}
   catch{write('message',guidance.closed);}
 };
+// The launcher owns every dashboard on this local address. A browser can
+// refuse window.close(), so retire the entire app document in that case.
+const exitDialog=$('exitDialog'),confirmExit=$('confirmExit'),cancelExit=$('cancelExit');
+let exitPending=false,launcherClosed=false,exitMode='exit',exitRequest=0;
+function finishExit(){
+  if(launcherClosed)return;
+  launcherClosed=true;
+  window.speechSynthesis?.cancel();
+  if(exitPending&&(window.opener||history.length===1))window.close();
+  if(window.closed)return;
+  const page=`<!doctype html><html lang="en"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Starlemetry closed</title>
+    <style>body{margin:0;display:grid;place-items:center;min-height:100dvh;color:#bad1e5;background:radial-gradient(ellipse at top,#0a243c,#030911 70%);font:17px/1.5 'Segoe UI',sans-serif}
+    main{padding:32px;text-align:center}strong{color:#40dcff;font:600 14px monospace;letter-spacing:.17em}
+    h1{font-size:clamp(26px,5vw,42px);color:#edf7ff;font-weight:500;margin:12px 0}p{margin:6px 0}</style>
+    <main><strong>STARLEMETRY</strong><h1>Launcher closed</h1><p>You can close this tab.</p>
+    <p>To fly again, open Starlemetry.exe.</p></main></html>`;
+  // Unload the renderer, audio, session key and polling loops in every tab.
+  location.replace(URL.createObjectURL(new Blob([page],{type:'text/html'})));
+}
+function exitPrompt(mode,message=''){
+  exitMode=mode;
+  const saving=mode==='save',failed=mode==='acknowledge';
+  write('confirmExit',saving?'Save & exit':failed?'Exit anyway':'Exit Starlemetry');
+  const notice=message||(saving?'Recording in progress. Your flight will be saved on this PC before the launcher closes.':
+    failed?'Your last recording could not be saved completely. Check Saved flights before exiting.':'');
+  write('exitNotice',notice);visible('exitNotice',!!notice);
+  cancelExit.disabled=false;
+  confirmExit.disabled=false;
+}
+$('exitLauncher').onclick=async()=>{
+  const request=++exitRequest;
+  exitPrompt('exit');
+  confirmExit.disabled=true;
+  exitDialog.showModal();
+  try{
+    const {recording}=await (await apiRead('diagnostics',AbortSignal.timeout(3500))).json();
+    if(request!==exitRequest||!exitDialog.open)return;
+    exitPrompt(recording.active?'save':recording.reason==='storage'?'acknowledge':'exit');
+  }catch{
+    if(request===exitRequest&&exitDialog.open)exitPrompt('exit','Could not check the recorder. The launcher will check again before closing.');
+  }
+};
+cancelExit.onclick=()=>exitDialog.close();
+exitDialog.oncancel=event=>{if(exitPending)event.preventDefault();};
+confirmExit.onclick=async()=>{
+  if(exitPending)return;
+  exitPending=true;
+  cancelExit.disabled=confirmExit.disabled=true;
+  write('confirmExit',exitMode==='save'?'Saving…':'Exiting…');
+  try{
+    const response=await fetch('/api/exit?confirm='+exitMode,{
+      method:'POST',headers:{'X-Starlemetry':key},signal:AbortSignal.timeout(10000)
+    });
+    if(response.status===204){finishExit();return;}
+    if(response.status===409)exitPrompt('save');
+    else if(response.status===507)exitPrompt('acknowledge');
+    else throw Error('Exit failed');
+  }catch{
+    if(!launcherClosed)exitPrompt(exitMode,'Could not confirm shutdown. If the launcher is still open, retry or press Ctrl+C in its console.');
+  }
+  exitPending=false;
+  cancelExit.focus();
+};
+visible('exitLauncher',!!key);
+
 let lastSignal=0;
 function receive(s){
+  if(s.status==='exited'){finishExit();return;}
   lastSignal=performance.now();
   if(s.status==='off'&&online==='off')return;
   if(s.status==='online'&&online==='online'&&recent?.seq===s.seq)return;
@@ -480,7 +548,7 @@ function receive(s){
 }
 async function readStream(){
   // The page accepts the session token only from the loopback bridge's HTML response.
-  while(key){
+  while(key&&!launcherClosed){
     const controller=new AbortController();
     lastSignal=performance.now();
     const watch=setInterval(()=>{
@@ -498,6 +566,7 @@ async function readStream(){
         for(const line of lines)if(line)receive(JSON.parse(line));
       }
     }catch{}finally{clearInterval(watch);controller.abort();}
+    if(launcherClosed)return;
     if(online!=='off')receive({status:'closed'});
     await new Promise(resolve=>setTimeout(resolve,2000));
   }
@@ -578,6 +647,7 @@ $('search').onkeydown=ev=>{if(ev.key==='Enter')$('results').querySelector('.entr
 const closeIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg>';
 document.querySelectorAll('dialog').forEach(d=>{
   const close=d.querySelector('.close');
+  if(!close)return; // The exit dialog has an explicit Cancel action.
   close.insertAdjacentHTML('afterbegin',closeIcon);
   close.onclick=()=>d.close();
   d.onclick=ev=>{

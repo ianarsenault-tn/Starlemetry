@@ -53,6 +53,10 @@ def run():
                 help.wait_for_load_state()
                 expect(help.locator('h1')).to_have_count(3)
                 assert help.evaluate('[...document.images].every(i=>i.naturalWidth>0) && [...document.querySelectorAll("nav a")].every(a=>document.getElementById(a.hash.slice(1)))')
+                for label,anchor in [('First launch','first-launch'),('Connect','connect-to-star-citizen'),('Exit','close-starlemetry')]:
+                    help.locator('nav').get_by_text(label,exact=True).click()
+                    expect(help.locator('#'+anchor)).to_be_in_viewport()
+                expect(help.locator('main')).to_contain_text('Save & exit')
                 help.get_by_text('Ship layouts',exact=True).click()
                 expect(help.locator('#give-each-ship-its-own-instruments')).to_be_in_viewport()
                 help.screenshot(path=PROOF/'help.jpg',type='jpeg',quality=91)
@@ -63,6 +67,11 @@ def run():
                 p.keyboard.press('i')
                 p.locator('#layoutAction').click()
                 expect(p.locator('#layoutStatus')).to_have_text('Layout saved on this PC')
+                p.keyboard.press('Escape')
+                p.locator('#exitLauncher').click()
+                p.locator('#confirmExit').click()
+                assert proc.wait(timeout=6)==0
+                p=browser.new_page()
                 p.goto((home/'START HERE.html').as_uri())
                 p.set_viewport_size(dict(width=360,height=740))
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.images].every(i=>i.naturalWidth>0)')

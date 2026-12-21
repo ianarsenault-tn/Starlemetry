@@ -25,6 +25,25 @@ svg{width:21px;height:21px;stroke:currentColor;stroke-linecap:round;stroke-linej
 .icons{gap:9px}
 .icon{width:42px;height:42px;color:#c0e4ff;border:1px solid var(--wire);border-radius:50%;background:#091e368a}
 .icon:hover{background:#123c60;border-color:#599dcc}
+#exitLauncher{color:var(--gold);border-color:#ffb65366;background:#281e1859}
+#exitLauncher:hover{color:#ffce8d;background:#60391670;border-color:var(--gold)}
+#exitLauncher span{display:none}
+@media(min-width:1180px){
+ #exitLauncher{width:auto;padding:0 15px;border-radius:7px;gap:8px;margin-left:6px}
+ #exitLauncher span{display:inline;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.09em}
+ #exitLauncher svg{width:18px}
+}
+#exitDialog{width:min(92vw,468px);padding:clamp(20px,3vw,34px)}
+#exitDialog .label{color:var(--gold)}
+#exitDialog h2{font-size:clamp(26px,3vw,35px);margin:10px 0}
+#exitInfo{margin:0}
+#exitNotice{padding:11px 14px;border-left:2px solid var(--gold);background:#e58c1712;color:#ffcd90;font-size:14px}
+.exitActions{display:flex;justify-content:flex-end;gap:12px;margin-top:26px}
+.exitActions button{border:1px solid var(--wire);padding:10px 18px;border-radius:7px;font-weight:600;min-height:44px}
+#confirmExit{color:#231609;background:var(--gold);border-color:transparent}
+#confirmExit:hover{background:#ffd294}
+.exitActions button:disabled{opacity:.56;cursor:wait}
+@media(max-width:420px){.exitActions{gap:8px}.exitActions button{padding:9px 12px;font-size:14px}}
 .copy{position:fixed;inset:47% auto auto var(--space);width:min(36vw,566px);transform:translateY(-50%);transition:opacity .3s;pointer-events:none}
 .copy :is(button,a,input){pointer-events:auto}
 .eyebrow{display:flex;align-items:center;gap:14px;color:var(--cyan);font-weight:600;font-size:clamp(12px,.94vw,17px)}
@@ -254,3 +273,19 @@ dialog input,select{background:#061526;border:1px solid #335d80;border-radius:7p
  #trip{margin-top:8px}#trip .row{margin-top:7px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Make room for quit and the recording timer without clipping the controls. */
+@media(max-width:660px){
+ .top:has(#exitLauncher:not([hidden])) .brand{font-size:0;gap:0}
+}
+@media(max-width:455px){
+ .top:has(#exitLauncher:not([hidden])){padding-inline:10px;gap:4px}
+ .top .icons{gap:4px}
+ .top .right{gap:6px}
+}
+@media(max-width:390px){
+ .top:has(#exitLauncher:not([hidden])) .brand{display:none}
+ .top:has(#exitLauncher:not([hidden])) .right{width:100%;justify-content:space-between}
+ .top .icons .icon{width:32px;height:32px}
+ .top #signal{padding-inline:6px;font-size:9px}
+}

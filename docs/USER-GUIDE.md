@@ -1,5 +1,7 @@
 # User guide
 
+For your first session, open **Starlemetry.exe**, leave its launcher window open and move the browser tab to your second monitor. The **Install** section of **START HERE.html** walks through each screen. With the dashboard focused, press **F** to toggle full screen.
+
 ## Take a practice flight
 
 Select **Destinations** and search for **microTech**. Choose **Test flight** for a 66-second simulation from walking to touchdown. Select **Ships** and then **Test this ship** to start paused on the pad in a particular ship. Press **Space** to resume or use **Next phase** to jump to combat, quantum travel or approach.
@@ -33,6 +35,15 @@ Use **Ship systems → Inspect** to rotate the hologram. A single shield bubble 
 During alignment and quantum travel, the dashboard keeps the destination name visible. A jump to **Wiley Flats** shows **Wala**, the moon it sits on. Stations such as Port Tressler keep their own models. If the game reports an unknown or ambiguous name, the model clears. Open **Diagnostics** to compare **Destination** and **Atlas match**.
 
 During descent, use radar height and vertical speed together. **Est. to surface** depends on consistent recent samples and cannot identify your assigned hangar. A touchdown reading is the last available sample before contact. The display holds that reading through a brief bounce so you can judge the landing.
+
+## Finish a session
+
+- **Stop recording and keep flying.** Press **D**, choose **Stop & save**, then look for **Flight saved** and close the panel.
+- **Return to the atlas.** Select the connection indicator labeled **Live**, then **Disconnect and return to atlas**. You can reconnect in the same tab.
+- **Quit completely.** Select **Exit** at the top right, shown as a power symbol on smaller screens. Choose **Exit Starlemetry** or **Save & exit**. The launcher stops for all its tabs. If the browser shows **Launcher closed**, close that tab. Your game stays open.
+- **If saving fails**, choose **Cancel** and check **Diagnostics → Saved flights**. **Exit anyway** closes the launcher without confirming a complete recording.
+
+Closing a browser tab alone leaves the launcher running. Use its address to reopen the dashboard, or press **Ctrl+C** in the launcher window to shut it down. On your next launch, use the new tab and connect with your current game telemetry passphrase.
 
 ## Tune the display
 
