@@ -34,14 +34,15 @@ catalog.forEach((e,i)=>{
   e.search=[e.name,...e.alias,e.system,e.kind,e.parent,e.status].map(normalize);
 });
 function fit(){
-  const factor=Math.min(devicePixelRatio||1,1.7,Math.sqrt(3200000/(innerWidth*innerHeight)));
+  const factor=Math.min(devicePixelRatio||1,quality.scale,Math.sqrt(quality.pixels/(innerWidth*innerHeight)));
   canvas.width=Math.round(innerWidth*factor);canvas.height=Math.round(innerHeight*factor);
   dirty=true;
 }
 function reset(){
   const w=wanted?.art||{};
-  angle=w.yaw??.51;pitch=w.pitch??(wanted?.style ? .49:-.17);
-  shift=.05;zoom=1;light=w.sun??(wanted?.style ? .61:.47);$('light').value=100*light;dirty=true;
+  const framing=sceneProfile(wanted);
+  angle=framing.yaw??w.yaw??.51;pitch=framing.pitch??w.pitch??(wanted?.style ? .49:-.17);
+  shift=.05;zoom=1;light=framing.sun??w.sun??(wanted?.style ? .61:.47);$('light').value=100*light;dirty=true;
 }
 function pause(flag){
   playing=!flag;
@@ -151,6 +152,12 @@ function camera(){
     axial+=1.08*p*p*(3-2*p);look+=.4*arc;tilt+=.36*arc;sun-=.38*arc;
   }
   if(port)radius*=e.view?(narrow?1.05:1.19):e.style==='hub'?1.2:1.1;
+  const profile=sceneProfile(e);
+  if(!narrow&&ratio>1.35&&flytime===null){
+    radius*=profile.scale??(port?1.075:1.045);
+    cx=.71;cy=.455;
+    tilt=profile.tilt??tilt;
+  }
   let planet;
   if(port&&orbit){
     const p=orbit.parent;
@@ -158,11 +165,13 @@ function camera(){
     const round=Math.max(1.55,ratio*1.18);
     planet={model:orbit.model,state:{k,haze:p.haze,angle:(p.art.yaw||.1)+clock*.004,
         pitch:-.16,tilt:-.3,radius:round,cx:1.12,cy:round+(narrow ? .51:.63),
-        light:1.24,shift,zoom:2.8,atmosphere:p.atmosphere,clouds:p.cloudLayer&&clouds?1:0}};
+        light:1.24,shift,zoom:2.8,atmosphere:p.atmosphere,clouds:p.cloudLayer&&clouds?1:0,
+        time:flightFx.moving?clock:0,terrain:sceneProfile(p).terrain??0,detail:quality.detail}};
   }
   return {k:!model?21:port?20:e.kind.endsWith('giant')?1:e.number<4?e.number:4,
     haze:e?.haze||[.27,.59,.93],angle:axial,pitch:look,tilt,radius:radius*size,cx,cy,light:sun,shift,zoom:size,
-    atmosphere:e?.atmosphere,clouds:e?.cloudLayer&&clouds?1:0,nebula:!!e?.view&&!planet,orbit:planet};
+    atmosphere:e?.atmosphere,clouds:e?.cloudLayer&&clouds?1:0,nebula:!!e?.view&&!planet,orbit:planet,
+    time:flightFx.moving?clock:0,terrain:profile.terrain??0,detail:quality.detail};
 }
 let frameTime=0;
 function loop(now){
@@ -171,7 +180,7 @@ function loop(now){
   if(playback)tickRecording(now);
   recorderTrace.draw(now,playing&&flightFx.moving);
   const landing=body.classList.contains('landing')||body.classList.contains('systems');
-  if(!dirty&&(!playing||now-frameTime<1000/(flytime!==null?60:30)-1))return;
+  if(!dirty&&(!playing||now-frameTime<1000/(flytime!==null?quality.fly:quality.fps)-1))return;
   const dt=bounded((now-previous)/1000,0,.12);
   previous=frameTime=now;
   if(playing){
@@ -206,7 +215,13 @@ function layout(next,phase=next){
   mode=body.dataset.mode=next;body.dataset.phase=phase;
   const atlas=next==='atlas',qt=next==='align'||next==='quantum';
   const landing=phase==='approach'||phase==='touchdown';
-  const systems=['parked','systems','combat'].includes(phase);
+  const operations=next==='operations';
+  const systems=operations||['parked','systems','combat'].includes(phase);
+  if(phase!=='combat'&&phase!=='parked')detailPhase='';
+  body.classList.toggle('finalApproach',phase==='approach'&&lastDecision?.final&&$('autoFinal').checked);
+  visible('sinkAdvice',body.classList.contains('finalApproach'));
+  visible('combatDetail',phase==='combat'||phase==='parked');
+  write('combatDetail',detailPhase===phase?(phase==='parked'?'Preflight':'Damage monitor'):'All systems');
   if($('hangar').open&&(!detailOnly||viewerShip?.extra?!atlas:!systems||shipIndex.resolve(recent)!==viewerShip))$('hangar').close();
   body.classList.toggle('landing',landing);body.classList.toggle('systems',systems);
   visible('view',!landing&&!systems);visible('instruments',landing);visible('systemsView',systems);
@@ -214,14 +229,14 @@ function layout(next,phase=next){
   for(const id of ['options','ship'])visible(id,!atlas);
   visible('advance',demo&&phase!=='touchdown');visible('stop',demo);
   const canPin=!demo&&!playback&&!atlas&&!qt&&next!=='standby'&&next!=='landed';
-  visible('pin',canPin&&!!recent?.flight&&(!landing||manual));
+  visible('pin',canPin&&recent?.vehicleType===1&&recent?.role===1&&!!recent?.flight&&(!landing||manual));
   write('pin',manual?'Auto view':'Landing instruments');
   visible('panelToggle',canPin&&!landing&&(!systems||systemsPinned)&&!!recent?.systems);
   write('panelToggle',systemsPinned?'Auto view':'Ship systems');
   visible('trip',qt);
   visible('deckFacts',['cruise','surface','arrival','takeoff'].includes(phase));
   visible('pause',(!landing&&!systems)||demo);
-  document.querySelector('.controls').hidden=landing||systems||phase==='standby';
+  document.querySelector('.controls').hidden=!atlas;
   if(!atlas&&$('library').open)$('library').close();
   if(atlas)instruments.reset();
 }
@@ -325,9 +340,10 @@ const guidance={
   closed:'The local bridge is unavailable. Start Starlemetry.exe and use the new tab.'
 };
 function telemetryLabel(){
-  write('signalText',playback?playback.meta.source==='game'?'Replay':'Sim replay':demo?'Test flight':fixture?'Simulator':statusText[online]);
+  write('signalText',playback?playback.meta.source==='game'?'Replay':'Sim replay':demo||fixture?'Demo':statusText[online]);
   $('signal').dataset.color=playback||demo||fixture?'gold':online==='online'?'cyan':['auth','stale','version','closed','error'].includes(online)?'red':online==='off'?'':'gold';
-  $('signal').title=playback?'Viewing a saved flight':demo?'Simulated flight':guidance[online]||'Connect game telemetry';
+  $('signal').title=playback?'Viewing a saved flight':demo?'End simulated flight':fixture?'Simulator connection':guidance[online]||'Connect game telemetry';
+  body.classList.toggle('rehearsing',demo);
   $('signal').setAttribute('aria-label',playback?'Replay diagnostics':'Telemetry connection');
   visible('diagnose',!demo);
 }
@@ -339,7 +355,7 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
   lastDecision=d;
   const jumping=['align','quantum'].includes(d.mode);
   if(jumping||d.mode==='standby'||d.mode==='landed'||s.ship!==lastFlight||playback)manual=systemsPinned=false;
-  if(!s.flight)manual=false;
+  if(!s.flight||s.vehicleType!==1||s.role!==1)manual=false;
   if(d.mode==='approach'||!s.systems)systemsPinned=false;
   const next=manual?'approach':d.mode;
   const phase=manual?'approach':systemsPinned?'systems':d.phase==='combat'&&!$('autoCombat').checked?'cruise':d.phase;
@@ -361,23 +377,33 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
   let note='';
   if(landing){
     landingDisplay(s,d);
-  }else if(['systems','parked','combat'].includes(phase)){
+  }else if(['systems','parked','combat'].includes(phase)||next==='operations'){
     systemsDisplay(s,d);
+    operationsDisplay(s,d,phase);
   }else if(jumping){
     const aligning=next==='align';
     write('type',aligning?'Quantum alignment':'Quantum travel');
     setTitle(d.target||'Unnamed target');
     write('jumpLabel',aligning?'Calibration':'Arrival in');
     write('eta',aligning?percent(q.calibration):eta(q.eta));
+    $('eta').classList.toggle('hour',!aligning&&q.eta>=3600);
     write('subKey',aligning?'Drive spool':'Distance left');
     write('distance',aligning?percent(q.spool):q.meters>=1000?measure(q.meters/1000,'km',q.meters<100000?1:0):measure(q.meters,'m'));
+    $('distance').classList.toggle('wide',q.meters>=1e10||q.eta>=3600);
     visible('track',aligning&&valid(q.calibration));
     $('fill').style.width=percent(q.calibration);
     if(!d.target)note='No named destination in this frame.';
     else if(!e)note='Destination reported by the game. No matching model.';
-    else if(d.site)note='Surface destination  /  '+e.name+'  ·  '+e.system;
+    else if(d.site)note=e.name+'  /  Surface destination';
     else if(![e.name,e.system+' '+e.code].map(normalize).includes(normalize(d.target)))note='Displaying '+e.name;
-    else note=e.kind+(e.status?' · '+e.status:'')+'  /  '+e.system;
+    else note=(e.parent||e.system)+'  /  '+e.kind+(e.status?' · '+e.status:'');
+    const {after}=missionTimes(s);
+    visible('arrivalBudget',!aligning&&valid(after));
+    if(valid(after)){
+      write('arrivalBalance',eta(Math.abs(after)));
+      write('arrivalText',after<0?'past deadline at arrival (est.)':'left on contract at arrival (est.)');
+      $('arrivalBudget').classList.toggle('late',after<=0);
+    }
   }else if(phase==='surface'){
     const env=s.surroundings;
     write('type',env.eva?'EVA':'On foot');
@@ -659,7 +685,7 @@ const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instrume
 body.addEventListener('animationend',event=>{
   if(event.animationName==='bootRail')body.classList.remove('instrumentBoot');
 });
-fit();bind();setupDeck();pause(!playing);
+setupOperations();fit();bind();setupDeck();pause(!playing);
 try{engine=makeRenderer(canvas);}
 catch{failure('WebGL 2 is unavailable. Enable hardware acceleration to see the models.');}
 const startName=location.hash.slice(1);

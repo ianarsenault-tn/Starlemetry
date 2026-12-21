@@ -1,0 +1,145 @@
+"""Capture the public gallery from the launcher using isolated simulated readings.
+No live connection, personal flight, portrait, HTML or style overrides.
+"""
+import os, tempfile
+from unittest.mock import patch
+from playwright.sync_api import expect, sync_playwright
+from integration import ROOT, CHROME, PROOF, child, bridge_url
+
+def capture(browser, url):
+    page=browser.new_page(viewport={'width':1600,'height':900})
+    page.set_default_timeout(9000)
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    def el(id):return page.locator('#'+id)
+    def shoot(name):
+        page.mouse.move(5,450)
+        page.wait_for_timeout(650)
+        assert not errors, errors
+        page.screenshot(type='jpeg',quality=95,path=PROOF/('preview-'+name+'.jpg'))
+        print('Captured',name,flush=True)
+
+    page.goto(url)
+    expect(el('signalText')).to_have_text('Demo')
+    expect(el('space')).to_have_attribute('data-loaded','Models/microTech.glb')
+    page.evaluate("pause(true)")
+    page.locator('#browseShips').click()
+    el('shipSearch').fill('M60')
+    expect(el('shipViewer')).to_have_attribute('data-ship','ORIG_M60')
+    el('shipSearch').fill('')
+    page.evaluate("document.querySelector('#hangar [aria-current=true]')?.scrollIntoView({block:'center'})")
+    page.locator('#hangar [aria-current=true]').click()
+    page.wait_for_timeout(900)
+    shoot('fleet')
+    page.keyboard.press('Escape')
+
+    def fly(name,ship,t,phase):
+        page.evaluate("""([scene,ship,t])=>{
+          if(!fixture||online!=='off'||playback)throw Error('Simulator only');
+          director.reset();flightFx.reset();pause(true);historyV.length=0;
+          demoShip=shipIndex.resolve({shipClass:ship});
+          selected=catalog.find(e=>e.name===(scene==='quantum'?'Port Tressler':'Wala'));
+          for(let n=0;n<=10*t;n++){
+            const now=n/10,s=rehearsalSample(now),f=s.flight;
+            if(scene==='quantum'||scene==='surface'){
+              if(n===10*t){
+                s.qt.eta=103;s.qt.meters=1795000000;
+                if(scene==='surface'){
+                  s.qt.dest={name:'Wiley Flats'};
+                  s.mission.objective='Deliver cargo to Wiley Flats';
+                }
+              }
+            }
+            if(scene==='approach'&&now>=39){
+              const height=86+5.8*(t-now);
+              Object.assign(f,{radar:height,msl:428+height,speed:12.1,vsi:-5.8});
+              s.places=[{name:'Stanton'},{name:'Wala'},{name:'Wiley Flats'}];
+              s.mission.objective='Land at Wiley Flats';
+            }
+            if(scene==='combat'&&now>=17.8){
+              s.systems.alerts={hit:6,shields:3};
+              s.systems.health=.82;
+            }
+            if(scene==='mining'&&now>=12){
+              f.speed=3.6;
+              s.mission=null;
+            }
+            if(scene!=='combat'&&s.systems)Object.assign(s.systems.weapons,{noise:30,decoys:36});
+            if(n===10*t)dataFrame(s,n*100);
+            else director.step(s,n*100);
+          }
+        }""",[name,ship,t])
+        expect(page.locator('body')).to_have_attribute('data-phase',phase)
+        if phase in ('combat','parked','mining'):
+            expect(el('shipPlan')).to_have_attribute('data-ship',ship)
+        if name=='quantum':
+            expect(el('space')).to_have_attribute('data-loaded','Models/Stanton/Port-Tressler.glb')
+            for _ in range(100):
+                if page.evaluate('!!orbit'):break
+                page.wait_for_timeout(50)
+            else:raise AssertionError('Missing microTech background')
+        if name=='surface':expect(el('space')).to_have_attribute('data-loaded','Models/Wala.glb')
+        if name=='approach':
+            expect(el('gearReady')).to_be_visible()
+            expect(el('sinkDelta')).to_have_text('1.8 m/s')
+        if name=='combat':
+            expect(el('master')).to_have_text('Weapon type unknown')
+            expect(el('deltaHealth')).to_have_text('−11 pts')
+        if name!='layout':
+            expect(el('signalText')).to_have_text('Demo')
+            expect(el('exitLauncher')).to_be_visible()
+            expect(el('flightSettings')).to_be_visible()
+            expect(el('diagnose')).to_have_css('opacity','0')
+            expect(el('statusBar').locator('.readingSlot')).to_have_count(6)
+            shoot(name)
+            page.mouse.move(800,24)
+            expect(el('diagnose')).to_have_css('opacity','1')
+            page.mouse.move(800,726)
+            if name in ('combat','preflight'):
+                expect(el('combatDetail')).to_be_visible()
+                expect(el('options')).to_have_css('opacity','1')
+            page.mouse.move(5,450)
+
+    fly('quantum','ORIG_M60',27,'quantum')
+    fly('surface','ORIG_M60',27,'quantum')
+    fly('approach','ORIG_M60',58,'approach')
+    fly('preflight','ORIG_M60',5,'parked')
+    fly('mining','MISC_Prospector',15,'mining')
+    fly('combat','RSI_Perseus',18,'combat')
+    fly('layout','DRAK_Cutlass_Black',5,'parked')
+    page.keyboard.press('i')
+    el('layoutAction').click()
+    for group,fields in [('Flight',['speed']),('Combat',['weakest','ready','decoys'])]:
+        el('readingGroups').get_by_text(group,exact=True).click()
+        for field in fields:
+            page.locator('.metricChoice[data-key="'+field+'"]').click()
+    expect(el('layoutStatus')).to_have_text('Layout saved on this PC')
+    expect(el('pinCount')).to_have_text('4 / 6')
+    shoot('ship-layout')
+    page.keyboard.press('Escape')
+    page.evaluate(r"""async()=>{
+      const rows=[{format:'starlemetry-flight',version:1,startedUtc:'2026-12-21T00:00:00Z',source:'simulator'}];
+      for(let n=0;n<=1320;n++){
+        const s=rehearsalSample(n/20);
+        s.seq=String(n+1);
+        if(n>=356&&n<420)s.systems.health=.82;
+        rows.push({t:n*50,sample:s});
+      }
+      rows.push({t:66000,frames:1321,finish:'complete'});
+      const bytes=new Blob([rows.map(r=>JSON.stringify(r)).join('\n')+'\n']);
+      startReplay(await readFlight(bytes.stream(),index,()=>{}));
+      setRunning(false);seekRecording(66000);openDiagnostics();
+    }""")
+    el('debrief').locator('summary').click()
+    expect(el('debriefFacts')).to_contain_text('Last touchdown')
+    shoot('debrief')
+    assert not errors, errors
+    page.close()
+
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=CHROME,headless=True,
+            args=['--enable-unsafe-swiftshader','--disable-background-networking','--disable-extensions'])
+        with patch.dict(os.environ,TEMP=tmp,TMP=tmp), child('Starlemetry.exe','--simulator','--no-browser') as proc:
+            capture(browser,bridge_url(proc))
+        browser.close()

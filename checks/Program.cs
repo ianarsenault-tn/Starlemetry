@@ -78,7 +78,18 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
             Flight=new(){State=s,Instruments=i,Settings=new(){IfcsCoupled=new(){Active=true},
               IfcsSpeedLimiter=new(){Active=true},IfcsCruiseMode=new(){Active=false},IfcsGSafe=new(){Active=true}}},QuantumTravel=q
         }};
-        if(phase is "parked" or "defense" or "bubble" or "split" or "missile"){
+        if(phase is "rover" or "mine" or "bike" or "salvage"){
+            var vehicle=frame.Vehicle.State;
+            vehicle.ClassName=phase switch {"bike"=>"XIAN_Nox","salvage"=>"DRAK_Vulture",_=>"GRIN_ROC"};
+            vehicle.Name=phase switch {"bike"=>"Nox","salvage"=>"Vulture",_=>"Greycat ROC"};
+            vehicle.Type=(VehicleType)(phase=="bike"?3:phase=="salvage"?1:2);
+            actor.OperatorMode=(ActorOperatorMode)(phase=="mine"?7:phase=="salvage"?11:2);
+            if(phase=="salvage")actor.CrewRole=(ActorCrewRole)3;
+            vehicle.LightsEnabled=true;
+            vehicle.Doors=new(){OpenState=(VehicleDoorState.Types.DoorOpenState)2,LockState=(VehicleDoorState.Types.DoorLockState)1};
+            i.Speed=5;i.ClearQuantumFuel();s.IsLanded=true;
+            if(phase=="salvage")vehicle.Flight=null;
+        }else if(phase is "parked" or "defense" or "bubble" or "split" or "missile"){
             var vehicle=frame.Vehicle.State;
             if(phase=="defense"){vehicle.ClassName="ANVL_Carrack";vehicle.Name="Anvil Carrack";}
             if(phase=="missile"){vehicle.ClassName="RSI_Aurora_MR";vehicle.Name="RSI Aurora Mk I MR";}

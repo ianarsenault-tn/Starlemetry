@@ -1,0 +1,1092 @@
+[
+  {
+    "id": "ANVL_Auxilia",
+    "name": "Anvil HM6 Auxilia",
+    "hull": "gv-auxilia",
+    "scan": "gv-auxilia",
+    "vehicle": 2,
+    "size": [
+      17,
+      7,
+      5.5
+    ],
+    "aka": [
+      "Auxilia",
+      "HM6 Auxilia"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ]
+  },
+  {
+    "id": "ANVL_Ballista",
+    "name": "Anvil HM6 Ballista",
+    "hull": "gv-ballista",
+    "scan": "gv-ballista",
+    "vehicle": 2,
+    "size": [
+      17,
+      7,
+      5.5
+    ],
+    "aka": [
+      "Ballista",
+      "HM6 Ballista"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 183
+  },
+  {
+    "id": "ANVL_Ballista_Dunestalker",
+    "name": "Anvil HM6 Ballista Dunestalker",
+    "hull": "gv-ballista",
+    "scan": "gv-ballista",
+    "vehicle": 2,
+    "size": [
+      17,
+      7,
+      5.5
+    ],
+    "aka": [
+      "Ballista Dunestalker",
+      "HM6 Ballista Dunestalker"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 185
+  },
+  {
+    "id": "ANVL_Ballista_Snowblind",
+    "name": "Anvil HM6 Ballista Snowblind",
+    "hull": "gv-ballista",
+    "scan": "gv-ballista",
+    "vehicle": 2,
+    "size": [
+      17,
+      7,
+      5.5
+    ],
+    "aka": [
+      "Ballista Snowblind",
+      "HM6 Ballista Snowblind"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 184
+  },
+  {
+    "id": "ANVL_Centurion",
+    "name": "Anvil HM6 Centurion",
+    "hull": "gv-centurion",
+    "scan": "gv-centurion",
+    "vehicle": 2,
+    "size": [
+      17,
+      7,
+      5.5
+    ],
+    "aka": [
+      "Centurion",
+      "HM6 Centurion"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 233
+  },
+  {
+    "id": "ANVL_Spartan",
+    "name": "Anvil HM6 Spartan",
+    "hull": "gv-spartan",
+    "scan": "gv-spartan",
+    "vehicle": 2,
+    "size": [
+      17,
+      7,
+      5.5
+    ],
+    "aka": [
+      "HM6 Spartan",
+      "Spartan"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 225
+  },
+  {
+    "id": "XIAN_Nox",
+    "name": "Aopoa Nox",
+    "hull": "gv-nox",
+    "scan": "gv-nox",
+    "vehicle": 3,
+    "size": [
+      5.15,
+      1.45,
+      1.32
+    ],
+    "aka": [
+      "Nox"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 131
+  },
+  {
+    "id": "XIAN_Nox_Kue",
+    "name": "Aopoa Nox Kue",
+    "hull": "gv-nox",
+    "scan": "gv-nox",
+    "vehicle": 3,
+    "size": [
+      5.15,
+      1.45,
+      1.32
+    ],
+    "aka": [
+      "Nox Kue"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 132
+  },
+  {
+    "id": "XIAN_Nox_Collector_Mod",
+    "name": "Aopoa Nox Wikelo Special",
+    "hull": "gv-nox",
+    "scan": "gv-nox",
+    "vehicle": 3,
+    "size": [
+      5.15,
+      1.45,
+      1.32
+    ],
+    "aka": [
+      "Nox Wikelo Special"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ]
+  },
+  {
+    "id": "ARGO_ATLS",
+    "name": "Argo ATLS",
+    "hull": "gv-atls",
+    "scan": "gv-atls",
+    "vehicle": 2,
+    "size": [
+      1.8,
+      2,
+      2.8
+    ],
+    "aka": [
+      "ATLS"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 277
+  },
+  {
+    "id": "ARGO_ATLS_GEO_Collector_Grad03",
+    "name": "Argo ATLS Cool Metal Color",
+    "hull": "gv-atls-geo",
+    "scan": "gv-atls-geo",
+    "vehicle": 2,
+    "size": [
+      1.8,
+      2,
+      2.8
+    ],
+    "aka": [
+      "ATLS Cool Metal Color",
+      "ATLS-Cool Metal Color"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 277,
+    "tool": 7
+  },
+  {
+    "id": "ARGO_ATLS_GEO",
+    "name": "Argo ATLS GEO",
+    "hull": "gv-atls-geo",
+    "scan": "gv-atls-geo",
+    "vehicle": 2,
+    "size": [
+      1.8,
+      2,
+      2.8
+    ],
+    "aka": [
+      "ATLS GEO",
+      "ATLS-GEO"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 296,
+    "tool": 7
+  },
+  {
+    "id": "ARGO_ATLS_GEO_IKTI",
+    "name": "Argo ATLS GEO IKTI",
+    "hull": "gv-atls-geo-ikti",
+    "scan": "gv-atls-geo-ikti",
+    "vehicle": 2,
+    "size": [
+      1.8,
+      2,
+      2.8
+    ],
+    "aka": [
+      "ATLS GEO IKTI",
+      "ATLS-GEO IKTI"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "tool": 7
+  },
+  {
+    "id": "ARGO_ATLS_IKTI",
+    "name": "Argo ATLS IKTI",
+    "hull": "gv-atls-ikti",
+    "scan": "gv-atls-ikti",
+    "vehicle": 2,
+    "size": [
+      1.8,
+      2,
+      2.8
+    ],
+    "aka": [
+      "ATLS IKTI",
+      "ATLS-IKTI"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ]
+  },
+  {
+    "id": "ARGO_ATLS_GEO_IKTI_NTLS",
+    "name": "Argo ATLS IKTI Akuma",
+    "hull": "gv-atls-geo-ikti",
+    "scan": "gv-atls-geo-ikti",
+    "vehicle": 2,
+    "size": [
+      1.8,
+      2,
+      2.8
+    ],
+    "aka": [
+      "ATLS IKTI Akuma",
+      "ATLS-IKTI Akuma"
+    ],
+    "matrix": 327,
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "tool": 7
+  },
+  {
+    "id": "ARGO_ATLS_IKTI_ARGOS",
+    "name": "Argo ATLS IKTI Rad",
+    "hull": "gv-atls-ikti",
+    "scan": "gv-atls-ikti",
+    "vehicle": 2,
+    "size": [
+      1.8,
+      2,
+      2.8
+    ],
+    "aka": [
+      "ATLS IKTI Rad",
+      "ATLS-IKTI Rad"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ]
+  },
+  {
+    "id": "ARGO_ATLS_GEO_Collector_Grad02",
+    "name": "Argo ATLS Orange Line",
+    "hull": "gv-atls-geo",
+    "scan": "gv-atls-geo",
+    "vehicle": 2,
+    "size": [
+      1.8,
+      2,
+      2.8
+    ],
+    "aka": [
+      "ATLS Orange Line",
+      "ATLS-Orange Line"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "tool": 7
+  },
+  {
+    "id": "ARGO_ATLS_GEO_Collector_Grad01",
+    "name": "Argo ATLS Snowland Color",
+    "hull": "gv-atls-geo",
+    "scan": "gv-atls-geo",
+    "vehicle": 2,
+    "size": [
+      1.8,
+      2,
+      2.8
+    ],
+    "aka": [
+      "ATLS Snowland Color",
+      "ATLS-Snowland Color"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 277,
+    "tool": 7
+  },
+  {
+    "id": "ARGO_CSV_Cargo",
+    "name": "Argo CSV-SM",
+    "hull": "gv-csv",
+    "scan": "gv-csv",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "CSV-SM"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 281
+  },
+  {
+    "id": "CNOU_HoverQuad",
+    "name": "C.O. HoverQuad",
+    "hull": "gv-hoverquad",
+    "scan": "gv-hoverquad",
+    "vehicle": 3,
+    "size": [
+      5.15,
+      1.45,
+      1.32
+    ],
+    "aka": [
+      "Consolidated Outland HoverQuad",
+      "HoverQuad"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 229
+  },
+  {
+    "id": "DRAK_Dragonfly",
+    "name": "Drake Dragonfly",
+    "hull": "gv-dragonfly",
+    "scan": "gv-dragonfly",
+    "vehicle": 3,
+    "size": [
+      7,
+      2.5,
+      2
+    ],
+    "aka": [
+      "Dragonfly",
+      "Dragonfly Black"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 112
+  },
+  {
+    "id": "DRAK_Dragonfly_Pink",
+    "name": "Drake Dragonfly Star Kitten",
+    "hull": "gv-dragonfly",
+    "scan": "gv-dragonfly",
+    "vehicle": 3,
+    "size": [
+      7,
+      2.5,
+      2
+    ],
+    "aka": [
+      "Dragonfly Star Kitten"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ]
+  },
+  {
+    "id": "DRAK_Dragonfly_Yellow",
+    "name": "Drake Dragonfly Yellowjacket",
+    "hull": "gv-dragonfly",
+    "scan": "gv-dragonfly",
+    "vehicle": 3,
+    "size": [
+      7,
+      2.5,
+      2
+    ],
+    "aka": [
+      "Dragonfly Yellowjacket"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 111
+  },
+  {
+    "id": "DRAK_Mule",
+    "name": "Drake Mule",
+    "hull": "gv-mule",
+    "scan": "gv-mule",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Mule"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 231
+  },
+  {
+    "id": "GRIN_MDC",
+    "name": "Greycat MDC",
+    "hull": "gv-mdc",
+    "scan": "gv-mdc",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      5
+    ],
+    "aka": [
+      "Greycat Industrial MDC",
+      "MDC"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 306
+  },
+  {
+    "id": "GRIN_MFC",
+    "name": "Greycat MFC",
+    "hull": "gv-mfc",
+    "scan": "gv-mfc",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      5
+    ],
+    "aka": [
+      "Greycat Industrial MFC",
+      "MFC"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ]
+  },
+  {
+    "id": "GRIN_MTC",
+    "name": "Greycat MTC",
+    "hull": "gv-mtc",
+    "scan": "gv-mtc",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      5
+    ],
+    "aka": [
+      "Greycat Industrial MTC",
+      "MTC"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 297
+  },
+  {
+    "id": "GRIN_PTV",
+    "name": "Greycat PTV",
+    "hull": "gv-ptv",
+    "scan": "gv-ptv",
+    "vehicle": 2,
+    "size": [
+      3.5,
+      2.5,
+      2.2
+    ],
+    "aka": [
+      "Greycat Industrial PTV",
+      "PTV"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 215
+  },
+  {
+    "id": "GRIN_ROC",
+    "name": "Greycat ROC",
+    "hull": "gv-roc",
+    "scan": "gv-roc",
+    "vehicle": 2,
+    "size": [
+      6,
+      3.9,
+      3.5
+    ],
+    "aka": [
+      "Greycat Industrial ROC",
+      "ROC"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 214,
+    "tool": 7
+  },
+  {
+    "id": "GRIN_ROC_DS",
+    "name": "Greycat ROC-DS",
+    "hull": "gv-roc-ds",
+    "scan": "gv-roc-ds",
+    "vehicle": 2,
+    "size": [
+      6.6,
+      5,
+      3.5
+    ],
+    "aka": [
+      "Greycat Industrial ROC-DS",
+      "ROC DS",
+      "ROC-DS"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 219,
+    "tool": 7
+  },
+  {
+    "id": "GRIN_STV",
+    "name": "Greycat STV",
+    "hull": "gv-stv",
+    "scan": "gv-stv",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Greycat Industrial STV",
+      "STV"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 240
+  },
+  {
+    "id": "GRIN_UTV",
+    "name": "Greycat UTV",
+    "hull": "gv-utv",
+    "scan": "gv-utv",
+    "vehicle": 2,
+    "size": [
+      4,
+      2.6,
+      2.5
+    ],
+    "aka": [
+      "Greycat Industrial UTV",
+      "UTV"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 314
+  },
+  {
+    "id": "MISC_Raptor_Cargo",
+    "name": "MISC PELICAN",
+    "hull": "gv-pelican",
+    "scan": "gv-pelican",
+    "vehicle": 2,
+    "size": [
+      3.5,
+      2.5,
+      2.2
+    ],
+    "aka": [
+      "MISC Raptor Cargo",
+      "PELICAN"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ]
+  },
+  {
+    "id": "MISC_Raptor",
+    "name": "MISC RAPTOR",
+    "hull": "gv-raptor",
+    "scan": "gv-raptor",
+    "vehicle": 2,
+    "size": [
+      3.5,
+      2.5,
+      2.2
+    ],
+    "aka": [
+      "RAPTOR"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 332
+  },
+  {
+    "id": "MRAI_Pulse",
+    "name": "Mirai Pulse",
+    "hull": "gv-pulse",
+    "scan": "gv-pulse",
+    "vehicle": 3,
+    "size": [
+      3.5,
+      2.5,
+      1.5
+    ],
+    "aka": [
+      "Pulse"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 271
+  },
+  {
+    "id": "MRAI_Pulse_LX",
+    "name": "Mirai Pulse LX",
+    "hull": "gv-pulse-lx",
+    "scan": "gv-pulse-lx",
+    "vehicle": 3,
+    "size": [
+      3.5,
+      2.5,
+      1.5
+    ],
+    "aka": [
+      "Pulse LX"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 272
+  },
+  {
+    "id": "ORIG_X1",
+    "name": "Origin X1",
+    "hull": "gv-x1",
+    "scan": "gv-x1",
+    "vehicle": 3,
+    "size": [
+      5.19,
+      1.87,
+      1.55
+    ],
+    "aka": [
+      "X1"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 143
+  },
+  {
+    "id": "ORIG_X1_Force",
+    "name": "Origin X1 Force",
+    "hull": "gv-x1-force",
+    "scan": "gv-x1-force",
+    "vehicle": 3,
+    "size": [
+      5.19,
+      1.87,
+      1.55
+    ],
+    "aka": [
+      "X1 Force"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 147
+  },
+  {
+    "id": "ORIG_X1_Velocity",
+    "name": "Origin X1 Velocity",
+    "hull": "gv-x1-velocity",
+    "scan": "gv-x1-velocity",
+    "vehicle": 3,
+    "size": [
+      5.19,
+      1.87,
+      1.55
+    ],
+    "aka": [
+      "X1 Velocity"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 145
+  },
+  {
+    "id": "RSI_Lynx",
+    "name": "RSI Lynx",
+    "hull": "gv-lynx",
+    "scan": "gv-lynx",
+    "vehicle": 2,
+    "size": [
+      7.75,
+      5.7,
+      3.5
+    ],
+    "aka": [
+      "Lynx"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 245
+  },
+  {
+    "id": "RSI_Ursa_Rover",
+    "name": "RSI Ursa",
+    "hull": "gv-ursa",
+    "scan": "gv-ursa",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "RSI Ursa Rover",
+      "Ursa",
+      "Ursa Rover"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 139
+  },
+  {
+    "id": "RSI_Ursa_Rover_Emerald",
+    "name": "RSI Ursa Fortuna",
+    "hull": "gv-ursa",
+    "scan": "gv-ursa",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Ursa Emerald",
+      "Ursa Fortuna",
+      "Ursa Rover Fortuna"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 179
+  },
+  {
+    "id": "RSI_Ursa_Medivac",
+    "name": "RSI Ursa Medivac",
+    "hull": "gv-medivac",
+    "scan": "gv-medivac",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Nursa",
+      "Ursa MedEvac",
+      "Ursa Medivac"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 273
+  },
+  {
+    "id": "RSI_Ursa_Medivac_Stealth",
+    "name": "RSI Ursa Medivac Wikelo Special",
+    "hull": "gv-medivac",
+    "scan": "gv-medivac",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Ursa Medivac Wikelo Special"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ]
+  },
+  {
+    "id": "TMBL_Cyclone",
+    "name": "Tumbril Cyclone",
+    "hull": "gv-cyclone",
+    "scan": "gv-cyclone",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Cyclone"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 134
+  },
+  {
+    "id": "TMBL_Cyclone_AA",
+    "name": "Tumbril Cyclone AA",
+    "hull": "gv-cyclone-aa",
+    "scan": "gv-cyclone-aa",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Cyclone AA"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 138
+  },
+  {
+    "id": "TMBL_Cyclone_MT",
+    "name": "Tumbril Cyclone MT",
+    "hull": "gv-cyclone-mt",
+    "scan": "gv-cyclone-mt",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Cyclone MT"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 218
+  },
+  {
+    "id": "TMBL_Cyclone_RC",
+    "name": "Tumbril Cyclone RC",
+    "hull": "gv-cyclone-rc",
+    "scan": "gv-cyclone-rc",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Cyclone RC"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 136
+  },
+  {
+    "id": "TMBL_Cyclone_RN",
+    "name": "Tumbril Cyclone RN",
+    "hull": "gv-cyclone-rn",
+    "scan": "gv-cyclone-rn",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Cyclone RN"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 137
+  },
+  {
+    "id": "TMBL_Cyclone_TR",
+    "name": "Tumbril Cyclone TR",
+    "hull": "gv-cyclone-tr",
+    "scan": "gv-cyclone-tr",
+    "vehicle": 2,
+    "size": [
+      8.75,
+      6,
+      3.5
+    ],
+    "aka": [
+      "Cyclone TR"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 135
+  },
+  {
+    "id": "TMBL_Nova",
+    "name": "Tumbril Nova",
+    "hull": "gv-nova",
+    "scan": "gv-nova",
+    "vehicle": 2,
+    "size": [
+      20,
+      12,
+      11
+    ],
+    "aka": [
+      "Nova"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 154
+  },
+  {
+    "id": "TMBL_Storm",
+    "name": "Tumbril Storm",
+    "hull": "gv-storm",
+    "scan": "gv-storm",
+    "vehicle": 2,
+    "size": [
+      10.25,
+      7.65,
+      4
+    ],
+    "aka": [
+      "Storm"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 249
+  },
+  {
+    "id": "TMBL_Storm_AA",
+    "name": "Tumbril Storm AA",
+    "hull": "gv-storm-aa",
+    "scan": "gv-storm-aa",
+    "vehicle": 2,
+    "size": [
+      10.25,
+      7.65,
+      4
+    ],
+    "aka": [
+      "Storm AA"
+    ],
+    "angle": [
+      0.71,
+      0.54
+    ],
+    "matrix": 264
+  }
+]

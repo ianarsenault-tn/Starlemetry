@@ -20,7 +20,7 @@ def check_files(tmp):
         assert sample<=set(expected)
         for n in z.namelist():
             assert n.startswith('Starlemetry/') and '..' not in Path(n).parts
-            assert not n.endswith(('.ndjson','instruments.json','.tmp','.log','.env'))
+            assert not n.endswith(('.ndjson','instruments.json','display.json','.tmp','.log','.env'))
             if n in expected:
                 with z.open(n) as model:
                     assert hashlib.file_digest(model,'sha256').hexdigest()==expected[n],n

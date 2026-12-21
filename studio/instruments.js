@@ -9,7 +9,11 @@ const readingGroups={
   },
   Combat:{
     weakest:'Weakest face',shield:'Shields',gain:'Est. recharge',full:'Est. to full',
-    hull:'Ship health',ready:'Guns ready',decoys:'Decoys',noise:'Noise'
+    hull:'Ship health',ready:'Guns ready',decoys:'Decoys',noise:'Noise',
+    shieldDelta:'Shield Δ 2s',healthDelta:'Health Δ 2s'
+  },
+  Vehicle:{
+    road:'Speed km/h',doors:'Doors',locks:'Locks',lights:'Exterior lights',activity:'Seat mode',work:'Mode time'
   },
   Mission:{
     title:'Contract',objective:'Objective',progress:'Objectives',deadline:'Deadline in',
@@ -28,6 +32,7 @@ const instrumentLabels=Object.assign({},...Object.values(readingGroups));
 const readingNotes={
   Flight:'Fuel estimates need at least 6 seconds of flight and use the last 30 seconds. Closure measures how fast radar height is falling. A negative reading means clearance is increasing.',
   Combat:'Recharge and time to full use the recent change in overall shield level. Low reserve warnings start at 5 decoys or 2 noise charges.',
+  Vehicle:'Door and lock states cover the vehicle as a whole. Mode time counts observed time in the current mining or salvage mode, including idle time.',
   Mission:'After jump is the time left on the tracked contract when this jump ends. Further jumps, landing and delivery still take time.',
   Vitals:'Oxygen measures blood saturation. Hunger and hydration fall over time and rise with food and drink. Radiation uses the raw exposure rate reported by the SDK, which specifies no unit.',
   Performance:'VRAM usage compares dedicated memory in use with the driver’s budget. Server and GPU readings depend on what the game reports.'
@@ -48,7 +53,8 @@ function instrumentData(sample,decision){
   const traveling=q.state===4,overridden=f.safe&&f.boosting&&f.safeOverride;
   const estimate=r.endurance;
   const values={
-    speed:fmt(f.speed,' m/s'),g:fmt(f.g,' G',1),peak:fmt(f.peak,' G',1),boost:percent(f.boost),
+    ...vehicleReadings(s,decision,pilot),
+    speed:fmt(f.speed,' m/s',decision?.final?1:0),g:fmt(f.g,' G',1),peak:fmt(f.peak,' G',1),boost:percent(f.boost),
     boostState:f.critical?'Locked':f.boosting?'Engaged':f.critical===false?'Ready':dash,
     cruise:flag(f.cruise),limiter:flag(f.limiter),safe:overridden?'Bypassed':flag(f.safe),
     coupled:f.coupled==null?dash:f.coupled?'Coupled':'Decoupled',h2:percent(f.h2),qfuel:percent(f.qfuel),
@@ -89,22 +95,29 @@ function instrumentData(sample,decision){
     values[id]=gun.ready?'Ready':gun.powered===false?'Off':gun.ready===false?'Standby':dash;
     tone[id]=gun.ready?'good':gun.powered?'warn':'';
   });
-  return {values,tone,fractions,guns,alerts,mission:m,debug:s.performance,active};
+  return {values,tone,fractions,guns,alerts,mission:m,debug:s.performance,active,ground:[2,3].includes(s.vehicleType)};
 }
 
 function autoReadings(phase,data){
   const {values:v,mission}=data;
   const basics=['speed','h2','qfuel','gear','boost','g','shield','hull','heading'];
-  const combat=['weakest','gain','full','boostState','h2','speed','ready','decoys','noise'];
+  const combat=['ready','decoys','noise','boostState','h2','speed','weakest','gain','full'];
   const missionClock=['deadline','progress'];
+  const work=['work',data.ground?'road':'speed','h2','radar','qfuel','lights','locks','g','oxygen','pulse','health'];
   const byPhase={
     surface:['air','oxygen','pulse','core','health',Number(v.radiation)>0?'radiation':'pressure','food','water','temp','gravity'],
     parked:['h2','qfuel','gear','boost','safe','cruise','speed'],
     takeoff:['speed','gear','boost','g','peak','h2'],
     cruise:['speed','g','boost','h2','endurance','qfuel','gear'],
-    combat,systems:combat,
+    combat,systems:['weakest','gain','full','boostState','h2','speed','ready','decoys','noise'],
+    drive:['road','heading','g','boost','h2','lights','locks','oxygen','pulse','health'],
+    gravlev:['road','radar','heading','boost','h2','g','lights','oxygen','pulse','health'],
+    mining:work,salvage:work,
+    final:['speed','heading','boost','h2','qfuel','g','closure'],
     align:[...missionClock,'qfuel','h2','speed','gear'],
-    quantum:['after',...missionClock,'qfuel','h2','speed','distance'],
+    // Arrival margin and deadline already have dedicated space above the strip.
+    // Promote an overdue projection even if the pilot has no mission pins.
+    quantum:[...(data.tone.after?['after']:[]),'qfuel','h2','speed','shield','hull','boost',...missionClock,'distance'],
     arrival:[...missionClock,'h2','qfuel','speed','gear'],
     approach:['closure','density','h2','qfuel','g','peak',...missionClock],
     touchdown:['h2','qfuel','peak','density','hull','shield',...missionClock],
@@ -142,6 +155,7 @@ function createInstruments(){
   const category=id=>Object.keys(readingGroups).find(g=>Object.hasOwn(readingGroups[g],id))||'Combat';
   const pinIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8l-1 7 4 4v1H5v-1l4-4-1-7m4 12v6"/></svg>';
   const glyphs={
+    Vehicle:'M12 28l3-9h18l3 9v4H12z M17 32v3m14-3v3M16 26h3m10 0h3',
     Flight:'M14 32l10-16 10 16-10-4zM24 28v5',
     Combat:'M24 14q4 3 9 3v7q0 6-9 11-9-5-9-11v-7q5 0 9-3zm0 4v13',
     Mission:'M16 19a10 10 0 1 1-1 9M24 18v6l5 3M14 24h2',
@@ -344,7 +358,8 @@ function createInstruments(){
     details();$('readingScroll').scrollTop=0;
   }
   function open(g){
-    if(!g)g=({surface:'Vitals',align:'Mission',quantum:'Mission',systems:'Combat',combat:'Combat',standby:'Performance'})[phase]||'Flight';
+    if(!g)g=({surface:'Vitals',align:'Mission',quantum:'Mission',systems:'Combat',combat:'Combat',
+      mining:'Vehicle',salvage:'Vehicle',drive:'Vehicle',gravlev:'Vehicle',standby:'Performance'})[phase]||'Flight';
     editing=profiles.has(current)?current:'';
     panel.showModal();refresh(true);showGroup(g);
   }
@@ -352,15 +367,15 @@ function createInstruments(){
     const pins=pinsFor(current);
     const {values,tone,fractions,alerts,mission}=data;
     const show=data.active&&(phase!=='standby'||pins.length||data.debug||mission);
-    const layout=show?[...new Set([...pins,...autoReadings(phase,data)])].slice(0,limit):[];
+    const layout=show?[...new Set([...pins,...autoReadings(body.classList.contains('finalApproach')?'final':phase,data)])].slice(0,limit):[];
     visible('statusBar',!!show);
     const brief=mission?.objective||mission?.title;
-    visible('missionLine',!!brief);
+    visible('missionLine',!!brief||values.deadline!=='—');
     visible('resourceAlert',alerts.length>0);
     body.classList.toggle('hasReadings',!!show);
-    write('missionBrief',brief||'');
+    write('missionBrief',brief||'Contract');
     const deadlineShown=layout.includes('deadline');
-    write('missionTime',values.deadline==='—'||deadlineShown?'':values.deadline);
+    write('missionTime',values.deadline==='—'||deadlineShown?'':values.deadline==='Expired'?'Expired':'Due in '+values.deadline);
     if($('missionTime').dataset.tone!==tone.deadline)$('missionTime').dataset.tone=tone.deadline;
     const missionHint=mission?[mission.title,mission.objective].filter(Boolean).join(' · '):'';
     if($('missionLine').title!==missionHint)$('missionLine').title=missionHint;
@@ -381,7 +396,10 @@ function createInstruments(){
       }
       layout.forEach((id,i)=>{
         const {wrap,value}=fields[i],val=values[id]||'—';
-        if(value.textContent!==val)value.textContent=val;
+        if(value.textContent!==val){
+          value.textContent=val;
+          wrap.dataset.length=val.length>10?'long':val.length>7?'medium':'short';
+        }
         const level=tone[id]||(val==='—'?'muted':'');
         if(wrap.dataset.tone!==level)wrap.dataset.tone=level;
         if(id==='title'||id==='objective'||gun(id))value.title=gun(id)?data.guns[Number(id.slice(3))]?.name||val:val;

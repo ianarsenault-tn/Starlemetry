@@ -4,9 +4,18 @@ For your first session, open **Starlemetry.exe**, leave its launcher window open
 
 ## Take a practice flight
 
-Select **Destinations** and search for **microTech**. Choose **Test flight** for a 66-second simulation from walking to touchdown. Select **Ships** and then **Test this ship** to start paused on the pad in a particular ship. Press **Space** to resume or use **Next phase** to jump to combat, quantum travel or approach.
+Select **Destinations** and search for **microTech**. Choose **Test flight** for a 66-second simulation from walking to touchdown. Select **Fleet** and then **Test this ship** to start paused on the pad in a particular ship. Press **Space** to resume or use **Next phase** to jump to combat, quantum travel or approach.
 
 ![Starlemetry displaying a simulated jump to microTech](screenshots/quantum.jpg)
+
+## Add a character portrait
+
+1. In the game, frame your character’s face. Use **Windows+Shift+S** to capture a snip or use a screenshot you already have.
+2. Open **Flight settings** in Starlemetry. Press **Ctrl+V** or select **Choose image**. Choose a JPG, PNG or WebP up to 32 MB and 40 megapixels.
+3. Drag the image or use the arrow keys to center the face. Adjust **Zoom** and select **Save portrait**. **Cancel** discards the preview.
+4. Check the larger portrait beside **On foot** and the small image in the vehicle header. **Show character portrait** hides or restores both. **Replace image** changes the crop. **Remove portrait** deletes the saved image and leaves the original screenshot alone.
+
+The launcher stores the 320 × 320 crop, visibility, rendering quality and final approach preference in `%LOCALAPPDATA%\Starlemetry\display.json`. The original screenshot stays in the browser during editing. Portraits stay out of flight recordings. The offline HTML preview has its own browser storage. A saved game character preset (`.chf`) contains customization settings and requires a separate renderer. Starlemetry accepts a picture of your character.
 
 ## Give each ship its own instruments
 
@@ -28,13 +37,35 @@ For example, try **Speed**, **Weakest face**, **Guns ready** and **Decoys** in a
 
 ## Read the flight deck
 
+On a desktop display, move the pointer to the header to reveal Diagnostics, pause and full screen. Hover over the row above the six instruments for manual views. Keyboard focus also reveals these controls. The connection indicator, settings, Exit and active recording timer stay visible. **Demo** identifies simulated readings and **Live** indicates a game connection.
+
 On foot, look for breathable air, gravity, temperature and vitals. Once you pilot a spaceship, the display follows takeoff, cruise, combat, quantum travel, approach and landing. Select **Ship systems** or **Landing instruments** for a manual view. Choose **Auto view** to release it. Quantum and landing transitions have priority over the systems panel.
 
 Use **Ship systems → Inspect** to rotate the hologram. A single shield bubble has no directional hit information. An individual weapon pin follows its slot in the reported weapon list. Loadout changes can put a different weapon in that slot.
 
+**Before takeoff**, check doors, locks, exterior lights, power, engines, gear and fuel. **All systems** opens the full power and weapons display. **Preflight** returns to the checklist.
+
+**In combat**, the large bars compare shield and vehicle health with readings from two seconds ago. A change from 71% to 16% is a loss of 55 percentage points. The display also lists drops by shield face when available. A dash means the comparison needs more data. A hit warning does not identify ballistic or energy fire. **All systems** and **Damage monitor** switch between views.
+
+![RSI Perseus showing a projectile hit and shield and health changes](screenshots/combat.jpg)
+
 During alignment and quantum travel, the dashboard keeps the destination name visible. A jump to **Wiley Flats** shows **Wala**, the moon it sits on. Stations such as Port Tressler keep their own models. If the game reports an unknown or ambiguous name, the model clears. Open **Diagnostics** to compare **Destination** and **Atlas match**.
 
 During descent, use radar height and vertical speed together. **Est. to surface** depends on consistent recent samples and cannot identify your assigned hangar. A touchdown reading is the last available sample before contact. The display holds that reading through a brief bounce so you can judge the landing.
+
+At 100 m of radar height the dial enlarges and shows your margin to the descent alert. It returns to the trend view above 115 m. Turn **Focus below 100 m** off in **Flight settings** to keep the 20-second trend in view.
+
+![Origin M60 approaching Wiley Flats with a descent warning at 86 metres](screenshots/approach.jpg)
+
+## Drive, mine and salvage
+
+Open **Fleet**, filter by **Ground** or **Gravlev**, choose a vehicle and select **Test vehicle**. For a spacecraft, select the **Origin M60** in **Fleet** and choose **Test this ship**. Use the **MISC Prospector** or **Drake Vulture** and press **Next phase** twice for a mining or salvage example. The practice data is simulated.
+
+![MISC Prospector with the mining mode timer and vehicle systems](screenshots/mining.jpg)
+
+While connected, selecting a supported mining or salvage mode starts a timer. It counts time in that mode, including idle time. Leaving the mode, switching vehicles or losing the signal resets the timer. You may see the mode in a crew seat without vehicle instruments. The game controls which readings arrive. The SDK does not supply rock charge, laser intensity, ore yield or recovered material totals.
+
+Press **I** and select **Vehicle** to pin speed in km/h, seat mode, mode time, doors, locks or lights. Vehicle layouts work like ship layouts. Select **Combat** for two-second shield and health changes.
 
 ## Finish a session
 
@@ -49,9 +80,13 @@ Closing a browser tab alone leaves the launcher running. Use its address to reop
 
 Select the sliders icon for **Flight settings**. Choose **Minimal**, **Immersive** (default) or **Cinematic**. Reduced motion in the operating system takes priority. Set the descent alert, test optional altitude tones or a local voice, and choose whether combat opens the defenses view. These controls apply to this tab. Ship layouts persist separately.
 
+**Rendering quality** controls the 3D display. **Economy** reduces GPU use, **Balanced** is the default and **High** allows more detail on larger screens. This setting leaves telemetry and recording rates unchanged.
+
 With Starlemetry focused, **F** toggles full screen, **R** resets the camera, **Space** pauses a test or animation, **I** opens instruments and **D** opens diagnostics outside a test flight. **Escape** closes a panel. Pausing motion leaves live telemetry running. Drag a model to rotate and scroll to zoom.
 
 ## Record and replay
+
+Open **Diagnostics → Flight debrief** while connected to see time airborne, jumps, combat, observed fuel use, shield and health losses, and touchdowns. Driving and work times appear when observed. A replay summarizes the entire saved flight, even when paused at the beginning. Cumulative losses can exceed 100 points when shields recharge between hits.
 
 1. Connect to the game, press **D** and check **Fresh frames**. Select **Start recording** and look for the red **REC** timer. Keep the console open.
 2. Select **REC** or press **D** and select **Stop & save**. Open **Saved flights**. **Disconnect & replay** ends the live connection.

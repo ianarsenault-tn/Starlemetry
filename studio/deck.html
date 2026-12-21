@@ -4,7 +4,11 @@
       <div class="eyebrow" id="approachTag">Approach</div>
       <h2 id="local"></h2>
     </div>
-    <div class="advisory"><div class="label" id="trigger"></div><strong id="cue" role="status"></strong></div>
+    <div class="advisory">
+      <div class="label" id="trigger"></div>
+      <strong id="cue" role="status"></strong>
+      <div id="gearReady" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5 6.5-7"/></svg>Gear down</div>
+    </div>
   </div>
   <div class="cluster">
     <div class="altimeter">
@@ -40,6 +44,11 @@
       <div class="scale"><span id="plotLimit"></span><span id="plotEnd">Now</span></div>
       <button id="adjustLimit" title="Change descent warning" aria-label="Change descent warning"><span></span> Descent alert <b id="limitValue"></b></button>
     </div>
+    <div id="sinkAdvice" hidden>
+        <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2.3 2.3 0 0 1 4 0l8 14a2 2 0 0 1-2 3H4a2 2 0 0 1-2-3zM12 9v5m0 3v.1"/></svg><span id="sinkLabel"></span></div>
+      <strong id="sinkDelta"></strong>
+      <button class="plain" id="adjustFinal" title="Change descent alert"></button>
+    </div>
   </div>
   <div class="strip" id="landStrip">
     <div><div class="label">Gear</div><b id="landGear"></b></div>
@@ -48,6 +57,7 @@
     <div><div class="label">Heading</div><b id="heading"></b></div>
     <div><div class="label">Flight</div><b id="coupled"></b></div>
     <div><div class="label">Boost</div><b id="boost"></b></div>
+    <div id="fieldAltitude" hidden><div class="label">Sea level altitude</div><b id="fieldMsl"></b></div>
   </div>
 </section>
 <section id="systemsView" hidden>
@@ -56,6 +66,12 @@
     <div class="advisory"><div class="label" id="master"></div><strong id="alert" role="status"></strong></div>
   </div>
   <div class="consoleGrid">
+    <div class="conditionFocus" id="shieldFocus" hidden>
+      <div class="label" id="conditionShield">Shields</div>
+      <strong id="combatShield"></strong><div class="deltaBar"><i></i><b></b></div>
+      <div class="change"><span id="priorShield"></span><b id="deltaShield"></b></div>
+      <div class="subCondition" id="faceLoss"></div>
+    </div>
     <div id="powerSection">
       <div class="label consoleTitle">System power</div>
       <div id="powerList"></div>
@@ -108,6 +124,30 @@
       <div class="condition"><button id="weaponDetails" aria-haspopup="dialog" title="Individual weapon readiness">Ready <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button><b id="weaponsReady"></b></div>
       <div class="condition"><span>Decoys</span><b id="decoys"></b></div>
       <div class="condition"><span>Noise</span><b id="noise"></b></div>
+    </div>
+    <div class="conditionFocus" id="healthFocus" hidden>
+      <div class="label">Ship health</div>
+      <strong id="combatHealth"></strong><div class="deltaBar"><i></i><b></b></div>
+      <div class="change"><span id="priorHealth"></span><b id="deltaHealth"></b></div>
+      <div class="subCondition" id="systemIssue"></div>
+    </div>
+    <div id="checks" class="opsList" hidden>
+      <div class="label" id="checkLabel">Preflight</div>
+      <div>Doors <b id="checkDoors"></b></div><div>Locks <b id="checkLocks"></b></div>
+      <div>Exterior lights <b id="checkLights"></b></div>
+      <div>Power plants <b id="checkPower"></b></div><div>Engines <b id="checkEngines"></b></div>
+      <div id="checkGearRow">Landing gear <b id="checkGear"></b></div>
+      <div>Hydrogen <b id="checkFuel"></b></div><div id="checkQtRow">Quantum fuel <b id="checkQt"></b></div>
+    </div>
+    <div id="operation" hidden>
+      <div class="label" id="workTitle"></div><strong id="workValue"></strong>
+      <div id="workLocation"></div>
+      <div class="opsList">
+        <div id="workSpeedRow">Travel speed <b id="workSpeed"></b></div>
+        <div>Heading <b id="workHeading"></b></div>
+        <div>Shields <b id="workShield"></b></div>
+        <div>Vehicle health <b id="workHealth"></b></div>
+      </div>
     </div>
   </div>
 </section>

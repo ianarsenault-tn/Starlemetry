@@ -2,11 +2,23 @@
 
 # Starlemetry
 
-A second-screen companion for Star Citizen on Windows. Follow a quantum jump, check your ship’s condition and watch the landing instruments take over on approach. Pick the readings you want for each ship and Starlemetry loads them when you take the pilot seat.
+A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download the Windows beta](https://github.com/ianarsenault-tn/Starlemetry/releases)** · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
+**[Download Beta 3 Preview 1 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.1.0-beta.3.preview.1/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.1.0-beta.3.preview.1)
 
-![Simulated flight to microTech](docs/screenshots/quantum.jpg)
+[Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
+
+![Origin M60 in quantum travel to Port Tressler above microTech](docs/screenshots/quantum.jpg)
+
+*These screenshots come from Beta 3 Preview 1 with simulated telemetry. During a flight, move the pointer to the top edge for secondary controls or press **D** for Diagnostics.*
+
+| Combat damage on an RSI Perseus | Final approach to Wiley Flats |
+| --- | --- |
+| ![Shield and health changes over two seconds](docs/screenshots/combat.jpg) | ![Descent alert and radar height at 86 metres](docs/screenshots/approach.jpg) |
+| **Origin M60 in the fleet browser** | **Mining in a MISC Prospector** |
+| ![Origin M60 hologram](docs/screenshots/fleet.jpg) | ![Vehicle systems and time in mining mode](docs/screenshots/mining.jpg) |
+
+Browse **Fleet** to try a spacecraft, ground vehicle or gravlev. The [user guide](docs/USER-GUIDE.md) covers combat, mining and salvage, your optional local character portrait and the flight debrief.
 
 ## First flight
 
@@ -20,7 +32,7 @@ A second-screen companion for Star Citizen on Windows. Follow a quantum jump, ch
 
 ## When you finish
 
-Choose the amber **Exit** power button at the upper right and confirm **Exit Starlemetry** or **Save & exit**. This stops the launcher and leaves Star Citizen running. If the browser keeps the closed page open, close that tab. Closing a dashboard tab alone leaves the launcher running.
+Choose the **Exit** power button at the upper right and confirm **Exit Starlemetry** or **Save & exit**. This stops the launcher and leaves Star Citizen running. If the browser keeps the closed page open, close that tab. Closing a dashboard tab alone leaves the launcher running.
 
 See [first launch](docs/INSTALL.md#first-launch), [shutdown and recovery](docs/INSTALL.md#close-starlemetry) and [troubleshooting](docs/INSTALL.md#troubleshooting) for step-by-step help.
 

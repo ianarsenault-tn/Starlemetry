@@ -32,6 +32,33 @@ set_num_threads(min(12, os.cpu_count() or 1))
 pi = math.pi
 grid = np.random.default_rng(2942).uniform(-1,1,(64,64,64)).astype('f4')
 
+def basin_fields():
+    # Centres on a sphere, so a basin crosses UV seams without a split rim.
+    rng=np.random.default_rng(5104)
+    axes=rng.normal(size=(len(NAMES),24,3))
+    axes/=np.linalg.norm(axes,axis=-1,keepdims=True)
+    radii=rng.uniform(.055,.23,size=axes.shape[:2])
+    radii[:,::6]*=1.5
+    return np.concatenate([axes,radii[...,None]],axis=-1)
+
+BASINS=basin_fields()
+
+@njit(fastmath=True)
+def impact(k,x,y,z,warp):
+    h,tone=0.,0.
+    for i in range(BASINS.shape[1]):
+        p=BASINS[k,i]
+        dist2=2*(1.-(x*p[0]+y*p[1]+z*p[2]))/(p[3]*p[3])
+        if dist2>2.56:continue
+        r=math.sqrt(max(0.,dist2))*(1.+.065*warp)
+        rim=math.exp(-((r-1.)*12)**2)
+        bowl=1.-smooth(.63,1.,r)
+        peak=math.exp(-r*r*42.)
+        rays=math.exp(-((r-1.12)*5.4)**2)*(.45+.47*warp)
+        h+=p[3]*(.55*rim-.78*bowl+.44*peak)
+        tone+=.14*rim-.14*bowl+.11*peak+.15*rays
+    return h,tone
+
 @njit(inline='always')
 def mix(a,b,t):
     return a + (b-a)*t
@@ -166,7 +193,9 @@ def urban(x,y,z,lon,lat):
     light=power*(.12+grid*.86+smooth(.15,.72,blk*.82+fine*.49))+.095*grid+.51*artery
     light*=.28+1.22*smooth(-.37,.54,fine+.4*blk)
     fac=.49+.28*district+.22*blk+.22*districts+.16*fine-.12*grid
-    return fac, min(1.,light),float(blk+district*.6)
+    # Cluster the lit districts around the brighter transport corridors.
+    centre=smooth(-.35,.41,district+.53*districts)
+    return fac, min(1.,light*(.34+.99*centre)+.16*artery),float(blk+district*.6)
 
 @njit(parallel=True,fastmath=True)
 def build(k,H,W):
@@ -184,6 +213,9 @@ def build(k,H,W):
                     rr,gg,bb=gg*1.06,rr*.83+12,bb*.49+gg*.17
                 if k==12:
                     rr,gg,bb=gg*.56,rr*.65+37,gg*.53+128
+                belt=math.sin(47*lat+1.8*n(x*6+k,y*13,z*6))
+                c*=.88+.11*belt
+                rr,gg,bb=rr+5*belt,gg+3*belt,bb+1.5*belt
                 lights=sea=0.
             else:
                 a=x*2.07+15*k+1
@@ -206,6 +238,18 @@ def build(k,H,W):
                     c*=rock[6]
                     lights=sea=0.
                     value=detail*.32+e*.49+.21*small+ridges*.4
+                    province=fb(x*1.74+k*3.1,y*1.43,z*1.93+23,5)
+                    basin=0.
+                    if k>=13:
+                        basin=smooth(-.32,.13,province+.14*detail)
+                        value=.38*value+.43*province+.32*basin-.10
+                        alt*=.28+.81*basin
+                        h,tone=impact(k,x,y,z,detail+.45*small)
+                        strength=1.17 if k in (17,21,25,31) else .45 if k in (18,20,23,24) else .72
+                        value+=tone*strength
+                        alt+=h*strength
+                    else:
+                        value+=.31*province
                     # Faceted impact basins with brighter ejecta around their rims.
                     if k>=13:
                         for freq in (8.,23.,62.):
@@ -220,10 +264,22 @@ def build(k,H,W):
                                 alt+=(.11*rim-.15*floor)*8./freq
                                 value+=.24*rim-.19*floor
                     shade=smooth(-.55,.78,value)
-                    grain=small*19+fine*30+9*math.sin(alt*133)
+                    grain=small*11+fine*14+4*math.sin(alt*133)
                     rr=mix(rock[0],rock[3],shade)+grain
                     gg=mix(rock[1],rock[4],shade)+grain
                     bb=mix(rock[2],rock[5],shade)+grain
+                    if k==21:
+                        # Wala's pale highlands, iron-coloured seams and cool flats.
+                        seam=1.-smooth(.004,.04,abs(province+.22*detail+.055*small))
+                        rr+=24*seam+8*basin
+                        gg+=4*basin
+                        bb+=10*(1.-basin)-14*seam
+                    if k in (18,13,9):
+                        dunes=math.sin(126*y+28*detail+7*land+2*small)*smooth(.05,.44,-e)
+                        alt+=.012*dunes
+                        rr+=10*dunes
+                        gg+=7*dunes
+                        bb+=3*dunes
                     if k in (6,7,9,10,23):
                         level=.095 if k==6 else -.21 if k==10 else -.46
                         sea=1.-smooth(level-.012,level+.012,e)
@@ -253,10 +309,13 @@ def build(k,H,W):
                     rr=mix(10+44*shelf+val*.29,mix(50,228,cover)+val,ground)
                     gg=mix(39+89*shelf+val*.60,mix(83,238,cover)+val,ground)
                     bb=mix(65+93*shelf+val*.56,mix(101,243,cover)+val,ground)
-                    ice=smooth(.65,.865,abs(y)+.16*detail+.07*small)
+                    edge=abs(y)+.16*detail+.07*small
+                    ice=smooth(.64,.73,edge)
+                    floe=smooth(.53,.72,edge)*smooth(-.11,.21,small+.27*fine)
+                    ice=max(ice,floe)
                     rr,gg,bb=mix(rr,209+val,ice),mix(gg,226+val,ice),mix(bb,232+val,ice)
                     sea*=1-ice
-                    alt=alt*ground+.022*small*ice
+                    alt=alt*ground+(.022*small+.047*floe)*ice
                     lights=smooth(.42,.85,small+fine*.52)*smooth(.35,.74,detail)*ground*(1-smooth(.08,.25,e))*.87
                 elif k==0:
                     e+=.26
@@ -407,6 +466,6 @@ if __name__=='__main__':
     for label in labels:
         k=NAMES.index(label)
         start=time.perf_counter()
-        w=4096 if k<13 else 2048
+        w=4096 if k<13 else 3072 if k in (18,20,21) else 2048
         export(k,build(k,w//2,w))
         print('Built in',round(time.perf_counter()-start,1),'s',flush=True)

@@ -18,7 +18,9 @@
 #fleetLibrary,#airframe{display:flex;flex-direction:column;min-height:0;min-width:0}
 .findShip{display:flex;position:relative;align-items:center}
 .findShip svg{position:absolute;left:15px;width:18px;color:var(--soft)}
-#shipSearch{width:100%;padding-left:43px}
+#shipSearch{flex:1;min-width:0;padding-left:39px}
+#fleetType{background:#07182a;border:1px solid var(--wire);color:var(--paper);margin-left:6px;border-radius:7px;padding:8px 4px;max-width:42%;font-size:14px}
+#testLabel{font-weight:inherit}
 .fleetMeta{display:flex;justify-content:space-between;align-items:center;margin:14px 2px;color:var(--soft);font-size:13px}
 #shipList{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#305a80 #122130;padding-right:9px;color:var(--soft)}
 #shipList{mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 10px),transparent);padding-block:10px}

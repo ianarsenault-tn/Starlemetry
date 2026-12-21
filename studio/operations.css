@@ -1,0 +1,118 @@
+/* Keep the centre column free for the hologram, even when the sides change. */
+#shieldFocus,#checks{grid-column:1;grid-row:1}
+#operation,#healthFocus,#loadout{grid-column:3;grid-row:1}
+.shieldSection{grid-column:2;grid-row:1}
+#checks,#operation,.conditionFocus{min-width:0}
+.conditionFocus .label,#workTitle,.opsList>.label,#sinkAdvice .label{font-size:clamp(12px,1.1vw,21px)}
+.conditionFocus strong,#workValue,#sinkDelta{display:block;letter-spacing:-.055em;font-weight:520;font-size:min(6.3vw,10.5vh);line-height:1.2}
+.conditionFocus{--bar:var(--cyan)}
+.conditionFocus.falling{--bar:var(--gold)}
+.conditionFocus.critical{--bar:var(--critical)}
+.conditionFocus:is(.falling,.critical) strong,.conditionFocus .change b{color:var(--bar)}
+.deltaBar{height:clamp(6px,1.1vh,14px);background:#243d55;position:relative;margin:1.8vh 0 1.45vh;mask:repeating-linear-gradient(90deg,black 0 calc(4% - 2px),transparent calc(4% - 2px) 4%)}
+.deltaBar i,.deltaBar b{position:absolute;left:0;top:0;height:100%;background:var(--bar)}
+.deltaBar i{opacity:.34}
+.conditionFocus .change,.opsList>div:not(.label){display:flex;justify-content:space-between;align-items:baseline;gap:4px;color:#bdd4e7;font-size:clamp(14px,min(1.35vw,2.4vh),26px)}
+.subCondition{color:var(--gold);font-size:clamp(13px,1.2vw,23px);margin-top:2vh;min-height:1.5em}
+.opsList>div:not(.label){border-top:1px solid #83b5dc21;padding:.65vh 0;font-size:clamp(12px,min(1.22vw,2.15vh),23px)}
+.opsList b,.conditionFocus .change b{font-weight:550}
+.opsList b{color:var(--paper)}
+.opsList .label{margin-bottom:1vh;color:var(--cyan)}
+.opsList .caution,#sinkAdvice.over,#sinkAdvice.over .label,#arrivalBudget.late b{color:var(--gold)}
+#workValue{font-size:min(3.68vw,7vh);margin-top:1vh}
+#workLocation{color:var(--cyan);font-size:clamp(14px,1.3vw,26px);margin:1vh 0 2.3vh;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#arrivalBudget{display:flex;align-items:center;gap:1.25vw;color:#bfd6ea;font-size:clamp(14px,1.24vw,23px);margin-top:3vh}
+#arrivalBudget b{font-size:1.85em;letter-spacing:-.03em;font-weight:550;color:var(--cyan)}
+body.finalApproach #instruments .trend{display:none}
+.finalApproach #vsi{font-size:20cqw;color:var(--signal)}
+#sinkDelta{font-size:clamp(26px,4.2vw,82px);margin:1vh 0}
+#adjustFinal{font-size:clamp(13px,1.22vw,24px);color:var(--soft)}
+#adjustFinal:hover{color:var(--cyan)}
+#healthFocus #weaponDetails{color:var(--cyan);font-size:clamp(13px,1.12vw,20px)}
+#healthFocus #weaponDetails:hover{color:var(--paper)}
+#readingGroups{overflow-x:auto}
+#quality{padding:7px 14px;background:#0b1f31;color:var(--paper);border:1px solid var(--wire);border-radius:6px}
+#debrief{margin-block:10px 15px;padding:12px 0;border-block:1px solid var(--wire)}
+#debrief summary{font-size:18px;color:var(--cyan);font-weight:550;cursor:pointer}
+#debrief p{color:var(--soft);font-size:14px;line-height:1.5;margin:10px 0}
+#debriefFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:17px;margin:18px 0 8px}
+#debriefFacts dt{font:600 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+#debriefFacts dd{font-size:23px;letter-spacing:-.025em;margin:3px 0}
+#debriefFacts small{font-size:14px;color:var(--soft)}
+@media(min-width:821px) and (min-aspect-ratio:6/5) and (min-height:561px){
+ body[data-mode=quantum] #view{display:flex;flex-direction:column;width:42vw;top:46%}
+ body[data-mode=quantum] #sceneNote{order:1;margin:0;max-width:100%;font-size:clamp(17px,1.42vw,28px)}
+ body[data-mode=quantum] #title{margin-bottom:.8vh}
+ body[data-mode=quantum] #trip{order:2;display:grid;grid-template-columns:auto 1fr;align-items:end;max-width:100%;margin-top:4.6vh}
+ body[data-mode=quantum] #jumpLabel{grid-column:1;grid-row:1;color:var(--cyan)}
+ body[data-mode=quantum] #eta{grid-column:1;grid-row:2;margin:0;font-size:clamp(48px,5.2vw,105px)}
+ body[data-mode=quantum] #trip .row{grid-column:2;grid-row:1/3;margin:0 0 0 2.3vw;padding:0 0 .5vh 2.3vw;border-left:1px solid var(--wire);align-self:stretch;display:flex;flex-direction:column;gap:4px}
+ body[data-mode=quantum] #trip :is(#jumpLabel,#subKey){font:600 clamp(12px,1vw,21px) var(--mono);text-transform:uppercase;letter-spacing:.1em}
+ body[data-mode=quantum] #distance{font-size:clamp(18px,2.36vw,52px);letter-spacing:-.033em;overflow-wrap:anywhere}
+ #arrivalBudget{grid-column:1/-1}
+ body.hasReadings #statusBar .readingSlot b{font-size:clamp(16px,1.82vw,37px)}
+ body.hasReadings #statusBar .readingSlot .label{font-size:clamp(10px,.91vw,17px)}
+ body.hasReadings #statusBar .readingSlot[data-metric=air] b{font-size:clamp(14px,1.42vw,32px)}
+ body.hasReadings #statusBar .readingSlot[data-long] b{font-size:clamp(13px,1.24vw,25px)}
+ .finalApproach #landStrip{padding-top:1vh}
+ .finalApproach #landStrip>div:is(:nth-child(3),:nth-child(4),:nth-child(6)){display:none}
+ .finalApproach #instruments .cluster{grid-template-columns:1fr 1.35fr 1fr;gap:2vw}
+ .finalApproach .dial{height:auto;width:min(100%,44vh)}
+ .finalApproach #altTape{display:none}
+ .finalApproach #height{font-size:min(8vw,13.5vh)}
+}
+@media(max-width:820px),(max-aspect-ratio:6/5){
+ .shieldSection{grid-column:1/-1;grid-row:1}
+ #checks,#shieldFocus{grid-column:1;grid-row:2}
+ #operation,#healthFocus,#loadout{grid-column:2;grid-row:2}
+ .opsList>div:not(.label){font-size:clamp(10px,2.8vw,15px);padding:.15vh 0}
+ .opsList .label{margin:0 0 .4vh}
+ #workValue{font-size:5.25vw}
+ #workLocation{font-size:12px;margin:3px 0}
+ .conditionFocus strong{font-size:10.2vw}
+ .conditionFocus .change{font-size:13px;flex-wrap:wrap}
+ #sinkAdvice{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+ #sinkDelta{font-size:clamp(20px,5vw,30px);white-space:nowrap}
+ #adjustFinal{white-space:normal}
+ #arrivalBudget{font-size:12px;margin-top:.7vh;gap:10px}
+ #arrivalBudget b{font-size:17px}
+ #options{gap:10px}
+}
+@media(max-height:610px){
+ #arrivalBudget,.subCondition{display:none}
+ .opsList>div:not(.label){padding:0;font-size:11px}
+ #operation strong{font-size:24px}
+ #workLocation{margin:0}
+}
+.pilotPortrait{width:42px;height:42px;object-fit:cover;flex:none;border:2px solid #0a2033;border-radius:50%;outline:1px solid #4acde5a8;box-shadow:0 0 14px #1fbffc24}
+.pilotRow{display:flex;align-items:center;gap:clamp(15px,1.6vw,28px)}
+#portraitSurface{width:clamp(58px,min(8vw,11vh),138px);height:auto;aspect-ratio:1}
+body:not([data-phase=surface]) #portraitSurface,body:is([data-mode=atlas],[data-mode=standby]) #portraitCockpit{display:none}
+#pilotSettings{padding-block:2px 10px;border-bottom:1px solid var(--wire)}
+#pilotSettings label{flex:1}
+#pilotSettings input:disabled{opacity:.5;cursor:default}
+#portraitActions{display:flex;flex-wrap:wrap;column-gap:24px}
+#choosePortrait{color:var(--cyan)}
+#removePortrait{color:var(--gold)}
+#portraitEditor{margin:16px 0 8px;text-align:center}
+#portraitEditor .prefLine{margin-top:10px}
+#portraitEditor label{text-align:left;flex:none}
+#portraitZoom{flex:1;min-width:0}
+#portraitCrop{display:block;width:clamp(100px,min(55vw,26vh),218px);height:auto;margin:0 auto 14px;cursor:grab;border-radius:50%;touch-action:none;box-shadow:0 0 0 2px var(--cyan),0 0 0 7px #39dbff19}
+#portraitCrop:active{cursor:grabbing}
+#portraitCrop:focus-visible{outline-offset:5px}
+#pilotSettings #savePortrait{color:#03111f}
+#preferences #displayNote{color:var(--hud)}
+#displayNote:empty{display:none}
+@media(max-width:1070px){
+ .top:has(#portraitCockpit:not([hidden])) #system{display:none}
+ #portraitCockpit{height:34px;width:34px}
+}
+@media(max-width:650px),(max-height:530px){
+ #portraitCockpit{height:28px;width:28px}
+ #portraitSurface{width:44px}
+}
+@media(max-width:425px){
+ body:not([data-mode=atlas],[data-mode=standby]) .top:has(#portraitCockpit:not([hidden])) .brand{display:none}
+ body:not([data-mode=atlas],[data-mode=standby]) .top:has(#portraitCockpit:not([hidden])) .right{width:100%;justify-content:space-between}
+}

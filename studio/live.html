@@ -18,15 +18,18 @@
 <header class="top">
   <div class="brand"><!--IDENTITY--><span id="system" class="label"></span></div>
   <div class="right">
+    <img class="pilotPortrait" id="portraitCockpit" alt="Character portrait" hidden>
     <button id="diagnose" class="label" title="Diagnostics and flight recorder (D)" aria-label="Diagnostics" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
       <span id="diagnoseText">Diagnostics</span><canvas id="recMini" width="116" height="48" hidden aria-hidden="true"></canvas>
     </button>
+    <div class="icons motionTools">
+      <button class="icon" id="pause" title="Pause motion (Space)" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path id="playmark" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+      <button class="icon" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+    </div>
     <button id="signal" class="label" aria-label="Telemetry connection"><i></i><span id="signalText">Connect</span></button>
     <div class="icons">
       <button class="icon" id="flightSettings" title="Flight settings and touchdowns" aria-label="Flight settings"><svg viewBox="0 0 24 24"><path d="M4 6h3m4 0h9M4 12h9m4 0h3M4 18h4m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
-      <button class="icon" id="pause" title="Pause motion (Space)" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path id="playmark" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
-      <button class="icon" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
       <button class="icon" id="exitLauncher" title="Exit Starlemetry" aria-label="Exit Starlemetry" aria-haspopup="dialog" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.4 5.6a9 9 0 1 0 11.2 0"/></svg><span>Exit</span>
       </button>
@@ -36,7 +39,7 @@
 
 <main>
 <section class="copy" id="view">
-  <div class="eyebrow" id="type"></div>
+  <div class="pilotRow"><img class="pilotPortrait" id="portraitSurface" alt="Character portrait" hidden><div class="eyebrow" id="type"></div></div>
   <h1 id="title" aria-live="polite"></h1>
   <div id="atlas">
     <p class="desc" id="desc"></p>
@@ -47,7 +50,7 @@
     <div class="actions">
       <button class="primary" id="rehearse"><svg viewBox="0 0 24 24"><path d="m4 19 8-15 8 15-8-3z"/></svg>Test flight</button>
       <button class="plain" id="fly"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4"/><ellipse cx="12" cy="12" rx="11.8" ry="3.25" transform="rotate(-32 12 12)"/></svg>Flyby</button>
-        <button class="plain" id="browseShips" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 17-5-2-1 4H9l-1-4-5 2zM12 2v10M9 21l3-6 3 6"/></svg>Ships</button>
+        <button class="plain" id="browseShips" aria-haspopup="dialog" title="Browse ships and ground vehicles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 17-5-2-1 4H9l-1-4-5 2zM12 2v10M9 21l3-6 3 6"/></svg>Fleet</button>
     </div>
   </div>
   <div id="trip" hidden>
@@ -55,6 +58,10 @@
     <div id="eta">—</div>
     <div id="track"><div id="fill"></div></div>
     <div class="row"><span id="subKey">Distance left</span><span class="metric" id="distance">—</span></div>
+    <div id="arrivalBudget" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l4 2"/></svg>
+      <b id="arrivalBalance"></b><span id="arrivalText"></span>
+    </div>
   </div>
   <div id="deckFacts" hidden>
     <div><div class="label" id="cruiseLabelA"></div><b id="cruiseA"></b></div>
@@ -77,6 +84,7 @@
   <button id="resourceAlert" aria-live="polite" aria-haspopup="dialog" hidden></button>
   <span id="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom</span>
   <div id="options" hidden>
+    <button class="plain" id="combatDetail" hidden>All systems</button>
     <button class="plain" id="panelToggle">Ship systems</button>
     <button class="plain" id="pin">Landing instruments</button>
     <button class="plain" id="advance">Next phase →</button>

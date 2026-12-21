@@ -44,6 +44,7 @@ function makeRenderer(canvas) {
   uniform float glow;
   uniform float transit;
   uniform float nebula;
+  uniform float skyTime;
   out vec4 color;
   float noise(vec2 p){
     vec2 f=fract(p),k=floor(p);
@@ -67,6 +68,12 @@ function makeRenderer(canvas) {
     vec2 xy=(frac-.18-.64*vec2(hash(id+31.),hash(id+5.21)))*cell;
     float r=dot(xy,xy);
     float intensity=(.13+mag)*exp(-r/(.34+scale*mag))+.13*mag*exp(-r/(3.+scale*8.));
+    // Stable per-star phase and cadence. Only a minority of bright points vary.
+    float seed=hash(id+47.6);
+    if(skyTime>0. && seed>.53 && mag>.08){
+      float phase=skyTime*(.64+1.74*hash(id+14.4))+seed*53.;
+      intensity*=1.+.15*sin(phase)+.045*sin(phase*2.73);
+    }
     return intensity*mix(vec3(.54,.76,1),vec3(1.,.92,.79),hash(id+74.));
   }
   void main(){
@@ -134,7 +141,7 @@ function makeRenderer(canvas) {
   in vec2 uv;
   uniform sampler2D albedo,relief,weather,cities,roughness;
   uniform float shift,cloudStrength;
-  uniform int layer;
+  uniform int layer,terrain,detail;
   out vec4 color;
   vec3 sampleSky(vec3 rgb,vec3 n,float nv,float nl){
     float edge=pow(1.-nv,3.35);
@@ -144,6 +151,7 @@ function makeRenderer(canvas) {
     rgb+=pow(1.-nv,13.)*air*(vec3(.46,.51,.61)+haze*.38);
     rgb+=haze*(.012+.08*air)*(1.-nv);
     rgb+=haze*(.17*exp(-abs(nl+.045)*10.))*(.27+.67*(1.-nv));
+    rgb+=vec3(.20,.091,.037)*pow(1.-nv,2.)*exp(-abs(nl)*11.);
     return rgb;
   }
   void main(){
@@ -159,6 +167,7 @@ function makeRenderer(canvas) {
     if(layer==0){
       vec3 base=texture(albedo,uv,-.36).rgb;
       vec3 m=texture(relief,uv,-.31).xyz*2.-1.;
+      m.xy*=terrain==1?1.33:terrain==2?1.18:1.06;
       vec3 sn=normalize(mat3(t,b,n)*m);
       float diff=max(0.,dot(sn,sun))*.8+max(nl,0.)*.2;
       float direct=day*(.16+diff*1.02);
@@ -166,7 +175,13 @@ function makeRenderer(canvas) {
       vec2 ray=dir*vec2(.001,.002)/max(.15,nl);
       float c=texture(weather,tex+ray).a;
       float c2=texture(weather,tex+ray*1.5,1.1).a;
-      direct*=1.-cloudStrength*(.34*c+.17*c2);
+      float shadow=.41*c+.2*c2;
+      if(detail>0 && cloudStrength>0.){
+        float penumbra=textureLod(weather,tex+ray*.78,2.2).a;
+        shadow=mix(shadow,.32*c+.13*c2+.21*penumbra,.82);
+        if(detail==2)shadow+=.055*texture(weather,tex+ray*2.2,2.).a;
+      }
+      direct*=1.-cloudStrength*shadow;
       float rough=body==1?1.:texture(roughness,uv).g;
       vec3 H=normalize(sun+view);
       float glint=pow(clamp1(dot(sn,H)),mix(85.,18.,rough))*(1.-rough)*day;
@@ -178,12 +193,17 @@ function makeRenderer(canvas) {
         vec3 lamps=texture(cities,uv).rgb;
         vec3 halo=textureLod(cities,uv,3.8).rgb;
         float darkness=1.-smoothstep(-.36,.21,nl);
-        rgb+=darkness*(lamps*1.18+halo*.56)*mix(.6,1.,smoothstep(.02,.32,nv));
+        rgb+=darkness*(lamps*1.18+halo*(terrain==3?.92:.56))*mix(.6,1.,smoothstep(.02,.32,nv));
+        if(detail>0 && terrain==3)rgb+=textureLod(cities,uv,5.8).rgb*darkness*vec3(.53,.32,.17);
       }
     }else{
       float density=texture(weather,uv).a;
       float facing=texture(weather,uv+dir*.0015).a;
       float contrast=clamp(density-facing,-.5,.55);
+      if(detail>0){
+        float shoulder=textureLod(weather,uv+dir*.004,1.5).a;
+        contrast+=.58*(density-shoulder);
+      }
       float lv=day*(.19+.9*max(nl,0.));
       vec3 base=body==0?vec3(.98,.816,.59):body==1?vec3(1.,.915,.831):vec3(.94,.98,1.);
       rgb=base*sqrt(tint*lv)*(.875+.2*density+.38*contrast)+vec3(.025,.04,.06);
@@ -275,6 +295,7 @@ function makeRenderer(canvas) {
     gl.viewport(0,0,W,H);gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
     const sk=use(sky);
+    gl.uniform1f(sk.skyTime,state.time||0);
     gl.uniform2f(sk.drift,Math.sin(angle)*.018,Math.cos(pitch)*.044);
     gl.uniform1f(sk.glow,k===1?1.1:.95);
     gl.uniform1f(sk.transit,state.transit??-1);
@@ -283,6 +304,8 @@ function makeRenderer(canvas) {
     if(!model)return;
     if(k===20){shipyard.draw(model,state);return;}
     const u=use(globe);
+    gl.uniform1i(u.terrain,state.terrain||0);
+    gl.uniform1i(u.detail,state.detail??1);
     const m=model.images;
     ['albedo','relief','weather','cities','roughness'].forEach((name,i)=>{
       gl.activeTexture(gl.TEXTURE0+i);

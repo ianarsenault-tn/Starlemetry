@@ -1,0 +1,129 @@
+/* Keep connection, settings and exit anchored when the pilot looks away. */
+.top .icon,.top #exitLauncher,.top #diagnose,.top #signal{
+  border:0;background:transparent;color:#c2daed;border-radius:6px
+}
+.top #signal{padding-inline:8px;font-weight:650}
+.top #signal i{box-shadow:none}
+.top #exitLauncher{padding-inline:0;margin:0}
+.top #exitLauncher:hover{color:var(--gold)}
+.top :is(.icon,#diagnose,#signal):hover{color:var(--cyan);background:#224d704a}
+.top #diagnose.recording{color:#ffa49a}
+.top #signal[data-color=red]{color:var(--critical)}
+.top #signal[data-color=cyan]{color:var(--cyan)}
+.top .icons{gap:clamp(5px,2vw,34px)}
+.top .motionTools{gap:4px}
+#arrivalBudget svg{width:1.55em;height:1.55em;color:var(--cyan)}
+#arrivalBudget.late svg{color:var(--gold)}
+#gearReady,#fieldAltitude,#sinkAdvice svg{display:none}
+#sinkAdvice.over svg{display:inline-block;width:1.2em;height:1.2em;margin-right:.6em;vertical-align:-.18em}
+#instruments .cluster #sinkLabel{margin:0;color:inherit}
+#master:empty,.subCondition:empty{display:none}
+#missionTime:not(:empty){white-space:nowrap}
+#missionTime:not(:empty):before{content:'/';color:#547994;margin:0 .9em 0 .3em}
+@media(min-width:921px){
+  .top #signal{font-size:clamp(13px,1.03vw,20px);letter-spacing:.065em}
+  .top .right{gap:clamp(14px,2vw,35px)}
+  .top #exitLauncher{width:auto;gap:.48em}
+  .top #exitLauncher span{display:inline;font:600 clamp(12px,.86vw,18px) var(--mono);letter-spacing:.09em;text-transform:uppercase}
+  .top :is(#flightSettings,#exitLauncher) svg{width:clamp(18px,1.23vw,28px);height:auto}
+}
+@media(max-width:920px){
+  .top .right{gap:6px}
+  .top .icons{gap:4px}
+  .top #signal{padding-inline:4px}
+  .top .brand #system{display:none}
+}
+@media(max-width:540px){
+  .top .right{gap:3px}
+  .top #signal{gap:5px}
+  .top .icons{gap:1px}
+  .top .right .icon{width:32px}
+  .top #diagnose{min-width:30px}
+  #arrivalBudget svg{display:none}
+}
+/* Pointer users reveal secondary actions at the edges. Keyboard focus,
+   touch displays and recording status always remain visible. */
+@media(hover:hover) and (pointer:fine) and (min-width:921px) and (min-height:561px){
+  body.hasReadings :is(.top,#lower){pointer-events:auto}
+  body.hasReadings .top:not(:hover,:has(:focus-visible)) :is(.motionTools,#diagnose:not(.recording)),
+  body.hasReadings:not(.rehearsing) #lower:not(:hover,:has(:focus-visible)) #options,
+  .systems .shieldSection:not(:hover,:has(:focus-visible)) #inspectLabel,
+  .damageView #healthFocus:not(:hover,:has(:focus-visible)) #weaponDetails{opacity:0}
+  .top .motionTools,.top #diagnose,#options,#inspectLabel,#weaponDetails{transition:opacity .18s,color .18s}
+  body.hasReadings:not(.rehearsing) #lower:not(:hover,:has(:focus-visible)) #options{position:absolute;right:0;z-index:1}
+  body.hasReadings:not(.rehearsing) #lower:is(:hover,:has(:focus-visible)):has(#options button:not([hidden])) #ship{display:none}
+  body.hasReadings #options{margin-left:auto}
+}
+@media(min-width:921px) and (min-height:561px) and (min-aspect-ratio:6/5){
+  body.hasReadings{--deck:clamp(93px,15.8vh,180px);--soft:#aec7dc;--wire:#84b2d04d}
+  body.hasReadings .shade{background:linear-gradient(90deg,#020712ce,#03081073 24%,transparent 51%),linear-gradient(0deg,#030b16 3%,#030b16f5 13%,transparent 27%,transparent 82%,#01050d5c)}
+  body.hasReadings:is(.landing,.systems) .shade{background:linear-gradient(0deg,#030c18,transparent 32%),radial-gradient(ellipse at 50% 48%,#0e3658b3,transparent 52%),linear-gradient(105deg,#03111efc 3%,#061a30ee 51%,#05172bd4 92%)!important}
+  body.hasReadings .eyebrow{font-size:clamp(13px,1.06vw,22px)}
+  body.hasReadings .eyebrow:before{width:2.55em}
+  body.hasReadings #statusBar{grid-template-columns:repeat(6,minmax(0,1fr))}
+  body.hasReadings #readingsButton{display:none}
+  body.hasReadings #statusBar .readingSlot button{padding:0 3% 0 13%;container-type:inline-size}
+  body.hasReadings #statusBar .readingSlot:first-of-type:not(.pinned) button{padding-left:0}
+  body.hasReadings #statusBar .readingSlot .label{font-size:clamp(10px,min(1.06vw,1.95vh),21px);letter-spacing:.065em}
+  body.hasReadings #statusBar .readingSlot[data-metric] b{font-size:clamp(16px,min(2.5vw,4.55vh),52px);font-weight:550;margin-top:.14em;letter-spacing:-.035em}
+  body.hasReadings #statusBar .readingSlot[data-length=medium] b{font-size:min(16.7cqi,3.95vh,42px)}
+  body.hasReadings #statusBar .readingSlot[data-length=long] b{font-size:min(13.5cqi,3.6vh,37px)}
+  body.hasReadings #statusBar .readingSlot[data-metric=air] b{font-size:min(15.4cqi,3.7vh,37px)}
+  body.hasReadings #lower:has(#missionLine) #ship{order:3;max-width:30vw;border:0;padding:0;font-size:clamp(12px,1.04vw,20px);margin-left:auto}
+  body.hasReadings #missionLine{font-size:clamp(14px,1.32vw,26px);gap:.75em}
+  #lower #missionLine svg{width:1em;height:1em}
+  #missionLine b{font-size:.8em;color:var(--soft);text-transform:uppercase;letter-spacing:.07em}
+  #resourceAlert{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+  #lower{bottom:calc(var(--deck) + 1.65vh)}
+  body[data-mode=quantum] #view{top:46%;width:42vw}
+  body[data-mode=quantum] #title{font-size:min(5.5vw,9.8vh,122px);margin-top:2.15vh;line-height:1.06}
+  body[data-mode=quantum] #title.longer{font-size:min(3.85vw,6.8vh,88px);overflow-wrap:anywhere}
+  body[data-mode=quantum] #sceneNote{font-size:clamp(16px,1.53vw,34px);white-space:pre-wrap}
+  body[data-mode=quantum] #trip{margin-top:5.6vh;grid-template-columns:auto minmax(0,1fr)}
+  body[data-mode=quantum] #trip :is(#jumpLabel,#subKey){font-size:clamp(12px,1.06vw,22px)}
+  body[data-mode=quantum] #eta{font-weight:550;font-size:min(5.48vw,10vh,112px);margin-top:.55vh;line-height:1.1}
+  body[data-mode=quantum] #eta.hour{font-size:min(4vw,7.4vh,85px)}
+  body[data-mode=quantum] #trip .row{padding-left:2.65vw;margin-left:2.65vw;padding-bottom:.75vh}
+  body[data-mode=quantum] #distance{font-size:min(2.9vw,5.5vh,60px);line-height:1.18;letter-spacing:-.043em}
+  body[data-mode=quantum] #distance.wide{font-size:min(2.2vw,4.3vh,45px)}
+  #arrivalBudget{font-size:clamp(14px,1.32vw,27px);margin-top:5vh}
+  #arrivalBalance{font-weight:550}
+  #systemsView,#instruments{top:14.9vh;bottom:calc(var(--deck) + 8vh)}
+  #systemsHead,#landHead{padding-bottom:1vh}
+  #vessel,#local{font-weight:560;font-size:min(2.88vw,5vh,67px)}
+  .consoleGrid{border:0;padding:0}
+  .damageView #systemsHead .advisory{display:flex;flex-direction:column-reverse;gap:.9vh}
+  .damageView #alert{font-size:min(2vw,3.6vh,45px);font-weight:600}
+  .damageView #master{font-size:min(1vw,1.8vh,22px)}
+  .conditionFocus{position:relative}
+  .conditionFocus strong{font-weight:560}
+  .conditionFocus .change{font-size:min(1.45vw,2.6vh,30px)}
+  .conditionFocus .change b{white-space:nowrap}
+  .subCondition:not(:empty){margin:0;position:absolute;top:calc(100% + 1.4vh)}
+  #healthFocus #weaponDetails{position:absolute;top:calc(100% + 5vh);min-width:10em;justify-content:flex-start}
+  .finalApproach #instruments .cluster{border:0;grid-template-columns:1fr 1.68fr 1fr;gap:1vw}
+  .finalApproach .dial{width:min(100%,53vh);transform:translateY(-4%)}
+  .finalApproach #instruments .cluster .label{font-size:clamp(12px,1.18vw,24px)}
+  .finalApproach #instruments .dial .dialType{font-size:3.6cqw}
+  .finalApproach #instruments #sense{font-size:4cqw}
+  .finalApproach #instruments #vsi:not(.wide){font-size:21cqw;font-weight:560}
+  .finalApproach #height{font-weight:550;font-size:min(7.2vw,12.5vh)}
+  .finalApproach #height:after{content:'m';margin-left:.28em;font-size:.46em;color:var(--soft)}
+  .finalApproach :is(.altimeter .label span,#msl,#landStrip>div:first-child){display:none}
+  .finalApproach #gearReady{display:flex;align-items:center;gap:.55em;font-size:clamp(19px,1.8vw,38px);color:var(--cyan);font-weight:550}
+  .finalApproach .advisory:has(#gearReady:not([hidden])) :is(#cue,#trigger){display:none}
+  .finalApproach .projection{margin:1.6vh 0 0;padding:0;border:0;display:flex;align-items:baseline;gap:.55em}
+  .finalApproach :is(.projection,#landStrip>div){font-size:clamp(14px,1.34vw,28px)}
+  .finalApproach #instruments :is(.projection,#landStrip) :is(.label,b){font:inherit;margin:0;color:#bad1e5;letter-spacing:normal;text-transform:none}
+  .finalApproach #instruments :is(.projection,#landStrip) b{font-weight:600;color:var(--paper)}
+  .finalApproach #landStrip{display:flex;align-items:center;justify-content:flex-start;gap:2vw;margin:0 0 4.7vh;padding:0}
+  .finalApproach #landStrip>div{display:flex;align-items:baseline;gap:.6em;flex:none;padding:0;border:0}
+  .finalApproach #landStrip #fieldAltitude{margin-left:auto}
+  .finalApproach #sinkDelta{font-size:min(5.2vw,9vh,104px);font-weight:550}
+  .finalApproach #adjustFinal{font-size:clamp(14px,1.37vw,28px);color:#c3daed}
+  .finalApproach #sinkAdvice .label{white-space:nowrap}
+  .finalApproach #instruments .cluster #sinkLabel{font-size:min(1.16vw,2vh,24px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .top .motionTools,.top #diagnose,#options,#inspectLabel,#weaponDetails{transition:none}
+}

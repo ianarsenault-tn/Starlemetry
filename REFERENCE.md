@@ -14,11 +14,11 @@ Drag or use arrow keys to rotate, scroll or pinch to zoom, and press **R** to re
 
 ## Explore the fleet
 
-Select **Ships** beside **Flyby**. Search for a name such as **Cutlass Black** or a class such as `RSI_Aurora_MR`. Drag the ship to rotate it, scroll to zoom or select **3D**, **Top** or **Side** to reset the camera. With the model focused, the arrow keys rotate it and + or − changes magnification.
+Select **Fleet** beside **Flyby**. Search for a name such as **Cutlass Black** or a class such as `RSI_Aurora_MR`. Drag the ship to rotate it, scroll to zoom or select **3D**, **Top** or **Side** to reset the camera. With the model focused, the arrow keys rotate it and + or − changes magnification.
 
 **Test this ship** starts the rehearsal paused on the pad. Select the play icon or **Next phase** to continue. The test uses illustrative power, warning, weapon and fuel readings. The selected ship stays in this tab for subsequent tests. When connected, the SDK selects the model automatically.
 
-The ship browser includes 262 names and editions across 107 base hull designs. The hologram points nose-up inside the shield ring. Select **Inspect** to rotate it. Editions with the same exterior can share a model. The [coverage notes](SOURCES.md#ship-models) distinguish the flyable roster from special editions, bundles and aliases.
+The fleet browser includes 262 spacecraft labels across 107 base hull designs plus 53 ground, suit and gravlev entries on 40 original designs. Filter by **Ships**, **Ground** or **Gravlev**. Choose **Test vehicle** to practice driving. The hologram points nose-up inside the shield ring. Select **Inspect** to rotate it. Editions with the same exterior can share a model. The [coverage notes](SOURCES.md#ship-models) distinguish the flyable roster from special editions, bundles and aliases.
 
 Select **Compare models** or open the [ship review](https://github.com/ianarsenault-tn/Starlemetry/releases) to compare earlier and revised models in 3D and from above. The 178 comparisons include two encounter-only ships. Filter by reference type to distinguish 148 in-space overhead views, 8 other overhead references, 2 related variants and 20 other angles. Each entry links to its sources. The comparison renders and viewer work offline. Only the source links require internet access.
 
@@ -68,7 +68,9 @@ Short interruptions are preserved and the bridge retries automatically. An expli
 |---|---|
 | Menus, loading, passenger, or unsupported seat | Standby |
 | Walking or in EVA | Location, outside temperature, gravity, breathability and pressure when reported |
-| Already landed when you take the pilot seat | On pad, with system power and ship condition |
+| Already landed when you take the pilot seat | Preflight checklist and ship condition. **All systems** opens the detailed panel. |
+| Ground or gravlev driver | Speed in km/h, heading, controls, power, vehicle health and class model when available |
+| Mining or salvage operator | The seat mode, observed time in mode and any vehicle channels supplied by the SDK |
 | Leaving the pad | Takeoff with radar height and vertical speed. Gear left down during the climb will not trigger approach. |
 | Free flight | Current location and model, fuel, gear, speed and either radar and vertical speed or shield and vehicle health |
 | Pilot selects gunnery or missile mode, or the ship reports a hit or incoming missile | Combat systems. A hit or missile warning keeps the panel visible for four seconds after it clears. |
@@ -78,7 +80,7 @@ Short interruptions are preserved and the bridge retries automatically. An expli
 | Airborne to landed | Twelve-second touchdown summary followed by the on-pad systems display |
 | No fresh sequence for over two seconds | Signal loss with the instruments cleared |
 
-While flying, select **Ship systems** or **Landing instruments** to keep that panel open, then **Auto view** to release it. Landing and quantum travel take priority over the systems display. Select the sliders icon in the header for **Flight settings**. Instrument pins persist across sessions. Other settings apply to the current tab until you reload. Starlemetry never operates the ship.
+While flying, select **Ship systems** or **Landing instruments** to keep that panel open, then **Auto view** to release it. Landing and quantum travel take priority over the systems display. Select the sliders icon in the header for **Flight settings**. Instrument pins, rendering quality, final approach focus and the optional portrait persist across sessions. Other controls apply to the current tab until you reload. Starlemetry never operates the ship.
 
 ### Customize instruments
 
@@ -94,6 +96,7 @@ The launcher saves ship class identifiers and ordered reading keys in `%LOCALAPP
 | Combat | The weakest reported shield face, overall recharge in percentage points per second, estimated time to full, health, weapons and countermeasures. Select **Ready** in ship systems for the individual weapons. A weapon pin follows its numbered SDK slot if the ship or preset changes. |
 | Mission | The tracked contract, current objective, visible objectives completed, countdown and time remaining after this jump. A negative value indicates that the jump would end after the deadline. Further travel and delivery still take time. The bridge keeps contract details for the reported revision and clears them on change or untracking. |
 | Vitals | Character health, blood oxygen saturation, heart rate, core temperature, remaining food and hydration, radiation rate and local conditions. The SDK gives no unit for radiation and no suit-air countdown. |
+| Vehicle | Speed in km/h, doors, locks, exterior lights, seat mode and elapsed mining or salvage time. Operator modes 7 and 11 start timers. A mode change or a signal gap over one second resets the timer. |
 | Performance | Client and server FPS, ping, packet loss, GPU frame time and VRAM usage against the driver budget. The game refreshes debug statistics once per second. Individual values can be absent even with debug info enabled. |
 
 Starlemetry flags **5 or fewer decoys** and **2 or fewer noise charges** as low. Empty dispensers and critical boost show a red warning. These warnings remain available even with all six positions pinned.
@@ -116,7 +119,13 @@ Choose **microTech** and **Test flight** to see an atmospheric approach. A shiel
 
 During recording, a short speed trace runs beside **REC** on wider screens. Open **Diagnostics** during recording or replay for the last 30 seconds of speed and event markers. Gaps in readings break the line. The live chart starts with the samples available in the open tab. The launcher keeps recording when the tab closes.
 
+**Diagnostics → Flight debrief** shows cumulative drops in fuel, overall health and combat shield levels. Only adjacent readings from the same vehicle and seat within one second contribute. Refueling and repairs do not offset earlier drops. The current session starts when the tab observes data. Replay uses the whole recorded flight.
+
+**Combat damage monitor** compares two seconds of overall shield and health readings, with per-face changes on supported directional shields. Missing channels, short history, vehicle changes and long gaps prevent comparisons. Weapon identification and impact location are unavailable. The label **Weapon details** refers to your own loadout.
+
 ### Landing instruments
+
+- At 100 m radar height or below, **Focus below 100 m** replaces the trend with a larger descent dial and the difference from your configured alert. The switch releases above 115 m, on loss of radar or at the end of approach.
 
 - The [official flight instruments](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehicleflightinstruments/) give vertical speed and height over terrain. The SDK provides no assigned pad range, lateral alignment or approach event. Starlemetry also recognizes a descent faster than 0.6 m/s below 1,500 m radar height sustained for 650 ms. Gear retraction or a sustained climb clears the view when appropriate. A station may have no radar return.
 - **Est. to surface** divides radar height by descent rate. It appears only when recent height changes and vertical speed agree over at least 0.7 seconds, within 1,500 m and a 180-second horizon. It assumes constant descent and level terrain. A gap, climb or inconsistent reading hides it.
@@ -126,7 +135,7 @@ During recording, a short speed trace runs beside **REC** on wider screens. Open
 
 ### Ship systems
 
-The nose points up inside the shield ring. Click the ship or **Inspect** to open its larger 3D model. A change of ship or flight display closes the inspector. The [SDK vehicle message](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/) supplies the internal class and display name. Starlemetry checks the class first, then known name aliases. If neither matches, **Generic hull** marks the placeholder and the shield readings still work. **Diagram only** means a model matched but graphics were unavailable. Ship health is an overall value. The model cannot locate hull damage, show the current paint or reproduce live component changes.
+A spacecraft points up inside the shield ring. Ground vehicles use a three-quarter view. Click the ship or **Inspect** to open its larger 3D model. A change of ship or flight display closes the inspector. The [SDK vehicle message](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclestate/) supplies the internal class and display name. Starlemetry checks the class first, then known name aliases. If neither matches, **Generic hull** marks the placeholder and the shield readings still work. **Diagram only** means a model matched but graphics were unavailable. Ship health is an overall value. The model cannot locate hull damage, show the current paint or reproduce live component changes.
 
 The [shield layout](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehicleshields/) follows the reported bubble, front and rear pair, or four faces. With no supported face layout the ring uses overall shield level when available. Power indicators show on or off, with minor and major warnings taking precedence. **Ready** counts weapons in the reported preset. Decoy and noise counts sum the available dispensers of each type. Turn off **Show defenses in combat** to keep the location view during combat.
 
@@ -137,6 +146,10 @@ The [shield layout](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/a
 The [catalog and references](SOURCES.md) describe the 237 original models, including retired, preview and shared-name entries. Models are illustrative. Rotations, geography, structures, orbit backgrounds and the demo trajectory are artistic. The instruments use game values when connected. Preview, test and simulator modes use synthetic data.
 
 Chrome rendered all 237 thumbnails and Blender 5.3.1 imported every GLB. The end-to-end test uses a local gRPC fixture compiled from the same official protobuf definitions. It exercises the real bridge and the browser through on-foot conditions, takeoff, shield layouts, incoming threats, alignment, travel, arrival, target changes, interruption, landing, stale frames and reconnects. A live Star Citizen flight confirmed on-foot telemetry, quantum travel and landing. Automated regression checks cover surface site matching, display scaling, telemetry timing and landing bounces.
+
+## Local display settings
+
+The authenticated loopback display endpoint stores rendering quality, final approach focus, portrait visibility and an optional 320 × 320 JPEG in `%LOCALAPPDATA%\Starlemetry\display.json`. The original screenshot is decoded locally in the dashboard. The recorder has no access to this preference. Offline file mode uses browser storage. Use **Remove portrait** to delete the saved crop.
 
 ## Station review
 

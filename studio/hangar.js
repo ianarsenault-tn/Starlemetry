@@ -19,7 +19,7 @@ function shipDirectory(rows){
       add(labels,label(text),row);
       add(labels,label(row.name.split(' ')[0]+' '+text),row);
     }
-    row.terms=[row.id,...aliases].flatMap(value=>[normalize(value),label(value)]);
+    row.terms=[row.id,...aliases,...(row.vehicle?[row.vehicle===3?'Gravlev':'Ground',row.tool===7?'Mining':'']:[])].flatMap(value=>[normalize(value),label(value)]);
   }
   function resolve(value){
     const code=normalize(value?.shipClass);
@@ -72,16 +72,19 @@ function dialState(row,shown,loading=false){
   write('genericNote',loading?'Loading…':row?'Diagram only':'Generic hull');
 }
 function showVessel(s){
-  const key=(s.shipClass||'')+'|'+(s.ship||'');
+  const key=[s.vehicleType,s.shipClass,s.ship].join('|');
   if(shipKey===key)return;
   shipKey=key;
   const row=shipIndex.resolve(s);
   instrumentShip=row;
   dialState(row,false,!!row);
+  if(!row&&[2,3].includes(s.vehicleType)){
+    $('genericHull').style.display='none';write('genericNote','Vehicle model unavailable');
+  }
   if(!row)return;
   getScan(row).then(bytes=>{
     if(shipKey!==key)return;
-    const shown=drawVessel(bytes,$('shipPlan'),0,Math.PI/2,1,true);
+    const shown=drawVessel(bytes,$('shipPlan'),...(row.vehicle?row.angle:[0,Math.PI/2]),1,true);
     dialState(row,shown);
     if(shown)flightFx.ready(bytes);
   }).catch(()=>{if(shipKey===key)dialState(row,false)});
@@ -116,6 +119,8 @@ function pickShip(row,focus=false){
   canvas.dataset.ship='';canvas.style.visibility='hidden';
   visible('hullError',false);visible('modelLoading',true);
   $('reviewShip').href='Ship-review.html#'+row.scan;
+  visible('reviewShip',!row.vehicle);
+  write('testLabel',row.vehicle?'Test vehicle':'Test this ship');
   write('holoNote',['85x','mauler','command'].includes(row.scan)?'Hologram · Estimated shape':'Hologram · Approx. dimensions');
   getScan(row).then(bytes=>{
     if(ticket!==selection)return;
@@ -138,7 +143,8 @@ function pickShip(row,focus=false){
 }
 function findShips(){
   const q=normalize($('shipSearch').value);
-  const results=shipIndex.roster.filter(row=>row.terms.some(text=>text.includes(q)));
+  const type=$('fleetType').value;
+  const results=shipIndex.roster.filter(row=>(type==='all'||(row.vehicle||1)===Number(type))&&row.terms.some(text=>text.includes(q)));
   if(q)results.sort((a,b)=>Number(b.terms.includes(q))-Number(a.terms.includes(q)));
   const list=$('shipList'),entries=results.map(row=>{
     const item=document.createElement('button'),picture=new Image(),name=document.createElement('span');
@@ -147,10 +153,10 @@ function findShips(){
     if(viewerShip===row)item.setAttribute('aria-current','true');
     return item;
   });
-  write('shipCount',results.length+' of '+shipIndex.roster.length+' ships');
+  write('shipCount',results.length+' of '+shipIndex.roster.length+' models');
   list.replaceChildren(...entries);list.scrollTop=0;
-  if(!results.length)list.textContent='No matching ships. Try a model name or class.';
-  if(q&&results.length&&!results.includes(viewerShip))pickShip(results[0]);
+  if(!results.length)list.textContent='No match. Try a name or class.';
+  if(results.length&&!results.includes(viewerShip))pickShip(results[0]);
   $('tryShip').disabled=!results.length;
 }
 function openHangar(single,requested){
@@ -164,7 +170,8 @@ function openHangar(single,requested){
   dialog.classList.toggle('single',single);
   visible('fleetLibrary',!single);visible('tryShip',!single);
   write('fleetLabel',row.extra?'Encounter ship':single?demo?'Test flight':playback?'Replay':'Telemetry':'Starlemetry  /  Fleet');
-  write('fleetTitle',single?'Ship inspection':'Ships');
+  write('fleetTitle',single?(row.vehicle?'Vehicle inspection':'Ship inspection'):'Ships & vehicles');
+  $('fleetType').value='all';
   $('shipSearch').value='';
   if(!single)findShips();
   dialog.showModal();pickShip(row,true);
@@ -185,6 +192,7 @@ function setupHangar(){
     resumeDemo=resumeFilm=false;
   });
   $('shipSearch').oninput=findShips;
+  $('fleetType').onchange=findShips;
   $('shipSearch').onkeydown=e=>{
     if(e.key==='Enter')$('shipList').querySelector('button')?.click();
     if(e.key==='ArrowDown'){$('shipList').querySelector('button')?.focus();e.preventDefault();}
