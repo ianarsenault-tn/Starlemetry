@@ -15,6 +15,7 @@ def inline(line):
     line=escape(line)
     line=re.sub(r'\*\*([^*]+)\*\*',r'<strong>\1</strong>',line)
     line=re.sub(r'\x60([^\x60]+)\x60',r'<code>\1</code>',line)
+    line=re.sub(r'\[([^\]]+)\]\((#[a-z0-9-]+)\)',r'<a href="\2">\1</a>',line)
     return re.sub(r'\[([^\]]+)\]\((https://[^)]+)\)',r'<a href="\2" rel="noreferrer" target="_blank">\1</a>',line)
 
 def render(file):
@@ -46,6 +47,7 @@ def build():
     template=(ROOT/'tools/guide.html').read_text('utf8')
     body='\n'.join(render(name+'.md') for name in GUIDES)
     logo=data(ROOT/'brand/Starlemetry-horizontal.svg','svg+xml')
+    template=template.replace('GUIDE_ICON',data(ROOT/'brand/Starlemetry-app.svg','svg+xml'))
     (ROOT/'START HERE.html').write_text(template.replace('<!--GUIDES-->',body).replace('LOGO_URL',logo),encoding='utf8')
 
 if __name__=='__main__':build()

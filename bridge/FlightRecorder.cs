@@ -18,6 +18,7 @@ sealed class FlightRecorder(bool simulator) {
     int frames;
     string? name, result, previousStatus;
     public bool Active=>writer!=null;
+    public bool SaveFailed=>result=="storage";
     public object Snapshot(long now)=>new {
         active=Active,file=name,reason=result,frames,bytes,
         durationMs=Active?now-started:elapsed,

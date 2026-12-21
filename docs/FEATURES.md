@@ -23,6 +23,7 @@
 - **Test flight** lets you rehearse a route and check layouts without a game connection.
 - **Diagnostics** shows frame age, update rate, gaps, repeated frames and flight events.
 - **Flight recorder** stores selected telemetry locally on request. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.
+- **Exit** disconnects all dashboards using the launcher and shuts it down. **Save & exit** finishes an active recording first.
 - **Motion settings** include Minimal, Immersive and Cinematic. Altitude audio starts muted.
 
 ## Compatibility

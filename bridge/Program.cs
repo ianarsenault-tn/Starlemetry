@@ -73,6 +73,19 @@ app.MapPost("/api/connect", async (HttpContext c) => {
     return Results.NoContent();
 });
 app.MapPost("/api/disconnect", () => { live.Stop();return Results.NoContent(); });
+app.MapPost("/api/exit", (HttpContext c) => {
+    // A tab can be out of date. Recheck the recorder under the receiver lock.
+    var confirmation=c.Request.Query["confirm"].ToString();
+    if(confirmation is not ("exit" or "save" or "acknowledge"))return Results.BadRequest();
+    var status=live.Stop("exit",confirmation);
+    if(status!=StatusCodes.Status204NoContent)return Results.StatusCode(status);
+    // Let the browser receive the response before stopping the HTTP server.
+    c.Response.OnCompleted(()=>{
+        app.Lifetime.StopApplication();
+        return Task.CompletedTask;
+    });
+    return Results.NoContent();
+});
 app.MapGet("/api/diagnostics", () => Results.Json(live.Diagnostics()));
 app.MapGet("/api/instruments", pins.Read);
 app.MapPost("/api/instruments", pins.Save);
@@ -92,6 +105,7 @@ app.MapGet("/api/stream", async (HttpContext c) => {
         if (prev!=line || Environment.TickCount64-last>=1000) {
             await c.Response.WriteAsync(line+"\n",cancel);
             await c.Response.Body.FlushAsync(cancel);
+            if(line==Receiver.ExitNotice)break;
             prev=line;last=Environment.TickCount64;
         }
         await Task.Delay(20,cancel);
@@ -104,7 +118,7 @@ var url=app.Urls.Single()+"/";
 Console.WriteLine($"Starlemetry {(test?"test simulator":"for Star Citizen")}  |  Read only  |  SDK sc-5.0.4");
 Console.WriteLine(url);
 Console.WriteLine(tabSession ? "Closes after 60 seconds without a viewer." :
-    "Leave this window open while flying. Press Ctrl+C to exit.");
+    "Leave this window open while flying. Use Exit in the dashboard or press Ctrl+C here to quit.");
 if(tabSession){
     // A hosted preview has no user-facing console. Stop when its last viewer goes away.
     _=Task.Run(async ()=>{
@@ -180,18 +194,27 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
             CheckStale(now);recorder.Tick(now);
         }
     }
-    public void Stop(string reason="disconnect") {
+    public const string ExitNotice="{\"status\":\"exited\"}";
+    public int Stop(string reason="disconnect",string? confirmation=null) {
         CancellationTokenSource? old;
         lock(sync){
+            if(json==ExitNotice)return StatusCodes.Status204NoContent;
+            if(confirmation!=null&&recorder.Active&&confirmation!="save")return StatusCodes.Status409Conflict;
             recorder.Stop(Environment.TickCount64,reason);
-            old=active;active=null;ResetMeter();json="{\"status\":\"off\"}";
+            if(confirmation!=null&&recorder.SaveFailed&&confirmation!="acknowledge")
+                return StatusCodes.Status507InsufficientStorage;
+            old=active;active=null;ResetMeter();
+            json=reason=="exit"?ExitNotice:"{\"status\":\"off\"}";
         }
         old?.Cancel();
+        return StatusCodes.Status204NoContent;
     }
     public void Connect(string phrase) {
-        var cts=new CancellationTokenSource();
+        CancellationTokenSource cts;
         CancellationTokenSource? old;
         lock(sync){
+            if(json==ExitNotice)return;
+            cts=new CancellationTokenSource();
             recorder.Stop(Environment.TickCount64,"reconnect");
             old=active;active=cts;ResetMeter();json="{\"status\":\"connecting\"}";
         }

@@ -1,36 +1,78 @@
 # Install Starlemetry
 
-You need a Windows x64 gaming PC, Edge or Chrome with WebGL 2 and about 2 GB free for the download and extraction. The Windows ZIP includes the runtime, dashboard and 3D models. You can try it without starting the game.
+Starlemetry runs on the same Windows PC as Star Citizen. The launcher reads telemetry and opens the dashboard in your browser. A second monitor is optional.
 
-## Download and launch
+Already extracted the ZIP? Start with [First launch](#first-launch). To finish a session, see [Close Starlemetry](#close-starlemetry).
 
-1. Open [Starlemetry Releases](https://github.com/ianarsenault-tn/Starlemetry/releases). Under **Assets**, choose **Starlemetry-Windows-x64.zip**. The automatic source archives are for developers. Access to the private repository requires a GitHub account with permission.
-2. Right-click the downloaded ZIP, choose **Extract All** and pick a folder you can write to. Let extraction finish. Keep **Resources** beside the launcher.
-3. Open the extracted **Starlemetry** folder and double-click **Starlemetry.exe**. Leave its console open. Your browser opens a local tab. If it doesn't, copy the address starting with `http://127.0.0.1` from the console.
-4. Move the tab to your second screen. Select **Test flight** to verify the display. Use **Next phase** to skip ahead and **End test** to return to the atlas.
+## Download and extract
 
-The beta launcher is unsigned. Only use a download you trust. The release includes a SHA-256 checksum for the ZIP. You can compare it with the result of `Get-FileHash .\Starlemetry-Windows-x64.zip` in PowerShell from the download folder. Follow your Windows security policy if the file is blocked.
+1. On your gaming PC, make sure you have **64-bit Windows (x64)**, about **2 GB of free space** and a current version of **Edge or Chrome** with WebGL 2. The Windows package includes the runtime and 3D models.
+2. Sign in to GitHub with an account that can access this private repository. Open [Starlemetry Releases](https://github.com/ianarsenault-tn/Starlemetry/releases) and expand **Assets** under the newest Windows beta.
+3. Download **Starlemetry-Windows-x64.zip**. The **Source code** archives are for developers. The small **.sha256** file is an optional checksum. See [Check the download](#check-the-download) if you want to verify the ZIP before opening it.
+4. Open **File Explorer → Downloads**, right-click the ZIP and select **Extract All**. Choose a folder you can write to, such as **Documents**, then select **Extract**. Wait for extraction to finish.
+5. Open the extracted **Starlemetry** folder. You should see **Starlemetry.exe**, **START HERE.html**, **Resources** and **Notices** together. Windows may hide file extensions. Look for **Starlemetry** with the type **Application**.
+
+Keep these files together. To move Starlemetry, move the whole extracted folder. You can keep it outside the Star Citizen installation folder.
+
+## First launch
+
+1. Double-click **Starlemetry.exe** in the extracted folder. You can do this before starting the game. **START HERE.html** opens this guide.
+2. Leave the small **launcher window** open. It shows a local address beginning with `http://127.0.0.1:` and a port number. You can minimize this window while playing.
+3. Look for a new **browser tab** showing the microTech atlas. If it does not open, copy the entire address from the launcher window into Edge or Chrome on this PC. The port can change each time you launch.
+4. Drag the tab to your second monitor. With the dashboard focused, press **F** to enter or leave full screen. The sliders icon opens **Flight settings**, where **Open the user guide** brings you back here.
+
+![The starting atlas with Test flight below microTech, Connect in the top bar and Exit at the far right](screenshots/first-launch.jpg)
+
+**Try it without the game.** Select **Test flight** below the planet name. Use **Next phase** to preview the flight instruments, quantum travel and landing. Select **End test** to return to the atlas before connecting. You can skip this practice flight.
 
 ## Connect to Star Citizen
 
-1. On the same PC, start Star Citizen. Open **Options → Comms, FOIP, VR & Head Tracking**.
-2. Set **Local Services Access** to **Local Only** and **Game Telemetry** to **Yes**. Leave **Game Telemetry Actions** off. Enable **Game Telemetry Debug Info** only if you want performance readings.
-3. Copy the **Game Telemetry Passphrase**. In Starlemetry select **Connect**, paste it and select **Connect locally**. Never enter an RSI password. Keep your passphrase out of screenshots and recordings.
-4. Enter the game. Press **D** with the Starlemetry tab focused and check that **Fresh frames** increases. Take the pilot seat of a spaceship to activate flight instruments.
+1. Start Star Citizen on the same PC. In the game, open **Options → Comms, FOIP, VR & Head Tracking**.
+2. Set **Local Services Access** to **Local Only** and **Game Telemetry** to **Yes**. Leave **Game Telemetry Actions** off. **Game Telemetry Debug Info** is optional and adds performance readings.
+3. Copy the **Game Telemetry Passphrase** shown in the game. Keep it private. Never enter your RSI account password in Starlemetry.
+4. In the Starlemetry tab, select **Connect** near the upper right. Paste the passphrase into **Game telemetry passphrase** and select **Connect locally**.
 
-The setup follows [RSI’s official telemetry instructions](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/). This build targets the [CIG sc-5.0.4 SDK](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4) for Alpha 5.0.0. Compatibility with other versions can vary.
+![The Game telemetry dialog with an empty passphrase field and the Connect locally button](screenshots/connect-locally.jpg)
 
-## If something looks wrong
+**Check the connection.** Look for **Live** at the top of the dashboard. Select **Diagnostics** or press **D** in the tab. If **Fresh frames** keeps increasing, data is arriving. Press **Esc** to close the panel.
 
-- **No window or missing files.** Extract the full ZIP first. Open the executable from the extracted folder. Opening a page inside Resources directly skips the local connection.
-- **The browser won't connect.** Use the current console address. Each launch chooses a new port. Keep the console open on the gaming PC.
-- **Waiting for game or authentication failed.** Check telemetry in the game, copy the current passphrase and connect again. A regenerated passphrase replaces the previous one.
-- **Blank models.** Check that the Resources folder is intact. Use an up-to-date browser with hardware acceleration and WebGL 2 enabled.
-- **No ship layout.** Take the pilot seat and press **I**. Check the current ship in the Layout menu. Passengers, ground vehicles and walking use the shared layout. A dash means the reading is unavailable or still being calculated.
-- **Layouts fail to load.** Close the launcher and back up `%LOCALAPPDATA%\Starlemetry\instruments.json` before renaming that file. Relaunch for a fresh shared layout. Restore your backup to recover the previous settings.
+**Take the pilot seat.** Enter the game world. On foot, look for local conditions and vitals. Pilot a spaceship to see flight instruments. The dashboard switches views automatically as you fly.
 
-## Close, update or remove
+The [official telemetry guide](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/) shows the game settings. Starlemetry uses the [CIG sc-5.0.4 SDK](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4) for Star Citizen Alpha 5.0.0.
 
-Stop any recording with **Stop & save**, disconnect, then press **Ctrl+C** in the launcher console. Closing only the browser leaves the normal launcher running.
+## Close Starlemetry
 
-For an update, extract the new version to a fresh folder and launch it there. Layouts and flights stay under `%LOCALAPPDATA%\Starlemetry`. To uninstall, close Starlemetry and remove its extracted folder. Keep your local data or back it up before removing it separately.
+1. Switch to the Starlemetry tab. Close any open panel with **Esc**. Select the amber **Exit** button at the far right of the top bar. On narrow screens it shows just the power symbol.
+2. Choose **Exit Starlemetry** to disconnect every dashboard using this launcher and stop the launcher. If a flight is recording, choose **Save & exit** to finish the file first. **Cancel** keeps the session running.
+3. The launcher window closes. If your browser leaves a **Launcher closed** page open, close that tab with **Ctrl+W**. Star Citizen stays open.
+
+![Exit confirmation during a recording with Cancel and Save and exit controls](screenshots/save-and-exit.jpg)
+
+**To stay in the atlas**, select **Live → Disconnect and return to atlas** instead. This ends the game connection and keeps Starlemetry open.
+
+**If you already closed the browser tab**, the launcher can still be running. Reopen the address shown in its window and use **Exit**. If the dashboard is unavailable, focus the launcher window and press **Ctrl+C**. For Beta 1, use **Diagnostics → Stop & save** if recording, disconnect, then press **Ctrl+C** in the launcher window.
+
+## Next time you fly
+
+Open **Starlemetry.exe** once, use the new browser tab and reconnect with the current game telemetry passphrase. The launcher keeps the passphrase in memory only during the connection. Saved ship layouts load automatically. Recording starts only when you select **Start recording**.
+
+## Troubleshooting
+
+- **No executable or missing files.** Check the ZIP name and extract it fully. If only the offline atlas opens, launch **Starlemetry.exe** from the folder beside **Resources**.
+- **Waiting.** Start the game and check that telemetry is enabled. Starlemetry retries automatically.
+- **Check key.** Copy the current game telemetry passphrase and connect again. Regenerating the passphrase disconnects existing telemetry sessions.
+- **Bridge offline.** Check the launcher window. Use its current address or start the launcher again if it has closed.
+- **Blank planet or ship.** Check that **Resources** is intact and that the browser supports WebGL 2 with hardware acceleration enabled.
+- **No ship instruments.** Check that you are piloting a spacecraft. Walking, riding as a passenger and driving a ground vehicle use the shared layout. Press **I** to check the selected ship and its pins.
+
+## Check the download
+
+The beta launcher is unsigned. Download it from the project release page and follow your Windows security policy if it is blocked. To check the ZIP, open PowerShell in the download folder and run `(Get-FileHash .\Starlemetry-Windows-x64.zip -Algorithm SHA256).Hash`. Compare all 64 characters with the checksum on the same release. If they differ, discard the download and get a fresh copy.
+
+## Update or remove
+
+Close Starlemetry before updating. Extract the new ZIP into a fresh folder and launch the new executable. Keep the old folder until you have confirmed the new version opens correctly.
+
+Press **Win+R**, enter `%LOCALAPPDATA%\Starlemetry` and press **Enter** to find saved layouts in `instruments.json` and recordings in `Flights`. Back up this folder before changing it. If layouts fail to load, close Starlemetry and rename `instruments.json` in the original folder to start fresh. You can restore it later.
+
+To uninstall, close Starlemetry and remove the extracted application folder. Your layouts and flights remain in the separate local data folder.

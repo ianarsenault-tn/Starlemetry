@@ -43,6 +43,7 @@ python -B checks/close_buttons.py
 python -B checks/instruments.py
 python -B checks/integration.py
 python -B checks/recorder.py
+python -B checks/exit_launcher.py
 python -B checks/flight_deck.py
 python -B checks/motion.py
 python -B checks/hangar.py

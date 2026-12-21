@@ -27,6 +27,9 @@
       <button class="icon" id="flightSettings" title="Flight settings and touchdowns" aria-label="Flight settings"><svg viewBox="0 0 24 24"><path d="M4 6h3m4 0h9M4 12h9m4 0h3M4 18h4m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
       <button class="icon" id="pause" title="Pause motion (Space)" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path id="playmark" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
       <button class="icon" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+      <button class="icon" id="exitLauncher" title="Exit Starlemetry" aria-label="Exit Starlemetry" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.4 5.6a9 9 0 1 0 11.2 0"/></svg><span>Exit</span>
+      </button>
     </div>
   </div>
 </header>
@@ -125,6 +128,16 @@
   <p id="message" role="status"></p>
   <button id="leave" class="plain">Disconnect</button>
   <div class="disclaimer">This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games. <a id="terms" href="/terms" target="_blank" rel="noopener noreferrer">SDK license</a></div>
+</dialog>
+<dialog id="exitDialog" aria-labelledby="exitTitle" aria-describedby="exitInfo exitNotice">
+  <div class="label">Local launcher</div>
+  <h2 id="exitTitle">Exit Starlemetry?</h2>
+  <p id="exitInfo">This stops the launcher and disconnects all its dashboards. Star Citizen stays open.</p>
+  <p id="exitNotice" role="status" hidden></p>
+  <div class="exitActions">
+    <button id="cancelExit" autofocus>Cancel</button>
+    <button id="confirmExit" disabled>Exit Starlemetry</button>
+  </div>
 </dialog>
 <!--DIAGNOSTICS-->
 <!--PREFERENCES-->

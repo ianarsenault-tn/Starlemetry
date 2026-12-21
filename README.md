@@ -8,13 +8,21 @@ A second-screen companion for Star Citizen on Windows. Follow a quantum jump, ch
 
 ![Simulated flight to microTech](docs/screenshots/quantum.jpg)
 
-## Get flying
+## First flight
 
-1. Download **Starlemetry-Windows-x64.zip** from the release assets. Choose **Extract All** and double-click **Starlemetry.exe** inside the extracted folder. Windows x64, Edge or Chrome, and WebGL 2 are required. The ZIP includes the runtime and models.
-2. Choose **Test flight** to explore without a game connection. For live data, follow the [telemetry setup](docs/INSTALL.md#connect-to-star-citizen). Use the telemetry passphrase only.
-3. Press **I** in the dashboard. Choose **Save for this ship** and pin up to six readings. You can prepare other ships in the **Layout** menu. Unpinned slots follow your flight phase.
+1. On your Windows x64 gaming PC, download **Starlemetry-Windows-x64.zip** under **Assets**. Right-click the ZIP, select **Extract All** and open the extracted **Starlemetry** folder. Keep **Resources** beside **Starlemetry.exe**.
+2. Double-click **Starlemetry.exe**. Leave the launcher window open or minimized. The dashboard opens in your browser. If the tab is missing, use the full local address printed in the launcher.
+3. Move the tab to your second screen and press **F** for full screen. Choose **Test flight** to try it without a game. Select **End test** before connecting.
+4. Follow the [illustrated telemetry setup](docs/INSTALL.md#connect-to-star-citizen). Choose **Connect**, enter the game telemetry passphrase and select **Connect locally**. Look for **Live** and check that **Diagnostics → Fresh frames** increases.
+5. Take the pilot seat, press **I** in the dashboard and choose **Save for this ship**. Pin up to six readings. Unpinned slots follow the current flight phase.
 
 ![Custom Cutlass Black instruments](docs/screenshots/ship-layout.jpg)
+
+## When you finish
+
+Choose the amber **Exit** power button at the upper right and confirm **Exit Starlemetry** or **Save & exit**. This stops the launcher and leaves Star Citizen running. If the browser keeps the closed page open, close that tab. Closing a dashboard tab alone leaves the launcher running.
+
+See [first launch](docs/INSTALL.md#first-launch), [shutdown and recovery](docs/INSTALL.md#close-starlemetry) and [troubleshooting](docs/INSTALL.md#troubleshooting) for step-by-step help.
 
 ## What stays on your PC
 
