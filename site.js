@@ -13,7 +13,7 @@ const shots=[
   [
     "combat",
     "Combat damage",
-    "Shield losses on the left face of an RSI Perseus and an incoming missile warning."
+    "An RSI Perseus after a projectile hit, with changes in the left shield and ship health over two seconds."
   ],
   [
     "approach",
@@ -50,7 +50,7 @@ const one=q=>document.querySelector(q);
 const all=q=>document.querySelectorAll(q);
 const viewer=one('#viewer');
 const count=i=>String(i).padStart(2,'0');
-const url=i=>'media/'+shots[i][0]+'.jpg';
+const url=i=>'media/'+shots[i][0]+'.jpg?v=beta3p1';
 let current=0,feature=5;
 
 function select(index) {
@@ -144,7 +144,7 @@ async function latest(){
     if(win.browser_download_url!==path)continue;
     all('[data-zip]').forEach(a=>a.href=path);
     all('[data-release]').forEach(a=>a.href=root+'tag/'+tag);
-    all('[data-version]').forEach(x=>x.textContent=tag==='v0.1.0-beta.2'?'Beta 2':tag);
+    all('[data-version]').forEach(x=>x.textContent=tag==='v0.1.0-beta.3.preview.1'?'Beta 3 Preview 1':tag);
     all('[data-size]').forEach(x=>x.textContent=Math.round(win.size/1048576)+' MiB');
     one('[data-checksum]').href=asset(filename+'.sha256')?path+'.sha256':root+'tag/'+tag;
     if(!asset(filename+'.sha256'))one('[data-checksum]').textContent='Release details';
