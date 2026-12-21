@@ -1,0 +1,165 @@
+// Shared by live diagnostics and the offline flight reader. Times are monotonic
+// milliseconds since the start of the session, independent of the game clock.
+function flightEvents(index,limit=300,fromViewer=false){
+  const entries=[],unmatched=new Map(),touchdowns=[];
+  let previous='',lastSequence=null,lost=false,issue='';
+  let gaps=0,interruptions=0,revision=0;
+  function add(t,label,detail='',warning=false){
+    entries.push({t,label,detail,warning});
+    if(entries.length>limit)entries.shift();
+    revision++;
+  }
+  function push(s,d,t){
+    if(s.status!=='online'){
+      if(!lost){
+        interruptions++;lost=true;
+        add(t,'Signal lost',s.status==='stale'?'No new frames for 2 seconds':'Stream interrupted',true);
+      }
+      previous=issue='';return;
+    }
+    if(lost){lost=false;add(t,'Signal restored');}
+    if(lastSequence!==null&&s.seq!==lastSequence){
+      const delta=BigInt(s.seq)-BigInt(lastSequence);
+      if(delta>1n){
+        gaps++;add(t,fromViewer?'Viewer gap':'Sequence gap',(delta-1n).toString()+(fromViewer?' skipped in this tab':' skipped'),true);
+      }
+      if(delta<0n)add(t,'Sequence restarted',s.seq);
+    }
+    lastSequence=s.seq;
+    const loc=placeName(d.at.place),q=s.qt,qt=q?.state===3||q?.state===4;
+    const target=qt?placeName(q.dest):'';
+    const tag=[d.mode,d.phase,d.reason,loc,target,s.ship].join('|');
+    if(tag!==previous){
+      const title={align:'Alignment',quantum:'Quantum travel',flight:d.reason,landed:d.reason,
+        approach:'Approach · '+d.reason,standby:d.reason}[d.mode];
+      if(d.phase==='touchdown'&&d.contact){
+        if(touchdowns.at(-1)?.contact!==d.contact){
+          touchdowns.push({t,loc,contact:d.contact});
+          if(touchdowns.length>20)touchdowns.shift();
+          const v=d.contact.vsi;
+          add(t,title,[loc,Number.isFinite(v)?v.toFixed(1)+' m/s':''].filter(Boolean).join(' · '));
+        }
+      }else add(t,title,qt?target:loc);
+      previous=tag;
+    }
+    const warnings=[];
+    if(qt&&!target)warnings.push('No named target');
+    else if(qt&&!index.resolve(q.dest,d.at.system)){
+      const key=JSON.stringify([d.at.system,q.dest.id,target]);
+      if(!unmatched.has(key)&&unmatched.size<1000){
+        const details=[d.at.system,target,q.dest.id].filter(Boolean).join('  /  ');
+        unmatched.set(key,{t,label:'Unmatched target',detail:details,warning:true});
+        add(t,'Unmatched target',details,true);
+      }
+    }
+    if(q?.state===4){
+      if(q.eta==null)warnings.push('ETA absent');
+      if(q.meters==null)warnings.push('Distance absent');
+    }
+    if(d.mode==='approach'&&radarOf(s.flight)===null)warnings.push('No radar return');
+    if(d.reason==='No instruments'||(s.flight&&s.flight.vsi==null&&s.flight.speed==null))warnings.push('Flight instruments absent');
+    const next=warnings.join(' · ');
+    if(next&&next!==issue)add(t,'Missing readings',next,true);
+    issue=next;
+  }
+  return {push,entries,unmatched,touchdowns,get revision(){return revision;},get gaps(){return gaps;},
+    get interruptions(){return interruptions;},get issue(){return issue;}};
+}
+
+const flightMaxBytes=128*1024*1024;
+function invalidFlight(){throw Error('Choose a valid Starlemetry flight file, up to 128 MiB.');}
+function validateSample(s){
+  const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  const str=v=>v==null||typeof v==='string'&&v.length<=512;
+  const number=v=>v==null||Number.isFinite(v);
+  const bool=v=>v==null||typeof v==='boolean';
+  const place=v=>record(v)&&str(v.id)&&str(v.name);
+  if(!record(s))invalidFlight();
+  if(s.status!=='online'){
+    if(!['stale','waiting','auth','version','error'].includes(s.status))invalidFlight();
+    return {status:s.status};
+  }
+  const q=s.qt,f=s.flight,sys=s.systems,env=s.surroundings;
+  const mapOf=(obj,test)=>obj==null||record(obj)&&Object.values(obj).every(test);
+  if(!mapOf(s.vitals,number)||!mapOf(s.performance,number))invalidFlight();
+  const m=s.mission;
+  if(m!=null&&(!record(m)||!str(m.title)||!str(m.objective)||![m.done,m.total,m.ends].every(number)))invalidFlight();
+  if(env!=null&&(!record(env)||!bool(env.eva)||!bool(env.air)||![env.temp,env.pressure,env.gravity].every(number)))invalidFlight();
+  if(sys!=null){
+    if(!record(sys)||![sys.seat,sys.master,sys.health,sys.shield].every(number)||!bool(sys.spooled)||
+      !mapOf(sys.power,bool)||!mapOf(sys.alerts,number)||
+      (sys.faces!=null&&(!Array.isArray(sys.faces)||sys.faces.length>16||!sys.faces.every(number))))invalidFlight();
+    const w=sys.weapons;
+    if(w!=null&&(!record(w)||!str(w.preset)||![w.ready,w.total,w.decoys,w.noise].every(number)))invalidFlight();
+    if(w?.mounts!=null&&(!Array.isArray(w.mounts)||w.mounts.length>512||
+      !w.mounts.every(g=>record(g)&&str(g.name)&&[g.ready,g.powered,g.selected].every(bool))))invalidFlight();
+  }
+  if(typeof s.seq!=='string'||!/^\d{1,20}$/.test(s.seq)||!str(s.ship)||!str(s.shipClass)||
+    ![s.game,s.gameTimeMs,s.role,s.vehicleType].every(number)||!bool(s.seated)||
+    (s.places!=null&&(!Array.isArray(s.places)||s.places.length>64||!s.places.every(place)))||
+    (q!=null&&(!record(q)||![q.state,q.eta,q.meters,q.spool,q.calibration].every(number)||(q.dest!=null&&!place(q.dest))))||
+    (f!=null&&(!record(f)||![f.radar,f.msl,f.vsi,f.speed,f.heading,f.density,f.gear,f.vtol,f.boost,f.h2,f.qfuel].every(number)||
+                ![f.g,f.peak].every(number)||
+                ![f.coupled,f.landed,f.cruise,f.limiter,f.safe,f.safeOverride,f.boosting,f.critical].every(bool))))invalidFlight();
+  return s;
+}
+async function readFlight(stream,index,progress=()=>{}){
+  const reader=stream.getReader(), decoder=new TextDecoder('utf-8',{fatal:true});
+  const events=flightEvents(index,2000),logic=flightDirector(index),points=[];
+  let meta=null,end=null,bytes=0,buffer='',count=0,then=performance.now();
+  function line(raw){
+    if(!raw.trim())return;
+    if(raw.length>32768||end)invalidFlight();
+    const row=JSON.parse(raw);
+    if(!row||typeof row!=='object')invalidFlight();
+    if(!meta){
+      if(!['starlemetry-flight','downlink-flight'].includes(row.format)||row.version!==1||!['game','simulator'].includes(row.source)
+         ||typeof row.startedUtc!=='string'||!Number.isFinite(Date.parse(row.startedUtc)))invalidFlight();
+      meta=row;return;
+    }
+    const t=row.t;
+    if(!Number.isSafeInteger(t)||t<0||t>86400000||t<(points.at(-1)?.t??0))invalidFlight();
+    if(row.finish){
+      if(typeof row.finish!=='string'||row.frames!==count)invalidFlight();
+      end=row;return;
+    }
+    if(points.length>=200000)invalidFlight();
+    const s=validateSample(row.sample),d=logic.step(s,t);
+    events.push(s,d,t);
+    if(s.status==='online')count++;
+    points.push({t,s,d,count,gaps:events.gaps,interruptions:events.interruptions,issue:events.issue});
+  }
+  try{
+    for(;;){
+      const {value,done}=await reader.read();
+      if(done)break;
+      bytes+=value.byteLength;
+      if(bytes>flightMaxBytes)invalidFlight();
+      const lines=(buffer+decoder.decode(value,{stream:true})).split('\n');
+      buffer=lines.pop();
+      if(buffer.length>32768)invalidFlight();
+      for(const raw of lines)line(raw);
+      if(performance.now()-then>45){
+        progress(count);
+        await new Promise(resolve=>setTimeout(resolve,0));
+        then=performance.now();
+      }
+    }
+    // A process or power failure can leave an incomplete final line. Never
+    // accept a broken line inside the file, or silently fill in missing frames.
+    if(buffer.trim()){
+      try{line(buffer+decoder.decode());}catch(err){if(!(err instanceof SyntaxError||err instanceof TypeError))throw err;}
+    }
+    if(!meta||!count||points[0].t!==0)invalidFlight();
+  }catch(e){await reader.cancel().catch(()=>{});invalidFlight();}
+  const duration=end?.t??points.at(-1).t;
+  function at(ms){
+    let lo=0,hi=points.length;
+    while(lo+1<hi){
+      const mid=(lo+hi)>>1;
+      if(points[mid].t<=ms)lo=mid;else hi=mid;
+    }
+    return lo;
+  }
+  return {points,events,meta,duration,count,at,complete:!!end};
+}

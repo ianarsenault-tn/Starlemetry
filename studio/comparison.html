@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Station review · Starlemetry</title>
+<!--FAVICON-->
+<style>
+*{box-sizing:border-box}
+:root{--muted:var(--soft);--line:var(--wire);--deck:var(--panel);--ink:var(--paper);--base:var(--space-black);font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--base)}
+body{margin:0;background:radial-gradient(63rem 29rem at 90% 0,#0c2c48,transparent) no-repeat;min-height:100vh}
+main{max-width:1632px;margin:auto;padding:0 clamp(18px,3.6vw,64px) 60px}
+.head{display:flex;align-items:center;gap:13px;padding:23px 0 20px;border-bottom:1px solid var(--line)}
+.brand,.mono,small,.tag,.caption{font:600 11px/1.35 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+.head .emblem{width:32px;flex:none}
+.head .wordmark{width:164px;min-width:0}
+.head svg{height:auto}
+@media(max-width:485px){.head{gap:8px}.head .wordmark{width:128px}.head .mono{text-align:right}}
+.mono{font-weight:400;color:var(--muted)}
+.head .mono{margin-left:auto}svg{display:block}
+h1,h2,p{margin:0}
+h1{font-size:clamp(31px,3.1vw,53px);line-height:1.19;font-weight:540;letter-spacing:-.043em}
+.intro{padding:25px 0 17px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.intro p{color:#afc2d0;max-width:72ch;line-height:1.55;margin-top:9px;font-size:14px}
+.counts{display:flex;gap:18px}
+.counts div{border-left:1px solid var(--line);padding-left:16px}
+.counts small{display:block;font-size:10px;color:var(--muted);white-space:nowrap}
+.counts b{font-size:26px;font-weight:470;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+details{max-width:82ch;margin-bottom:12px}
+details p{font-size:14px;color:#b7c9d6;padding:8px 8px 5px}
+summary{display:inline-flex;cursor:pointer;color:var(--cyan);font-size:13px;align-items:center;gap:7px}
+summary:before{content:"+";font:18px monospace}
+details[open] summary:before{content:"−"}
+nav{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(180deg,#060e18 80%,#03111ff0);padding:13px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+button,select,input,a{font:inherit;color:inherit}
+button,a{cursor:pointer}button,select,input{background:transparent;border:1px solid var(--line);padding:9px 14px;border-radius:6px;font-size:14px}
+button:hover,select:hover,input:hover{border-color:#397baa}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+button[aria-pressed=true]{background:var(--active);color:var(--cyan);border-color:#267aa7}
+#systems{display:flex;align-items:center;gap:6px}
+select,input{background:var(--deck);min-height:40px}
+input{flex:1;min-width:174px}
+input::placeholder{color:#93a9b7}
+#total{margin-left:8px;min-width:74px;text-align:right}
+#grid{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article{border:1px solid #253542;background:var(--deck);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:15px 18px}
+h2{font-size:clamp(17px,1.38vw,22px);font-weight:530;line-height:1.23;letter-spacing:-.018em;overflow-wrap:anywhere}
+h2 small{display:block;font-size:10px;color:#95acbd;margin-bottom:4px;letter-spacing:.13em}
+.tag{color:var(--cyan);background:#0a2c42;border:1px solid #204f70;padding:5px 8px;white-space:nowrap;font-size:10px;letter-spacing:.05em;border-radius:4px}
+.Class,.Archive{color:#b6caff;background:#192438;border-color:#304262}
+.Unverified,.Partial{color:#f2c889;background:#2b251e;border-color:#4e4130}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);padding:0;cursor:zoom-in;border:none;width:100%;border-radius:0}
+.pair:focus-visible{outline-offset:-3px}
+figure{margin:0;position:relative;background:#040b12;min-width:0}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.caption{position:absolute;top:8px;left:9px;color:#aabcd0;background:#020912bc;padding:4px 8px;border-radius:3px;font-weight:500;font-size:10px}
+figure+figure .caption{color:var(--cyan)}
+.note{padding:14px 18px 16px;font-size:14px;line-height:1.55;color:#c3d3de;flex:1}
+.actions{display:flex;flex-wrap:wrap;gap:11px;align-items:center;margin:0 18px;padding:12px 0 15px;border-top:1px solid var(--line)}
+a{text-decoration:none;color:#accfec;font-size:13px}
+a:hover{text-decoration:underline}
+.model{margin-left:auto;color:var(--cyan);font-weight:560}
+#empty{padding:10vh 12px;text-align:center;color:#a9bdcd}
+#empty button{margin-left:18px}
+dialog{border:1px solid #395467;padding:0;background:var(--deck);color:inherit;border-radius:10px;width:min(950px,95vw);max-height:96dvh;overflow:auto}
+dialog::backdrop{background:rgba(0,6,14,.88)}
+dialog article{border:0}
+dialog .pair{cursor:default}
+dialog figure img{max-height:59dvh}
+dialog header{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+dialog header button{padding:5px 11px}
+#close{margin-left:auto}
+footer{font-size:13px;color:#8ba1af;margin:24px 0}
+@media(min-width:1570px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1080px){.counts{display:none}#total{display:none}.top{align-items:start;flex-direction:column}#grid{gap:12px}}
+@media(max-width:800px){#grid{grid-template-columns:1fr}.top{flex-direction:row;align-items:center}.intro{padding-top:19px}.head{padding:17px 0}#systems{width:100%}#systems button{flex:1;padding:7px 9px}input,select{width:43%;min-width:0;padding:8px 10px}nav{gap:7px}.brand{font-size:12px}.head .mono{letter-spacing:.04em;font-size:10px}.caption{font-size:9px;top:4px;left:5px}.note{font-size:13.5px}.tag{font-size:9px}.actions{gap:10px}}
+</style>
+</head>
+<body><main>
+<div class="head"><!--IDENTITY--><span class="mono">03 systems &nbsp; / &nbsp; 94 entries</span></div>
+<div class="intro"><div><h1>Station review</h1>
+<p>Compare the original and revised Starlemetry models. Open a reference for the source imagery, or select a pair to enlarge it. Port Tressler was reviewed separately.</p></div><div class="counts" id="counts"></div></div>
+<details><summary>How to read the references</summary><p><b>Individual</b> means the exterior is identified by station name. <b>Partial</b> marks distant, obscured or incomplete views. <b>Archive</b> covers retired Port Olisar. <b>Shared</b> uses a related installation or a station class. <b>Unverified</b> marks navigation points with no confirmed structure.</p><p>Both panels show local 3D renders. The models are original interpretations of visible shapes and materials. Inferred details, dimensions, lighting and rock shapes may differ in game. Source imagery stays on its original site. Reference links require internet access.</p></details>
+<nav aria-label="Filter stations"><div id="systems"></div><input type="search" id="query" aria-label="Find a station" placeholder="Find a station or code…"><select id="filter" aria-label="Reference type"><option value="">All references</option></select><span class="mono" id="total" role="status"></span></nav>
+<div id="grid"></div>
+<p id="empty" hidden>No stations match those filters.<button id="clear">Clear filters</button></p>
+<footer>Starlemetry is an independent companion for Star Citizen. The 3D viewer uses local files from this project.</footer>
+<dialog id="large" aria-label="Station comparison"><header><button id="prev" aria-label="Previous station">←</button><button id="next" aria-label="Next station">→</button><span class="mono" id="position"></span><button id="close">Close</button></header><section></section></dialog>
+</main>
+<script>
+const stations=/*STATIONS*/;
+const labels={Individual:'Individual',Partial:'Partial',Archive:'Archive',Class:'Shared',Unverified:'Unverified'};
+const el=(tag,props={})=>Object.assign(document.createElement(tag),props), by=id=>document.getElementById(id);
+const query=by('query'),filter=by('filter'),big=by('large');
+let system='All',visible=[],index=0;
+const lead=['Baijini Point','Seraphim Station','Grim HEX','Ruin Station','Everus Harbor','Orbituary','Levski','QV Breaker Station'];
+const order=s=>lead.includes(s.name)?lead.indexOf(s.name):99;
+stations.sort((a,b)=>order(a)-order(b)||a.name.localeCompare(b.name));
+for(const [key,label] of Object.entries(labels)){
+ const count=stations.filter(s=>s.evidence===key).length,cell=el('div');
+ cell.append(el('b',{textContent:count}),el('small',{textContent:label}));
+ by('counts').append(cell);
+ filter.add(new Option(label+' ('+count+')',key));
+}
+for(const key of ['All','Stanton','Pyro','Nyx']){
+ by('systems').append(el('button',{textContent:key,onclick:()=>{system=key;update()}}));
+}
+function link(text,href){
+ return el('a',{textContent:text,href,target:'_blank',rel:'noreferrer noopener'});
+}
+function card(s,i,full=false){
+ const out=el('article'),head=el('div',{className:'top'}),name=el('h2'),badge=el('span',{className:'tag '+s.evidence,textContent:labels[s.evidence]});
+ name.append(el('small',{textContent:s.system+'  /  '+s.kind}),s.name);
+ head.append(name,badge);
+ const view=el(full?'div':'button',{className:'pair'});
+ if(!full){view.setAttribute('aria-label','Enlarge '+s.system+' / '+s.name);view.onclick=()=>expand(i)}
+ for(const [title,image] of [['Original',s.then],['Revised',s.now]]){
+   const fig=el('figure');
+   fig.append(el('img',{alt:title+' model of '+s.name,loading:full?'eager':'lazy',src:image}),el('figcaption',{className:'caption',textContent:title}));view.append(fig)
+ }
+ const actions=el('div',{className:'actions'});
+ for(const [n,url] of s.sources.entries()){
+   let label=n?'Source '+(n+1):s.evidence==='Unverified'?'Location record':s.evidence==='Class'?'Shared reference':s.evidence==='Partial'?'Partial view':'Reference';
+   if(url.includes('youtube.com'))label='Gameplay';
+   if(url.includes('/galactapedia/'))label='Galactapedia';
+   const a=link(label+' ↗',url);a.title=new URL(url).host;actions.append(a);
+ }
+ const model=link(s.evidence==='Unverified'?'View marker →':'Open in 3D →',(location.protocol==='file:'?'Starlemetry.html':'./')+'#'+s.file.slice(7,-4));
+ model.className='model';actions.append(model);
+ out.append(head,view,el('p',{className:'note',textContent:s.note}),actions);return out;
+}
+function expand(i){
+ index=(i+visible.length)%visible.length;
+ big.querySelector('section').replaceChildren(card(visible[index],index,true));
+ by('position').textContent=(index+1)+' / '+visible.length;
+ by('prev').disabled=by('next').disabled=visible.length===1;
+ if(!big.open)big.showModal();
+}
+function update(){
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+ const q=norm(query.value);
+ visible=stations.filter(s=>(system==='All'||system===s.system)&&(!filter.value||s.evidence===filter.value)&&norm(s.name+' '+s.kind+' '+s.system).includes(q));
+ for(const b of by('systems').children)b.setAttribute('aria-pressed',String(b.textContent===system));
+ by('total').textContent=visible.length+' / '+stations.length;
+ by('grid').replaceChildren(...visible.map((s,i)=>card(s,i)));
+ by('empty').hidden=!!visible.length;
+ if(scrollY>by('grid').offsetTop)scrollTo(0,by('grid').offsetTop-by('systems').parentElement.offsetHeight-20)
+}
+by('prev').onclick=()=>expand(index-1);by('next').onclick=()=>expand(index+1);
+by('close').onclick=()=>big.close();
+big.onclick=e=>{if(e.target===big)big.close()};
+big.onkeydown=e=>{if(e.key==='ArrowRight')expand(index+1);if(e.key==='ArrowLeft')expand(index-1)};
+by('clear').onclick=()=>{query.value=filter.value='';system='All';update()};
+query.oninput=filter.onchange=update;update();
+const start=visible.findIndex(s=>s.file==='Models/'+location.hash.slice(1)+'.glb');
+if(start>=0)expand(start);
+</script></body></html>

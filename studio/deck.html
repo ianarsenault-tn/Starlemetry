@@ -1,0 +1,113 @@
+<section id="instruments" hidden>
+  <div id="landHead">
+    <div>
+      <div class="eyebrow" id="approachTag">Approach</div>
+      <h2 id="local"></h2>
+    </div>
+    <div class="advisory"><div class="label" id="trigger"></div><strong id="cue" role="status"></strong></div>
+  </div>
+  <div class="cluster">
+    <div class="altimeter">
+      <svg id="altTape" viewBox="0 0 100 280" aria-label="Radar altitude scale"></svg>
+      <div>
+        <div class="label">Radar altitude <span>m</span></div>
+        <div class="readout" id="height">—</div>
+        <div id="msl"></div>
+        <div class="projection">
+          <div class="label" id="projectionLabel">Est. to surface</div><b id="projection"></b>
+        </div>
+      </div>
+    </div>
+    <div class="dial">
+      <canvas id="approachFX" hidden aria-hidden="true" width="540" height="540"></canvas>
+      <svg id="variometer" viewBox="0 0 360 360" aria-label="Vertical speed, minus 20 to plus 20 meters per second"></svg>
+      <div class="dialType label" id="dialType">Vertical speed</div>
+      <div class="readout" id="vsi">—</div>
+      <div class="dialUnits">m/s</div>
+      <div class="label" id="sense"></div>
+    </div>
+    <div class="trend">
+      <div class="label">Vertical speed <span>Last 20 s</span></div>
+      <svg id="plot" viewBox="0 0 400 130" preserveAspectRatio="none" role="img" aria-label="Recent climb and descent">
+        <defs><linearGradient id="soft" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--cyan)" stop-opacity=".21"/><stop offset="1" stop-color="var(--cyan)" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 3H400 M0 34H400 M0 96H400 M0 127H400 M100 0V130M200 0V130M300 0V130" stroke="#819db82c" stroke-width="1"/>
+        <path d="M0 65H400" stroke="#bad6e177" stroke-dasharray="4 7" stroke-width="1"/>
+        <path id="limitLine" stroke="var(--gold)" opacity=".76" stroke-width="1" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>
+        <path id="area" fill="url(#soft)" stroke="none"/>
+        <path id="curve" stroke="var(--cyan)" stroke-width="2.6" vector-effect="non-scaling-stroke"/>
+        <circle id="point" r="4" fill="#cbf3ff" stroke="none"/>
+      </svg>
+      <div class="scale"><span id="plotLimit"></span><span id="plotEnd">Now</span></div>
+      <button id="adjustLimit" title="Change descent warning" aria-label="Change descent warning"><span></span> Descent alert <b id="limitValue"></b></button>
+    </div>
+  </div>
+  <div class="strip" id="landStrip">
+    <div><div class="label">Gear</div><b id="landGear"></b></div>
+    <div><div class="label">VTOL</div><b id="vtol"></b></div>
+    <div><div class="label" id="speedLabel">Speed</div><b id="speed"></b></div>
+    <div><div class="label">Heading</div><b id="heading"></b></div>
+    <div><div class="label">Flight</div><b id="coupled"></b></div>
+    <div><div class="label">Boost</div><b id="boost"></b></div>
+  </div>
+</section>
+<section id="systemsView" hidden>
+  <div id="systemsHead">
+    <div><div class="eyebrow" id="systemsTag"></div><h2 id="vessel"></h2></div>
+    <div class="advisory"><div class="label" id="master"></div><strong id="alert" role="status"></strong></div>
+  </div>
+  <div class="consoleGrid">
+    <div id="powerSection">
+      <div class="label consoleTitle">System power</div>
+      <div id="powerList"></div>
+    </div>
+    <div class="shieldSection">
+      <svg id="shieldDial" viewBox="0 0 420 360" role="img" aria-label="Shield segments">
+        <defs>
+          <linearGradient id="wingFinish"><stop stop-color="#233e55"/><stop offset=".47" stop-color="#8baac0"/><stop offset=".5" stop-color="#d1e3f1"/><stop offset=".53" stop-color="#789aac"/><stop offset="1" stop-color="#124369"/></linearGradient>
+          <linearGradient id="hullFinish" x2=".7" y2="1"><stop stop-color="#c0d7e7"/><stop offset=".5" stop-color="#52788d"/><stop offset="1" stop-color="#233d54"/></linearGradient>
+          <pattern id="scopeGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#709bb3" stroke-width=".6" opacity=".24"/></pattern>
+          <g id="halfWing">
+            <path d="M0 -69 17 -12 58 37 55 46 27 35 18 60 4 51 0 39Z" fill="url(#hullFinish)" stroke="#95bbcd"/>
+            <path d="M20 4 51 37 31 30 22 19Z" fill="#17354b"/>
+            <path d="M17 -1 23 11 23 39 19 52 14 49 14 8Z" fill="#658ba4" stroke="#a8cce0"/>
+            <path d="M23 15 24 41 18 57 17 38Z" fill="#11293d"/><path d="M15 52 20 55" stroke="#8bfaff" stroke-width="2.5"/>
+            <path d="M42 14 42 26M43 26 50 34" stroke="#accde0"/>
+          </g>
+        </defs>
+        <g transform="translate(210 178)">
+          <circle r="119" fill="url(#scopeGrid)" stroke="#65879c" stroke-width=".6"/>
+          <circle r="84" stroke="#86aec545" stroke-width=".8" stroke-dasharray="2 5"/>
+          <path d="M-137 0H137M0-137V137" stroke="#7999b750" stroke-width=".8" stroke-dasharray="5 7"/>
+          <g id="genericHull" stroke-width=".8">
+            <use href="#halfWing"/><use href="#halfWing" transform="scale(-1,1)"/>
+            <path d="M0-76 7-41 11 6 12 42 6 53H-6L-12 42 -11 6 -7-41Z" fill="url(#wingFinish)" stroke="#bad5e3"/>
+            <path d="M0-33 4-15 5 2 0 9 -5 2 -4-15Z" fill="#102537" stroke="#98cbd7"/>
+            <path d="M-5 10 0 16 5 10M-5 16 0 22 5 16M-5 22 0 28 5 22" stroke="#1a3b50"/>
+            <path d="M-5 44H5V52H-5Z" fill="#0a1c2a"/><path d="M-4 52H4" stroke="#91e7ff" stroke-width="2.5"/>
+          </g>
+        </g>
+        <g id="shieldBase"></g><g id="shieldArcs"></g>
+      </svg>
+      <canvas id="shieldFX" hidden aria-hidden="true" width="630" height="540"></canvas>
+      <button id="inspectShip" title="Inspect ship in 3D" aria-label="Inspect ship in 3D" aria-haspopup="dialog" hidden>
+        <canvas id="shipPlan" width="544" height="544" aria-hidden="true"></canvas>
+      </button>
+      <button id="inspectLabel" class="label" aria-label="Open ship model" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zm0 10 9-5m-9 5L3 7m9 5v10"/></svg>
+        <span>Inspect</span>
+      </button>
+      <span id="genericNote" class="label" hidden>Generic hull</span>
+    </div>
+    <div id="loadout">
+      <div class="label consoleTitle">Ship condition</div>
+      <div class="condition"><span>Health</span><b id="healthValue"></b></div>
+      <div class="segments"><i id="healthBar"></i></div>
+      <div class="condition"><span>Shields</span><b id="shieldValue"></b></div>
+      <div class="segments"><i id="shieldBar"></i></div>
+      <div id="preset" class="label consoleTitle">Weapons</div>
+      <div class="condition"><button id="weaponDetails" aria-haspopup="dialog" title="Individual weapon readiness">Ready <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button><b id="weaponsReady"></b></div>
+      <div class="condition"><span>Decoys</span><b id="decoys"></b></div>
+      <div class="condition"><span>Noise</span><b id="noise"></b></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,105 @@
+.shieldSection{position:relative;container-type:size}
+#inspectShip{
+ position:absolute;left:50%;top:49.5%;transform:translate(-50%,-50%);height:min(66cqh,56.6cqw);
+ aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 9px 14px #000b)}
+#inspectShip canvas{position:absolute;width:100%;height:100%;pointer-events:none;transition:filter .18s}
+#inspectShip:hover canvas,#inspectShip:focus-visible canvas{filter:brightness(1.18)}
+#inspectLabel,#genericNote{position:absolute;right:0;bottom:1%;color:var(--soft);font-size:clamp(9px,.81vw,14px);letter-spacing:.08em}
+#inspectLabel{min-height:32px;gap:6px}
+#inspectLabel:hover{color:var(--cyan)}
+#inspectLabel svg{width:16px;height:16px}
+#genericNote{max-width:22%;text-align:right}
+#hangar{width:min(94vw,1250px);padding:clamp(17px,2.45vw,38px);background:linear-gradient(129deg,var(--pane-hi),#0b2137 36%,#061526);overflow:hidden}
+#hangar[open]{display:flex;flex-direction:column;height:min(91dvh,884px)}
+#hangar header{padding-bottom:clamp(12px,2.5vh,25px);border-bottom:1px solid var(--wire)}
+.hangarLayout{display:grid;grid-template-columns:30% 1fr;gap:clamp(20px,3.1vw,50px);flex:1;min-height:0;padding-top:clamp(13px,2.7vh,30px)}
+#hangar.single{width:min(94vw,970px)}
+#hangar.single .hangarLayout{grid-template-columns:1fr}
+#fleetLibrary,#airframe{display:flex;flex-direction:column;min-height:0;min-width:0}
+.findShip{display:flex;position:relative;align-items:center}
+.findShip svg{position:absolute;left:15px;width:18px;color:var(--soft)}
+#shipSearch{width:100%;padding-left:43px}
+.fleetMeta{display:flex;justify-content:space-between;align-items:center;margin:14px 2px;color:var(--soft);font-size:13px}
+#shipList{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#305a80 #122130;padding-right:9px;color:var(--soft)}
+#shipList{mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 10px),transparent);padding-block:10px}
+#shipList button{position:relative;display:flex;width:100%;min-height:71px;gap:13px;font-size:15px;line-height:1.25;
+  text-align:left;justify-content:start;border-left:2px solid transparent;padding:7px 12px;border-radius:3px;color:#cedfeb}
+#shipList button:hover{background:#174365;color:white}
+#shipList button[aria-current=true]{border-color:var(--cyan);color:white;background:linear-gradient(105deg,#126a9c9e,#0c3150)}
+#shipList img{width:51px;height:51px;object-fit:contain;flex:none}
+#shipList button:focus-visible{outline-offset:-2px}
+#airframe{position:relative}
+.modelHead{max-width:100%}
+#modelMaker{display:block;letter-spacing:.1em;font-size:clamp(11px,.9vw,14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modelTitle{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.032em;font-weight:500;margin:5px 0 8px;line-height:1.14}
+#modelStage{position:relative;display:grid;place-items:center;min-height:0;flex:1;background:radial-gradient(ellipse closest-side,#12568180,transparent)}
+.sighting{position:absolute;inset:0;mask-image:radial-gradient(ellipse,black 20%,transparent 73%);background-image:
+  linear-gradient(#6b95ae26 1px,transparent 1px),linear-gradient(90deg,#6b95ae26 1px,transparent 1px);background-size:37px 37px}
+#shipViewer{position:absolute;inset:0;touch-action:none;cursor:grab;width:100%;height:100%;filter:drop-shadow(0 0 10px #37c3ff40) drop-shadow(0 14px 12px #000a)}
+#modelLoading{position:absolute;font-size:13px;letter-spacing:.06em;color:var(--soft)}
+#shipViewer:active{cursor:grabbing}
+#hullError{color:var(--soft);text-align:center;padding:12px}
+.modelAngles{display:flex;align-items:center;gap:5px;margin:11px 0 16px}
+.modelAngles button{font-size:14px;border-radius:6px;height:34px;min-width:55px;color:#aec4d4;border:1px solid transparent}
+.modelAngles button:hover{background:#174365;color:white}
+.modelAngles [aria-pressed=true]{color:var(--cyan);background:var(--active);border-color:#26779e}
+.modelAngles span{margin-left:auto;color:var(--soft);font-size:13px}
+#hangar footer{display:flex;align-items:center;border-top:1px solid var(--wire);padding-top:19px;gap:16px;justify-content:space-between}
+.shipFacts{display:flex;justify-content:space-between;gap:clamp(20px,4.5vw,85px)}
+.shipFacts .label{font-size:11px;color:var(--soft)}
+.shipFacts b{display:block;white-space:nowrap;font-weight:530;font-size:clamp(16px,1.36vw,23px)}
+#modelCaption{display:flex;align-items:center;justify-content:space-between;color:#96bfde;margin-top:12px;font-size:12px;gap:6px}
+#reviewShip{display:inline-flex;gap:5px;align-items:center;color:var(--cyan);font:inherit;text-decoration:none;white-space:nowrap;padding:4px 0}
+#reviewShip:hover{text-decoration:underline}
+#reviewShip svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+#tryShip{font-size:15px;height:44px}
+#tryShip:disabled{opacity:.4;cursor:default}
+@media(max-width:980px){
+ .actions{gap:14px}
+ #hangar .hangarLayout{grid-template-columns:34% 1fr;gap:20px}
+ #shipList button{font-size:14px;min-height:60px;gap:9px;padding:6px}
+ #shipList img{width:42px;height:42px}
+ .shipFacts{gap:18px}
+ #tryShip{font-size:14px;min-width:0;padding:0 13px}
+ #hangar footer{gap:10px}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ #hangar .hangarLayout{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:14px}
+ #hangar.single .hangarLayout{grid-template-rows:100%}
+ #airframe{grid-row:1}
+ #fleetLibrary{height:min(22dvh,201px);padding-top:12px;border-top:1px solid var(--wire)}
+ #shipList{margin-top:7px;padding-right:4px}
+ #shipList button{min-height:47px;font-size:14px;padding:2px 8px}
+ #shipList img{width:39px;height:39px}
+ .modelAngles{margin:4px 0 7px}
+ .modelAngles button{min-width:45px;font-size:13px;min-height:28px}
+ #modelCaption,.modelAngles span{font-size:11px}
+ #modelCaption{margin-top:4px}
+ .fleetMeta{display:none}
+ .shipFacts{gap:11px}
+ .shipFacts .label{font-size:9px;letter-spacing:.05em}
+ .shipFacts b{font-size:14px}
+ #tryShip{font-size:13px;padding:0 11px;height:36px}
+ #tryShip span{display:none}
+ #hangar footer{padding-top:8px;flex-wrap:wrap}
+ #modelMaker{font-size:10px}
+ #modelTitle{font-size:20px}
+ #hangar header{padding-bottom:9px}
+ #hangar h2{font-size:22px}
+}
+@media(max-width:420px){
+ .actions{gap:14px}.actions .primary{min-width:106px;padding:0 12px}
+ .actions button{gap:6px;font-size:14px}
+ .actions svg{width:16px;height:16px}
+}
+@media(max-height:580px){
+ #hangar{padding:10px 16px}
+ #hangar h2,#modelTitle{font-size:19px}
+ #hangar header{padding-bottom:7px}
+ #hangar .hangarLayout{padding-top:8px}
+ #modelCaption,.modelAngles span,#fleetLabel{display:none}
+ .modelAngles{margin:3px 0}
+ .modelAngles button,#tryShip{font-size:13px;height:30px}
+ #hangar footer{padding-top:6px}
+}
+@media(max-width:350px){.actions svg{display:none}.actions{gap:12px}}

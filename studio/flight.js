@@ -1,0 +1,242 @@
+// One resolver and one state machine for both SDK samples and the offline rehearsal.
+function normalize(s){
+  return String(s??'').normalize('NFKD').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+}
+function directory(catalog){
+  const names=new Map();
+  for(const entry of catalog){
+    const all=[entry.name,...entry.alias];
+    if(entry.style){
+      all.push(entry.name+' Station');
+      if(entry.name.endsWith(' Station'))all.push(entry.name.slice(0,-8));
+    }
+    for(const value of all){
+      const key=normalize(value);
+      if(!key)continue;
+      if(!names.has(key))names.set(key,new Set());
+      names.get(key).add(entry);
+    }
+  }
+  function resolve(place,system){
+    if(!place)return null;
+    for(const value of [place.id,place.name]){
+      const key=normalize(value);
+      if(!key)continue;
+      const found=names.get(key);
+      if(found?.size===1)return [...found][0];
+      if(found){
+        const here=[...found].filter(e=>e.system===system);
+        if(here.length===1)return here[0];
+      }
+    }
+    return null;
+  }
+  function locate(places=[]){
+    const list=(places||[]).filter(Boolean);
+    const first=list[0];
+    const system=['Stanton','Pyro','Nyx'].find(s=>[first?.id,first?.name].some(v=>
+      [normalize(s),normalize(s+' system'),normalize(s+' star system')].includes(normalize(v))));
+    let model=null;
+    for(const item of list)model=resolve(item,system)||model;
+    return {system:system||model?.system,model,place:list.at(-1)};
+  }
+  return {resolve,locate};
+}
+const placeName=p=>p?.name?.trim()||p?.id?.trim()||'';
+function radarOf(f){
+  const r=f?.radar;
+  return Number.isFinite(r)&&r>=0&&r<1e6&&(r>0||f.landed||Number.isFinite(f.msl))?r:null;
+}
+// Require a short, consistent descent over terrain. This estimates the time
+// to zero radar height at the current rate, never distance to an assigned pad.
+function descentWindow(){
+  const readings=[];
+  function clear(){readings.length=0;}
+  function sample(f,t){
+    const r=radarOf(f),v=f?.vsi;
+    if(!r||f.landed||!Number.isFinite(v)||v>-.5||r>1500){clear();return null;}
+    const prev=readings.at(-1);
+    if(prev&&(t-prev.t>350||t<prev.t||r>prev.r+.1))clear();
+    if(!readings.length||t-readings.at(-1).t>=40)readings.push({t,r,v});
+    while(readings.length&&t-readings[0].t>1200)readings.shift();
+    if(readings.length<5)return null;
+    const first=readings[0],span=(t-first.t)/1000;
+    if(span<.7||first.r<=r)return null;
+    const closing=(first.r-r)/span;
+    if(Math.abs(closing+v)>Math.max(.4,-v*.3)||readings.some(x=>Math.abs(x.v-v)>Math.max(.45,-v*.35)))return null;
+    return r/-v<=180?r/-v:null;
+  }
+  return {sample,clear};
+}
+function hasAlert(value){return value>=3&&value<=6;}
+
+// Run at input time, before rendering. Replay indexing goes through the same
+// history, so seeks and playback speed cannot change an estimate.
+function instrumentRates(){
+  const fuel=[],shield=[],terrain=[];
+  let last=null,game=null,layout=null;
+  const valid=Number.isFinite;
+  function clear(){
+    fuel.length=shield.length=terrain.length=0;
+    last=game=layout=null;
+  }
+  function rate(points,t,v,span,minimum,direction){
+    if(!valid(v)){points.length=0;return null;}
+    const prior=points.at(-1);
+    // Restart a burn window after refueling, or a recharge window after a hit.
+    if(prior&&(v-prior.v)*direction<0)points.length=0;
+    while(points.length&&t-points[0].t>span)points.shift();
+    if(!points.length||t-points.at(-1).t>=75)points.push({t,v});
+    const first=points[0],elapsed=t-first.t;
+    if(elapsed<minimum||points.length<5)return null;
+    return (v-first.v)*1000/elapsed;
+  }
+  function sample(s,t,d){
+    if(d.mode==='standby'||d.mode==='align'||d.mode==='quantum'){
+      clear();return null;
+    }
+    const stamp=valid(s.gameTimeMs)&&s.gameTimeMs>0?s.gameTimeMs:t;
+    if(last!==null&&(t<last||t-last>1000||stamp<game||stamp-game>1000))clear();
+    last=t;game=stamp;
+    const f=s.flight,sys=s.systems;
+    const n=sys?.faces?.length??0;
+    if(n!==layout)shield.length=0;
+    layout=n;
+    const h=f?.h2;
+    const consumption=rate(fuel,stamp,f?.landed?null:h,30000,6000,-1);
+    const burn=consumption===null?null:Math.max(0,-consumption);
+    // Do not extrapolate imperceptible drops, a flat tank or a stopped recharge.
+    const burning=burn>0&&fuel[0].v-h>=.0001&&h>0;
+    const endurance=burning&&!fuel.some(p=>stamp-p.t>=6000&&p.v===h)?h/burn:null;
+    const level=sys?.shield;
+    let gain=rate(shield,stamp,level,2500,500,1);
+    if(gain>0&&shield.some(p=>stamp-p.t>=600&&p.v===level))gain=0;
+    const full=gain>.0001&&level<1?(1-level)/gain:null;
+    const height=radarOf(f);
+    const change=rate(terrain,stamp,f?.landed||!height?null:height,1000,500,0);
+    const closure=change===null?null:Math.abs(change)<.05?0:-change;
+    return {burn,endurance,gain,full,closure};
+  }
+  return {sample,clear};
+}
+
+function missionTimes(s){
+  const end=s.mission?.ends,stamp=s.gameTimeMs,q=s.qt;
+  const left=Number.isSafeInteger(end)&&Number.isSafeInteger(stamp)&&stamp>0?(end-stamp)/1000:null;
+  const after=left!==null&&q?.state===4&&Number.isFinite(q.eta)&&q.eta>=0?left-q.eta:null;
+  return {left,after};
+}
+
+function weakestShield(faces){
+  if(![1,2,4].includes(faces?.length)||!faces.every(Number.isFinite))return null;
+  const level=Math.min(...faces);
+  const names=['Front','Rear','Left','Right'];
+  const name=faces.length===1?'Bubble':faces.every(x=>x===level)?'All':
+    faces.filter(x=>x===level).length>1?'Tied':names[faces.indexOf(level)];
+  return {name,level};
+}
+
+function flightDirector(index){
+  let approaching=false,fallSince=null,clearSince=null,identity='',reason='',previousGear=null;
+  let last=null,contact=null,lift=null,travel=null,arrival=null,threatUntil=0;
+  const window=descentWindow();
+  const rates=instrumentRates();
+  function clear(){
+    approaching=false;fallSince=clearSince=previousGear=null;reason='';
+  }
+  function reset(){
+    clear();identity='';last=contact=lift=travel=arrival=null;threatUntil=0;window.clear();rates.clear();
+  }
+  function step(s,t){
+    const d=classify(s,t);
+    d.rates=rates.sample(s,t,d);
+    return d;
+  }
+  function classify(s,t){
+    const at=index.locate(s.places);
+    const pilot=s.status==='online'&&s.game===3&&s.seated&&s.role===1&&s.vehicleType===1;
+    if(!pilot){
+      reset();
+      const foot=s.status==='online'&&s.game===3&&!s.seated&&s.surroundings;
+      return {mode:'standby',phase:foot?'surface':'standby',at,model:s.game===3?at.model:null,reason:s.status!=='online'?'Signal unavailable':
+        s.game===2?'Loading game':s.game!==3?'Waiting for game':!s.seated?'On foot or EVA':
+        s.vehicleType!==1?'Waiting for spacecraft':'Waiting for pilot seat'};
+    }
+    const id=s.shipClass||s.ship;
+    if(identity!==id){reset();identity=id;}
+    const q=s.qt,f=s.flight,sys=s.systems;
+    if(q?.state===3||q?.state===4){
+      const model=index.resolve(q.dest,at.system),target=placeName(q.dest);
+      const same=travel?.target===target&&travel.model===model;
+      const elsewhere=!!model&&!!at.model&&at.model!==model;
+      travel=q.state===4&&target&&model?{target,model,t,departed:elsewhere||(same&&travel.departed)}:null;
+      clear();window.clear();last=contact=lift=arrival=null;threatUntil=0;
+      const mode=q.state===3?'align':'quantum';
+      return {mode,phase:mode,at,model,target,reason:'Quantum drive'};
+    }
+    // Drive cooldown alone also occurs after a cancelled jump. Wait for the
+    // location hierarchy to confirm that the destination has actually changed.
+    if(travel){
+      if(t-travel.t>8000)travel=null;
+      else if(travel.departed&&at.model===travel.model){arrival={model:travel.model,t};travel=null;}
+    }
+    if(arrival&&(t-arrival.t>=10000||at.model!==arrival.model))arrival=null;
+    const base={at,model:at.model};
+    if(sys&&(hasAlert(sys.alerts?.missile)||hasAlert(sys.alerts?.hit)))threatUntil=t+4000;
+    const combat=!!sys&&(sys.seat===3||sys.seat===5||t<threatUntil);
+    if(!f){
+      clear();window.clear();last=contact=lift=null;
+      return {...base,mode:'flight',phase:combat?'combat':'cruise',reason:'No instruments'};
+    }
+    const radar=radarOf(f),down=f.gear===2||f.gear===3;
+    const descending=radar!==null&&radar>0&&radar<1500&&Number.isFinite(f.vsi)&&f.vsi<-.6;
+    const recent=last&&t>=last.t&&t-last.t<=1000;
+    const estimate=window.sample(f,t);
+    if(f.landed===true){
+      if(recent&&last.landed===false){
+        contact={t,vsi:last.vsi,speed:last.speed,gear:last.gear,age:t-last.t};
+      }
+      lift=arrival=travel=null;
+      clear();threatUntil=0;
+    }else if(f.landed===false&&recent&&last.landed===true){
+      lift={t,gearUp:!down};contact=null;clear();
+    }
+    last={t,landed:f.landed,vsi:f.vsi,speed:f.speed,gear:f.gear};
+    if(f.landed){
+      const touchdown=contact&&t-contact.t<12000;
+      return {...base,mode:'landed',phase:touchdown?'touchdown':'parked',
+        reason:touchdown?'Touchdown':'On pad',contact};
+    }
+    if(lift){
+      if(descending||f.vsi<-.6||(lift.gearUp&&down))lift=null;
+      else if(!down){
+        lift.gearUp=true;
+        if(t-lift.t>=10000||(t-lift.t>=5000&&Math.abs(f.vsi)<.6))lift=null;
+      }
+    }
+    if(!descending)fallSince=null;
+    else if(fallSince===null)fallSince=t;
+    if(down&&!lift){
+      approaching=true;clearSince=null;
+      reason=f.gear===2?'Gear deploying':'Gear down';
+    }else if(descending&&t-fallSince>=650){
+      approaching=true;clearSince=null;reason='Low descent';
+    }else if(approaching){
+      const climbing=(f.vsi>2)||(radar!==null&&radar>2100);
+      const retracted=f.gear===4||([2,3].includes(previousGear)&&f.gear===1);
+      if(retracted)clear();
+      else if(climbing||radar===null){
+        clearSince??=t;
+        if(t-clearSince>=1400)clear();
+      }else clearSince=null;
+    }
+    previousGear=f.gear;
+    if(approaching)arrival=travel=null;
+    const phase=approaching?'approach':combat?'combat':lift&&t-lift.t<10000?'takeoff':arrival?'arrival':'cruise';
+    const names={combat:'Combat',takeoff:'Takeoff',arrival:'Arrival'};
+    return {...base,mode:approaching?'approach':'flight',phase,estimate,
+      reason:approaching?reason:names[phase]||(q?.state===5?'Drive cooldown':'Free flight')};
+  }
+  return {step,reset};
+}
+if(typeof module!=='undefined')module.exports={normalize,directory,flightDirector,radarOf,descentWindow,instrumentRates,missionTimes,weakestShield};

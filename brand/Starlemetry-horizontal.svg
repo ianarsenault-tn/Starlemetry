@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 419.0 64" role="img" aria-label="Starlemetry">
+  <path fill="#edf7ff" d="M37 2C36 17 39 21 51 24 38 26 34 30 29 42 29 30 25 27 12 24 26 22 31 17 37 2Z"/>
+  <path fill="#29deff" d="M47 9C62 4 67 15 56 30 46 44 22 60 10 60 0 60 -4 51 16 34 8 45 9 51 17 50 27 48 39 41 48 32 59 20 60 9 47 9Z"/>
+  <circle cx="13" cy="11.5" r="4" fill="#ffb152"/>
+  <g transform="translate(84 19.5) scale(1.25)"><path transform="translate(0)" fill="#29deff" d="M17.6 0v4H5.8Q4 4 4 6t1.8 2h6.6Q18 8 18 13.8v.4Q18 20 12.2 20H.5v-4h11.7q1.8 0 1.8-2t-1.8-2H5.8Q0 12 0 6.2v-.4Q0 0 5.8 0Z"/>
+  <path transform="translate(24)" fill="#29deff" d="M0 0h19v4h-7.3v16H7.3V4H0Z"/>
+  <path transform="translate(47)" fill="#29deff" d="M0 20 9 0h4l9 20h-4.8L11 5.4 4.8 20ZM7.7 17l1.6-3.7h3.4l1.6 3.7Z"/>
+  <path transform="translate(75)" fill="#29deff" d="M0 20V0h12q6 0 6 6v1.5q0 4.8-4.7 5.7L19 20h-5.5L8 13.5H5.9V9.7H12q1.8 0 1.8-2V6q0-2-1.8-2H4.3v16Z"/>
+  <path transform="translate(100)" fill="#edf7ff" d="M0 0h4.4v16H16v4H0Z"/>
+  <path transform="translate(122)" fill="#edf7ff" d="M0 0h17v4H0ZM0 8h15.5v3.9H4.3V16H17v4H0Z"/>
+  <path transform="translate(145)" fill="#edf7ff" d="M0 20V0h4.4l7.1 10.2L18.6 0H23v20h-4.3V7.2L11.5 17 4.3 7.2V20Z"/>
+  <path transform="translate(174)" fill="#edf7ff" d="M0 0h17v4H0ZM0 8h15.5v3.9H4.3V16H17v4H0Z"/>
+  <path transform="translate(197)" fill="#edf7ff" d="M0 0h19v4h-7.3v16H7.3V4H0Z"/>
+  <path transform="translate(222)" fill="#edf7ff" d="M0 20V0h12q6 0 6 6v1.5q0 4.8-4.7 5.7L19 20h-5.5L8 13.5H5.9V9.7H12q1.8 0 1.8-2V6q0-2-1.8-2H4.3v16Z"/>
+  <path transform="translate(247)" fill="#edf7ff" d="M0 0h5.2l5.3 8.4L15.8 0H21l-8.3 12.5V20H8.3v-7.5Z"/></g>
+</svg>

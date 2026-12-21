@@ -1,0 +1,104 @@
+<div id="transport" hidden aria-label="Replay controls" role="group">
+  <button id="playFlight" aria-label="Pause replay" title="Play or pause replay">
+    <svg viewBox="0 0 24 24"><path id="transportMark" stroke-width="3" d="M8 5v14M16 5v14"/></svg>
+  </button>
+  <span id="elapsedFlight"></span>
+  <input type="range" id="seekFlight" min="0" step="1" aria-label="Flight position">
+  <span id="lengthFlight"></span>
+  <select id="flightSpeed" aria-label="Replay speed">
+    <option value="0.5">0.5×</option><option value="1" selected>1×</option>
+    <option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+  </select>
+  <select id="jumpEvent" aria-label="Jump to flight event"></select>
+  <button id="exitFlight" class="plain">Exit replay</button>
+</div>
+<div id="recNotice" role="status" hidden></div>
+<dialog id="diagnostics" aria-labelledby="diagTitle">
+  <header>
+    <div>
+      <div class="label" id="diagSource">Star Citizen &nbsp; / &nbsp; SDK sc-5.0.4</div>
+      <h2 id="diagTitle">Flight recorder</h2>
+    </div>
+    <button class="icon close" aria-label="Close diagnostics"></button>
+  </header>
+  <div id="diagNav">
+    <div class="diagTabs">
+      <button aria-pressed="true" id="diagNow">Diagnostics</button>
+      <button aria-pressed="false" id="diagLibrary">Saved flights</button>
+    </div>
+    <div class="diagRecord">
+      <span id="recordTimer" hidden></span>
+      <button class="primary" id="recordButton"><i></i><span id="recAction">Start recording</span></button>
+      <button class="primary" id="diagConnect" hidden>Connect to game</button>
+    </div>
+  </div>
+  <div id="recStatus" role="status" hidden></div>
+  <section id="currentPanel">
+    <div id="diagWelcome" hidden>
+      <div class="scopeIcon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="11"/><path d="M24 3v42M3 24h42M24 24l13-13" /><circle cx="31" cy="17" r="2.5" fill="currentColor"/></svg></div>
+      <div><h3 id="welcomeTitle"></h3><p id="welcomeText"></p></div>
+    </div>
+    <div id="diagnosticData">
+      <div class="streamHead">
+        <span class="label" id="meterStatus"></span>
+        <span id="meterInfo"></span>
+      </div>
+      <div id="streamMetrics">
+        <div><span class="label">Stream rate</span><b id="meterRate"></b></div>
+        <div><span class="label">Frame age</span><b id="meterAge"></b></div>
+        <div><span class="label">Fresh frames</span><b id="meterCount"></b></div>
+        <div title="Jumps in the SDK sequence number"><span class="label">Gaps</span><b id="meterGaps"></b></div>
+        <div title="Repeated SDK sequence numbers are excluded from recordings"><span class="label">Repeated</span><b id="meterRepeats"></b></div>
+        <div><span class="label">Signal losses</span><b id="meterLosses"></b></div>
+      </div>
+      <div id="recScope" hidden>
+        <div class="label"><span>Speed · last 30 s</span><span id="scopeReading"></span></div>
+        <canvas id="recTrace" role="img" aria-label="Flight speed and events over the last 30 seconds"></canvas>
+      </div>
+      <div class="diagReadings">
+        <section>
+          <h3>Flight state</h3>
+          <dl>
+            <dt>Ship</dt><dd id="meterShip"></dd>
+            <dt>Location</dt><dd id="meterPlace"></dd>
+            <dt>View</dt><dd id="meterMode"></dd>
+            <dt>Radar altitude</dt><dd id="meterRadar"></dd>
+            <dt>Speed / vertical</dt><dd id="meterSpeed"></dd>
+            <dt>Gear / VTOL</dt><dd id="meterGear"></dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Quantum drive</h3>
+          <dl>
+            <dt>State</dt><dd id="meterDrive"></dd>
+            <dt>Destination</dt><dd id="meterTarget"></dd>
+            <dt>Record ID</dt><dd id="meterId"></dd>
+            <dt>Atlas match</dt><dd id="meterMatch"></dd>
+            <dt>Spool / calibration</dt><dd id="meterSpool"></dd>
+            <dt>ETA / distance</dt><dd id="meterETA"></dd>
+          </dl>
+        </section>
+      </div>
+      <div id="meterAlert" hidden></div>
+      <div class="eventHeader">
+        <h3>Flight events</h3>
+        <button id="unmatchedOnly" aria-pressed="false">Unmatched (0)</button>
+      </div>
+      <div id="eventLog" role="list" aria-label="Flight events"></div>
+      <details id="sampleDetails">
+        <summary>Latest telemetry sample</summary>
+        <pre id="sample"></pre>
+      </details>
+    </div>
+    <p class="recPolicy" id="recordPolicy">Recording is optional. Only the selected flight and location readings stay on this PC. No passphrase is saved. Files remain until you delete them.</p>
+  </section>
+  <section id="flightsPanel" hidden>
+    <div class="flightTools">
+      <div><h3 id="flightCount">Saved flights</h3><p id="folderHint"></p></div>
+      <input type="file" accept=".ndjson" id="flightFile" hidden>
+      <button class="plain" id="loadFlight"><svg viewBox="0 0 24 24"><path d="M3 18V5h6l3 3h9v3M3 19l3-8h16l-3 8H3Z"/></svg>Open file</button>
+    </div>
+    <div id="flightList"></div>
+    <p class="recPolicy" id="fileHint">Replays run locally. To remove a flight, delete its .ndjson file in File Explorer. Recordings contain your route and ship data. Keep them private.</p>
+  </section>
+</dialog>

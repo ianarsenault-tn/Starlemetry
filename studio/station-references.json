@@ -1,0 +1,1379 @@
+{
+  "Models/Stanton/ARC-L1-Wide-Forest-Station.glb": {
+    "layout": "wide_forest",
+    "evidence": "Individual",
+    "sources": [
+      "https://star-citizen.wiki/ARC-L1_Wide_Forest_Station"
+    ],
+    "note": "Two long antenna trusses now frame the hub. The flight deck sits high above three stacked collars.",
+    "view": {
+      "pitch": 0.31,
+      "tilt": 0.26,
+      "yaw": 0.17
+    },
+    "color": "51ad95"
+  },
+  "Models/Stanton/ARC-L2-Lively-Pathway-Station.glb": {
+    "layout": "lively_pathway",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/ARC-L2_Lively_Pathway_Station"
+    ],
+    "note": "A gap separates the raised deck arcs. Four narrow dock arms fan out below the core.",
+    "view": {
+      "pitch": 0.45,
+      "tilt": -0.16,
+      "yaw": 0.59
+    },
+    "color": "59c7c3"
+  },
+  "Models/Stanton/ARC-L3-Modern-Express-Station.glb": {
+    "layout": "modern_express",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/ARC-L3_Modern_Express_Station",
+      "https://outreach-syndicate.vercel.app/verse/stations"
+    ],
+    "note": "A single hoop sits near the end of a long stepped rail that tapers to a fine tip.",
+    "view": {
+      "pitch": 0.47,
+      "tilt": 1.21,
+      "yaw": 0.17
+    },
+    "color": "438479"
+  },
+  "Models/Stanton/ARC-L4-Faint-Glen-Station.glb": {
+    "layout": "faint_glen",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/ARC-L4_Faint_Glen_Station"
+    ],
+    "note": "The spindle and low hoop have moved to one end of an extended truss. An antenna array occupies the other end.",
+    "view": {
+      "pitch": 0.39,
+      "tilt": -0.26,
+      "yaw": 0.11
+    },
+    "color": "33989a"
+  },
+  "Models/Stanton/ARC-L5-Yellow-Core-Station.glb": {
+    "layout": "yellow_core",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/ARC-L5_Yellow_Core_Station"
+    ],
+    "note": "A smaller collar sits below the upper disc. A comb of transverse antennae extends from the longest arm.",
+    "view": {
+      "pitch": 0.48,
+      "tilt": -0.29,
+      "yaw": -0.31
+    },
+    "color": "407b76"
+  },
+  "Models/Stanton/Baijini-Point.glb": {
+    "layout": "baijini",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Baijini_Point",
+      "https://star-citizen.wiki/Kategorie%3ABaijini_Point"
+    ],
+    "note": "The central tower is gone. A broad, pale ring surrounds an open center, with one long side boom ending in a forked antenna.",
+    "view": {
+      "pitch": 0.76,
+      "tilt": -0.29,
+      "yaw": 0.09
+    },
+    "color": "9aaac2"
+  },
+  "Models/Stanton/CRU-L1-Ambitious-Dream-Station.glb": {
+    "layout": "ambitious_dream",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/CRU-L1_Ambitious_Dream_Station"
+    ],
+    "note": "A shallow arch rises over four unequal refinery arms with isolated work platforms.",
+    "view": {
+      "pitch": 0.31,
+      "tilt": 0.04,
+      "yaw": 0.59
+    },
+    "color": "a095a1"
+  },
+  "Models/Stanton/CRU-L4-Shallow-Fields-Station.glb": {
+    "layout": "shallow_fields",
+    "evidence": "Individual",
+    "sources": [
+      "https://citizenwiki.cn/%E5%8D%81-L4_%E8%BD%BB%E6%B5%85%E7%94%B0%E9%87%8E%E7%AB%99"
+    ],
+    "note": "Three narrow orange hoops cluster at one end of the long bare spine.",
+    "view": {
+      "pitch": 0.56,
+      "tilt": -1.04,
+      "yaw": 0.4
+    },
+    "color": "968892"
+  },
+  "Models/Stanton/CRU-L5-Beautiful-Glen-Station.glb": {
+    "layout": "beautiful_glen",
+    "evidence": "Individual",
+    "sources": [
+      "https://star-citizen.wiki/CRU-L5_Beautiful_Glen_Station"
+    ],
+    "note": "Two short arcs sit above an X of long sparse arms. A dark keel extends below the deck.",
+    "view": {
+      "pitch": 0.43,
+      "tilt": 0.1,
+      "yaw": 0.78
+    },
+    "color": "8189ac"
+  },
+  "Models/Stanton/Everus-Harbor.glb": {
+    "layout": "everus",
+    "evidence": "Individual",
+    "sources": [
+      "https://star-citizen.wiki/Kategorie%3AEverus_Harbor",
+      "https://star-citizen.wiki/Everus_Harbor"
+    ],
+    "note": "There’s a broad opening in the deck beneath the twin fins. Two banks of radiators extend through that opening well beyond the rim.",
+    "view": {
+      "pitch": 0.57,
+      "tilt": -0.23,
+      "yaw": -0.16
+    },
+    "color": "d39068"
+  },
+  "Models/Stanton/Grim-HEX.glb": {
+    "layout": "grim",
+    "evidence": "Partial",
+    "sources": [
+      "https://starcitizen.tools/GrimHex",
+      "https://starcitizen.tools/File:Star_Citizen_Grimhex_anchor.jpg",
+      "https://wall.alphacoders.com/big.php?i=935737"
+    ],
+    "note": "The port sits between broken cliffs. The staggered bays, red gantry and cables to an outlying rock follow close-up views. The far side is inferred.",
+    "view": {
+      "pitch": 0.23,
+      "tilt": 0.055,
+      "yaw": 0.37
+    },
+    "color": "89849b"
+  },
+  "Models/Stanton/HUR-L1-Green-Glade-Station.glb": {
+    "layout": "green_glade",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/HUR-L1_Green_Glade_Station"
+    ],
+    "note": "Two long spars extend from opposite sides of a hollow ring.",
+    "view": {
+      "pitch": 0.59,
+      "tilt": 0.37,
+      "yaw": 0.12
+    },
+    "color": "99ae79"
+  },
+  "Models/Stanton/HUR-L2-Faithful-Dream-Station.glb": {
+    "layout": "faithful_dream",
+    "evidence": "Individual",
+    "sources": [
+      "https://star-citizen.wiki/HUR-L2_Faithful_Dream_Station"
+    ],
+    "note": "A broad pale horseshoe opens toward a line of antenna towers along its rear edge.",
+    "view": {
+      "pitch": 0.33,
+      "tilt": -0.12,
+      "yaw": 0.24
+    },
+    "color": "969861"
+  },
+  "Models/Stanton/HUR-L3-Thundering-Express-Station.glb": {
+    "layout": "thundering_express",
+    "evidence": "Individual",
+    "sources": [
+      "https://star-citizen.wiki/HUR-L3_Thundering_Express_Station"
+    ],
+    "note": "Two copper hoops run along the shaft. Solar fins balance the long rectangular service bank at the other end.",
+    "view": {
+      "pitch": 0.46,
+      "tilt": 1.14,
+      "yaw": 0.78
+    },
+    "color": "b19b5f"
+  },
+  "Models/Stanton/HUR-L4-Melodic-Fields-Station.glb": {
+    "layout": "melodic_fields",
+    "evidence": "Individual",
+    "sources": [
+      "https://api.star-citizen.wiki/locations/hur-l4-melodic-fields-station"
+    ],
+    "note": "A thin rail sits behind the split deck. Two small transverse rings cap the side truss.",
+    "view": {
+      "pitch": 0.57,
+      "tilt": -0.29,
+      "yaw": -0.24
+    },
+    "color": "889357"
+  },
+  "Models/Stanton/HUR-L5-High-Course-Station.glb": {
+    "layout": "high_course",
+    "evidence": "Individual",
+    "sources": [
+      "https://citizenwiki.cn/%E8%B5%AB-L5_%E9%AB%98%E9%80%9F%E8%B7%AF%E7%BA%BF%E7%AB%99"
+    ],
+    "note": "A narrow hoop rises over the main deck. Blue lights mark an extended landing wing above two dark lower prongs.",
+    "view": {
+      "pitch": 0.42,
+      "tilt": -0.29,
+      "yaw": 0.29
+    },
+    "color": "a1a65d"
+  },
+  "Models/Stanton/MIC-L1-Shallow-Frontier-Station.glb": {
+    "layout": "shallow_frontier",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/MIC-L1_Shallow_Frontier_Station"
+    ],
+    "note": "Unequal amber blades rise above an open ring with a long, lightly built sensor spar.",
+    "view": {
+      "pitch": 0.51,
+      "tilt": 0.37,
+      "yaw": 0.05
+    },
+    "color": "70b4be"
+  },
+  "Models/Stanton/MIC-L2-Long-Forest-Station.glb": {
+    "layout": "long_forest",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizenhelp.ru/?id_loc=Stanton4_L2&id_shop=8f703ac2-6ddd-4a3b-bd79-ae030be2c572&type_search=2"
+    ],
+    "note": "The deck now has two levels. Pale spherical tanks rise above the mast and the side docks extend past the rim.",
+    "view": {
+      "pitch": 0.31,
+      "tilt": 0.086,
+      "yaw": 0.04
+    },
+    "color": "68a5be"
+  },
+  "Models/Stanton/MIC-L3-Endless-Odyssey-Station.glb": {
+    "layout": "endless_odyssey",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/MIC-L3_Endless_Odyssey_Station"
+    ],
+    "note": "A single wheel divides a cross of panels from a long flat landing pad.",
+    "view": {
+      "pitch": 0.45,
+      "tilt": 1.36,
+      "yaw": 1.35
+    },
+    "color": "5fa7bf"
+  },
+  "Models/Stanton/MIC-L4-Red-Crossroads-Station.glb": {
+    "layout": "red_crossroads",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/MIC-L4_Red_Crossroads_Station"
+    ],
+    "note": "Paired pressure vessels hang below the two dark decks, opposite the staggered orange fins.",
+    "view": {
+      "pitch": 0.39,
+      "tilt": -0.25,
+      "yaw": 0.28
+    },
+    "color": "59a7ba"
+  },
+  "Models/Stanton/MIC-L5-Modern-Icarus-Station.glb": {
+    "layout": "modern_icarus",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/MIC-L5_Modern_Icarus_Station"
+    ],
+    "note": "A central shaft joins the small upper deck and the lower refinery truss with suspended tanks.",
+    "view": {
+      "pitch": 0.36,
+      "tilt": 0.26,
+      "yaw": 0.25
+    },
+    "color": "619b9b"
+  },
+  "Models/Stanton/Port-Olisar.glb": {
+    "layout": "olisar",
+    "evidence": "Archive",
+    "sources": [
+      "https://robertsspaceindustries.com/community-hub/post/farewell-port-olisar-hDfp6lCD0yjzz",
+      "https://robertsspaceindustries.com/community-hub/post/screenshots-of-port-olisar-over-the-years-03Z7D1CWw5L2H",
+      "https://robertsspaceindustries.com/galactapedia/article/RvlgwMlEpr-port-olisar"
+    ],
+    "note": "Archived views show three large wheels with gold rims. The new spine carries internal bridges and parallel docking lanes.",
+    "view": {
+      "pitch": 0.64,
+      "tilt": -1.15,
+      "yaw": 0.38
+    },
+    "color": "b39584",
+    "parent": "Crusader"
+  },
+  "Models/Stanton/Pyro-Gateway.glb": {
+    "layout": "pyro_st",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Pyro_Gateway_%28Stanton%29"
+    ],
+    "note": "Two central blades rise above an open frame of cables and flanking pylons.",
+    "view": {
+      "pitch": 0.28,
+      "tilt": -0.08,
+      "yaw": 0.61
+    },
+    "color": "318fcc"
+  },
+  "Models/Stanton/Nyx-Gateway.glb": {
+    "layout": "nyx_st",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/File:Magnus_Gateway,_Stanton_System.jpg",
+      "https://www.reddit.com/r/starcitizen/comments/1otigh7/position_of_the_nxygateway_in_stanton_in_44/"
+    ],
+    "note": "The older Magnus exterior stands in for the current route. The two lower hoops, split upper deck and remote antennae remain provisional.",
+    "view": {
+      "pitch": 0.44,
+      "tilt": -0.46,
+      "yaw": 0.22
+    },
+    "color": "477777"
+  },
+  "Models/Stanton/Terra-Gateway.glb": {
+    "layout": "terra",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Terra_Gateway"
+    ],
+    "note": "A slim mast bisects a low, wide ring. An offset bank of hanging service towers occupies one arm.",
+    "view": {
+      "pitch": 0.23,
+      "tilt": -0.07,
+      "yaw": 0.17
+    },
+    "color": "589bda"
+  },
+  "Models/Stanton/Seraphim-Station.glb": {
+    "layout": "seraphim",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Seraphim_Station",
+      "https://starcitizenhelp.ru/index.php?id_loc=SeraphimStation&type_search=2",
+      "https://citizenwiki.cn/%E7%82%BD%E5%A4%A9%E4%BD%BF%E7%A9%BA%E9%97%B4%E7%AB%99"
+    ],
+    "note": "Three main wheels and a small end collar line the shaft. A compact rectangular dock complex now fills the center.",
+    "view": {
+      "pitch": 0.53,
+      "tilt": 1.06,
+      "yaw": 0.36
+    },
+    "color": "a8a8cc"
+  },
+  "Models/Pyro/PYAM-FARSTAT-1-2.glb": {
+    "layout": "farstat",
+    "evidence": "Class",
+    "sources": [
+      "https://www.youtube.com/watch?v=IRnTMIsPASA&t=132s",
+      "https://starcitizen.tools/Pyro_system"
+    ],
+    "note": "The low deck and hanging towers follow gameplay footage from FARSTAT-1-3. The layout of this individual site remains unverified.",
+    "view": {
+      "pitch": 0.26,
+      "tilt": -0.18,
+      "yaw": -0.34
+    },
+    "color": "b46836"
+  },
+  "Models/Pyro/PYAM-FARSTAT-1-3.glb": {
+    "layout": "farstat",
+    "evidence": "Partial",
+    "sources": [
+      "https://www.youtube.com/watch?v=IRnTMIsPASA&t=132s",
+      "https://starcitizen.tools/Pyro_system"
+    ],
+    "note": "Archived gameplay shows a curved lit deck, low splayed girders and thin towers hanging beneath the station. The far side is inferred.",
+    "view": {
+      "pitch": 0.32,
+      "tilt": -0.141,
+      "yaw": 0
+    },
+    "color": "b46836"
+  },
+  "Models/Pyro/PYAM-FARSTAT-1-5.glb": {
+    "layout": "farstat",
+    "evidence": "Class",
+    "sources": [
+      "https://www.youtube.com/watch?v=IRnTMIsPASA&t=132s",
+      "https://starcitizen.tools/Pyro_system"
+    ],
+    "note": "The low deck and hanging towers follow gameplay footage from FARSTAT-1-3. The layout of this individual site remains unverified.",
+    "view": {
+      "pitch": 0.38,
+      "tilt": -0.102,
+      "yaw": 0.34
+    },
+    "color": "b46836"
+  },
+  "Models/Pyro/Checkmate-Station.glb": {
+    "layout": "checkmate",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/File%3APyro-checkmate-station-exterior-4.0PTU.jpg"
+    ],
+    "note": "The station now has a low, glowing circular deck with a heavy orange rim, a second apron and a dense cluster of towers.",
+    "view": {
+      "pitch": 0.29,
+      "tilt": -0.09,
+      "yaw": 0.57
+    },
+    "color": "bd632c"
+  },
+  "Models/Pyro/Orbituary.glb": {
+    "layout": "orbituary",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Orbituary"
+    ],
+    "note": "Thin gantries of uneven length radiate from the amber core, with a wide loading lane on one side.",
+    "view": {
+      "pitch": 0.52,
+      "tilt": -0.31,
+      "yaw": 0.61
+    },
+    "color": "b76038"
+  },
+  "Models/Pyro/Starlight-Service-Station.glb": {
+    "layout": "starlight",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Starlight_Service_Station"
+    ],
+    "note": "A large upper apron caps the round hub. A narrow dock projects from the exposed lower structure.",
+    "view": {
+      "pitch": 0.47,
+      "tilt": -0.19,
+      "yaw": 0.28
+    },
+    "color": "ad8078"
+  },
+  "Models/Pyro/Patch-City.glb": {
+    "layout": "patch",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Patch_City"
+    ],
+    "note": "A broad red-orange freight rail extends from a shallow hub with long side arms and suspended supports.",
+    "view": {
+      "pitch": 0.4,
+      "tilt": 0.17,
+      "yaw": -0.82
+    },
+    "color": "a06864"
+  },
+  "Models/Pyro/PYAM-FARSTAT-3-5.glb": {
+    "layout": "farstat",
+    "evidence": "Class",
+    "sources": [
+      "https://www.youtube.com/watch?v=IRnTMIsPASA&t=132s",
+      "https://starcitizen.tools/Pyro_system"
+    ],
+    "note": "The low deck and hanging towers follow gameplay footage from FARSTAT-1-3. The layout of this individual site remains unverified.",
+    "view": {
+      "pitch": 0.44,
+      "tilt": -0.063,
+      "yaw": -0.34
+    },
+    "color": "b46836"
+  },
+  "Models/Pyro/PYAM-FARSTAT-5-1.glb": {
+    "layout": "farstat",
+    "evidence": "Class",
+    "sources": [
+      "https://www.youtube.com/watch?v=IRnTMIsPASA&t=132s",
+      "https://starcitizen.tools/Pyro_system"
+    ],
+    "note": "The low deck and hanging towers follow gameplay footage from FARSTAT-1-3. The layout of this individual site remains unverified.",
+    "view": {
+      "pitch": 0.26,
+      "tilt": -0.023999999999999994,
+      "yaw": 0
+    },
+    "color": "b46836"
+  },
+  "Models/Pyro/PYAM-FARSTAT-5-3.glb": {
+    "layout": "farstat",
+    "evidence": "Class",
+    "sources": [
+      "https://www.youtube.com/watch?v=IRnTMIsPASA&t=132s",
+      "https://starcitizen.tools/Pyro_system"
+    ],
+    "note": "The low deck and hanging towers follow gameplay footage from FARSTAT-1-3. The layout of this individual site remains unverified.",
+    "view": {
+      "pitch": 0.32,
+      "tilt": 0.015000000000000013,
+      "yaw": 0.34
+    },
+    "color": "b46836"
+  },
+  "Models/Pyro/Rod-s-Fuel-N-Supplies.glb": {
+    "layout": "rods",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Rod%27s_Fuel_%27N_Supplies"
+    ],
+    "note": "The upper wheel is broad and low, with two loading ramps projecting from the rim.",
+    "view": {
+      "pitch": 0.42,
+      "tilt": 0.27,
+      "yaw": 0.3
+    },
+    "color": "878044"
+  },
+  "Models/Pyro/Rat-s-Nest.glb": {
+    "layout": "rats",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Rat%27s_Nest"
+    ],
+    "note": "The two circular decks sit at different heights above a long forked dock. Machinery hangs from its near edge.",
+    "view": {
+      "pitch": 0.44,
+      "tilt": 0.31,
+      "yaw": 0.42
+    },
+    "color": "896440"
+  },
+  "Models/Pyro/PYAM-FARSTAT-6-2.glb": {
+    "layout": "farstat",
+    "evidence": "Class",
+    "sources": [
+      "https://www.youtube.com/watch?v=IRnTMIsPASA&t=132s",
+      "https://starcitizen.tools/Pyro_system"
+    ],
+    "note": "The low deck and hanging towers follow gameplay footage from FARSTAT-1-3. The layout of this individual site remains unverified.",
+    "view": {
+      "pitch": 0.38,
+      "tilt": 0.05399999999999999,
+      "yaw": -0.34
+    },
+    "color": "b46836"
+  },
+  "Models/Pyro/Endgame.glb": {
+    "layout": "endgame",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Endgame"
+    ],
+    "note": "A broken, narrow deck stretches between long outriggers with shorter crossarms below.",
+    "view": {
+      "pitch": 0.37,
+      "tilt": 0.47,
+      "yaw": 0.1
+    },
+    "color": "828a65"
+  },
+  "Models/Pyro/Dudley-Daughters.glb": {
+    "layout": "dudley",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Dudley_%26_Daughters"
+    ],
+    "note": "The curved decks wrap around a dark core. Twin rails and an additional lower dock occupy the open side.",
+    "view": {
+      "pitch": 0.49,
+      "tilt": -0.29,
+      "yaw": -0.27
+    },
+    "color": "817566"
+  },
+  "Models/Pyro/Megumi-Refueling.glb": {
+    "layout": "megumi",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Megumi_Refueling"
+    ],
+    "note": "Offset circular pads flank a rust-colored hub. The long forward arm tapers to a needle.",
+    "view": {
+      "pitch": 0.29,
+      "tilt": 0.16,
+      "yaw": 0.31
+    },
+    "color": "96664d"
+  },
+  "Models/Stanton/INS-Jericho.glb": {
+    "layout": "jericho",
+    "evidence": "Individual",
+    "sources": [
+      "https://star-citizen.wiki/INS_Jericho",
+      "https://starcitizen.tools/INS_Jericho"
+    ],
+    "note": "Twin parallel drydocks project from a shallow naval platform. A compact command tower rises above the aft deck.",
+    "view": {
+      "pitch": 0.31,
+      "tilt": -0.14,
+      "yaw": -0.32
+    },
+    "color": "497a78"
+  },
+  "Models/Pyro/Ruin-Station.glb": {
+    "layout": "ruin",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Ruin_Station",
+      "https://robertsspaceindustries.com/galactapedia/article/RX3AzPdnw8-ruin-station"
+    ],
+    "note": "A long orange bridge crosses a three-way junction, with a fragment of a second loop and debris just beyond the main structure.",
+    "view": {
+      "pitch": 0.52,
+      "tilt": -0.35,
+      "yaw": 0.06
+    },
+    "color": "a56c47"
+  },
+  "Models/Pyro/Gaslight.glb": {
+    "layout": "gaslight",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Gaslight"
+    ],
+    "note": "A red gantry runs the length of the station. Narrow columns hang at uneven intervals from its two sides.",
+    "view": {
+      "pitch": 0.24,
+      "tilt": -0.21,
+      "yaw": 0.18
+    },
+    "color": "906246"
+  },
+  "Models/Pyro/PYAM-FARSTAT-2-3.glb": {
+    "layout": "farstat",
+    "evidence": "Class",
+    "sources": [
+      "https://www.youtube.com/watch?v=IRnTMIsPASA&t=132s",
+      "https://starcitizen.tools/Pyro_system"
+    ],
+    "note": "The low deck and hanging towers follow gameplay footage from FARSTAT-1-3. The layout of this individual site remains unverified.",
+    "view": {
+      "pitch": 0.44,
+      "tilt": 0.09300000000000003,
+      "yaw": 0
+    },
+    "color": "b46836"
+  },
+  "Models/Pyro/PYAM-SUPVISR-3-4.glb": {
+    "layout": "supervisor_a",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/PYAM-SUPVISR-3-4"
+    ],
+    "note": "An orange scaffold extends under a rock overhang. A straight approach boom projects from the side.",
+    "view": {
+      "pitch": 0.22,
+      "tilt": -0.16,
+      "yaw": 0.2
+    },
+    "color": "a48045"
+  },
+  "Models/Pyro/PYAM-SUPVISR-3-5.glb": {
+    "layout": "supervisor_b",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/PYAM-SUPVISR-3-5"
+    ],
+    "note": "A crossbar spans the gap in a split rock mass, with the small entrance beneath it.",
+    "view": {
+      "pitch": 0.17,
+      "tilt": 0.08,
+      "yaw": 0.04
+    },
+    "color": "909049"
+  },
+  "Models/Pyro/Stanton-Gateway.glb": {
+    "layout": "stanton_py",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Stanton_Gateway_%28Pyro%29"
+    ],
+    "note": "A weathered curved deck connects a broad jetty and smaller outer platforms.",
+    "view": {
+      "pitch": 0.68,
+      "tilt": 0.41,
+      "yaw": 0.35
+    },
+    "color": "b06b26"
+  },
+  "Models/Stanton/Wikelo-Emporium-Kinga-Station.glb": {
+    "layout": "kinga",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Wikelo_Emporium_Kinga_Station"
+    ],
+    "note": "A broad plaza spans a rock ridge. Tall green-lit spires cluster along the far edge.",
+    "view": {
+      "pitch": 0.4,
+      "tilt": -0.17,
+      "yaw": 0.12
+    },
+    "color": "81804e"
+  },
+  "Models/Stanton/Wikelo-Emporium-Dasi-Station.glb": {
+    "layout": "dasi",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/Wikelo_Emporium_Kinga_Station",
+      "https://starcitizen.tools/Wikelo_Emporium_Selo_Station",
+      "https://starcitizen.tools/Wikelo_Emporium_Dasi_Station"
+    ],
+    "note": "The paved court and illuminated towers come from views of Kinga and Selo. Dasi’s specific rock and pad arrangement remains uncertain.",
+    "view": {
+      "pitch": 0.33,
+      "tilt": 0.09,
+      "yaw": -0.11
+    },
+    "color": "598978"
+  },
+  "Models/Stanton/Wikelo-Emporium-Selo-Station.glb": {
+    "layout": "selo",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Wikelo_Emporium_Selo_Station"
+    ],
+    "note": "A rectangular landing court bridges two rock faces, with tapering towers on opposite sides.",
+    "view": {
+      "pitch": 0.35,
+      "tilt": -0.17,
+      "yaw": 0.29
+    },
+    "color": "478b8b"
+  },
+  "Models/Pyro/Nyx-Gateway.glb": {
+    "layout": "nyx_py",
+    "evidence": "Partial",
+    "sources": [
+      "https://starcitizen.tools/Nyx_Gateway_%28Pyro%29"
+    ],
+    "note": "The distant view through heavy dust shows a thin lateral spar and a central cluster. The hidden deck arrangement is inferred.",
+    "view": {
+      "pitch": 0.36,
+      "tilt": -0.24,
+      "yaw": 0.26
+    },
+    "color": "a17636"
+  },
+  "Models/Nyx/Stanton-Gateway.glb": {
+    "layout": "stanton_nx",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/File:Stanton_Gateway_Station_(Nyx).png"
+    ],
+    "note": "Two hoops encircle the mustard-colored radiators. A separate crossarm sits near the main disc.",
+    "view": {
+      "pitch": 0.19,
+      "tilt": -1.54,
+      "yaw": 0.07
+    },
+    "color": "46848c"
+  },
+  "Models/Nyx/Pyro-Gateway.glb": {
+    "layout": "pyro_nx",
+    "evidence": "Partial",
+    "sources": [
+      "https://starcitizen.tools/Pyro_Gateway_%28Nyx%29"
+    ],
+    "note": "The longer central shaft carries a pair of yellow banks behind a transverse antenna comb. Haze obscures the details.",
+    "view": {
+      "pitch": 0.26,
+      "tilt": -1.78,
+      "yaw": 0.12
+    },
+    "color": "4d878e"
+  },
+  "Models/Nyx/People-s-Service-Station-Delta.glb": {
+    "layout": "people",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/People%27s_service_stations",
+      "https://starcitizen.tools/People%27s_Service_Station_Delta"
+    ],
+    "note": "A gold-edged concourse meets a fractured rock shelf above a recessed bay. The shared reference leaves Delta’s rock face and pad details open to interpretation.",
+    "view": {
+      "pitch": 0.21,
+      "tilt": -0.05,
+      "yaw": 0.23
+    },
+    "color": "6092ad"
+  },
+  "Models/Nyx/People-s-Service-Station-Alpha.glb": {
+    "layout": "people",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/People%27s_service_stations",
+      "https://starcitizen.tools/People%27s_Service_Station_Alpha"
+    ],
+    "note": "A gold-edged concourse meets a fractured rock shelf above a recessed bay. The shared reference leaves Alpha’s rock face and pad details open to interpretation.",
+    "view": {
+      "pitch": 0.3,
+      "tilt": -0.020000000000000004,
+      "yaw": -0.06
+    },
+    "color": "6092ad"
+  },
+  "Models/Nyx/People-s-Service-Station-Theta.glb": {
+    "layout": "people",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/People%27s_service_stations",
+      "https://starcitizen.tools/People%27s_Service_Station_Theta"
+    ],
+    "note": "A gold-edged concourse meets a fractured rock shelf above a recessed bay. The shared reference leaves Theta’s rock face and pad details open to interpretation.",
+    "view": {
+      "pitch": 0.3,
+      "tilt": 0.039999999999999994,
+      "yaw": 0.11000000000000001
+    },
+    "color": "6092ad"
+  },
+  "Models/Nyx/People-s-Service-Station-Lambda.glb": {
+    "layout": "people",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/People%27s_service_stations",
+      "https://starcitizen.tools/People%27s_Service_Station_Lambda"
+    ],
+    "note": "A gold-edged concourse meets a fractured rock shelf above a recessed bay. The shared reference leaves Lambda’s rock face and pad details open to interpretation.",
+    "view": {
+      "pitch": 0.3,
+      "tilt": 0.09999999999999999,
+      "yaw": 0.28
+    },
+    "color": "6092ad"
+  },
+  "Models/Stanton/Security-Post-Kareah.glb": {
+    "layout": "kareah",
+    "evidence": "Individual",
+    "sources": [
+      "https://star-citizen.wiki/Security_Post_Kareah"
+    ],
+    "note": "A slender white observation tower has a narrow central deck, small dishes and an extended lower antenna.",
+    "view": {
+      "pitch": 0.29,
+      "tilt": -0.15,
+      "yaw": 0.43
+    },
+    "color": "84a5c8",
+    "parent": "Cellin"
+  },
+  "Models/Stanton/Covalex-Shipping-Hub-Gundo.glb": {
+    "layout": "gundo",
+    "evidence": "Individual",
+    "sources": [
+      "https://star-citizen.wiki/Covalex_Hub_Gundo"
+    ],
+    "note": "Drifting sections interrupt the freight ring. The damaged central stack carries two wings of gold solar cells.",
+    "view": {
+      "pitch": 0.44,
+      "tilt": 0.42,
+      "yaw": 0.09
+    },
+    "color": "b3987b",
+    "parent": "Daymar"
+  },
+  "Models/Stanton/Ruptura-OLP.glb": {
+    "layout": "hathor",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Ruptura_OLP"
+    ],
+    "note": "A thin circular track and a long needle sit above the lower industrial assembly, seen here in orbit over Aberdeen.",
+    "view": {
+      "pitch": 0.47,
+      "tilt": -0.56,
+      "yaw": 0.55
+    },
+    "color": "b99250",
+    "parent": "Aberdeen"
+  },
+  "Models/Stanton/Vivere-OLP.glb": {
+    "layout": "hathor",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Vivere_OLP"
+    ],
+    "note": "The narrow emitter rises above a three-spoke ring. Machinery clusters around the lower mast.",
+    "view": {
+      "pitch": 0.34,
+      "tilt": 1.16,
+      "yaw": 0.49
+    },
+    "color": "b99250",
+    "parent": "Aberdeen"
+  },
+  "Models/Stanton/Attritus-OLP.glb": {
+    "layout": "hathor",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Attritus_OLP"
+    ],
+    "note": "A dark open wheel sits over a heavy laser housing and a long antenna.",
+    "view": {
+      "pitch": 0.46,
+      "tilt": -0.81,
+      "yaw": 0.58
+    },
+    "color": "b38875",
+    "parent": "Daymar"
+  },
+  "Models/Stanton/Lamina-OLP.glb": {
+    "layout": "hathor",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Lamina_OLP"
+    ],
+    "note": "Exposed braces run between the ring and the lower service arms. The shaft narrows toward its top.",
+    "view": {
+      "pitch": 0.55,
+      "tilt": -0.33,
+      "yaw": 1.9100000000000001
+    },
+    "color": "b38875",
+    "parent": "Daymar"
+  },
+  "Models/Pyro/PYAM-FARSTAT-2-0.glb": {
+    "layout": "farstat",
+    "evidence": "Class",
+    "sources": [
+      "https://www.youtube.com/watch?v=IRnTMIsPASA&t=132s",
+      "https://starcitizen.tools/Pyro_system"
+    ],
+    "note": "The low deck and hanging towers follow gameplay footage from FARSTAT-1-3. The layout of this individual site remains unverified.",
+    "view": {
+      "pitch": 0.26,
+      "tilt": 0.132,
+      "yaw": 0.34
+    },
+    "color": "b46836"
+  },
+  "Models/Pyro/PYAM-EXHANG-0-1.glb": {
+    "layout": "executive",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/PYAM-EXHANG-0-1"
+    ],
+    "note": "An entrance is recessed into the asteroid wall. A projecting dock, thin lights and hanging equipment mark its position.",
+    "view": {
+      "pitch": 0.16,
+      "tilt": 0.07,
+      "yaw": -0.12
+    },
+    "color": "9a8436"
+  },
+  "Models/Nyx/Levski.glb": {
+    "layout": "levski",
+    "evidence": "Individual",
+    "sources": [
+      "https://starcitizen.tools/Levski",
+      "https://star-citizen.wiki/Levski",
+      "https://robertsspaceindustries.com/galactapedia/article/0dXQqBMAOp-levski"
+    ],
+    "note": "The settlement occupies a slice of Delamar’s surface. A deep mine shaft cuts into the rock beside the landing apron.",
+    "view": {
+      "pitch": 0.82,
+      "tilt": 0.21,
+      "yaw": -0.24
+    },
+    "color": "7890ad"
+  },
+  "Models/Nyx/Transit-Point-Glaciem-Alpha.glb": {
+    "layout": "marker",
+    "evidence": "Unverified",
+    "sources": [
+      "https://scanz.space/verse/locations/transit-point-glaciem-alpha",
+      "https://www.scverse.guide/systems/nyx/"
+    ],
+    "note": "Only a navigation location could be confirmed. This small locator is a Starlemetry symbol. No station exterior or landing pad is implied.",
+    "view": {
+      "pitch": 0.47,
+      "tilt": -0.44,
+      "yaw": 0.22
+    },
+    "color": "408d9f"
+  },
+  "Models/Nyx/Transit-Point-Glaciem-Bravo.glb": {
+    "layout": "marker",
+    "evidence": "Unverified",
+    "sources": [
+      "https://scuplift.com/en/starmap/transitpoint_glaciem_bravo",
+      "https://www.scverse.guide/systems/nyx/"
+    ],
+    "note": "Only a navigation location could be confirmed. This small locator is a Starlemetry symbol. No station exterior or landing pad is implied.",
+    "view": {
+      "pitch": 0.47,
+      "tilt": 0.010000000000000009,
+      "yaw": 0.22
+    },
+    "color": "408d9f"
+  },
+  "Models/Nyx/Transit-Point-Glaciem-Charlie.glb": {
+    "layout": "marker",
+    "evidence": "Unverified",
+    "sources": [
+      "https://api.star-citizen.wiki/locations/transit-point-glaciem-charlie",
+      "https://www.scverse.guide/systems/nyx/"
+    ],
+    "note": "Only a navigation location could be confirmed. This small locator is a Starlemetry symbol. No station exterior or landing pad is implied.",
+    "view": {
+      "pitch": 0.47,
+      "tilt": 0.46,
+      "yaw": 0.22
+    },
+    "color": "408d9f"
+  },
+  "Models/Nyx/QV-Logistics-Station.glb": {
+    "layout": "logistics",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Services_Stations",
+      "https://starcitizen.tools/File:QV_Station_Exterior_2.jpg"
+    ],
+    "note": "A pair of long dock rails extends past the curved, open deck. The layout follows a shared QV service station view.",
+    "view": {
+      "pitch": 0.48,
+      "tilt": -0.18,
+      "yaw": 0.5
+    },
+    "color": "448a97"
+  },
+  "Models/Nyx/QV-Extraction-Station.glb": {
+    "layout": "extraction",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Extraction_stations"
+    ],
+    "note": "The amber extraction module sits in a rock cleft with a conveyor running through the cut. The view shows the general extraction layout.",
+    "view": {
+      "pitch": 0.55,
+      "tilt": 0.32,
+      "yaw": 0.24
+    },
+    "color": "3b897e"
+  },
+  "Models/Nyx/QV-Breaker-Station.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. This shows the shared QV mining layout.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-127.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-127.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-184.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-184.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-204.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-204.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-235.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-235.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-267.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-267.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-284.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-284.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-304.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-304.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-320.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-320.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-425.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-425.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-437.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-437.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-521.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-521.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-542.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-542.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-546.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-546.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-563.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-563.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-608.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-608.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-711.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-711.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-782.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-782.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-879.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-879.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-970.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-970.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  },
+  "Models/Nyx/QV-Breaker-Station-BRK-985.glb": {
+    "layout": "breaker",
+    "evidence": "Class",
+    "sources": [
+      "https://starcitizen.tools/QV_Breaker_stations",
+      "https://starcitizen.tools/File:Rockcracker_QV_Breaker_stations.webp"
+    ],
+    "note": "A ring surrounds the asteroid. Three reflectors aim a red beam at its surface beside a yellow emitter array. The rock shape is illustrative. No separate exterior was confirmed for BRK-985.",
+    "view": {
+      "pitch": 0.88,
+      "tilt": -0.25,
+      "yaw": 0.18
+    },
+    "color": "498887"
+  }
+}

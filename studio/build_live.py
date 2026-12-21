@@ -1,0 +1,84 @@
+"""Assemble the instrument display. File mode loads one compressed GLB at a time.
+The live bridge streams the originals instead. No network builds or external CDNs.
+"""
+from branding import branded
+import gzip, json, base64, os, sys, subprocess
+from catalog import HERE,ROOT,entries
+
+def read(name):return (HERE/name).read_text(encoding='utf8')
+def b64(data):return base64.b64encode(data).decode('ascii')
+def bundle():
+    (ROOT/'.build').mkdir(exist_ok=True)
+    exe=HERE/'node_modules'/'.bin'/('esbuild.cmd' if os.name=='nt' else 'esbuild')
+    subprocess.run([exe,'station-renderer.js','--bundle','--minify','--format=iife','--outfile=../.build/shipyard.js'],check=True,cwd=HERE)
+    return '/*\n'+read('node_modules/three/LICENSE')+'\n*/\n'+read('../.build/shipyard.js').replace('</script','<\\/script')
+def assets():
+    fleet=json.loads(read('ship-references.json'))['models']
+    files=[e['file'] for e in entries]+[f'Models/Fleet/{id}.glb' for id in fleet]
+    for name in files:
+        src=ROOT/name
+        dest=ROOT/'Offline'/name.replace('.glb','.js')
+        if dest.is_file() and src.stat().st_mtime<=dest.stat().st_mtime:continue
+        dest.parent.mkdir(exist_ok=True,parents=True)
+        dest.write_text('window.downlinkModel('+json.dumps(name)+',"'+
+                        b64(gzip.compress(src.read_bytes(),compresslevel=2,mtime=0))+'");',encoding='ascii')
+    print('Offline cache ready',flush=True)
+def thumbnails():
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.environ.get('CHROME',r'C:\Program Files\Google\Chrome\Application\chrome.exe'),
+                                  headless=True,args=['--enable-unsafe-swiftshader','--disable-background-networking','--disable-extensions'])
+        pg=browser.new_page()
+        pg.set_content('<canvas width="128" height="128"></canvas>')
+        pg.add_script_tag(content=three+read('renderer.js')+read('viewer.js').split('const $=')[0])
+        pg.evaluate("window.c=document.querySelector('canvas');window.r=makeRenderer(c);void(0)")
+        thumbs=[]
+        for i,e in enumerate(entries):
+            data=b64((ROOT/e['file']).read_bytes())
+            thumb=pg.evaluate("""async ([i,data,e])=>{
+              const m=await r.readModel(data),w=e.view||worlds[i],port=!!e.style;
+              const k=port?20:e.kind.endsWith('giant')?1:i<4?i:4;
+              const shade=(e.color||'6999be').match(/../g).map(s=>parseInt(s,16)/255);
+              r.draw(m,{k,angle:w?.yaw??.52,haze:shade,pitch:e.view?.pitch??(port?.49:-.21),tilt:w?.tilt??(e.style==='hub'?-.57:-.21),
+                radius:port?.51:.455,cx:.5,cy:.5,light:(w?.sun??.38)+.18,shift:.05,zoom:1,atmosphere:e.atmosphere,clouds:e.cloudLayer?1:0,nebula:!!e.view&&!e.parent});
+              if(r.gl.getError())throw Error('Render error '+e.file);
+              const url=c.toDataURL('image/webp',.84);
+              r.dispose(m);return url
+            }""",[i,data,e])
+            thumbs.append(thumb)
+            if (i+1)%50==0:print(i+1,'previews',flush=True)
+        browser.close()
+    (HERE/'thumbs.json').write_text(json.dumps(dict(zip([e['file'] for e in entries],thumbs))),encoding='ascii')
+    print('All models rendered',flush=True)
+def build():
+    thumbs=json.loads(read('thumbs.json'))
+    for e in entries:
+        assert (ROOT/e['file']).is_file()
+        e['thumb']=thumbs[e['file']]
+    parts={'STYLE':read('live.css')+read('diagnostics.css')+read('deck.css'),'THREE':three,'RENDERER':read('renderer.js'),'ORIGINAL':read('viewer.js').split('const $=')[0],
+           'DATA':'const catalog='+json.dumps(entries,ensure_ascii=False,separators=(',',':'))+';',
+           'FLIGHT':read('flight.js')+read('recordings.js'),'APP':read('live.js'),'RECORDER':read('diagnostics.js'),
+           'DECK':read('deck.js')+read('rehearsal.js')}
+    html=branded(read('live.html'))
+    parts['STYLE']+=read('hangar.css')+read('motion.css')+read('instruments.css')
+    ships=json.loads(read('ships.json'))
+    references=json.loads(read('ship-references.json'))
+    lookup=references['classes']
+    for row in ships:
+        row['scan']=lookup[row['id']]
+        angle=references['models'][row['scan']].get('angle')
+        if angle:row['angle']=angle
+        assert (ROOT/'Models/Fleet'/f"{row['scan']}.glb").is_file()
+    parts['DATA']+='const fleet='+json.dumps(ships,ensure_ascii=False,separators=(',',':'))+';const shipPreviews='+read('ship-previews.json')+';'
+    parts['DECK']+=read('hangar.js')+read('flight-art.js')+read('motion.js')+read('trace.js')+read('instruments.js')
+    for section in ('diagnostics','deck','preferences','hangar','instruments'):
+        html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))
+    for key,value in parts.items():html=html.replace('/*'+key+'*/',value)
+    assert '<!--BRIDGE-->' in html and len(entries)==len(thumbs)
+    (ROOT/'Starlemetry.html').write_text(html,encoding='utf8')
+    print('Starlemetry ready,',len(entries),'destinations')
+if __name__=='__main__':
+    three=bundle()
+    if '--assets' in sys.argv:assets()
+    if '--thumbs' in sys.argv:thumbnails()
+    if '--only-assets' not in sys.argv:build()

@@ -1,0 +1,9 @@
+Starlemetry is a free companion for Star Citizen.
+
+This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.
+
+Star Citizen, Roberts Space Industries and related names, trademarks and designs belong to their respective owners. The visualizations are fan interpretations. See SOURCES.md in the project repository for credits, scope and references.
+
+This product includes software developed by Cloud Imperium Games. The official Star Citizen SDK sc-5.0.4 telemetry protocol definitions and accompanying license, notice, version and trademark files are unchanged. The generated C# client, local launcher, user interface, visualizations, test fixtures and player guides are Starlemetry additions. See the accompanying Star-Citizen-SDK folder in the Windows package or sdk in the source repository.
+
+Third-party notices for .NET, ASP.NET Core, Three.js, gRPC .NET and Protobuf are included in the Windows download. Their respective terms apply. The package includes no game executable or player recordings.

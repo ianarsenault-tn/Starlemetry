@@ -1,0 +1,3026 @@
+{
+  "models": {
+    "159": {
+      "name": "Origin 100i",
+      "primary": "ORIG_100i",
+      "hull": "100i",
+      "survey": {
+        "name": "100i",
+        "url": "https://robertsspaceindustries.com/media/3pbu69b7j423kr/source/Origin_100i_v2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/origin-100/100i",
+      "profile": "https://starcitizen.tools/File:100i_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_100i": "https://media.starcitizen.tools/8/87/100i_Microtech_-_cropped.png?sq9x8"
+      }
+    },
+    "162": {
+      "name": "Origin 300i",
+      "primary": "ORIG_300i",
+      "hull": "300i",
+      "survey": {
+        "name": "300i",
+        "url": "https://media.robertsspaceindustries.com/wtjb81fo283zb/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/origin-300/300i",
+      "profile": "https://starcitizen.tools/File:300i_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_300i": "https://media.starcitizen.tools/3/3f/300i_-_Flying_over_cloudtops_-_cropped.jpg?2ttzo"
+      }
+    },
+    "166": {
+      "name": "Origin 400i",
+      "primary": "ORIG_400i",
+      "hull": "400i",
+      "survey": {
+        "name": "400i",
+        "url": "https://media.robertsspaceindustries.com/q2jta1eq8s1bt/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/400i/400i",
+      "profile": "https://starcitizen.tools/File:400i_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_400i": "https://media.starcitizen.tools/7/78/400i_cruising_through_Area18_3.15.png?1qav8"
+      }
+    },
+    "167": {
+      "name": "Origin 600i",
+      "primary": "ORIG_600i",
+      "hull": "600i",
+      "survey": {
+        "name": "600i Explorer",
+        "url": "https://robertsspaceindustries.com/media/wg6k6v0r1ysqyr/source/ORIGIN_600i_EXPLORER.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/600i/600i-Explorer",
+      "profile": "https://starcitizen.tools/File:600i_Explorer_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_600i": "https://media.starcitizen.tools/a/ac/600i_Flying_over_Microtech_-_cropped.png?3o0ib",
+        "ORIG_600i_BIS2951": "https://media.robertsspaceindustries.com/nsl0zel8gmfxl/source.jpg",
+        "ORIG_600i_Executive_Edition": "https://media.starcitizen.tools/f/fe/600i_-_Legatus_Navium_Edition.jpg?g3933"
+      }
+    },
+    "85x": {
+      "name": "Origin 85X Limited",
+      "primary": "ORIG_85X",
+      "hull": "85x",
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/85x/85X",
+      "profile": "https://starcitizen.tools/File:85x_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "lore": "https://robertsspaceindustries.com/galactapedia/article/0Gz5jL9vgP-origin-85x",
+      "pictures": {
+        "ORIG_85X": "https://media.starcitizen.tools/e/ee/85X_flying_over_snowy_mountains_firing_guns_-_cropped.jpg?k3cq9"
+      }
+    },
+    "169": {
+      "name": "Origin 890 Jump",
+      "primary": "ORIG_890Jump",
+      "hull": "890jump",
+      "survey": {
+        "name": "890 Jump",
+        "url": "https://media.robertsspaceindustries.com/lzn7sgmz55lyt/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/890-jump/890-Jump",
+      "profile": "https://starcitizen.tools/File:890_Jump_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_890Jump": "https://media.starcitizen.tools/7/76/890_Jump_Leaving_Hurston_3.6.png?itdjd"
+      }
+    },
+    "176": {
+      "name": "RSI Apollo Medivac",
+      "primary": "RSI_Apollo_Medivac",
+      "hull": "apollo",
+      "survey": {
+        "name": "Apollo Medivac",
+        "url": "https://robertsspaceindustries.com/media/w29tifhncoqi9r/source/RSI-Apollo-Medivac.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-apollo/Apollo-Medivac",
+      "profile": "https://starcitizen.tools/File:Apollo_Medivac_3D_model_-_Above.png",
+      "evidence": "Plan",
+      "pictures": {
+        "RSI_Apollo_Medivac": "https://media.robertsspaceindustries.com/s7p0pxsph50es/source.jpg"
+      }
+    },
+    "126": {
+      "name": "Kruger P-72 Archimedes",
+      "primary": "KRIG_P72_Archimedes",
+      "hull": "archimedes",
+      "survey": {
+        "name": "P-72 Archimedes",
+        "url": "https://robertsspaceindustries.com/media/xtrbocrcv6aier/source/KRUGER-Archimedes.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/p72-archimedes/P-72-Archimedes",
+      "profile": "https://starcitizen.tools/File:P72_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "KRIG_P72_Archimedes": "https://media.starcitizen.tools/4/48/Archimedes_and_Merlin_-_Flying_in_formation_-_Starboard_-_cropped.png?tse6k",
+        "KRIG_P72_Archimedes_Emerald": "https://media.starcitizen.tools/4/49/P-72_Archimedes_Emerald_flying_fast_over_Microtech_mountains.png?jybbk"
+      }
+    },
+    "81": {
+      "name": "Crusader Ares Star Fighter Inferno",
+      "primary": "CRUS_Starfighter_Inferno",
+      "hull": "ares",
+      "survey": {
+        "name": "Ares Inferno",
+        "url": "https://media.robertsspaceindustries.com/x4brx2gnrgk5a/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/crusader-ares/Ares-Inferno",
+      "profile": "https://starcitizen.tools/File:Ares_Inferno_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CRUS_Starfighter_Inferno": "https://media.starcitizen.tools/6/6d/Ares_Inferno_-_Flying_by_asteroids_firing_gun_-_cropped.jpg?dvdp1",
+        "CRUS_Starfighter_Inferno_Collector_Military": "https://cstone.space/uifimages/a50ce1a2-6178-4988-a05b-72d7df8d65f9.png"
+      }
+    },
+    "30": {
+      "name": "Anvil Arrow",
+      "primary": "ANVL_Arrow",
+      "hull": "arrow",
+      "survey": {
+        "name": "Arrow",
+        "url": "https://robertsspaceindustries.com/media/tz3cozg51fyi7r/source/ANVIL_ARROW2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-arrow/Arrow",
+      "profile": "https://starcitizen.tools/File:Arrow_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Arrow": "https://media.starcitizen.tools/0/03/Arrow_Concept_CloudFormation_-_cropped.png?i1qs3"
+      }
+    },
+    "31": {
+      "name": "Anvil Asgard",
+      "primary": "ANVL_Asgard",
+      "hull": "asgard",
+      "survey": {
+        "name": "Asgard",
+        "url": "https://media.robertsspaceindustries.com/ppf2d374vdr7c/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-asgard/Asgard",
+      "profile": "https://starcitizen.tools/File:Asgard_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Asgard": "https://media.starcitizen.tools/1/17/Asgard_flying_through_debris_shooting_back_at_ships_-_cropped.jpg?f97zl"
+      }
+    },
+    "179": {
+      "name": "RSI Aurora Mk I CL",
+      "primary": "RSI_Aurora_GS_CL",
+      "hull": "aurora",
+      "survey": {
+        "name": "Aurora CL",
+        "url": "https://robertsspaceindustries.com/media/891b8unsmtxhlr/source/RSI-Aurora2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-aurora/Aurora-Mk-I-CL",
+      "profile": "https://starcitizen.tools/File:Aurora_CL_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Aurora_GS_CL": "https://media.starcitizen.tools/3/37/Aurora_CL_flying_over_mountains_-_Crop.png?jz5y1",
+        "RSI_Aurora_GS_ES": "https://media.starcitizen.tools/6/6e/Aurora_ES_flying_over_clouds_-_Crop.jpg?d2lz3",
+        "RSI_Aurora_GS_LN": "https://media.starcitizen.tools/d/da/Aurora_LN_-_Flying_over_world.jpg?smjt3",
+        "RSI_Aurora_GS_MR": "https://media.starcitizen.tools/d/d4/Aurora_MR_flying_above_world_-_Crop.png?48jcq",
+        "RSI_Aurora_GS_SE": "https://media.starcitizen.tools/a/ac/Aurora_Mk_I_SE_flying_over_planetary_space_station_-_cropped.jpg?55ydq"
+      }
+    },
+    "387": {
+      "name": "RSI Aurora Mk II",
+      "primary": "RSI_Aurora_Mk2",
+      "hull": "aurora2",
+      "survey": {
+        "name": "Aurora Mk II",
+        "url": "https://media.robertsspaceindustries.com/btj5u1v7p3tw5/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/aurora-mk-ii/Aurora-Mk-II",
+      "profile": "https://starcitizen.tools/File:Aurora_Mk_II_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Aurora_Mk2": "https://media.starcitizen.tools/1/1f/Aurora_Mk_II_x3_flying_close_to_mountains_-_cropped.jpg?13m88"
+      }
+    },
+    "6": {
+      "name": "Aegis Avenger Titan",
+      "primary": "AEGS_Avenger_Titan",
+      "hull": "avenger",
+      "survey": {
+        "name": "Avenger Titan",
+        "url": "https://robertsspaceindustries.com/media/pr95737pl0obdr/source/AEGIS_AVENGER_TITAN.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/aegis-avenger/Avenger-Titan",
+      "profile": "https://starcitizen.tools/File:Avenger_Titan_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Avenger_Titan": "https://media.starcitizen.tools/4/4b/Avenger_Titan_3.2_sale_Titan_01-Squashed.jpg?hz823",
+        "AEGS_Avenger_Titan_Renegade": "https://media.starcitizen.tools/5/50/Avenger_Titan_Renegade_3.2_sale_Renegade_01_-_cropped_and_adjusted.jpg?3ve4b"
+      }
+    },
+    "721": {
+      "name": "Grey's Basher",
+      "primary": "GLSN_Basher",
+      "hull": "basher",
+      "survey": {
+        "name": "Basher",
+        "url": "https://media.robertsspaceindustries.com/m5dbpnz08r73k/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/basher/Basher",
+      "evidence": "Exterior",
+      "pictures": {
+        "GLSN_Basher": "https://media.starcitizen.tools/0/08/GLSN_Basher_wallpaper_1920x1080.jpg?apjt6"
+      }
+    },
+    "108": {
+      "name": "Esperia Blade",
+      "primary": "VNCL_Blade",
+      "hull": "blade",
+      "survey": {
+        "name": "Blade",
+        "url": "https://robertsspaceindustries.com/media/pujbt9uhoxz4ir/source/VANDUUL_BLADE_ROTATED4.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/vanduul-blade/Blade",
+      "evidence": "Plan",
+      "pictures": {
+        "VNCL_Blade": "https://media.starcitizen.tools/8/87/Vanduul_Blade_3.5.0_landed.png?qw3oj"
+      },
+      "angle": [
+        2.14,
+        0.28
+      ],
+      "profile": "https://starcitizen.tools/File:Blade_in_game_-_Above.jpg"
+    },
+    "90": {
+      "name": "Drake Buccaneer",
+      "primary": "DRAK_Buccaneer",
+      "hull": "buccaneer",
+      "survey": {
+        "name": "Buccaneer",
+        "url": "https://robertsspaceindustries.com/media/3ibgatzkhr8lxr/source/DRAKE_Buccaneer-1.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/drake-buccaneer/Buccaneer",
+      "profile": "https://starcitizen.tools/File:Buccaneer_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Buccaneer": "https://media.starcitizen.tools/a/ac/Buccaneer_-_3.10_-_Flying_over_Microtech.jpg?l8o5k"
+      }
+    },
+    "34": {
+      "name": "Anvil Carrack",
+      "primary": "ANVL_Carrack",
+      "hull": "carrack",
+      "survey": {
+        "name": "Carrack",
+        "url": "https://media.robertsspaceindustries.com/5d19z1ni409r5/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/carrack/Carrack",
+      "profile": "https://starcitizen.tools/File:Carrack_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Carrack": "https://media.starcitizen.tools/9/92/Carrack_over_microTech_3.8.png?nc882",
+        "ANVL_Carrack_Expedition": "https://media.starcitizen.tools/4/4f/Carrack-expedition-02.png?g66nd"
+      }
+    },
+    "91": {
+      "name": "Drake Caterpillar",
+      "primary": "DRAK_Caterpillar",
+      "hull": "caterpillar",
+      "survey": {
+        "name": "Caterpillar",
+        "url": "https://robertsspaceindustries.com/media/lcpg319apivogr/source/DRAKE-Caterpillar.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/drake-caterpillar/Caterpillar",
+      "profile": "https://starcitizen.tools/File:Caterpillar_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Caterpillar": "https://media.starcitizen.tools/e/e6/Caterpillar_flying_fast_through_space_-_Cropped.jpg?fu23b",
+        "DRAK_Caterpillar_Pirate": "https://cstone.space/uifimages/565d8121-50a9-4920-af50-f176caef0431.png",
+        "DRAK_Caterpillar_Boarded_ShatteredBlade": "https://media.robertsspaceindustries.com/0ffxba4wywl0j/source.jpg"
+      }
+    },
+    "725": {
+      "name": "RSI Constellation Mk V Centaurus",
+      "primary": "RSI_Constellation_Mk5_Centaurus",
+      "hull": "centaurus",
+      "survey": {
+        "name": "Constellation Mk V Centaurus",
+        "url": "https://media.robertsspaceindustries.com/2x6lywmyaq5i3/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/constellation-mk-v/Constellation-Mk-V-Centaurus",
+      "profile": "https://starcitizen.tools/File:Rsi_constellation_mk5_centaurus_-_Blackthorn_-_Isometric.webp",
+      "evidence": "Exterior",
+      "pictures": {
+        "RSI_Constellation_Mk5_Centaurus": "https://media.starcitizen.tools/e/e7/RSI_Constellation_Mk_V_Centaurus_flying_and_firing.png?0it4w",
+        "RSI_Constellation_Mk5_Centaurus_Display": "https://media.robertsspaceindustries.com/2vugvo1bdkvxl/source.jpg"
+      }
+    },
+    "92": {
+      "name": "Drake Clipper",
+      "primary": "DRAK_Clipper",
+      "hull": "clipper",
+      "survey": {
+        "name": "Clipper",
+        "url": "https://media.robertsspaceindustries.com/ehmrf2bwa8343/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/clipper/Clipper",
+      "profile": "https://starcitizen.tools/File:Clipper_in_space_-_Above.png",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Clipper": "https://media.starcitizen.tools/7/74/Clipper_attacking_ships_around_station_-_cropped.jpg?nizlj"
+      }
+    },
+    "command": {
+      "name": "Drake Command Module",
+      "primary": "DRAK_Command_Module",
+      "hull": "command",
+      "profile": "https://starcitizen.tools/File:Ironclad_command_module_flying_away_from_rest_of_ship_-_Cropped.png",
+      "evidence": "Exterior",
+      "spec": "https://starcitizen.tools/Command_module",
+      "pictures": {
+        "DRAK_Command_Module": "https://media.robertsspaceindustries.com/py5dkcd37zl9c/source.png"
+      }
+    },
+    "181": {
+      "name": "RSI Constellation Mk IV Andromeda",
+      "primary": "RSI_Constellation_Andromeda_GS",
+      "hull": "constellation",
+      "survey": {
+        "name": "Constellation Andromeda",
+        "url": "https://robertsspaceindustries.com/media/dwwjcjv8h77str/source/RSI-Constellation-Andromeda_LOD2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-constellation/Constellation-Mk-IV-Andromeda",
+      "profile": "https://starcitizen.tools/File:Andromeda_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Constellation_Andromeda_GS": "https://media.robertsspaceindustries.com/x1aflxx72d3xs/source.jpg",
+        "RSI_Constellation_Andromeda_GS_Display": "https://media.starcitizen.tools/d/d7/Andromeda_flying_from_Station_-_Front_Starboard.jpg?9f5wp"
+      }
+    },
+    "93": {
+      "name": "Drake Corsair",
+      "primary": "DRAK_Corsair",
+      "hull": "corsair",
+      "survey": {
+        "name": "Corsair",
+        "url": "https://media.robertsspaceindustries.com/84zd04oj05btt/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/drake-corsair/Corsair",
+      "profile": "https://starcitizen.tools/File:Corsair_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Corsair": "https://media.starcitizen.tools/0/0e/SC-3.17_20221116_Corsair_Concept_Art_Recreation.png?c0u3a"
+      },
+      "angle": [
+        -2.36,
+        0.72
+      ]
+    },
+    "94": {
+      "name": "Drake Cutlass Black",
+      "primary": "DRAK_Cutlass_Black",
+      "hull": "cutlass",
+      "survey": {
+        "name": "Cutlass Black",
+        "url": "https://robertsspaceindustries.com/media/7w8rse7wgq0bir/source/DRAKE_CUTLASSBLACK.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/drake-cutlass/Cutlass-Black",
+      "profile": "https://starcitizen.tools/File:Cutlass_Black_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Cutlass_Black": "https://media.starcitizen.tools/8/87/CutlassBlack_TouchingDown.png?leu2n",
+        "DRAK_Cutlass_Black_BIS2950": "https://cdn.star-citizen.wiki/images/d/d3/DRAK_Cutlass_Black_im_Flug.jpg"
+      }
+    },
+    "97": {
+      "name": "Drake Cutter",
+      "primary": "DRAK_Cutter",
+      "hull": "cutter",
+      "survey": {
+        "name": "Cutter",
+        "url": "https://media.robertsspaceindustries.com/2pyvf2kk53lyn/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/cutter/Cutter",
+      "profile": "https://starcitizen.tools/File:Cutter_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Cutter": "https://media.starcitizen.tools/4/4a/Cutter_flying_over_clouds_-_Cut.jpg?753iy"
+      }
+    },
+    "70": {
+      "name": "Banu Defender",
+      "primary": "BANU_Defender",
+      "hull": "defender",
+      "survey": {
+        "name": "Defender",
+        "url": "https://media.robertsspaceindustries.com/wnckwb23w1qi4/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/defender/Defender",
+      "profile": "https://starcitizen.tools/File:Defender_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "BANU_Defender": "https://media.starcitizen.tools/1/17/Defender_-_Firing_over_Delemar.jpg?fjcpd"
+      }
+    },
+    "8": {
+      "name": "Aegis Eclipse",
+      "primary": "AEGS_Eclipse",
+      "hull": "eclipse",
+      "survey": {
+        "name": "Eclipse",
+        "url": "https://robertsspaceindustries.com/media/pj30vwd8f32r5r/source/AEGIS_ECLIPSE_ROTATED3.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/eclipse/Eclipse",
+      "profile": "https://starcitizen.tools/File:Eclipse_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Eclipse": "https://media.starcitizen.tools/b/bd/Aegis_Eclipse_over_Magda.png?htmpc"
+      }
+    },
+    "139": {
+      "name": "MISC Fortune",
+      "primary": "MISC_Fortune",
+      "hull": "fortune",
+      "survey": {
+        "name": "Fortune",
+        "url": "https://media.robertsspaceindustries.com/hrdlf2f0r76ho/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/fortune/Fortune",
+      "profile": "https://starcitizen.tools/File:Fortune_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Fortune": "https://media.starcitizen.tools/7/73/Fortune_salvaging_crash_site_-_cropped.jpg?o9y1f"
+      }
+    },
+    "140": {
+      "name": "MISC Freelancer",
+      "primary": "MISC_Freelancer",
+      "hull": "freelancer",
+      "survey": {
+        "name": "Freelancer",
+        "url": "https://robertsspaceindustries.com/media/h31sdu0iioxgjr/source/MISC-Freelancer.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/misc-freelancer/Freelancer",
+      "profile": "https://starcitizen.tools/File:Freelancer_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Freelancer": "https://media.starcitizen.tools/9/9f/Freelancer.jpg?jl5mh"
+      },
+      "fitFrom": "143"
+    },
+    "127": {
+      "name": "Mirai Fury",
+      "primary": "MISC_Fury",
+      "hull": "fury",
+      "survey": {
+        "name": "Fury",
+        "url": "https://media.robertsspaceindustries.com/kjtrayxqls6wk/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/fury/Fury",
+      "profile": "https://starcitizen.tools/File:Fury_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Fury": "https://media.starcitizen.tools/b/b9/Mirai_Fury_flying_fast_above_water_blurred_-_cropped.png?1zcsb"
+      }
+    },
+    "185": {
+      "name": "RSI Galaxy",
+      "primary": "RSI_Galaxy",
+      "hull": "galaxy",
+      "survey": {
+        "name": "Galaxy",
+        "url": "https://media.robertsspaceindustries.com/vmeefqhbg03j3/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/galaxy/Galaxy",
+      "profile": "https://starcitizen.tools/File:Galaxy_3D_Concept_-_Above.png",
+      "evidence": "Plan",
+      "pictures": {
+        "RSI_Galaxy": "https://media.robertsspaceindustries.com/bb6z60h2ou5a0/source.jpg",
+        "RSI_Galaxy_TEMP_Cargo": "https://media.starcitizen.tools/3/35/RSI_Galaxy_fighting_amidst_asteroids.webp?olh08"
+      }
+    },
+    "48": {
+      "name": "Anvil Gladiator",
+      "primary": "ANVL_Gladiator",
+      "hull": "gladiator",
+      "survey": {
+        "name": "Gladiator",
+        "url": "https://robertsspaceindustries.com/media/0z6gvbcvhpvqmr/source/ANVIL-Gladiator_LOD1.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-gladiator/Gladiator",
+      "profile": "https://starcitizen.tools/File:Gladiator_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Gladiator": "https://media.starcitizen.tools/f/f0/Gladator_flying_over_world.png?p1b3r"
+      }
+    },
+    "9": {
+      "name": "Aegis Gladius",
+      "primary": "AEGS_Gladius",
+      "hull": "gladius",
+      "survey": {
+        "name": "Gladius",
+        "url": "https://robertsspaceindustries.com/media/oibvdxxco2narr/source/AEGIS-Gladius2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/gladius/Gladius",
+      "profile": "https://starcitizen.tools/File:Gladius_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Gladius": "https://media.starcitizen.tools/0/0c/Gladius_-_Flying_away_from_world_through_debris.jpg?hpw9k",
+        "AEGS_Gladius_PIR": "https://media.starcitizen.tools/9/95/Gladius_Pirate_x5_-_Attacking_station_over_world_-_cropped.jpg?chfge"
+      }
+    },
+    "109": {
+      "name": "Esperia Glaive",
+      "primary": "VNCL_Glaive",
+      "hull": "glaive",
+      "survey": {
+        "name": "Glaive",
+        "url": "https://robertsspaceindustries.com/media/slwxueaytl5pqr/source/VANDUUL-Glaive2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/esperia-glaive/Glaive",
+      "evidence": "Space",
+      "pictures": {
+        "VNCL_Glaive": "https://media.starcitizen.tools/7/70/Glaive_flying_over_world_firing_weapons.jpg?3l9by"
+      },
+      "profile": "https://starcitizen.tools/File:Glaive_in_space_-_Above.png"
+    },
+    "101": {
+      "name": "Drake Golem",
+      "primary": "DRAK_Golem",
+      "hull": "golem",
+      "survey": {
+        "name": "Golem",
+        "url": "https://media.robertsspaceindustries.com/p7gxg2sgvs9pd/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/golem/Golem",
+      "profile": "https://starcitizen.tools/File:Golem_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Golem": "https://media.starcitizen.tools/2/2c/Golem_using_mining_laser_in_dense_debris_field_-_cropped.png?p6wk5",
+        "DRAK_Golem_BTALA": "https://cstone.space/uifimages/f07430f8-e8d1-4c3d-b07d-b9d08dc4a647.png"
+      }
+    },
+    "130": {
+      "name": "Mirai Guardian",
+      "primary": "MRAI_Guardian",
+      "hull": "guardian",
+      "survey": {
+        "name": "Guardian",
+        "url": "https://media.robertsspaceindustries.com/phfzwmf9f79wf/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/guardian/Guardian",
+      "profile": "https://starcitizen.tools/File:Guardian_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MRAI_Guardian": "https://media.starcitizen.tools/0/02/Guardian_landed_in_ArcCorp_with_pilot_walking_towards_it_-_cropped_and_adjusted.jpg?81dus"
+      }
+    },
+    "11": {
+      "name": "Aegis Hammerhead",
+      "primary": "AEGS_Hammerhead_GS",
+      "hull": "hammerhead",
+      "survey": {
+        "name": "Hammerhead",
+        "url": "https://robertsspaceindustries.com/media/6tk7y9bo869byr/source/AEGIS_HAMMERHEAD_v3.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/hammerhead/Hammerhead",
+      "profile": "https://starcitizen.tools/File:Hammerhead_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Hammerhead_GS": "https://media.starcitizen.tools/c/c8/Ext_03_03-Min.png?kg5ql"
+      }
+    },
+    "49": {
+      "name": "Anvil Hawk",
+      "primary": "ANVL_Hawk",
+      "hull": "hawk",
+      "survey": {
+        "name": "Hawk",
+        "url": "https://media.robertsspaceindustries.com/tg65rr2gd0owz/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/hawk/Hawk",
+      "profile": "https://starcitizen.tools/File:Hawk_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hawk": "https://media.starcitizen.tools/6/6a/Star_Citizen-_Low_Flying_Hawk.png?28muu"
+      },
+      "angle": [
+        2.35,
+        0.44
+      ]
+    },
+    "103": {
+      "name": "Drake Herald",
+      "primary": "DRAK_Herald",
+      "hull": "herald",
+      "survey": {
+        "name": "Herald",
+        "url": "https://robertsspaceindustries.com/media/3rfns6dn3oc0zr/source/DRAKE_Herald.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/herald/Herald",
+      "profile": "https://starcitizen.tools/File:Herald_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Herald": "https://media.starcitizen.tools/3/3e/Herald_landed_on_microTech_3.9.png?7fuje"
+      }
+    },
+    "84": {
+      "name": "Crusader C2 Hercules Starlifter",
+      "primary": "CRUS_Starlifter_C2",
+      "hull": "hercules",
+      "survey": {
+        "name": "C2 Hercules",
+        "url": "https://robertsspaceindustries.com/media/bzk12730mpuv8r/source/CRUSADER_HERCULES_STARLIFTER_C2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/crusader-starlifter/C2-Hercules",
+      "profile": "https://starcitizen.tools/File:Hercules_C2_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CRUS_Starlifter_C2": "https://media.starcitizen.tools/c/cc/C2_Feature_Style_clouds.jpg?d0zax"
+      }
+    },
+    "186": {
+      "name": "RSI Hermes",
+      "primary": "RSI_Hermes",
+      "hull": "hermes",
+      "survey": {
+        "name": "Hermes (NEW)",
+        "url": "https://media.robertsspaceindustries.com/i680xvxq78pj7/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/hermes/Hermes",
+      "profile": "https://starcitizen.tools/File:Hermes_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Hermes": "https://media.starcitizen.tools/e/e0/Hermes_flying_away_from_jump_point_-_cropped.jpg?ihblu"
+      }
+    },
+    "37": {
+      "name": "Anvil F7A Hornet Mk I",
+      "primary": "ANVL_Hornet_F7A_Mk1",
+      "hull": "hornet",
+      "survey": {
+        "name": "F7A Hornet Mk I",
+        "url": "https://robertsspaceindustries.com/media/z8jid7tacmes7r/source/ANVIL-Hornet-F7C3.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet/F7A-Hornet-Mk-I",
+      "profile": "https://starcitizen.tools/File:F7A_Hornet_Mk_I_x2_flying_low_over_battlefield_-_Cropped_and_colour_adjusted.png",
+      "evidence": "Exterior",
+      "pictures": {
+        "ANVL_Hornet_F7A_Mk1": "https://media.starcitizen.tools/e/e8/F7A_Hornet_Mk_I_x2_flying_low_over_battlefield_-_Cropped_and_colour_adjusted.png?3edi6"
+      }
+    },
+    "39": {
+      "name": "Anvil F7C Hornet Mk II",
+      "primary": "ANVL_Hornet_F7C_Mk2",
+      "hull": "hornet2",
+      "survey": {
+        "name": "F7C Hornet Mk II",
+        "url": "https://media.robertsspaceindustries.com/yk49a70sob8nl/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet-mkii/F7C-Hornet-Mk-II",
+      "profile": "https://starcitizen.tools/File:F7C_Hornet_Mk_II_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hornet_F7C_Mk2": "https://media.starcitizen.tools/9/95/F7C_mkII_flying_over_outpost_firing_weapons_-_Colour_and_contrast_adjusted_-_Cropped.png?8ocke"
+      }
+    },
+    "144": {
+      "name": "MISC Hull A",
+      "primary": "MISC_Hull_A",
+      "hull": "hulla",
+      "survey": {
+        "name": "Hull A",
+        "url": "https://robertsspaceindustries.com/media/8ay6e9wxefsn0r/source/MISC-HullA.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/hull/Hull-A",
+      "profile": "https://starcitizen.tools/File:Hull-A_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Hull_A": "https://media.starcitizen.tools/9/9f/Hull-A_taking_off_from_Aberdeen_outpost.jpg?10con"
+      }
+    },
+    "145": {
+      "name": "MISC Hull B",
+      "primary": "MISC_Hull_B",
+      "hull": "hullb",
+      "survey": {
+        "name": "Hull B",
+        "url": "https://robertsspaceindustries.com/media/8jqd89mpxcovrr/source/MISC-HullB.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/hull/Hull-B",
+      "profile": "https://starcitizen.tools/File:Hull_B_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Hull_B": "https://media.starcitizen.tools/9/97/Hull_B_flying_away_from_a_jump_point_-_cropped.jpg?i0akp"
+      }
+    },
+    "146": {
+      "name": "MISC Hull C",
+      "primary": "MISC_Hull_C",
+      "hull": "hullc",
+      "survey": {
+        "name": "Hull C",
+        "url": "https://robertsspaceindustries.com/media/3a5p02rnr932vr/source/MISC-HullC.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/hull/Hull-C",
+      "profile": "https://starcitizen.tools/File:Hull-C_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Hull_C": "https://media.starcitizen.tools/c/ca/Fully_Loaded_Hull_C.png?kkjvn"
+      }
+    },
+    "50": {
+      "name": "Anvil Hurricane",
+      "primary": "ANVL_Hurricane",
+      "hull": "hurricane",
+      "survey": {
+        "name": "Hurricane",
+        "url": "https://robertsspaceindustries.com/media/tsoe8jbqj9n73r/source/ANVIL_HURRICANE_OBJ2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/hurricane/Hurricane",
+      "profile": "https://starcitizen.tools/File:Hurricane_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hurricane": "https://media.starcitizen.tools/8/80/Hurricane_3.2_flyable_sale_Action_02-Squashed.jpg?9tmz9"
+      }
+    },
+    "730": {
+      "name": "Gatac Hyun",
+      "primary": "GAMA_Hyun",
+      "hull": "hyun",
+      "survey": {
+        "name": "Hyūn",
+        "url": "https://media.robertsspaceindustries.com/6blzt2m8e577w/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/hyun/Hy-n",
+      "evidence": "Exterior",
+      "pictures": {
+        "GAMA_Hyun": "https://media.starcitizen.tools/4/47/Gatac_hyun.webp?b06fr"
+      },
+      "angle": [
+        2.08,
+        0.065
+      ]
+    },
+    "13": {
+      "name": "Aegis Idris-P",
+      "primary": "AEGS_Idris_P",
+      "hull": "idris",
+      "survey": {
+        "name": "Idris-P",
+        "url": "https://media.robertsspaceindustries.com/ld5xf2238sqvb/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/aegis-idris/Idris-P",
+      "profile": "https://starcitizen.tools/File:Idris-P_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Idris_P": "https://media.starcitizen.tools/8/8d/Idris-P_fighting_group_of_Buccaneers_-_cropped.jpg?6mktk",
+        "AEGS_Idris_P_FW_25": "https://media.robertsspaceindustries.com/yfj9hnf0hrali/source.jpg",
+        "AEGS_Idris_P_TSG": "https://media.starcitizen.tools/8/8d/Idris-P_fighting_group_of_Buccaneers_-_cropped.jpg"
+      }
+    },
+    "87": {
+      "name": "Crusader Intrepid",
+      "primary": "CRUS_Intrepid",
+      "hull": "intrepid",
+      "survey": {
+        "name": "Intrepid",
+        "url": "https://media.robertsspaceindustries.com/k3kld8ta9tes2/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/intrepid/Intrepid",
+      "profile": "https://starcitizen.tools/File:Intrepid_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CRUS_Intrepid": "https://media.starcitizen.tools/9/9a/Intrepid_on_Crusader_landing_pad_-_cropped.jpg?atuf2"
+      }
+    },
+    "104": {
+      "name": "Drake Ironclad",
+      "primary": "DRAK_Ironclad",
+      "hull": "ironclad",
+      "survey": {
+        "name": "Ironclad",
+        "url": "https://media.robertsspaceindustries.com/gz94wdswc1gx4/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/ironclad/Ironclad",
+      "profile": "https://starcitizen.tools/File:Ironclad_cutout_with_black_BG_-_Isometric.jpg",
+      "evidence": "Exterior",
+      "pictures": {
+        "DRAK_Ironclad": "https://media.starcitizen.tools/6/69/Ironclad_flying_away_from_world_-_cropped.png?k60s0"
+      }
+    },
+    "14": {
+      "name": "Aegis Javelin",
+      "primary": "AEGS_Javelin",
+      "hull": "javelin",
+      "survey": {
+        "name": "Javelin",
+        "url": "https://robertsspaceindustries.com/media/kvt3bfwjb1cxwr/source/AEGIS_JAVELIN.ctm"
+      },
+      "evidence": "Exterior",
+      "pictures": {
+        "AEGS_Javelin": "https://media.starcitizen.tools/8/86/Javelin-fireworks-invictus-2950.jpg?iwt5a"
+      }
+    },
+    "58": {
+      "name": "Aopoa Khartu-al",
+      "primary": "XIAN_Scout",
+      "hull": "khartu",
+      "survey": {
+        "name": "Khartu-Al",
+        "url": "https://robertsspaceindustries.com/media/h23gran7882ykr/source/XIAN-Karthu-Al2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/khartu/Khartu-Al",
+      "profile": "https://starcitizen.tools/File:Khartu-Al_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "XIAN_Scout": "https://media.starcitizen.tools/a/ad/Khartu-Al_x2_firing_weapons_flying_over_mountains.jpg?b5lyp"
+      },
+      "angle": [
+        2.13,
+        0.24
+      ]
+    },
+    "52": {
+      "name": "Anvil Liberator",
+      "primary": "ANVL_Liberator",
+      "hull": "liberator",
+      "survey": {
+        "name": "Liberator",
+        "url": "https://media.robertsspaceindustries.com/p05ngl04o8ezx/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/liberator/Liberator",
+      "profile": "https://starcitizen.tools/File:Anvil_Liberators_and_flying_fighters.webp",
+      "evidence": "Exterior",
+      "pictures": {
+        "ANVL_Liberator": "https://media.starcitizen.tools/4/45/Anvil_Liberators_and_flying_fighters.webp?0e331"
+      }
+    },
+    "47": {
+      "name": "Anvil F8A Lightning",
+      "primary": "ANVL_Lightning_F8",
+      "hull": "lightning",
+      "survey": {
+        "name": "F8C Lightning",
+        "url": "https://media.robertsspaceindustries.com/qo7vb25rgufzr/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/lightning/F8C-Lightning",
+      "profile": "https://starcitizen.tools/File:F8C_in_space_-_Above.jpg",
+      "evidence": "Family",
+      "pictures": {
+        "ANVL_Lightning_F8": "https://media.starcitizen.tools/4/48/Sq42_SneakPeekF8.png?1x4wg",
+        "ANVL_Lightning_F8C": "https://media.starcitizen.tools/2/2f/F8C_flying_over_river_through_forest_-_Cropped.png?6he27",
+        "ANVL_Lightning_F8C_Exec": "https://media.starcitizen.tools/3/30/F8C_Executive_flying_above_clouds_-_cropped_and_adjusted.png?tm7cn",
+        "ANVL_Lightning_F8C_Collector_Military": "https://cstone.space/uifimages/71f76583-1061-4215-9d05-839a4fb6cabc.png"
+      }
+    },
+    "173": {
+      "name": "Origin M50 Interceptor",
+      "primary": "ORIG_m50",
+      "hull": "m50",
+      "survey": {
+        "name": "M50",
+        "url": "https://media.robertsspaceindustries.com/8mumlch9tu3q5/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/origin-m50/M50",
+      "profile": "https://starcitizen.tools/File:M50_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_m50": "https://media.starcitizen.tools/6/62/M50_Hangar.jpg?cqxd8"
+      }
+    },
+    "731": {
+      "name": "Origin M60",
+      "primary": "ORIG_M60",
+      "hull": "m60",
+      "survey": {
+        "name": "M60",
+        "url": "https://media.robertsspaceindustries.com/jqpd9cuen2z6d/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/m60/M60",
+      "profile": "https://starcitizen.tools/File:Origin_M60_flying_over_Nyx_I_-_cropped.webp",
+      "evidence": "Exterior",
+      "pictures": {
+        "ORIG_M60": "https://media.robertsspaceindustries.com/bal39iwib2rzn/source.jpg"
+      }
+    },
+    "379": {
+      "name": "Origin M80",
+      "primary": "ORIG_m80",
+      "hull": "m80",
+      "survey": {
+        "name": "M80",
+        "url": "https://media.robertsspaceindustries.com/vx75fqpeoj5nf/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/m80/M80",
+      "profile": "https://starcitizen.tools/File:M80_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_m80": "https://media.starcitizen.tools/4/4f/M80_flying_over_mountains_before_sun_rise_-_cropped.png?9gsfe"
+      }
+    },
+    "188": {
+      "name": "RSI Mantis",
+      "primary": "RSI_Mantis",
+      "hull": "mantis",
+      "survey": {
+        "name": "Mantis",
+        "url": "https://media.robertsspaceindustries.com/czulnarwojmb1/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-mantis/Mantis",
+      "profile": "https://starcitizen.tools/File:Mantis_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Mantis": "https://media.starcitizen.tools/8/82/RSI_Mantis_Hasgaha_3.7_2019-11-06.png?6dwpy"
+      }
+    },
+    "729": {
+      "name": "Drake Marauder",
+      "primary": "DRAK_Marauder",
+      "hull": "marauder",
+      "survey": {
+        "name": "Marauder",
+        "url": "https://media.robertsspaceindustries.com/p026od6c5yj5s/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/marauder/Marauder",
+      "evidence": "Exterior",
+      "pictures": {
+        "DRAK_Marauder": "https://media.starcitizen.tools/4/44/Drake_Marauder_fly-by.webp?h654c"
+      }
+    },
+    "mauler": {
+      "name": "Vanduul Mauler Destroyer",
+      "primary": "VNCL_Mauler",
+      "hull": "mauler",
+      "evidence": "Exterior",
+      "spec": "https://starcitizen.tools/Mauler",
+      "pictures": {
+        "VNCL_Mauler": "https://media.starcitizen.tools/e/eb/Vanduul_Mauler_incursion.webp?p7dkw"
+      }
+    },
+    "89": {
+      "name": "Crusader Mercury Star Runner",
+      "primary": "CRUS_Star_Runner",
+      "hull": "mercury",
+      "survey": {
+        "name": "Mercury",
+        "url": "https://robertsspaceindustries.com/media/r8rkg5ooz653ar/source/CRUSADER_MERCURY_STARRUNNER.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/crusader-mercury-star-runner/Mercury",
+      "profile": "https://starcitizen.tools/File:Mercury_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CRUS_Star_Runner": "https://media.starcitizen.tools/e/e7/Mercury_-_flying_over_clouds.jpg?6p8mg"
+      }
+    },
+    "125": {
+      "name": "Kruger P-52 Merlin",
+      "primary": "KRIG_P52_Merlin",
+      "hull": "merlin",
+      "survey": {
+        "name": "P-52 Merlin",
+        "url": "https://robertsspaceindustries.com/media/v35vmkazu407pr/source/KRUGER-Merlin.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/p52-merlin/P-52-Merlin",
+      "profile": "https://starcitizen.tools/File:P-52_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "KRIG_P52_Merlin": "https://media.starcitizen.tools/a/a6/P-52_-_Undocking_from_Constellation_over_world.jpg?e5xrm"
+      }
+    },
+    "189": {
+      "name": "RSI Meteor",
+      "primary": "RSI_Meteor",
+      "hull": "meteor",
+      "survey": {
+        "name": "Meteor",
+        "url": "https://media.robertsspaceindustries.com/0u646xp1k2qvl/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-meteor/Meteor",
+      "profile": "https://starcitizen.tools/File:Meteor_3D_model_-_Above.png",
+      "evidence": "Plan",
+      "pictures": {
+        "RSI_Meteor": "https://media.starcitizen.tools/7/78/Meteor_reentry_burn_-_cropped_and_adjusted.jpg"
+      }
+    },
+    "61": {
+      "name": "Argo MOLE",
+      "primary": "ARGO_MOLE",
+      "hull": "mole",
+      "survey": {
+        "name": "Argo Mole Carbon Edition",
+        "url": "https://media.robertsspaceindustries.com/h73lukwu3912e/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/argo-mole/MOLE",
+      "profile": "https://starcitizen.tools/File:Mole_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ARGO_MOLE": "https://media.starcitizen.tools/f/f0/Mole_flying_through_space_-_Isometric.jpg?40iww",
+        "ARGO_MOLE_Carbon": "https://media.robertsspaceindustries.com/ugpy6i9pbgbax/source.jpg",
+        "ARGO_MOLE_Talus": "https://media.robertsspaceindustries.com/ghac95q2ncobp/source.jpg"
+      }
+    },
+    "267": {
+      "name": "Argo MOTH",
+      "primary": "ARGO_MOTH",
+      "hull": "moth",
+      "survey": {
+        "name": "MOTH",
+        "url": "https://media.robertsspaceindustries.com/0xo3ldzsn3t6t/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/moth/MOTH",
+      "profile": "https://starcitizen.tools/File:MOTH_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ARGO_MOTH": "https://media.starcitizen.tools/c/c2/MOTH_in_debris_field_with_arms_extended_-_cropped.jpg?ftysw"
+      }
+    },
+    "65": {
+      "name": "Argo MPUV Cargo",
+      "primary": "ARGO_MPUV",
+      "hull": "mpuv",
+      "survey": {
+        "name": "MPUV Cargo",
+        "url": "https://robertsspaceindustries.com/media/d0upmaztijqc1r/source/ARGO-Cargo.ctm"
+      },
+      "profile": "https://starcitizen.tools/File:MPUV_1C_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ARGO_MPUV": "https://media.starcitizen.tools/6/66/SC-3.22_20240405_MPUV-Cargo-over-water.png?4gi34"
+      }
+    },
+    "72": {
+      "name": "C.O. Mustang Alpha",
+      "primary": "CNOU_Mustang_Alpha",
+      "hull": "mustang",
+      "survey": {
+        "name": "Mustang Alpha",
+        "url": "https://robertsspaceindustries.com/media/tqfeltxgynglwr/source/MUSTANG_ALPHA.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/mustang/Mustang-Alpha",
+      "profile": "https://starcitizen.tools/File:Mustang_Alpha_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CNOU_Mustang_Alpha": "https://media.starcitizen.tools/5/52/Mustang_Alpha_flying_over_Lorville.jpg?rgx6e",
+        "CNOU_Mustang_Alpha_CitizenCon2018": "https://media.starcitizen.tools/2/2a/Mustang_Alpha_%27Vindicator%27_flying_above_world_with_other_variants.jpg?noahl"
+      }
+    },
+    "77": {
+      "name": "C.O. Nomad",
+      "primary": "CNOU_Nomad",
+      "hull": "nomad",
+      "survey": {
+        "name": "Nomad",
+        "url": "https://media.robertsspaceindustries.com/slxqlrvkdld9k/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/nomad/Nomad",
+      "profile": "https://starcitizen.tools/File:Nomad_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CNOU_Nomad": "https://media.starcitizen.tools/1/1f/Nomad_flying_above_Crusader_clouds_-_Crop.jpg?0gkzo"
+      }
+    },
+    "53": {
+      "name": "Anvil Paladin",
+      "primary": "ANVL_Paladin",
+      "hull": "paladin",
+      "survey": {
+        "name": "Paladin",
+        "url": "https://media.robertsspaceindustries.com/0c0ww0zksw4gc/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/paladin/Paladin",
+      "profile": "https://starcitizen.tools/File:Paladin_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Paladin": "https://media.starcitizen.tools/4/47/Paladin_firing_at_pirates_in_debris_field_-_cropped_%26_adjusted.png?21cs4"
+      }
+    },
+    "191": {
+      "name": "RSI Perseus",
+      "primary": "RSI_Perseus",
+      "hull": "perseus",
+      "survey": {
+        "name": "Perseus",
+        "url": "https://media.robertsspaceindustries.com/8734v3ynju5cc/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/perseus/Perseus",
+      "profile": "https://starcitizen.tools/File:Perseus_in_space_-Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Perseus": "https://media.starcitizen.tools/6/6c/Perseus_angled_combat.jpg?aw2x0"
+      }
+    },
+    "32": {
+      "name": "Anvil C8 Pisces",
+      "primary": "ANVL_C8_Pisces",
+      "hull": "pisces",
+      "survey": {
+        "name": "C8 Pisces",
+        "url": "https://media.robertsspaceindustries.com/nmjy8eno0qwfs/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-pisces/C8-Pisces",
+      "profile": "https://starcitizen.tools/File:C8_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_C8_Pisces": "https://media.starcitizen.tools/4/45/Pisces_C8_flying_away_from_Carrack_through_debris_field_-_cropped.png?ouqst"
+      }
+    },
+    "310": {
+      "name": "Drake Pitbull",
+      "primary": "DRAK_Pitbull",
+      "hull": "pitbull",
+      "survey": {
+        "name": "Pitbull",
+        "url": "https://media.robertsspaceindustries.com/a7e2klipveiia/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/pitbull/Pitbull",
+      "profile": "https://starcitizen.tools/File:Pitbull_3D_model_-_Above.png",
+      "evidence": "Plan",
+      "pictures": {
+        "DRAK_Pitbull": "https://media.starcitizen.tools/3/32/Pitbull_swarm_flying_over_world_-_cropped.jpg?o66q8"
+      }
+    },
+    "192": {
+      "name": "RSI Polaris",
+      "primary": "RSI_Polaris",
+      "hull": "polaris",
+      "survey": {
+        "name": "Polaris",
+        "url": "https://robertsspaceindustries.com/media/l8fs5ivw36mdvr/source/RSI-Polaris.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/polaris/Polaris",
+      "profile": "https://starcitizen.tools/File:Polaris_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Polaris": "https://media.starcitizen.tools/d/d2/Polaris_flying_through_asteroid_field_firing_torpedoes_and_missiles_-_cropped.png?aijf5",
+        "RSI_Polaris_Collector_Military": "https://media.starcitizen.tools/d/d7/Ship-polaris-landed.jpg?adpcv"
+      }
+    },
+    "150": {
+      "name": "MISC Prospector",
+      "primary": "MISC_Prospector",
+      "hull": "prospector",
+      "survey": {
+        "name": "Prospector",
+        "url": "https://robertsspaceindustries.com/media/0lxkekoaagvfrr/source/MISC-Prospector.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/misc-prospector/Prospector",
+      "profile": "https://starcitizen.tools/File:Prospector_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Prospector": "https://media.starcitizen.tools/d/dd/Prospector_-_Hovering_mining_on_cliffside_1.jpg?kge4o"
+      }
+    },
+    "110": {
+      "name": "Esperia Prowler",
+      "primary": "ESPR_Prowler",
+      "hull": "prowler",
+      "survey": {
+        "name": "Prowler",
+        "url": "https://media.robertsspaceindustries.com/fdxvamrt7opj4/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/prowler/Prowler",
+      "profile": "https://starcitizen.tools/File:Prowler_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ESPR_Prowler": "https://media.starcitizen.tools/a/a4/Prowler_-_Hovering_over_landscape.jpg?0yy2c"
+      },
+      "angle": [
+        2.32,
+        0.31
+      ]
+    },
+    "68": {
+      "name": "Argo RAFT",
+      "primary": "ARGO_RAFT",
+      "hull": "raft",
+      "survey": {
+        "name": "RAFT",
+        "url": "https://media.robertsspaceindustries.com/63n6mkbmv7vhv/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/raft/RAFT",
+      "profile": "https://starcitizen.tools/File:RAFT_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ARGO_RAFT": "https://media.starcitizen.tools/b/bb/RAFT_-_Flying_over_Lorville_-_cropped_and_adjusted.jpg?pu7h8"
+      }
+    },
+    "115": {
+      "name": "Gatac Railen",
+      "primary": "GAMA_Railen",
+      "hull": "railen",
+      "survey": {
+        "name": "Railen",
+        "url": "https://media.robertsspaceindustries.com/tssz7488u5fid/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/railen/Railen",
+      "profile": "https://starcitizen.tools/File:Railen_flying_through_debris_field_%26_adjusted_H.jpg",
+      "evidence": "Exterior",
+      "pictures": {
+        "GAMA_Railen": "https://media.starcitizen.tools/4/45/Railen_flying_through_debris_field_%26_adjusted_H.jpg?6djf4"
+      },
+      "angle": [
+        2.31,
+        0.29
+      ]
+    },
+    "21": {
+      "name": "Aegis Sabre Firebird",
+      "primary": "AEGS_Sabre_Firebird",
+      "hull": "raven",
+      "survey": {
+        "name": "Sabre Firebird",
+        "url": "https://media.robertsspaceindustries.com/3alow35h5klq4/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/sabre/Sabre-Firebird",
+      "profile": "https://starcitizen.tools/File:Sabre_Firebird_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Sabre_Firebird": "https://media.starcitizen.tools/6/61/Sabre_Firebird_flying_through_clouds_with_sun_behind_-_Cropped.jpg?plh2y"
+      }
+    },
+    "134": {
+      "name": "Mirai Razor",
+      "primary": "MISC_Razor",
+      "hull": "razor",
+      "survey": {
+        "name": "Razor",
+        "url": "https://robertsspaceindustries.com/media/bitttll0saevhr/source/Razor_31_v2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/razor/Razor",
+      "profile": "https://starcitizen.tools/File:Mirai_Razor_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Razor": "https://media.starcitizen.tools/6/64/Mirai_Razor_landed_in_hangar_-_cropped.png?0s96t"
+      }
+    },
+    "16": {
+      "name": "Aegis Reclaimer",
+      "primary": "AEGS_Reclaimer",
+      "hull": "reclaimer",
+      "survey": {
+        "name": "Reclaimer",
+        "url": "https://robertsspaceindustries.com/media/dsofjsnag9vvkr/source/AEGIS-Reclaimer.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/reclaimer/Reclaimer",
+      "profile": "https://starcitizen.tools/File:Reclaimer_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Reclaimer": "https://media.starcitizen.tools/c/cb/Reclaimer_-_Near_world_looking_at_wreckage_-_cropped.jpg?l6uw3",
+        "AEGS_Reclaimer_Showdown": "https://cstone.space/uifimages/94d31d2e-5fa8-460c-9fa4-2942b6f0ce33.png"
+      }
+    },
+    "17": {
+      "name": "Aegis Redeemer",
+      "primary": "AEGS_Redeemer",
+      "hull": "redeemer",
+      "survey": {
+        "name": "Redeemer",
+        "url": "https://media.robertsspaceindustries.com/bllb5imymjgi5/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/redeemer/Redeemer",
+      "profile": "https://starcitizen.tools/File:Redeemer_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Redeemer": "https://media.starcitizen.tools/5/5c/Redeemer_-_Flying_x2_though_canyon_attacking_Cutlass%27s_-_cropped_and_adjusted.jpg?iyssb"
+      }
+    },
+    "151": {
+      "name": "MISC Reliant Kore",
+      "primary": "MISC_Reliant",
+      "hull": "reliant",
+      "survey": {
+        "name": "Reliant Kore",
+        "url": "https://robertsspaceindustries.com/media/ggvscct10a5hwr/source/MISC-Reliant.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/reliant/Reliant-Kore",
+      "profile": "https://starcitizen.tools/File:Kore_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Reliant": "https://media.starcitizen.tools/b/ba/Reliant_Kore_Landing_in_New_Babbage_Alpha_3.9.jpg?3etfa"
+      },
+      "angle": [
+        2.19,
+        0.375
+      ]
+    },
+    "18": {
+      "name": "Aegis Retaliator",
+      "primary": "AEGS_Retaliator",
+      "hull": "retaliator",
+      "survey": {
+        "name": "Retaliator",
+        "url": "https://robertsspaceindustries.com/media/h3h448c01rik3r/source/AEGIS-Retaliator.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/aegis-retaliator/Retaliator",
+      "profile": "https://starcitizen.tools/File:Retaliator_in_space_-_Above_2.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Retaliator": "https://media.starcitizen.tools/4/4a/Retaliator_x2_flying_over_cloud_firing_torpedoes_-_cropped_and_adjusted.png?6ophx"
+      }
+    },
+    "19": {
+      "name": "Aegis Sabre",
+      "primary": "AEGS_Sabre",
+      "hull": "sabre",
+      "survey": {
+        "name": "Sabre",
+        "url": "https://robertsspaceindustries.com/media/u504isq8qo05fr/source/Citcon_concept.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/sabre/Sabre",
+      "profile": "https://starcitizen.tools/File:Sabre_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Sabre": "https://media.starcitizen.tools/c/c7/Sabre_-_Flying_with_all_guns_firing.jpg?8m6qk"
+      }
+    },
+    "193": {
+      "name": "RSI Salvation",
+      "primary": "RSI_Salvation",
+      "hull": "salvation",
+      "survey": {
+        "name": "Salvation",
+        "url": "https://media.robertsspaceindustries.com/0qmls99k6e1kl/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/salvation/Salvation",
+      "profile": "https://starcitizen.tools/File:Salvation_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Salvation": "https://media.starcitizen.tools/2/21/Salvation_flying_away_from_world_-_cropped.jpg?m0h9d"
+      }
+    },
+    "60": {
+      "name": "Aopoa San'tok.yāi",
+      "primary": "XNAA_SanTokYai",
+      "hull": "santokyai",
+      "survey": {
+        "name": "San'tok.yāi",
+        "url": "https://media.robertsspaceindustries.com/x363ia21xbtwy/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/aopoa-santokyai/Santoky-i",
+      "profile": "https://starcitizen.tools/File:San%27Tok.Yai_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "XNAA_SanTokYai": "https://media.starcitizen.tools/c/cb/San%27Tok.Yai_in_battle_over_world_firing_weapons_-_Cut.jpg?jii8l"
+      },
+      "angle": [
+        2.61,
+        0.3
+      ]
+    },
+    "194": {
+      "name": "RSI Scorpius",
+      "primary": "RSI_Scorpius",
+      "hull": "scorpius",
+      "survey": {
+        "name": "Scorpius",
+        "url": "https://media.robertsspaceindustries.com/3rh0gzlnyxb3y/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/scorpius/Scorpius",
+      "profile": "https://starcitizen.tools/File:Scorpius_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Scorpius": "https://media.starcitizen.tools/3/30/RSI_Scorpius_on_ArcCorp.png?90q7c"
+      },
+      "angle": [
+        2.3,
+        0.33
+      ]
+    },
+    "212": {
+      "name": "Vanduul Scythe",
+      "primary": "VNCL_Scythe",
+      "hull": "scythe",
+      "survey": {
+        "name": "Scythe",
+        "url": "https://robertsspaceindustries.com/media/21qi67il3hjrar/source/VANDUUL-Scythe4.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/scythe/Scythe",
+      "profile": "https://starcitizen.tools/File:Scythe_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "VNCL_Scythe": "https://media.starcitizen.tools/1/16/Scythe_x2_flying_by_desert_world.jpg?dm93f"
+      }
+    },
+    "117": {
+      "name": "Grey's Shiv",
+      "primary": "GLSN_Shiv",
+      "hull": "shiv",
+      "survey": {
+        "name": "Shiv",
+        "url": "https://media.robertsspaceindustries.com/ktkmd5mcbr0k1/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/shiv/Shiv",
+      "profile": "https://starcitizen.tools/File:Shiv_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "GLSN_Shiv": "https://media.starcitizen.tools/8/83/Shiv_flying_through_debris_field_firing_weapons_-_cropped_and_adjusted.jpg?4xls3"
+      }
+    },
+    "726": {
+      "name": "RSI Skylark",
+      "primary": "RSI_Skylark",
+      "hull": "skylark",
+      "survey": {
+        "name": "Skylark",
+        "url": "https://media.robertsspaceindustries.com/dy924i9vr9wz6/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/skylark/Skylark",
+      "profile": "https://starcitizen.tools/File:Rsi_skylark_-_Blackthorn_-_Isometric.webp",
+      "evidence": "Exterior",
+      "pictures": {
+        "RSI_Skylark": "https://media.starcitizen.tools/5/5f/Sc-rsi-constellation-andromeda-mk5-skylark.webp?s8779",
+        "RSI_Skylark_Display": "https://media.starcitizen.tools/4/45/Rsi_skylark_-_two_RSI_Skylarks_in_close_proximity.jpg?srjtf"
+      }
+    },
+    "83": {
+      "name": "Crusader C1 Spirit",
+      "primary": "CRUS_Spirit_C1",
+      "hull": "spirit",
+      "survey": {
+        "name": "C1 Spirit",
+        "url": "https://media.robertsspaceindustries.com/4su71rn23jaml/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/spirit/C1-Spirit",
+      "profile": "https://starcitizen.tools/File:Spirit_C1_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CRUS_Spirit_C1": "https://media.starcitizen.tools/9/95/Crusader_C1_Spirit_at_Winners_Circle.png?mfdd5"
+      }
+    },
+    "69": {
+      "name": "Argo SRV",
+      "primary": "ARGO_SRV",
+      "hull": "srv",
+      "survey": {
+        "name": "SRV",
+        "url": "https://media.robertsspaceindustries.com/s476on9y6k89x/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/argo-srv/SRV",
+      "profile": "https://starcitizen.tools/File:SRV_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ARGO_SRV": "https://media.starcitizen.tools/5/5a/SRV_towing_cargo_container_into_hangar_-_Cut.png?6c2s5"
+      }
+    },
+    "155": {
+      "name": "MISC Starfarer",
+      "primary": "MISC_Starfarer",
+      "hull": "starfarer",
+      "survey": {
+        "name": "Starfarer",
+        "url": "https://robertsspaceindustries.com/media/5vy3qbg8wwm7jr/source/MISC-Starfarer-NEW.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/misc-starfarer/Starfarer",
+      "profile": "https://starcitizen.tools/File:Starfarer_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Starfarer": "https://media.starcitizen.tools/d/d2/Starfarer_-_Flying_over_Lorville_with_traffic_-_cropped_and_adjusted.png?nbcs2"
+      }
+    },
+    "157": {
+      "name": "MISC Starlancer MAX",
+      "primary": "MISC_Starlancer_Max",
+      "hull": "starlancer",
+      "survey": {
+        "name": "Starlancer MAX",
+        "url": "https://media.robertsspaceindustries.com/530mcyp8ze0k7/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/starlancer/Starlancer-MAX",
+      "profile": "https://starcitizen.tools/File:Starlancer_MAX_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Starlancer_Max": "https://media.starcitizen.tools/1/10/SC-3.24_20241115_110052_StarlancerMax-Clouds_f.png?h25df"
+      }
+    },
+    "719": {
+      "name": "MISC Starlite",
+      "primary": "MISC_Starlite",
+      "hull": "starlite",
+      "survey": {
+        "name": "Starlite",
+        "url": "https://media.robertsspaceindustries.com/lpj7ql9st3rse/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/starlite/Starlite",
+      "profile": "https://starcitizen.tools/File:Starlite_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Starlite": "https://media.starcitizen.tools/7/7d/Starlite_flying_over_mountains_-_cropped.png?8a6un"
+      }
+    },
+    "112": {
+      "name": "Esperia Stinger",
+      "primary": "VNCL_Stinger",
+      "hull": "stinger",
+      "survey": {
+        "name": "Stinger",
+        "url": "https://media.robertsspaceindustries.com/chon0e6cyh4ap/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/stinger/Stinger",
+      "evidence": "Space",
+      "pictures": {
+        "VNCL_Stinger": "https://media.starcitizen.tools/d/d7/Stinger_flying_through_debris_field_-_cropped.png?0t46b"
+      },
+      "angle": [
+        2.27,
+        0.42
+      ],
+      "profile": "https://starcitizen.tools/File:Stinger_in_space_-_Above.jpg"
+    },
+    "722": {
+      "name": "Kruger S-65 Stingray",
+      "primary": "KRIG_S65_Stingray",
+      "hull": "stingray",
+      "survey": {
+        "name": "S-65 Stingray",
+        "url": "https://media.robertsspaceindustries.com/pmt7d034o4ery/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/s-65-stingray/S-65-Stingray",
+      "profile": "https://starcitizen.tools/File:S-65_Stingray_flying_front.jpg",
+      "evidence": "Exterior",
+      "pictures": {
+        "KRIG_S65_Stingray": "https://media.starcitizen.tools/4/4c/S-65_Stingray_flying_front.jpg?860fv"
+      }
+    },
+    "116": {
+      "name": "Gatac Syulen",
+      "primary": "GAMA_Syulen",
+      "hull": "syulen",
+      "survey": {
+        "name": "Syulen",
+        "url": "https://media.robertsspaceindustries.com/qy4irmrigsx1a/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/syulen/Syulen",
+      "profile": "https://starcitizen.tools/File:Syulen_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "GAMA_Syulen": "https://media.starcitizen.tools/0/01/Syulen_leaving_microTech.png?2t3yy"
+      },
+      "angle": [
+        2.48,
+        0.34
+      ]
+    },
+    "113": {
+      "name": "Esperia Talon",
+      "primary": "ESPR_Talon",
+      "hull": "talon",
+      "survey": {
+        "name": "Talon",
+        "url": "https://media.robertsspaceindustries.com/19lrc087lssxz/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/talon/Talon",
+      "profile": "https://starcitizen.tools/File:Talon_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ESPR_Talon": "https://media.starcitizen.tools/f/f5/Talon_-_Diving_blurred_background.jpg?47x7d"
+      }
+    },
+    "55": {
+      "name": "Anvil Terrapin",
+      "primary": "ANVL_Terrapin",
+      "hull": "terrapin",
+      "survey": {
+        "name": "Terrapin",
+        "url": "https://robertsspaceindustries.com/media/uoywzrnpv3ccyr/source/Terrapin_31_v2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/terrapin/Terrapin",
+      "profile": "https://starcitizen.tools/File:Terrapin_in_space_-_Above_2.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Terrapin": "https://media.starcitizen.tools/e/ed/Terrapin_-_x2_in_formation_over_worlds_-_cropped.jpg?tizey"
+      }
+    },
+    "716": {
+      "name": "Aegis Tiburon",
+      "primary": "AEGS_Tiburon",
+      "hull": "tiburon",
+      "survey": {
+        "name": "Tiburon",
+        "url": "https://media.robertsspaceindustries.com/h8ltm795547gf/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/tiburon/Tiburon",
+      "profile": "https://starcitizen.tools/File:Tiburon_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Tiburon": "https://media.starcitizen.tools/d/d1/Tiburon_flying_over_world_firing_weapons_-_cropped.jpg?aikj6"
+      }
+    },
+    "720": {
+      "name": "Gatac Tyilui",
+      "primary": "GAMA_Tyilui",
+      "hull": "tyilui",
+      "survey": {
+        "name": "Tyilui",
+        "url": "https://media.robertsspaceindustries.com/w7xq8tyc2esqv/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/tyilui/Tyilui",
+      "evidence": "Exterior",
+      "pictures": {
+        "GAMA_Tyilui": "https://media.starcitizen.tools/d/d7/Tyilui.webp?qf0nv"
+      },
+      "angle": [
+        2.14,
+        0.25
+      ]
+    },
+    "57": {
+      "name": "Anvil Valkyrie",
+      "primary": "ANVL_Valkyrie",
+      "hull": "valkyrie",
+      "survey": {
+        "name": "Valkyrie",
+        "url": "https://robertsspaceindustries.com/media/7n06n2u3pz8b4r/source/ANVIL_VALKYRIE2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-valkyrie/Valkyrie",
+      "profile": "https://starcitizen.tools/File:Valkyrie_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Valkyrie": "https://media.starcitizen.tools/0/07/Valkyrie_flying_through_debris_shooting_back_at_ships_-_cut.jpg?bzl3t",
+        "ANVL_Valkyrie_BIS2950": "https://cdn.star-citizen.wiki/images/d/df/ANVL_Valkyrie_Atmosph%C3%A4renflug.jpg",
+        "ANVL_Valkyrie_Liberator": "https://media.robertsspaceindustries.com/c67fpurhnm5jz/source.png"
+      }
+    },
+    "27": {
+      "name": "Aegis Vanguard Warden",
+      "primary": "AEGS_Vanguard",
+      "hull": "vanguard",
+      "survey": {
+        "name": "Vanguard Warden",
+        "url": "https://robertsspaceindustries.com/media/jgq01rt1qdc35r/source/AEGIS-Vanguard.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/vanguard/Vanguard-Warden",
+      "profile": "https://starcitizen.tools/File:Vanguard_Warden_mk2_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Vanguard": "https://media.starcitizen.tools/4/41/Warden_-_3.6.0_-_Landed_in_hangar_-_Front_Port.jpg?5fw2r"
+      }
+    },
+    "107": {
+      "name": "Drake Vulture",
+      "primary": "DRAK_Vulture",
+      "hull": "vulture",
+      "survey": {
+        "name": "Vulture",
+        "url": "https://robertsspaceindustries.com/media/8jveur81q9gsyr/source/DRAKE_VULTURE.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/drake-vulture/Vulture",
+      "profile": "https://starcitizen.tools/File:Vulture_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Vulture": "https://media.starcitizen.tools/b/b8/Vulture_flying_through_debris_field.jpg?8rtq4"
+      }
+    },
+    "123": {
+      "name": "Kruger L-21 Wolf",
+      "primary": "KRIG_L21_Wolf",
+      "hull": "wolf",
+      "survey": {
+        "name": "L-21 Wolf",
+        "url": "https://media.robertsspaceindustries.com/9ppk6baqna8li/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/wolf/L-21-Wolf",
+      "profile": "https://starcitizen.tools/File:L-21_Wolf_flying_above_clouds.png",
+      "evidence": "Exterior",
+      "pictures": {
+        "KRIG_L21_Wolf": "https://media.starcitizen.tools/0/03/L-21_Wolf_flying_above_clouds.png?ahixa"
+      }
+    },
+    "197": {
+      "name": "RSI Zeus Mk II CL",
+      "primary": "RSI_Zeus_CL",
+      "hull": "zeus",
+      "survey": {
+        "name": "Zeus Mk II CL",
+        "url": "https://media.robertsspaceindustries.com/jiqmrhig5saho/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/zeus-mk-ii/Zeus-Mk-II-CL",
+      "profile": "https://starcitizen.tools/File:Zeus_MkII_CL_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Zeus_CL": "https://media.starcitizen.tools/d/d6/Zeus_mkII_CL_landed_loading_cargo_-_cropped.png?noo5k"
+      }
+    },
+    "160": {
+      "name": "Origin 125a",
+      "primary": "ORIG_125a",
+      "hull": "100i",
+      "survey": {
+        "name": "125a",
+        "url": "https://robertsspaceindustries.com/media/dxlin2lzrdqn8r/source/Origin_100i_combat.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/origin-100/125a",
+      "profile": "https://starcitizen.tools/File:125a_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_125a": "https://media.starcitizen.tools/5/57/125a_Microtech_Firing_-_cropped.jpg?fj616"
+      }
+    },
+    "161": {
+      "name": "Origin 135c",
+      "primary": "ORIG_135c",
+      "hull": "100i",
+      "survey": {
+        "name": "135c",
+        "url": "https://robertsspaceindustries.com/media/bbcxmz62e3aaqr/source/Origin_100i_cargo.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/origin-100/135c",
+      "profile": "https://starcitizen.tools/File:135c_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_135c": "https://media.starcitizen.tools/2/2b/135c_with_100i_and_125a_flying_away_from_Port_Tressler_-_cropped.png?ja9h5"
+      }
+    },
+    "163": {
+      "name": "Origin 315p",
+      "primary": "ORIG_315p",
+      "hull": "300i",
+      "survey": {
+        "name": "315p",
+        "url": "https://robertsspaceindustries.com/media/vm94cq29ylqulr/source/ORIGIN-315P3.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/origin-300/315p",
+      "profile": "https://starcitizen.tools/File:315p_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_315p": "https://media.starcitizen.tools/7/7c/315p_-_Flying_high_over_clouds_-_cropped.png?611wv"
+      }
+    },
+    "164": {
+      "name": "Origin 325a",
+      "primary": "ORIG_325a",
+      "hull": "300i",
+      "survey": {
+        "name": "325a",
+        "url": "https://robertsspaceindustries.com/media/nc147yxwmx0m6r/source/ORIGIN-325A.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/origin-300/325a",
+      "profile": "https://starcitizen.tools/File:325a_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_325a": "https://media.starcitizen.tools/0/04/325a_flying_over_snowy_mountains_-_cropped.png?j17me"
+      }
+    },
+    "165": {
+      "name": "Origin 350r",
+      "primary": "ORIG_350r",
+      "hull": "300i",
+      "survey": {
+        "name": "350r",
+        "url": "https://media.robertsspaceindustries.com/5q3xnx86ttntk/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/origin-300/350r",
+      "profile": "https://starcitizen.tools/File:350r_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_350r": "https://media.starcitizen.tools/6/65/350r_-_Flying_over_Daymar_x2_-_cropped.jpg?56evc"
+      }
+    },
+    "168": {
+      "name": "Origin 600i Touring",
+      "primary": "ORIG_600i_Touring",
+      "hull": "600i",
+      "survey": {
+        "name": "600i Touring",
+        "url": "https://robertsspaceindustries.com/media/ohndkfqlx55tvr/source/ORIGIN_600i.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/600i/600i-Touring",
+      "profile": "https://starcitizen.tools/File:600i_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ORIG_600i_Touring": "https://media.starcitizen.tools/8/80/600i_Landed_on_luxury_Island_-_Isometric.jpg?3rf1a"
+      }
+    },
+    "177": {
+      "name": "RSI Apollo Triage",
+      "primary": "RSI_Apollo_Triage",
+      "hull": "apollo",
+      "survey": {
+        "name": "Apollo Triage",
+        "url": "https://robertsspaceindustries.com/media/mwpjvt8oedqexr/source/RSI-Apollo-Triage.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-apollo/Apollo-Triage",
+      "profile": "https://starcitizen.tools/File:Apollo_Triage_3D_model_-_Above.png",
+      "evidence": "Plan",
+      "pictures": {
+        "RSI_Apollo_Triage": "https://media.starcitizen.tools/8/82/Apollo_Triage_searching_in_debris_field_-_cropped.png"
+      }
+    },
+    "82": {
+      "name": "Crusader Ares Star Fighter Ion",
+      "primary": "CRUS_Starfighter_Ion",
+      "hull": "ares",
+      "survey": {
+        "name": "Ares Ion",
+        "url": "https://media.robertsspaceindustries.com/fla4fmfc0ukau/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/crusader-ares/Ares-Ion",
+      "profile": "https://starcitizen.tools/File:Ares_Ion_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CRUS_Starfighter_Ion": "https://media.starcitizen.tools/0/0c/Ares_Ion_-_Flying_by_asteroids_firing_gun_-_cropped.jpg?722e1"
+      }
+    },
+    "180": {
+      "name": "RSI Aurora Mk I LX",
+      "primary": "RSI_Aurora_GS_LX",
+      "hull": "aurora",
+      "survey": {
+        "name": "Aurora LX",
+        "url": "https://robertsspaceindustries.com/media/0i3lbvne36vx5r/source/RSI_AURORALX.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-aurora/Aurora-Mk-I-LX",
+      "profile": "https://starcitizen.tools/File:Aurora_LX_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Aurora_GS_LX": "https://media.starcitizen.tools/5/51/Aurora_LX_flying_over_clouds_-_Crop.png?na6m2"
+      }
+    },
+    "5": {
+      "name": "Aegis Avenger Stalker",
+      "primary": "AEGS_Avenger_Stalker",
+      "hull": "avenger",
+      "survey": {
+        "name": "Avenger Stalker",
+        "url": "https://robertsspaceindustries.com/media/ct7eey0jlo7yzr/source/AEGIS-Avenger.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/aegis-avenger/Avenger-Stalker",
+      "profile": "https://starcitizen.tools/File:Avenger_Stalker_in_SelfLand_-_Above.jpg",
+      "evidence": "Plan",
+      "pictures": {
+        "AEGS_Avenger_Stalker": "https://media.starcitizen.tools/3/34/Avenger_Stalker_-_In_flight_promo_shot.jpg?7is9d"
+      }
+    },
+    "7": {
+      "name": "Aegis Avenger Warlock",
+      "primary": "AEGS_Avenger_Warlock",
+      "hull": "avenger",
+      "survey": {
+        "name": "Avenger Warlock",
+        "url": "https://robertsspaceindustries.com/media/a03drsgan2lp7r/source/AEGIS_AVENGER_WARLOCK.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/aegis-avenger/Avenger-Warlock",
+      "profile": "https://starcitizen.tools/File:Avenger_Titan_in_space_-_Above.jpg",
+      "evidence": "Family",
+      "pictures": {
+        "AEGS_Avenger_Warlock": "https://media.starcitizen.tools/4/44/Avenger_Warlock_3.2_sale_Warlock_10-Squashed.jpg?bk2m7"
+      }
+    },
+    "182": {
+      "name": "RSI Constellation Mk IV Aquila",
+      "primary": "RSI_Constellation_Aquila_GS",
+      "hull": "constellation",
+      "survey": {
+        "name": "Constellation Aquila",
+        "url": "https://robertsspaceindustries.com/media/exmhfqngu54v8r/source/RSI_CONSTELLATION_AQUILA.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-constellation/Constellation-Mk-IV-Aquila",
+      "profile": "https://starcitizen.tools/File:Constellation_Aquila_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Constellation_Aquila_GS": "https://media.starcitizen.tools/3/34/Constellation_Aquila_-_Firing_guns.jpg?puxnd"
+      }
+    },
+    "184": {
+      "name": "RSI Constellation Mk IV Taurus",
+      "primary": "RSI_Constellation_Taurus",
+      "hull": "constellation",
+      "survey": {
+        "name": "Constellation Taurus",
+        "url": "https://robertsspaceindustries.com/media/gofcvcfhbztatr/source/RSI-Constellation-Taurus_LOD2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-constellation/Constellation-Mk-IV-Taurus",
+      "profile": "https://starcitizen.tools/File:Taurus_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Constellation_Taurus": "https://media.starcitizen.tools/9/9d/Constellation_Taurus_-_Flying_through_clouds.jpg?lxu27"
+      }
+    },
+    "183": {
+      "name": "RSI Constellation Mk IV Phoenix",
+      "primary": "RSI_Constellation_Phoenix",
+      "hull": "constellation",
+      "survey": {
+        "name": "Constellation Phoenix",
+        "url": "https://robertsspaceindustries.com/media/sceeoftxajvufr/source/RSI-Constellation-Phoenix_LOD2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/rsi-constellation/Constellation-Mk-IV-Phoenix",
+      "profile": "https://starcitizen.tools/File:Constellation_Phoenix_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Constellation_Phoenix": "https://media.starcitizen.tools/0/0c/Constellation-phoenix-flyby-01_-_cropped_and_adjusted.jpg?frudy"
+      }
+    },
+    "96": {
+      "name": "Drake Cutlass Red",
+      "primary": "DRAK_Cutlass_Red",
+      "hull": "cutlass",
+      "survey": {
+        "name": "Cutlass Red",
+        "url": "https://media.robertsspaceindustries.com/f5j9gogwnbh57/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/drake-cutlass/Cutlass-Red",
+      "profile": "https://starcitizen.tools/File:Cutlass_Red_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Cutlass_Red": "https://media.starcitizen.tools/c/ca/Cutlass_Red_in_Space_-_Isometirc.jpg",
+        "DRAK_Cutlass_Red_BIS2950": "https://media.starcitizen.tools/a/ac/Cutlass_Red_Squad_Concept.jpg?1s2pi"
+      }
+    },
+    "95": {
+      "name": "Drake Cutlass Blue",
+      "primary": "DRAK_Cutlass_Blue",
+      "hull": "cutlass",
+      "survey": {
+        "name": "Cutlass Blue",
+        "url": "https://media.robertsspaceindustries.com/ww8pshs4npg8i/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/drake-cutlass/Cutlass-Blue",
+      "profile": "https://starcitizen.tools/File:Cutlass_Blue_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Cutlass_Blue": "https://media.starcitizen.tools/d/d4/SKU_Cutlass_Blue.jpg?9qid4"
+      }
+    },
+    "628": {
+      "name": "Drake Cutlass Steel",
+      "primary": "DRAK_Cutlass_Steel",
+      "hull": "cutlass",
+      "survey": {
+        "name": "Cutlass Steel",
+        "url": "https://robertsspaceindustries.com/media/7w8rse7wgq0bir/source/DRAKE_CUTLASSBLACK.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/drake-cutlass/Cutlass-Steel",
+      "profile": "https://starcitizen.tools/File:Cutlass_Steel_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Cutlass_Steel": "https://media.starcitizen.tools/7/72/Drake_cutlass_steel_weapon.jpg?m6a4p"
+      }
+    },
+    "99": {
+      "name": "Drake Cutter Scout",
+      "primary": "DRAK_Cutter_Scout",
+      "hull": "cutter",
+      "survey": {
+        "name": "Cutter Scout",
+        "url": "https://media.robertsspaceindustries.com/7orvmsokx5aqy/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/cutter/Cutter-Scout",
+      "profile": "https://starcitizen.tools/File:Cutter_Scout_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Cutter_Scout": "https://media.starcitizen.tools/a/a8/Cutter_Scout_flying_above_the_clouds_-_Cut.jpg?db15c"
+      }
+    },
+    "98": {
+      "name": "Drake Cutter Rambler",
+      "primary": "DRAK_Cutter_Rambler",
+      "hull": "cutter",
+      "survey": {
+        "name": "Cutter Rambler",
+        "url": "https://media.robertsspaceindustries.com/0eb0gbexdlfnc/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/cutter/Cutter-Rambler",
+      "profile": "https://starcitizen.tools/File:Cutter_Rambler_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Cutter_Rambler": "https://media.starcitizen.tools/0/03/Cutter_Rambler_flying_over_valley_-_Cut.png?86xmh"
+      }
+    },
+    "141": {
+      "name": "MISC Freelancer DUR",
+      "primary": "MISC_Freelancer_DUR",
+      "hull": "freelancer",
+      "survey": {
+        "name": "Freelancer DUR",
+        "url": "https://media.robertsspaceindustries.com/u6mjeysgv5i9w/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/misc-freelancer/Freelancer-DUR",
+      "profile": "https://starcitizen.tools/File:Freelancer_DUR_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Freelancer_DUR": "https://media.starcitizen.tools/9/98/MISC-freelancer-dur-side-3.4.1.jpg?fy1xr"
+      }
+    },
+    "142": {
+      "name": "MISC Freelancer MAX",
+      "primary": "MISC_Freelancer_MAX",
+      "hull": "freelancer",
+      "survey": {
+        "name": "Freelancer MAX",
+        "url": "https://media.robertsspaceindustries.com/idapj2mzbcr98/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/misc-freelancer/Freelancer-MAX",
+      "profile": "https://starcitizen.tools/File:Freelancer_MAX_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Freelancer_MAX": "https://media.starcitizen.tools/9/96/Freelancer_MAX_-_flying_above_grey_clouds.jpg?2luqp"
+      }
+    },
+    "143": {
+      "name": "MISC Freelancer MIS",
+      "primary": "MISC_Freelancer_MIS",
+      "hull": "freelancer",
+      "survey": {
+        "name": "Freelancer MIS",
+        "url": "https://media.robertsspaceindustries.com/hdpf9svz8der6/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/misc-freelancer/Freelancer-MIS",
+      "profile": "https://starcitizen.tools/File:Freelancer_MIS_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Freelancer_MIS": "https://media.starcitizen.tools/0/06/Freelancer_MIS_landed_at_frozen_outpost.jpg?4lmkw"
+      }
+    },
+    "128": {
+      "name": "Mirai Fury LX",
+      "primary": "MISC_Fury_LX",
+      "hull": "fury",
+      "survey": {
+        "name": "Fury LX",
+        "url": "https://media.robertsspaceindustries.com/rnyr2daobfy9t/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/fury/Fury-LX",
+      "profile": "https://starcitizen.tools/File:Fury_LX_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Fury_LX": "https://media.starcitizen.tools/c/c2/Fury_LX_x2_flying_low_and_fast_by_a_crashed_M50_-_Cut.jpg?7nvtg"
+      }
+    },
+    "129": {
+      "name": "Mirai Fury MX",
+      "primary": "MISC_Fury_Miru",
+      "hull": "fury",
+      "survey": {
+        "name": "Fury MX",
+        "url": "https://media.robertsspaceindustries.com/2bwvooii6vr0m/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/fury/Fury-MX",
+      "profile": "https://starcitizen.tools/File:Fury_MX_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Fury_Miru": "https://media.starcitizen.tools/8/86/Fury_Miru_Concept_Art.png?k3w9r"
+      }
+    },
+    "10": {
+      "name": "Aegis Gladius Valiant",
+      "primary": "AEGS_Gladius_Valiant",
+      "hull": "gladius",
+      "survey": {
+        "name": "Gladius Valiant",
+        "url": "https://robertsspaceindustries.com/media/3hlkgpwpgsnzcr/source/AEGIS_GLADIUS_VALIANT.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/gladius/Gladius-Valiant",
+      "profile": "https://starcitizen.tools/File:Gladius_Valiant_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Gladius_Valiant": "https://media.starcitizen.tools/7/76/Gladius_Valiants_x2_flying_in_formation.jpg?9ev6c"
+      }
+    },
+    "102": {
+      "name": "Drake Golem OX",
+      "primary": "DRAK_Golem_OX",
+      "hull": "golem",
+      "survey": {
+        "name": "Golem OX",
+        "url": "https://media.robertsspaceindustries.com/s532r4zzmsqms/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/golem/Golem-OX",
+      "profile": "https://starcitizen.tools/File:Golem_OX_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "DRAK_Golem_OX": "https://media.starcitizen.tools/7/78/Golem_OX_landing_at_outpost_-_cropped.jpg?0cygn"
+      }
+    },
+    "131": {
+      "name": "Mirai Guardian MX",
+      "primary": "MRAI_Guardian_MX",
+      "hull": "guardian",
+      "survey": {
+        "name": "Guardian MX",
+        "url": "https://media.robertsspaceindustries.com/g3rs9hygkpybo/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/guardian/Guardian-MX",
+      "profile": "https://starcitizen.tools/File:Guardian_MX_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MRAI_Guardian_MX": "https://media.starcitizen.tools/e/e5/Guardian_MX_x2_flying_low_and_fast_over_world_-_cropped.png?sg1hc"
+      }
+    },
+    "132": {
+      "name": "Mirai Guardian QI",
+      "primary": "MRAI_Guardian_QI",
+      "hull": "guardian",
+      "survey": {
+        "name": "Guardian QI",
+        "url": "https://media.robertsspaceindustries.com/cjmrvyc497vbu/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/guardian/Guardian-QI",
+      "profile": "https://starcitizen.tools/File:Guardian_QI_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MRAI_Guardian_QI": "https://media.starcitizen.tools/2/22/Guardian_QI_over_world_firing_weapons_-_cropped_and_adjusted.jpg?pi3vl"
+      }
+    },
+    "80": {
+      "name": "Crusader A2 Hercules Starlifter",
+      "primary": "CRUS_Starlifter_A2",
+      "hull": "hercules",
+      "survey": {
+        "name": "A2 Hercules",
+        "url": "https://media.robertsspaceindustries.com/5p7vdysvb5kxr/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/crusader-starlifter/A2-Hercules",
+      "profile": "https://starcitizen.tools/File:Hercules_A2_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CRUS_Starlifter_A2": "https://media.starcitizen.tools/9/9b/Hercules_A2_-_Flying_and_firing_over_bombed_Area_18.jpg?dt9kk"
+      }
+    },
+    "88": {
+      "name": "Crusader M2 Hercules Starlifter",
+      "primary": "CRUS_Starlifter_M2",
+      "hull": "hercules",
+      "survey": {
+        "name": "M2 Hercules",
+        "url": "https://robertsspaceindustries.com/media/hf0yvi22fmlt9r/source/CRUSADER_HERCULES_STARLIFTER_M2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/crusader-starlifter/M2-Hercules",
+      "profile": "https://starcitizen.tools/File:Hercules_M2_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CRUS_Starlifter_M2": "https://media.starcitizen.tools/8/8e/M2_Gallery_Fly_Front.jpg?5htr5"
+      }
+    },
+    "40": {
+      "name": "Anvil F7C Hornet Mk I",
+      "primary": "ANVL_Hornet_F7C",
+      "hull": "hornet",
+      "survey": {
+        "name": "F7C Hornet Wildfire Mk I",
+        "url": "https://robertsspaceindustries.com/media/gmpmvy9gd8bwur/source/ANVIL_F7C_HORNET_WILDFIRE.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet/F7C-Hornet-Mk-I",
+      "profile": "https://starcitizen.tools/File:F7C_MkI_in_space_-_Above.png",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hornet_F7C": "https://media.starcitizen.tools/c/cf/F7C_MkI_landed_in_spacestation_hangar.jpg?rurs4",
+        "ANVL_Hornet_F7C_Wildfire": "https://media.starcitizen.tools/8/89/F7C_Wildfire_-_Flying_through_debris_field_firing_guns_-_cropped_and_adjusted.jpg?hzulv"
+      }
+    },
+    "41": {
+      "name": "Anvil F7C-M Super Hornet Mk I",
+      "primary": "ANVL_Hornet_F7CM",
+      "hull": "hornet",
+      "survey": {
+        "name": "F7C-M Super Hornet Heartseeker Mk I",
+        "url": "https://robertsspaceindustries.com/media/316nwcsk1agm2r/source/ANVIL-Hornet-F7CM.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet/F7C-M-Super-Hornet-Mk-I",
+      "profile": "https://starcitizen.tools/File:F7C-M_Super_Hornet_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hornet_F7CM": "https://media.starcitizen.tools/d/d6/Super_Hornet_over_Cellin_3.9.1.png?1coz5",
+        "ANVL_Hornet_F7CM_Heartseeker": "https://media.starcitizen.tools/3/34/Heartseeker_Hornet_Isometric.jpg?a46vi"
+      }
+    },
+    "45": {
+      "name": "Anvil F7C-S Hornet Ghost Mk I",
+      "primary": "ANVL_Hornet_F7CS",
+      "hull": "hornet",
+      "survey": {
+        "name": "F7C-S Hornet Ghost Mk I",
+        "url": "https://robertsspaceindustries.com/media/ek9qoudwbhha1r/source/ANVIL-Hornet-F7CS2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet/F7C-S-Hornet-Ghost-Mk-I",
+      "profile": "https://starcitizen.tools/File:F7C-S_Hornet_Ghost_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hornet_F7CS": "https://media.starcitizen.tools/3/36/F7C-S_Hornet_Ghost_in_debris_field_-_Front_Port_-_cropped_and_adjusted.png?qoxl9"
+      }
+    },
+    "43": {
+      "name": "Anvil F7C-R Hornet Tracker Mk I",
+      "primary": "ANVL_Hornet_F7CR",
+      "hull": "hornet",
+      "survey": {
+        "name": "F7C-R Hornet Tracker Mk I",
+        "url": "https://robertsspaceindustries.com/media/sokp1oqaotbudr/source/ANVIL-Hornet-F7CR2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet/F7C-R-Hornet-Tracker-Mk-I",
+      "profile": "https://starcitizen.tools/File:F7C-R_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hornet_F7CR": "https://media.starcitizen.tools/6/6b/F7C-R_Tracker_flying_over_mountains.jpg?dmok1"
+      }
+    },
+    "38": {
+      "name": "Anvil F7A Hornet Mk II",
+      "primary": "ANVL_Hornet_F7A_Mk2",
+      "hull": "hornet2",
+      "survey": {
+        "name": "F7A Hornet Mk II",
+        "url": "https://media.robertsspaceindustries.com/pf4v3rykdf0rl/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet-mkii/F7A-Hornet-Mk-II",
+      "profile": "https://starcitizen.tools/File:F7A_Hornet_Mk_II_at_2947_Expo_-_Above.jpg",
+      "evidence": "Plan",
+      "pictures": {
+        "ANVL_Hornet_F7A_Mk2": "https://media.starcitizen.tools/e/e1/F7A_MkII_-_Flying_through_debris_field.jpg?4l0rp"
+      }
+    },
+    "42": {
+      "name": "Anvil F7C-M Super Hornet Mk II",
+      "primary": "ANVL_Hornet_F7CM_Mk2",
+      "hull": "hornet2",
+      "survey": {
+        "name": "F7C-M Super Hornet Mk II",
+        "url": "https://media.robertsspaceindustries.com/ccve744c0n63o/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet-mkii/F7C-M-Super-Hornet-Mk-II",
+      "profile": "https://starcitizen.tools/File:F7C-M_MkII_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hornet_F7CM_Mk2": "https://media.starcitizen.tools/e/e7/F7C-M_MkII_flying_over_mountains_-_cropped.png?g9yu5",
+        "ANVL_Hornet_F7CM_Mk2_Heartseeker": "https://media.starcitizen.tools/a/af/F7CM_MkII_Heartseeker_flying_above_the_cloud_firing_weapons_-_cropped.jpg?oubuj"
+      }
+    },
+    "46": {
+      "name": "Anvil F7C-S Hornet Ghost Mk II",
+      "primary": "ANVL_Hornet_F7CS_Mk2",
+      "hull": "hornet2",
+      "survey": {
+        "name": "F7C-S Hornet Ghost Mk II",
+        "url": "https://media.robertsspaceindustries.com/d5mmnge4hnyjn/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet-mkii/F7C-S-Hornet-Ghost-Mk-II",
+      "profile": "https://starcitizen.tools/File:F7C-S_MkII_in_space_-_Above.png",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hornet_F7CS_Mk2": "https://media.starcitizen.tools/5/50/F7C-S_Ghost_MkII_shadowing_pirate_ships_-_cropped.jpg?t1c5z"
+      }
+    },
+    "44": {
+      "name": "Anvil F7C-R Hornet Tracker Mk II",
+      "primary": "ANVL_Hornet_F7CR_Mk2",
+      "hull": "hornet2",
+      "survey": {
+        "name": "F7C-R Hornet Tracker Mk II",
+        "url": "https://media.robertsspaceindustries.com/le1xtd2whstll/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-hornet-mkii/F7C-R-Hornet-Tracker-Mk-II",
+      "profile": "https://starcitizen.tools/File:F7C-R_MkII_in_space_-_Above.png",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Hornet_F7CR_Mk2": "https://media.starcitizen.tools/b/b2/F7C-R_Tracker_MkII_scanning_ground_vehicles_-_cropped_and_adjusted.jpg?1v3xq"
+      }
+    },
+    "12": {
+      "name": "Aegis Idris-M",
+      "primary": "AEGS_Idris_M",
+      "hull": "idris",
+      "survey": {
+        "name": "Idris-M",
+        "url": "https://media.robertsspaceindustries.com/rui1ecy702hcj/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/aegis-idris/Idris-M",
+      "profile": "https://starcitizen.tools/File:UEES_Stanton_-_Isometric.jpg",
+      "evidence": "Exterior",
+      "pictures": {
+        "AEGS_Idris_M": "https://media.starcitizen.tools/d/dd/Idris_M_flying_over_world_-_cropped.jpg?o4lbw"
+      }
+    },
+    "675": {
+      "name": "Drake Ironclad Assault",
+      "primary": "DRAK_Ironclad_Assault",
+      "hull": "ironclad",
+      "survey": {
+        "name": "Ironclad Assault",
+        "url": "https://media.robertsspaceindustries.com/lv23pjdjox5jf/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/ironclad/Ironclad-Assault",
+      "profile": "https://starcitizen.tools/File:Ironclad_Assault_cutout_with_black_BG_-_Isometric.jpg",
+      "evidence": "Exterior",
+      "pictures": {
+        "DRAK_Ironclad_Assault": "https://media.starcitizen.tools/c/c8/Ironclad_Assault_flying_over_ground_attacking_ground_vehicles_-_cropped.jpg?hrdso"
+      }
+    },
+    "67": {
+      "name": "Argo MPUV Tractor",
+      "primary": "ARGO_MPUV_1T",
+      "hull": "mpuv",
+      "survey": {
+        "name": "MPUV Tractor",
+        "url": "https://media.robertsspaceindustries.com/hq27gpdxae51s/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/argo/MPUV",
+      "evidence": "Exterior",
+      "pictures": {
+        "ARGO_MPUV_1T": "https://media.starcitizen.tools/2/21/MPUV-1T_flying_through_Orison_cargo_platform_-_Cropped.png?8w5cb"
+      }
+    },
+    "66": {
+      "name": "Argo MPUV Personnel",
+      "primary": "ARGO_MPUV_Transport",
+      "hull": "mpuv",
+      "survey": {
+        "name": "MPUV Personnel",
+        "url": "https://robertsspaceindustries.com/media/koz4glzea88jer/source/ARGO-Personnel.ctm"
+      },
+      "profile": "https://starcitizen.tools/File:MPUV_1P_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ARGO_MPUV_Transport": "https://media.starcitizen.tools/e/e0/Mpuv-1p-flight_-_cropped.png?3goge"
+      }
+    },
+    "73": {
+      "name": "C.O. Mustang Beta",
+      "primary": "CNOU_Mustang_Beta",
+      "hull": "mustang",
+      "survey": {
+        "name": "Mustang Beta",
+        "url": "https://robertsspaceindustries.com/media/ms92kv2ag2m0jr/source/MUSTANG_BETA.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/mustang/Mustang-Beta",
+      "profile": "https://starcitizen.tools/File:Mustang_Beta_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CNOU_Mustang_Beta": "https://media.starcitizen.tools/e/ea/Mustang_Beta_-_Flying_past_distant_world.jpg?03nzv"
+      }
+    },
+    "74": {
+      "name": "C.O. Mustang Delta",
+      "primary": "CNOU_Mustang_Delta",
+      "hull": "mustang",
+      "survey": {
+        "name": "Mustang Delta",
+        "url": "https://robertsspaceindustries.com/media/cncdl20mq6u32r/source/MUSTANG_DELTA.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/mustang/Mustang-Delta",
+      "profile": "https://starcitizen.tools/File:Mustang_Delta_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CNOU_Mustang_Delta": "https://media.starcitizen.tools/5/5b/Mustang_Delta_Invictus_2950_promo_shot_-_cropped_contrast_adjusted.png?7er9f"
+      }
+    },
+    "75": {
+      "name": "C.O. Mustang Gamma",
+      "primary": "CNOU_Mustang_Gamma",
+      "hull": "mustang",
+      "survey": {
+        "name": "Mustang Gamma",
+        "url": "https://robertsspaceindustries.com/media/ghitj6nm4glctr/source/MUSTANG_GAMMA2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/mustang/Mustang-Gamma",
+      "profile": "https://starcitizen.tools/File:Mustang_Gamma_in_space_-_Above.png",
+      "evidence": "Space",
+      "pictures": {
+        "CNOU_Mustang_Gamma": "https://media.starcitizen.tools/9/96/Mustang_Gamma_flying_over_forest.jpg?ruq20"
+      }
+    },
+    "76": {
+      "name": "C.O. Mustang Omega",
+      "primary": "CNOU_Mustang_Omega",
+      "hull": "mustang",
+      "survey": {
+        "name": "Mustang Omega",
+        "url": "https://robertsspaceindustries.com/media/301gcpt6z4zz3r/source/MUSTANG_OMEGA2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/mustang/Mustang-Omega",
+      "profile": "https://starcitizen.tools/File:Mustang_Omega_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CNOU_Mustang_Omega": "https://media.starcitizen.tools/a/a7/Mustang_Omega_in_hangar.png?15r5y"
+      }
+    },
+    "641": {
+      "name": "Anvil C8R Pisces Rescue",
+      "primary": "ANVL_C8R_Pisces",
+      "hull": "pisces",
+      "survey": {
+        "name": "C8R Pisces",
+        "url": "https://media.robertsspaceindustries.com/nmjy8eno0qwfs/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-pisces/C8R-Pisces",
+      "profile": "https://starcitizen.tools/File:C8R_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_C8R_Pisces": "https://media.starcitizen.tools/3/3f/Anvil_C8R_Pisces_loading.jpg?m7dmo"
+      }
+    },
+    "33": {
+      "name": "Anvil C8X Pisces Expedition",
+      "primary": "ANVL_C8X_Pisces_Expedition",
+      "hull": "pisces",
+      "survey": {
+        "name": "C8X Pisces Expedition",
+        "url": "https://media.robertsspaceindustries.com/i2k8f4qixapvh/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/anvil-pisces/C8X-Pisces-Expedition",
+      "profile": "https://starcitizen.tools/File:C8X_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_C8X_Pisces_Expedition": "https://media.starcitizen.tools/e/ef/Pisces_C8X_flying_over_mountainous_volcanic_world_-_cropped_%26_adjusted.jpg?ii2vo"
+      }
+    },
+    "111": {
+      "name": "Esperia Prowler Utility",
+      "primary": "ESPR_Prowler_Utility",
+      "hull": "prowler",
+      "survey": {
+        "name": "Prowler Utility",
+        "url": "https://media.robertsspaceindustries.com/7mcyjsqdebw9j/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/prowler/Prowler-Utility",
+      "profile": "https://starcitizen.tools/File:Prowler_Utility_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ESPR_Prowler_Utility": "https://media.starcitizen.tools/6/62/Prowler_Utility_on_outpost_landing_pad_-_cropped.png?oa8yw"
+      },
+      "angle": [
+        2.32,
+        0.31
+      ]
+    },
+    "23": {
+      "name": "Aegis Sabre Raven",
+      "primary": "AEGS_Sabre_Raven",
+      "hull": "raven",
+      "survey": {
+        "name": "Sabre Raven",
+        "url": "https://robertsspaceindustries.com/media/t6ohbfjwlj9mfr/source/AEGIS_RAVEN-2.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/sabre/Sabre-Raven",
+      "profile": "https://starcitizen.tools/File:Sabre_Raven_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Sabre_Raven": "https://media.starcitizen.tools/f/f3/Sabre_Raven_in_space_3.9.1.png?hobjd"
+      }
+    },
+    "728": {
+      "name": "Aegis Sabre Raven EX",
+      "primary": "AEGS_Sabre_Raven_EX",
+      "hull": "raven",
+      "survey": {
+        "name": "Sabre Raven EX",
+        "url": "https://media.robertsspaceindustries.com/pfeomepewc3gu/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/sabre/Sabre-Raven-EX",
+      "evidence": "Exterior",
+      "pictures": {
+        "AEGS_Sabre_Raven_EX": "https://media.starcitizen.tools/0/00/Sabre_raven_ex.png?p8srw"
+      }
+    },
+    "22": {
+      "name": "Aegis Sabre Peregrine",
+      "primary": "AEGS_Sabre_Peregrine",
+      "hull": "raven",
+      "survey": {
+        "name": "Sabre Peregrine",
+        "url": "https://media.robertsspaceindustries.com/7dvlji7ppe2s4/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/sabre/Sabre-Peregrine",
+      "profile": "https://starcitizen.tools/File:Sabre_Peregrine_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Sabre_Peregrine": "https://media.starcitizen.tools/1/12/Sabre_Peregrine_flying_fast_over_Teasa_Spaceport_-_Rear_Port.jpg?2libb"
+      }
+    },
+    "135": {
+      "name": "Mirai Razor EX",
+      "primary": "MISC_Razor_EX",
+      "hull": "razor",
+      "survey": {
+        "name": "Razor EX",
+        "url": "https://robertsspaceindustries.com/media/vu9g4x11mfr9sr/source/MISC_RAZOR_EX.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/razor/Razor-EX",
+      "profile": "https://starcitizen.tools/File:Razor_EX_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Razor_EX": "https://media.starcitizen.tools/0/04/Razor_EX_-_Flying_low_over_grassland.jpg?fz75q"
+      }
+    },
+    "136": {
+      "name": "Mirai Razor LX",
+      "primary": "MISC_Razor_LX",
+      "hull": "razor",
+      "survey": {
+        "name": "Razor LX",
+        "url": "https://robertsspaceindustries.com/media/s0o6a3dw3x2hzr/source/MISC_RAZOR_LX.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/razor/Razor-LX",
+      "profile": "https://starcitizen.tools/File:Mirai_Razor_LX_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Razor_LX": "https://media.starcitizen.tools/1/19/Razor_LX_moving_fast_against_blurred_Microtech_background.png?6uqg1"
+      }
+    },
+    "153": {
+      "name": "MISC Reliant Sen",
+      "primary": "MISC_Reliant_Sen",
+      "hull": "reliant",
+      "survey": {
+        "name": "Reliant Sen",
+        "url": "https://robertsspaceindustries.com/media/8ivsmrhvb606sr/source/MISC-Reliant-Researcher.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/reliant/Reliant-Sen",
+      "profile": "https://starcitizen.tools/File:Reliant_Sen_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Reliant_Sen": "https://media.starcitizen.tools/2/2f/Reliant_Sen_Formation_Alpha_3.9.jpg?m1d68"
+      }
+    },
+    "152": {
+      "name": "MISC Reliant Mako",
+      "primary": "MISC_Reliant_Mako",
+      "hull": "reliant",
+      "survey": {
+        "name": "Reliant Mako",
+        "url": "https://robertsspaceindustries.com/media/wsx2jml4c0tb3r/source/MISC-Reliant-News.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/reliant/Reliant-Mako",
+      "profile": "https://starcitizen.tools/File:Reliant_Mako_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Reliant_Mako": "https://media.starcitizen.tools/9/9f/MISC_Reliant_Mako_Landing_at_Area11.png?4lh9e"
+      }
+    },
+    "154": {
+      "name": "MISC Reliant Tana",
+      "primary": "MISC_Reliant_Tana",
+      "hull": "reliant",
+      "survey": {
+        "name": "Reliant Tana",
+        "url": "https://robertsspaceindustries.com/media/a3vl48xznz5x1r/source/MISC-Reliant-Skirmisher-1.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/reliant/Reliant-Tana",
+      "profile": "https://starcitizen.tools/File:Reliant_Tana_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Reliant_Tana": "https://media.starcitizen.tools/b/b7/Reliant_Tana_Formation_Alpha_3.9.jpg?evt2q"
+      }
+    },
+    "20": {
+      "name": "Aegis Sabre Comet",
+      "primary": "AEGS_Sabre_Comet",
+      "hull": "sabre",
+      "survey": {
+        "name": "Sabre Comet",
+        "url": "https://robertsspaceindustries.com/media/00pzvgs3qq7pnr/source/9-AEGIS-Sabre-Comet.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/sabre/Sabre-Comet",
+      "profile": "https://starcitizen.tools/File:Sabre_Comet_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Sabre_Comet": "https://media.starcitizen.tools/f/fd/Sabre_Comet_-_Flying_away_from_world_through_debris_field.jpg?1uf5q"
+      }
+    },
+    "643": {
+      "name": "RSI Scorpius Antares",
+      "primary": "RSI_Scorpius_Antares",
+      "hull": "scorpius",
+      "survey": {
+        "name": "Scorpius Antares",
+        "url": "https://media.robertsspaceindustries.com/3rh0gzlnyxb3y/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/scorpius/Scorpius-Antares",
+      "profile": "https://starcitizen.tools/File:Scorpius_Antares_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Scorpius_Antares": "https://media.starcitizen.tools/5/57/Scorpius_Antares_Concept_Roadmap.png?rhi5y"
+      },
+      "angle": [
+        2.3,
+        0.33
+      ]
+    },
+    "79": {
+      "name": "Crusader A1 Spirit",
+      "primary": "CRUS_Spirit_A1",
+      "hull": "spirit",
+      "survey": {
+        "name": "A1 Spirit",
+        "url": "https://media.robertsspaceindustries.com/4qv02svge2ljc/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/spirit/A1-Spirit",
+      "profile": "https://starcitizen.tools/File:A1_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "CRUS_Spirit_A1": "https://media.starcitizen.tools/6/66/A1_x2_bombing_ground_vehicle_attackers_-_Cut.jpg?hgsfw"
+      }
+    },
+    "156": {
+      "name": "MISC Starfarer Gemini",
+      "primary": "MISC_Starfarer_Gemini",
+      "hull": "starfarer",
+      "survey": {
+        "name": "Starfarer Gemini",
+        "url": "https://robertsspaceindustries.com/media/czc4kuisdi8p4r/source/MISC-StarFarer.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/misc-starfarer/Starfarer-Gemini",
+      "profile": "https://starcitizen.tools/File:Starfarer_Gemini_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Starfarer_Gemini": "https://media.starcitizen.tools/7/7c/Starfarer_Gemini_-_Flying_with_blue_sky_and_clouds_-_cropped.png?si7pb"
+      }
+    },
+    "158": {
+      "name": "MISC Starlancer TAC",
+      "primary": "MISC_Starlancer_TAC",
+      "hull": "starlancer",
+      "survey": {
+        "name": "Starlancer TAC",
+        "url": "https://media.robertsspaceindustries.com/wdzjq0i1s45md/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/starlancer/Starlancer-TAC",
+      "profile": "https://starcitizen.tools/File:Starlancer_TAC_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "MISC_Starlancer_TAC": "https://media.starcitizen.tools/a/a8/Starlancer_TAC_attacks_surrounding_ships_2_-_cropped.png?2kvns"
+      }
+    },
+    "114": {
+      "name": "Esperia Talon Shrike",
+      "primary": "ESPR_Talon_Shrike",
+      "hull": "talon",
+      "survey": {
+        "name": "Talon Shrike",
+        "url": "https://media.robertsspaceindustries.com/v20xo7hoq8txv/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/talon/Talon-Shrike",
+      "profile": "https://starcitizen.tools/File:Talon_Shrike_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ESPR_Talon_Shrike": "https://media.starcitizen.tools/7/74/Talon_Diving_Concept.jpg?14tdh"
+      }
+    },
+    "56": {
+      "name": "Anvil Terrapin Medic",
+      "primary": "ANVL_Terrapin_Medic",
+      "hull": "terrapin",
+      "survey": {
+        "name": "Terrapin Medic",
+        "url": "https://media.robertsspaceindustries.com/ybnxogutqokdt/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/terrapin/Terrapin-Medic",
+      "profile": "https://starcitizen.tools/File:Terrapin_Medic_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "ANVL_Terrapin_Medic": "https://media.starcitizen.tools/4/48/SC-3.24_20241206_133812_Terrapin-Medic-over-Hurston.png?thy1s"
+      }
+    },
+    "25": {
+      "name": "Aegis Vanguard Hoplite",
+      "primary": "AEGS_Vanguard_Hoplite",
+      "hull": "vanguard",
+      "survey": {
+        "name": "Vanguard Hoplite",
+        "url": "https://robertsspaceindustries.com/media/8l566ksz0lnh5r/source/AEGIS_VANGUARD_HOPLITE.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/vanguard/Vanguard-Hoplite",
+      "profile": "https://starcitizen.tools/File:Vanguard_HopLite_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Vanguard_Hoplite": "https://media.starcitizen.tools/f/f4/HopLite_-_Flying_over_ArcCorp_-_Crop.jpg?ha3w6"
+      }
+    },
+    "26": {
+      "name": "Aegis Vanguard Sentinel",
+      "primary": "AEGS_Vanguard_Sentinel",
+      "hull": "vanguard",
+      "survey": {
+        "name": "Vanguard Sentinel",
+        "url": "https://media.robertsspaceindustries.com/dqv0nm058q9xx/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/vanguard/Vanguard-Sentinel",
+      "profile": "https://starcitizen.tools/File:Sentinel_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Vanguard_Sentinel": "https://media.starcitizen.tools/c/cd/Sentinel_-_Flying_through_debris_field_firing_guns.jpg?6c3a5"
+      }
+    },
+    "24": {
+      "name": "Aegis Vanguard Harbinger",
+      "primary": "AEGS_Vanguard_Harbinger",
+      "hull": "vanguard",
+      "survey": {
+        "name": "Vanguard Harbinger",
+        "url": "https://media.robertsspaceindustries.com/gnuun3ggh8pe3/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/vanguard/Vanguard-Harbinger",
+      "profile": "https://starcitizen.tools/File:Harbinger_in_Space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "AEGS_Vanguard_Harbinger": "https://media.starcitizen.tools/7/73/Harbinger_-_Main_gun_firing_close_-_Front.jpg?64hw5"
+      }
+    },
+    "124": {
+      "name": "Kruger L-22 Alpha Wolf",
+      "primary": "KRIG_L22_AlphaWolf",
+      "hull": "wolf",
+      "survey": {
+        "name": "L-22 Alpha Wolf",
+        "url": "https://media.robertsspaceindustries.com/k474tkm5usaev/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/wolf/L-22-Alpha-Wolf",
+      "profile": "https://starcitizen.tools/File:L22_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "KRIG_L22_AlphaWolf": "https://media.starcitizen.tools/4/4a/L-22_Alpha_Wolf_flying_above_clouds_-_cropped.jpg?f02ri"
+      }
+    },
+    "198": {
+      "name": "RSI Zeus Mk II ES",
+      "primary": "RSI_Zeus_ES",
+      "hull": "zeus",
+      "survey": {
+        "name": "Zeus Mk II ES (NEW)",
+        "url": "https://media.robertsspaceindustries.com/3pkp6c6k9ulya/source.ctm"
+      },
+      "store": "https://robertsspaceindustries.com/en/pledge/ships/zeus-mk-ii/Zeus-Mk-II-ES",
+      "profile": "https://starcitizen.tools/File:Zeus_MkII_ES_in_space_-_Above.jpg",
+      "evidence": "Space",
+      "pictures": {
+        "RSI_Zeus_ES": "https://media.starcitizen.tools/9/9e/SC-3.24_20241025_204114_Zeus-ES-Good-Doctor_f.png?2bf6m"
+      }
+    }
+  },
+  "classes": {
+    "AEGS_Avenger_Stalker": "5",
+    "AEGS_Avenger_Titan": "6",
+    "AEGS_Avenger_Titan_Renegade": "6",
+    "AEGS_Avenger_Warlock": "7",
+    "AEGS_Eclipse": "8",
+    "AEGS_Eclipse_BIS2950": "8",
+    "AEGS_Gladius": "9",
+    "AEGS_Gladius_PIR": "9",
+    "AEGS_Gladius_Valiant": "10",
+    "AEGS_Hammerhead_GS": "11",
+    "AEGS_Hammerhead_GS_Showdown": "11",
+    "AEGS_Idris_M": "12",
+    "AEGS_Idris_P": "13",
+    "AEGS_Idris_P_FW_25": "13",
+    "AEGS_Idris_P_TSG": "13",
+    "AEGS_Idris_P_Collector_Military": "13",
+    "AEGS_Reclaimer": "16",
+    "AEGS_Reclaimer_Showdown": "16",
+    "AEGS_Redeemer": "17",
+    "AEGS_Retaliator": "18",
+    "AEGS_Sabre": "19",
+    "AEGS_Sabre_Comet": "20",
+    "AEGS_Sabre_Firebird": "21",
+    "AEGS_Sabre_Firebird_Collector_Milt": "21",
+    "AEGS_Sabre_Peregrine": "22",
+    "AEGS_Sabre_Peregrine_Collector_Competition": "22",
+    "AEGS_Sabre_Raven": "23",
+    "AEGS_Sabre_Raven_EX": "728",
+    "AEGS_Tiburon": "716",
+    "AEGS_Tiburon_Collector_Military": "716",
+    "AEGS_Vanguard_Harbinger": "24",
+    "AEGS_Vanguard_Hoplite": "25",
+    "AEGS_Vanguard_Sentinel": "26",
+    "AEGS_Vanguard": "27",
+    "ANVL_Arrow": "30",
+    "ANVL_Asgard": "31",
+    "ANVL_Asgard_Collector_Military": "31",
+    "ANVL_C8_Pisces": "32",
+    "ANVL_C8R_Pisces": "641",
+    "ANVL_C8X_Pisces_Expedition": "33",
+    "ANVL_Carrack": "34",
+    "ANVL_Carrack_BIS2950": "34",
+    "ANVL_Carrack_Expedition": "34",
+    "ANVL_Hornet_F7_Mk2_Collector_Mod": "39",
+    "ANVL_Hornet_F7A_Mk1": "37",
+    "ANVL_Hornet_F7A_Mk2": "38",
+    "ANVL_Hornet_F7C": "40",
+    "ANVL_Hornet_F7C_Mk2": "39",
+    "ANVL_Hornet_F7C_Wildfire": "40",
+    "ANVL_Hornet_F7CM_Heartseeker": "41",
+    "ANVL_Hornet_F7CM_Mk2_Heartseeker": "42",
+    "ANVL_Hornet_F7CM": "41",
+    "ANVL_Hornet_F7CM_Mk2": "42",
+    "ANVL_Hornet_F7CR": "43",
+    "ANVL_Hornet_F7CR_Mk2": "44",
+    "ANVL_Hornet_F7CS": "45",
+    "ANVL_Hornet_F7CS_Mk2": "46",
+    "ANVL_Lightning_F8": "47",
+    "ANVL_Lightning_F8C": "47",
+    "ANVL_Lightning_F8C_Plat": "47",
+    "ANVL_Lightning_F8C_Exec": "47",
+    "ANVL_Lightning_F8C_Collector_Stealth": "47",
+    "ANVL_Lightning_F8C_Collector_Military": "47",
+    "ANVL_Gladiator": "48",
+    "ANVL_Hawk": "49",
+    "ANVL_Hurricane": "50",
+    "ANVL_Liberator": "52",
+    "ANVL_Paladin": "53",
+    "ANVL_Terrapin": "55",
+    "ANVL_Terrapin_Medic": "56",
+    "ANVL_Terrapin_Medic_Collector_Medic": "56",
+    "ANVL_Valkyrie": "57",
+    "ANVL_Valkyrie_BIS2950": "57",
+    "ANVL_Valkyrie_Liberator": "57",
+    "XIAN_Scout": "58",
+    "XNAA_SanTokYai": "60",
+    "ARGO_MOLE": "61",
+    "ARGO_MOLE_BTALA": "61",
+    "ARGO_MOLE_Carbon": "61",
+    "ARGO_MOLE_Talus": "61",
+    "ARGO_MOTH": "267",
+    "ARGO_MPUV": "65",
+    "ARGO_MPUV_Transport": "66",
+    "ARGO_MPUV_1T": "67",
+    "ARGO_RAFT": "68",
+    "ARGO_RAFT_Collector_Indust": "68",
+    "ARGO_SRV": "69",
+    "BANU_Defender": "70",
+    "CNOU_Mustang_Alpha": "72",
+    "CNOU_Mustang_Beta": "73",
+    "CNOU_Mustang_Alpha_CitizenCon2018": "72",
+    "CNOU_Mustang_Delta": "74",
+    "CNOU_Mustang_Gamma": "75",
+    "CNOU_Mustang_Omega": "76",
+    "CNOU_Nomad": "77",
+    "DRAK_Corsair_Exec_Military": "93",
+    "DRAK_Corsair_Exec_StealthIndustrial": "93",
+    "CRUS_Spirit_A1": "79",
+    "CRUS_Starlifter_A2": "80",
+    "CRUS_Starlifter_A2_Collector_Military": "80",
+    "CRUS_Starfighter_Inferno": "81",
+    "CRUS_Starfighter_Inferno_Collector_Military": "81",
+    "CRUS_Starfighter_Ion": "82",
+    "CRUS_Starfighter_Ion_Collector_Stealth": "82",
+    "CRUS_Spirit_C1": "83",
+    "CRUS_Spirit_C1_Civilian": "83",
+    "CRUS_Starlifter_C2": "84",
+    "CRUS_Intrepid": "87",
+    "CRUS_Intrepid_Collector_Indust": "87",
+    "CRUS_Starlifter_M2": "88",
+    "CRUS_Star_Runner": "89",
+    "DRAK_Cutlass_Black_Exec_Military": "94",
+    "DRAK_Cutlass_Black_Exec_Stealth": "94",
+    "DRAK_Buccaneer": "90",
+    "DRAK_Caterpillar": "91",
+    "DRAK_Caterpillar_Showdown": "91",
+    "DRAK_Caterpillar_Pirate": "91",
+    "DRAK_Clipper": "92",
+    "DRAK_Clipper_Collector_Military": "92",
+    "DRAK_Command_Module": "command",
+    "DRAK_Command_Module_Collector_Industrial": "command",
+    "DRAK_Corsair": "93",
+    "DRAK_Cutlass_Black": "94",
+    "DRAK_Cutlass_Black_BIS2950": "94",
+    "DRAK_Cutlass_Blue": "95",
+    "DRAK_Cutlass_Blue_BIS2950": "95",
+    "DRAK_Cutlass_Red": "96",
+    "DRAK_Cutlass_Red_BIS2950": "96",
+    "DRAK_Cutlass_Steel": "628",
+    "DRAK_Cutter": "97",
+    "DRAK_Cutter_Rambler": "98",
+    "DRAK_Cutter_Scout": "99",
+    "DRAK_Golem": "101",
+    "DRAK_Golem_BTALA": "101",
+    "DRAK_Golem_OX": "102",
+    "DRAK_Golem_Collector_Indust": "101",
+    "DRAK_Herald": "103",
+    "DRAK_Ironclad": "104",
+    "DRAK_Ironclad_Assault": "675",
+    "DRAK_Ironclad_Assault_Collector_Military": "675",
+    "DRAK_Ironclad_Collector_Industrial": "104",
+    "DRAK_Marauder": "729",
+    "DRAK_Pitbull": "310",
+    "DRAK_Pitbull_Collector_Stealth": "310",
+    "DRAK_Vulture": "107",
+    "VNCL_Blade": "108",
+    "VNCL_Glaive": "109",
+    "ESPR_Prowler": "110",
+    "ESPR_Prowler_Utility": "111",
+    "ESPR_Prowler_Utility_Collector_Indust": "111",
+    "VNCL_Stinger": "112",
+    "ESPR_Talon": "113",
+    "ESPR_Talon_Shrike": "114",
+    "ANVL_Lightning_F8C_Exec_Military": "47",
+    "ANVL_Lightning_F8C_Exec_Stealth": "47",
+    "GAMA_Hyun": "730",
+    "GAMA_Railen": "115",
+    "GAMA_Syulen": "116",
+    "GAMA_Tyilui": "720",
+    "GLSN_Basher": "721",
+    "GLSN_Shiv": "117",
+    "ANVL_Hornet_F7A_Mk2_Exec_Military": "38",
+    "ANVL_Hornet_F7A_Mk2_Exec_Stealth": "38",
+    "KRIG_L21_Wolf": "123",
+    "KRIG_L21_Wolf_Collector_Stealth": "123",
+    "KRIG_L21_Wolf_Collector_Military": "123",
+    "KRIG_L22_AlphaWolf": "124",
+    "KRIG_L22_AlphaWolf_Collector_Military": "124",
+    "KRIG_P52_Merlin": "125",
+    "KRIG_P72_Archimedes": "126",
+    "KRIG_P72_Archimedes_Emerald": "126",
+    "KRIG_S65_Stingray": "722",
+    "KRIG_S65_Stingray_BALLISTIC": "722",
+    "MISC_Fury": "127",
+    "MISC_Fury_LX": "128",
+    "MISC_Fury_Miru": "129",
+    "MRAI_Guardian": "130",
+    "MRAI_Guardian_MX": "131",
+    "MRAI_Guardian_MX_Collector_Military": "131",
+    "MRAI_Guardian_QI": "132",
+    "MRAI_Guardian_QI_Collector_Indust": "132",
+    "MRAI_Guardian_Military": "130",
+    "MISC_Razor": "134",
+    "MISC_Razor_EX": "135",
+    "MISC_Razor_LX": "136",
+    "MISC_Fortune": "139",
+    "MISC_Fortune_Collector_Industrial": "139",
+    "MISC_Freelancer": "140",
+    "MISC_Freelancer_DUR": "141",
+    "MISC_Freelancer_MAX": "142",
+    "MISC_Freelancer_MIS": "143",
+    "MISC_Hull_A": "144",
+    "MISC_Hull_B": "145",
+    "MISC_Hull_C": "146",
+    "MISC_Prospector": "150",
+    "MISC_Prospector_BTALA": "150",
+    "MISC_Prospector_Collector_Indust": "150",
+    "MISC_Reliant": "151",
+    "MISC_Reliant_Mako": "152",
+    "MISC_Reliant_Sen": "153",
+    "MISC_Reliant_Tana": "154",
+    "MISC_Starfarer": "155",
+    "MISC_Starfarer_Gemini": "156",
+    "MISC_Starlancer_Max": "157",
+    "MISC_Starlancer_Max_Collector_Indust": "157",
+    "MISC_Starlancer_TAC": "158",
+    "MISC_Starlancer_TAC_Collector_Military": "158",
+    "MISC_Starlite": "719",
+    "MISC_Starlite_Collector_Industrial": "719",
+    "ORIG_100i": "159",
+    "ORIG_125a": "160",
+    "ORIG_135c": "161",
+    "ORIG_300i": "162",
+    "ORIG_315p": "163",
+    "ORIG_325a": "164",
+    "ORIG_350r": "165",
+    "ORIG_400i": "166",
+    "ORIG_600i": "167",
+    "ORIG_600i_BIS2951": "167",
+    "ORIG_600i_Executive_Edition": "167",
+    "ORIG_600i_Touring": "168",
+    "ORIG_85X": "85x",
+    "ORIG_890Jump": "169",
+    "ORIG_m50": "173",
+    "ORIG_M60": "731",
+    "ORIG_m80": "379",
+    "ORIG_m80_Collector_Stealth": "379",
+    "RSI_Apollo_Medivac": "176",
+    "RSI_Apollo_Triage": "177",
+    "RSI_Apollo_Triage_Collector_Stealth": "177",
+    "RSI_Aurora_GS_CL": "179",
+    "RSI_Aurora_GS_ES": "179",
+    "RSI_Aurora_GS_LN": "179",
+    "RSI_Aurora_GS_LX": "180",
+    "RSI_Aurora_GS_MR": "179",
+    "RSI_Aurora_GS_SE": "179",
+    "RSI_Aurora_Mk2": "387",
+    "RSI_Constellation_Andromeda_GS": "181",
+    "RSI_Constellation_Aquila_GS": "182",
+    "RSI_Constellation_Phoenix": "183",
+    "RSI_Constellation_Phoenix_GS": "183",
+    "RSI_Constellation_Phoenix_GS_Emerald": "183",
+    "RSI_Constellation_Taurus": "184",
+    "RSI_Constellation_Taurus_GS": "184",
+    "RSI_Constellation_Taurus_GS_Military": "184",
+    "RSI_Constellation_Mk5_Centaurus": "725",
+    "RSI_Galaxy": "185",
+    "RSI_Galaxy_TEMP_Cargo": "185",
+    "RSI_Galaxy_TEMP_Medical": "185",
+    "RSI_Hermes": "186",
+    "RSI_Mantis": "188",
+    "RSI_Meteor": "189",
+    "RSI_Meteor_Collector_Military": "189",
+    "RSI_Meteor_Collector_Stealth": "189",
+    "RSI_Perseus": "191",
+    "RSI_Polaris": "192",
+    "RSI_Polaris_Collector_Military": "192",
+    "RSI_Salvation": "193",
+    "RSI_Scorpius": "194",
+    "RSI_Scorpius_Antares": "643",
+    "RSI_Scorpius_Stealth": "194",
+    "RSI_Skylark": "726",
+    "RSI_Zeus_CL": "197",
+    "RSI_Zeus_CL_Collector_Indust": "197",
+    "RSI_Zeus_ES": "198",
+    "RSI_Zeus_ES_Collector_Indust": "198",
+    "GAMA_Syulen_Exec_Military": "116",
+    "GAMA_Syulen_Exec_Stealth": "116",
+    "VNCL_Scythe": "212",
+    "AEGS_Avenger_Stalker_Display": "5",
+    "AEGS_Javelin": "14",
+    "DRAK_Caterpillar_Boarded_ShatteredBlade": "91",
+    "RSI_Constellation_Andromeda_GS_Display": "181",
+    "RSI_Constellation_Mk5_Centaurus_Display": "725",
+    "RSI_Skylark_Display": "726",
+    "VNCL_Mauler": "mauler"
+  }
+}

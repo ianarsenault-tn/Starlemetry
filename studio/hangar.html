@@ -1,0 +1,44 @@
+<dialog id="hangar" aria-labelledby="fleetTitle">
+  <header>
+    <div><div class="label" id="fleetLabel">Starlemetry · Fleet</div><h2 id="fleetTitle">Ships</h2></div>
+    <button class="icon close" aria-label="Close ship viewer"></button>
+  </header>
+  <div class="hangarLayout">
+    <section id="fleetLibrary">
+      <div class="findShip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="shipSearch" placeholder="Search ships or classes" aria-label="Find a ship" autocomplete="off">
+      </div>
+      <div class="fleetMeta"><span id="shipCount"></span><span>Alpha 5.0</span></div>
+      <div id="shipList" role="group" aria-label="Ship catalog"></div>
+    </section>
+    <section id="airframe">
+      <div class="modelHead">
+        <span class="label" id="modelMaker"></span><h3 id="modelTitle"></h3>
+      </div>
+      <div id="modelStage">
+        <div class="sighting"></div>
+        <span id="modelLoading" role="status" hidden>Loading hologram…</span>
+        <canvas id="shipViewer" role="img" tabindex="0" aria-label="Ship in 3D"></canvas>
+        <div id="hullError" role="status" hidden>Ship view unavailable. Check the local model files and WebGL 2.</div>
+      </div>
+      <div class="modelAngles" role="group" aria-label="Ship viewing angle">
+        <button id="view3d" aria-pressed="true">3D</button><button id="viewTop" aria-pressed="false">Top</button><button id="viewSide" aria-pressed="false">Side</button>
+        <span>Drag to rotate</span>
+      </div>
+      <footer>
+        <div class="shipFacts" id="modelSize">
+          <div><span class="label">Length</span><b></b></div>
+          <div><span class="label">Beam</span><b></b></div>
+          <div><span class="label">Height</span><b></b></div>
+        </div>
+        <button class="primary" id="tryShip">Test this ship <span aria-hidden="true">→</span></button>
+      </footer>
+      <div id="modelCaption"><span id="holoNote">Hologram · Approximate dimensions</span>
+        <a id="reviewShip" href="Ship-review.html" target="_blank" rel="noopener noreferrer">Compare models
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+</dialog>

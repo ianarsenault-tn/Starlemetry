@@ -1,0 +1,30 @@
+{
+  "release": "sc-5.0.4",
+  "commit": "6142464dc436238ea2b69ba714de5605272742ea",
+  "files": {
+    "LICENSE": {
+      "source": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/LICENSE",
+      "blob": "bb01eb668d95f6085ae550113a8f056e8186299d"
+    },
+    "NOTICE": {
+      "source": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/NOTICE",
+      "blob": "3077d90de8384dcafdf77d57010bf6e24a74ffde"
+    },
+    "TRADEMARKS.md": {
+      "source": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/TRADEMARKS.md",
+      "blob": "7a1e1aa92eac31f3fe9af6866f5899adb01eefb8"
+    },
+    "SDK_VERSION.md": {
+      "source": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/SDK_VERSION.md",
+      "blob": "f2e58e2d0c32c324b642c02dd2bc98bf7d76c362"
+    },
+    "sc/game/telemetry/v1/api.proto": {
+      "source": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/api.proto",
+      "blob": "37d108bfbfcd1f46a417e628ec3a1301782db946"
+    },
+    "sc/game/telemetry/v1/types.proto": {
+      "source": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/types.proto",
+      "blob": "608b5c7e3d5a3eddc0e7eadd3a511a297118e03d"
+    }
+  }
+}

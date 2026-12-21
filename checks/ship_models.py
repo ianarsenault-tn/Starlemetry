@@ -1,0 +1,78 @@
+"""Cross-check local ship designs and render the full catalog in Chrome."""
+from integration import ROOT, CHROME
+from playwright.sync_api import sync_playwright
+import json
+
+def run():
+    fleet=json.loads((ROOT/'studio/ships.json').read_text('utf8'))
+    audit=json.loads((ROOT/'studio/ship-coverage.json').read_text('utf8'))
+    keys={x['id'] for x in fleet}
+    assert len(keys)==len(fleet) and all(m in keys for m in audit['packs'].values())
+    active={str(x.get('matrix')) for x in fleet}|set(audit['packs'])
+    assert set(audit['flightReady'])<=active
+    assert not set(audit['excluded'])&active
+    assert len(audit['flightReady'])==189 and len(audit['excluded'])==39
+    print('PASS',len(audit['flightReady']),'RSI ready spacecraft listings including',len(audit['packs']),'packs,',len(keys),'keys')
+    refs=json.loads((ROOT/'studio/ship-references.json').read_bytes())
+    scans=refs['models']
+    assert keys==set(refs['classes']) and set(refs['classes'].values())==set(scans)
+    assert set(scans)=={p.stem for p in (ROOT/'Models/Fleet').glob('*.glb')}
+    assert set(scans)==set(json.loads((ROOT/'studio/ship-previews.json').read_bytes()))
+    import gzip,base64,hashlib
+    digests=set()
+    for code,info in scans.items():
+        name=f'Models/Fleet/{code}.glb'
+        raw=(ROOT/name).read_bytes()
+        assert raw[:4]==b'glTF' and int.from_bytes(raw[8:12],'little')==len(raw)
+        doc=json.loads(raw[20:20+int.from_bytes(raw[12:16],'little')])
+        assert doc['meshes'][0]['primitives'][0]['mode']==0 and doc['accessors'][0]['count']>15000
+        digest=hashlib.sha256(raw).hexdigest()
+        digests.add(digest)
+        pack=(ROOT/'Offline'/name).with_suffix('.js').read_text('ascii')
+        file,blob=json.loads('['+pack.removeprefix('window.downlinkModel(').removesuffix(');')+']')
+        assert name==file and gzip.decompress(base64.b64decode(blob))==raw
+        assert info['pictures'] and refs['classes'][info['primary']]==code
+    print('PASS',len(scans),'surveys,',len(digests),'distinct payloads with equivalent offline files',flush=True)
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=['--enable-unsafe-swiftshader','--disable-background-networking','--disable-extensions'])
+        page=browser.new_page(viewport=dict(width=1280,height=900))
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('console',lambda c:errors.append(c.text[:500]) if c.type=='error' else None)
+        page.goto((ROOT/'Starlemetry.html').as_uri())
+        page.evaluate("""()=>{
+          pause(true);
+          const renderer=window.createHangar(),surface=document.createElement('canvas');
+          document.body.append(surface);
+          surface.style.cssText='position:fixed;top:0;left:0;width:256px;height:230px';
+          const seen=new Set();
+          window.drawRows=async rows=>{
+            for(const {id,scan} of rows){
+              const row=shipIndex.resolve({shipClass:id});
+              if(!row||row.scan!==scan)throw Error('Misidentified class '+id);
+              const data=await getScan(row);
+              renderer.render(data,surface,0,Math.PI/2,1,true);
+              const pixels=surface.getContext('2d').getImageData(0,0,544,544).data;
+              let opaque=0,bright=0;
+              for(let j=0;j<pixels.length;j+=4){
+                if(pixels[j+3]>160){opaque++;if(pixels[j+2]>90)bright++;}
+              }
+              if(opaque<4200||bright<1500||opaque>261000)throw Error(id+' '+opaque+' '+bright);
+              if(seen.has(scan))continue;
+              seen.add(scan);
+              for(const [yaw,tilt] of [[2.42,.61],[-Math.PI/2,0]]){
+                renderer.render(data,surface,yaw,tilt,1,false);
+                const p=surface.getContext('2d').getImageData(0,0,surface.width,surface.height).data;
+                if(!p.some((x,i)=>i%4===3&&x>170))throw Error('Empty projection '+id);
+              }
+            }
+            return seen.size;
+          };
+        }""")
+        rows=sorted([dict(id=id,scan=scan) for id,scan in refs['classes'].items()],key=lambda r:r['scan'])
+        for i in range(0,len(rows),32):
+            count=page.evaluate('rows=>window.drawRows(rows)',rows[i:i+32])
+        browser.close()
+        assert count==len(scans) and not errors, errors[:4]
+        print('PASS',len(fleet),'class renders,',count,'side and 3D projections with no WebGL errors')
+if __name__=='__main__':run()

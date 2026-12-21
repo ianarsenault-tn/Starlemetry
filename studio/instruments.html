@@ -1,0 +1,34 @@
+<dialog id="metricPanel" aria-labelledby="metricTitle">
+  <header>
+    <div><div class="label" id="readingSource">Flight deck</div><h2 id="metricTitle">Instruments</h2></div>
+    <button class="icon close" aria-label="Close instruments"></button>
+  </header>
+  <section id="layoutEditor" aria-label="Instrument layout">
+    <div id="layoutPicker">
+      <label for="layoutScope" class="label">Layout</label>
+      <select id="layoutScope" aria-describedby="layoutHint" disabled><option>Shared layout</option></select>
+      <button id="layoutAction" hidden></button>
+    </div>
+    <div id="layoutHint"></div>
+    <div class="pinHeading">
+      <span class="label">Always visible <b id="pinCount"></b></span>
+      <button id="resetPins">Reset to auto</button>
+    </div>
+    <div id="pinOrder" aria-label="Pinned readings in display order"></div>
+    <div id="pinHelp">Pin up to six readings. The other slots follow your flight phase.</div>
+  </section>
+  <nav id="readingGroups" aria-label="Metric categories"></nav>
+  <div id="readingScroll">
+    <div id="readingGrid"></div>
+    <section id="mountPanel" hidden>
+      <h3>Weapon readiness</h3>
+      <p id="mountInfo"></p>
+      <div id="mountGrid"></div>
+    </section>
+    <p id="readingHint"></p>
+  </div>
+  <div id="metricFooter">
+    <span id="layoutStatus" role="status"></span>
+    <button class="primary" id="closeMetrics">Done</button>
+  </div>
+</dialog>

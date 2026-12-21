@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Starlemetry · Flight companion</title>
+<!--FAVICON-->
+<!--BRIDGE-->
+<style>/*STYLE*/</style>
+</head>
+<body data-mode="atlas">
+<canvas id="space" aria-label="Rotating 3D model. Drag to rotate, use the wheel to zoom, or use the arrow and plus or minus keys." tabindex="0"></canvas>
+<div class="shade"></div>
+<canvas id="sceneFX" hidden aria-hidden="true"></canvas>
+<div id="missileFrame" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="missileText" hidden role="status">Incoming missile</div>
+<header class="top">
+  <div class="brand"><!--IDENTITY--><span id="system" class="label"></span></div>
+  <div class="right">
+    <button id="diagnose" class="label" title="Diagnostics and flight recorder (D)" aria-label="Diagnostics" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+      <span id="diagnoseText">Diagnostics</span><canvas id="recMini" width="116" height="48" hidden aria-hidden="true"></canvas>
+    </button>
+    <button id="signal" class="label" aria-label="Telemetry connection"><i></i><span id="signalText">Connect</span></button>
+    <div class="icons">
+      <button class="icon" id="flightSettings" title="Flight settings and touchdowns" aria-label="Flight settings"><svg viewBox="0 0 24 24"><path d="M4 6h3m4 0h9M4 12h9m4 0h3M4 18h4m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
+      <button class="icon" id="pause" title="Pause motion (Space)" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path id="playmark" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+      <button class="icon" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="copy" id="view">
+  <div class="eyebrow" id="type"></div>
+  <h1 id="title" aria-live="polite"></h1>
+  <div id="atlas">
+    <p class="desc" id="desc"></p>
+    <div class="facts">
+      <div class="item"><span class="label" id="factA"></span><span class="metric" id="dataA"></span></div>
+      <div class="item"><span class="label" id="factB"></span><span class="metric" id="dataB"></span></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="rehearse"><svg viewBox="0 0 24 24"><path d="m4 19 8-15 8 15-8-3z"/></svg>Test flight</button>
+      <button class="plain" id="fly"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4"/><ellipse cx="12" cy="12" rx="11.8" ry="3.25" transform="rotate(-32 12 12)"/></svg>Flyby</button>
+        <button class="plain" id="browseShips" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 17-5-2-1 4H9l-1-4-5 2zM12 2v10M9 21l3-6 3 6"/></svg>Ships</button>
+    </div>
+  </div>
+  <div id="trip" hidden>
+    <div class="label" id="jumpLabel">Jump ETA</div>
+    <div id="eta">—</div>
+    <div id="track"><div id="fill"></div></div>
+    <div class="row"><span id="subKey">Distance left</span><span class="metric" id="distance">—</span></div>
+  </div>
+  <div id="deckFacts" hidden>
+    <div><div class="label" id="cruiseLabelA"></div><b id="cruiseA"></b></div>
+    <div><div class="label" id="cruiseLabelB"></div><b id="cruiseB"></b></div>
+  </div>
+  <p class="desc" id="sceneNote" hidden></p>
+</section>
+<!--DECK-->
+</main>
+<div id="lower">
+  <div id="references">
+  <a class="ref" id="source" target="_blank" rel="noopener noreferrer" href="https://robertsspaceindustries.com/galactapedia">RSI Galactapedia<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a class="ref" id="compare" target="_blank" rel="noopener noreferrer" href="Station-review.html" hidden>Station review<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <span id="ship" class="label"></span>
+  <button id="missionLine" hidden aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1 6-2 8 3v10l-8-3-6 2"/></svg>
+    <span id="missionBrief"></span><b id="missionTime"></b>
+  </button>
+  <button id="resourceAlert" aria-live="polite" aria-haspopup="dialog" hidden></button>
+  <span id="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom</span>
+  <div id="options" hidden>
+    <button class="plain" id="panelToggle">Ship systems</button>
+    <button class="plain" id="pin">Landing instruments</button>
+    <button class="plain" id="advance">Next phase →</button>
+    <button class="plain" id="stop">End test</button>
+  </div>
+</div>
+<footer class="deck">
+  <button id="browse"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6Z"/></svg>Destinations</button>
+  <nav id="quick" aria-label="Nearby catalog entries"></nav>
+  <div class="strip" id="statusBar" aria-label="Adaptive instruments" role="region" hidden>
+    <button id="readingsButton" aria-label="Customize instruments" title="All readings and pins (I)" aria-haspopup="dialog">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke-dasharray="1 3.61" stroke-width="1"/>
+        <circle cx="24" cy="24" r="18" opacity=".28" stroke-width="2.5"/>
+        <circle id="instrumentArc" cx="24" cy="24" r="18" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 24 24)" stroke-width="2.5"/>
+        <path d="M14 25h5l3-9 4 16 3-9h5" id="instrumentGlyph"/>
+      </svg>
+    </button>
+  </div>
+  <div class="controls">
+    <label><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
+    <input type="range" aria-label="Sun angle" title="Sun angle" id="light" min="-110" max="143" value="36"></label>
+    <span class="divider"></span>
+    <button id="cloud" aria-label="Show clouds" aria-pressed="true" title="Cloud layer"><svg viewBox="0 0 24 24"><path d="M6 19h11a5 5 0 0 0 0-10 7 7 0 0 0-13.5 2A4.4 4.4 0 0 0 6 19Z"/></svg></button>
+    <button id="reset" aria-label="Reset camera" title="Reset view (R)"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8.6 8.6 0 1 1 1 7"/></svg></button>
+  </div>
+</footer>
+<div id="film" hidden><span class="label" id="filmname"></span><button class="plain" id="exit">Exit flyby</button></div>
+
+<div id="loader" role="status" hidden></div>
+<dialog id="library" aria-labelledby="browserTitle">
+  <header><div><div class="label" id="result"></div><h2 id="browserTitle">Destinations</h2></div><button class="icon close" aria-label="Close destinations"></button></header>
+  <div class="filters">
+    <input type="search" id="search" placeholder="Search by name or code" aria-label="Search destinations" autocomplete="off">
+    <select id="region" aria-label="System"><option value="">All systems</option><option>Stanton</option><option>Pyro</option><option>Nyx</option></select>
+    <select id="group" aria-label="Type"><option value="">All types</option><option value="Worlds">Worlds</option><option value="Moons">Moons &amp; asteroids</option><option>Stations</option><option value="Sites">Other sites</option></select>
+  </div>
+  <div id="results"></div>
+</dialog>
+<dialog id="connect" aria-labelledby="connectTitle">
+  <header><div><div class="label">Official SDK · sc-5.0.4</div><h2 id="connectTitle">Game telemetry</h2></div><button class="icon close" aria-label="Close connection"></button></header>
+  <p id="instructions"></p>
+  <form id="auth" autocomplete="off" hidden>
+    <label for="phrase">Game telemetry passphrase</label>
+    <input type="password" id="phrase" maxlength="128" autocomplete="off" required spellcheck="false" placeholder="From Star Citizen settings">
+    <p>Use only the telemetry passphrase. Never enter your RSI password. The local bridge keeps the passphrase in memory until disconnect or exit.</p>
+    <button class="primary" id="submit">Connect locally</button>
+  </form>
+  <p id="message" role="status"></p>
+  <button id="leave" class="plain">Disconnect</button>
+  <div class="disclaimer">This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games. <a id="terms" href="/terms" target="_blank" rel="noopener noreferrer">SDK license</a></div>
+</dialog>
+<!--DIAGNOSTICS-->
+<!--PREFERENCES-->
+<!--INSTRUMENTS-->
+<!--HANGAR-->
+<script>
+/*THREE*/
+/*RENDERER*/
+/*ORIGINAL*/
+/*DATA*/
+/*FLIGHT*/
+/*DECK*/
+/*APP*/
+/*RECORDER*/
+</script>
+</body></html>

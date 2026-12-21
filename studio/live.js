@@ -1,0 +1,600 @@
+const $=id=>document.getElementById(id);
+const body=document.body,canvas=$('space'),index=directory(catalog),director=flightDirector(index);
+const key=document.querySelector('meta[name=starlemetry-key]')?.content;
+const fixture=document.querySelector('meta[name=starlemetry-mode]')?.content==='simulator';
+const bounded=(x,a,b)=>Math.max(a,Math.min(b,x));
+const valid=Number.isFinite;
+function write(id,text){
+  const node=$(id),value=String(text??'—');
+  if(node.textContent!==value)node.textContent=value;
+}
+const visible=(id,on)=>{if($(id).hidden===!!on)$(id).hidden=!on;};
+const percent=v=>valid(v)?Math.round(bounded(v,0,1)*100)+'%':'—';
+const num=(v,digits=0)=>valid(v)?Number(v.toFixed(digits)).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits}):'—';
+const measure=(v,unit,d=0)=>valid(v)?num(v,d)+' '+unit:'—';
+function eta(v){
+  if(!valid(v))return '—';
+  const t=Math.ceil(v),mins=Math.floor(t/60),pad=n=>String(n).padStart(2,'0');
+  return (mins>=60?Math.floor(mins/60)+':':'')+pad(mins%60)+':'+pad(t%60);
+}
+let online='off',demo=false,simTime=0,manual=false,recent=null,lastFlight=null,selected=catalog[3],mode='atlas',playback=null;
+let engine,model=null,orbit=null,wanted,version=0,activeRequest,dirty=true,dragging=false,previous=0,angle=.1,pitch=0,
+    zoom=1,light=.32,shift=.05,clock=0,flytime=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,clouds=true;
+const refs={
+  Stanton:'RX3lKBA3dq-stanton-system',Pyro:'0ODxJM917N-pyro-system',Nyx:'0jGxP6kpG3-nyx-system',
+  'Pyro IV':'RX3AzOBxeM-pyro-iv','Nyx I':'V3GxjndyDa-nyx-I',Delamar:'0GxoZnAGrg-delamar',
+  Adir:'0dXpZmg99m-adir-pyro-5c',
+  'Port Tressler':'0qaarZkZvq-port-tressler','Port Olisar':'RvlgwMlEpr-port-olisar',
+  'Ruin Station':'RX3AzPdnw8-ruin-station',Levski:'0dXQqBMAOp-levski'
+};
+catalog.forEach((e,i)=>{
+  e.number=i;
+  e.art=e.view||worlds[i]||{};
+  e.haze=e.art.haze||(e.color||(e.system==='Pyro'?'eb7749':e.system==='Nyx'?'50a5ab':'69a3cf')).match(/../g).map(x=>parseInt(x,16)/255);
+  e.search=[e.name,...e.alias,e.system,e.kind,e.parent,e.status].map(normalize);
+});
+function fit(){
+  const factor=Math.min(devicePixelRatio||1,1.7,Math.sqrt(3200000/(innerWidth*innerHeight)));
+  canvas.width=Math.round(innerWidth*factor);canvas.height=Math.round(innerHeight*factor);
+  dirty=true;
+}
+function reset(){
+  const w=wanted?.art||{};
+  angle=w.yaw??.51;pitch=w.pitch??(wanted?.style ? .49:-.17);
+  shift=.05;zoom=1;light=w.sun??(wanted?.style ? .61:.47);$('light').value=100*light;dirty=true;
+}
+function pause(flag){
+  playing=!flag;
+  body.classList.toggle('motionPaused',flag);
+  $('playmark').setAttribute('d',playing?'M8 5v14M16 5v14':'M7 4l12 8-12 8z');
+  const msg=playing?'Pause motion':'Play motion';
+  $('pause').setAttribute('aria-label',msg);
+  $('pause').title=msg+' (Space)';
+  previous=performance.now();dirty=true;
+}
+function film(on){
+  if(on&&(!model||mode!=='atlas'))return;
+  flytime=on?0:null;
+  visible('film',on);
+  body.classList.toggle('fly',on);
+  if(on){pause(false);write('filmname',wanted.name+'   /   Flyby');$('exit').focus({preventScroll:true});}
+  dirty=true;
+}
+const offlineReaders=new Map();
+window.downlinkModel=(file,encoded)=>offlineReaders.get(file)?.(encoded);
+async function binary(file,signal){
+  if(location.protocol!=='file:'){
+    const res=await fetch(file,{signal});
+    if(!res.ok)throw Error('Missing model');
+    return new Uint8Array(await res.arrayBuffer());
+  }
+  // file:// browsers block direct fetch of a neighbouring GLB. Load a local gzip envelope.
+  const encoded=await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const done=value=>{
+      script.remove();offlineReaders.delete(file);
+      signal.removeEventListener('abort',abort);
+      if(value)resolve(value);else reject(Error('Missing offline model'));
+    };
+    const abort=()=>done(null);
+    offlineReaders.set(file,done);
+    script.onerror=abort;
+    script.src='Offline/'+file.replace('.glb','.js');
+    signal.addEventListener('abort',abort,{once:true});
+    document.head.append(script);
+  });
+  const compressed=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const data=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(data).arrayBuffer());
+}
+function failure(message){
+  write('loader',message);visible('loader',true);$('loader').classList.add('failure');
+  body.classList.remove('loading');
+}
+async function loadScene(e){
+  if(wanted===e)return;
+  wanted=e;const id=++version;
+  body.classList.toggle('orbital',!!e?.style&&!!e.parent);
+  activeRequest?.abort();
+  if(model)engine.dispose(model);
+  if(orbit)engine.dispose(orbit.model);
+  orbit=null;
+  model=null;dirty=true;reset();
+  visible('cloud',!!e?.cloudLayer);$('cloud').disabled=!e?.cloudLayer;
+  $('cloud').setAttribute('aria-pressed',String(!!e?.cloudLayer&&clouds));$('fly').disabled=true;
+  canvas.setAttribute('aria-label',e?'Interactive 3D model of '+e.name:'Starfield');
+  delete canvas.dataset.loaded;
+  if(!engine)return;
+  $('loader').classList.remove('failure');
+  visible('loader',!!e);body.classList.toggle('loading',!!e);
+  if(!e)return;
+  write('loader','Loading '+e.name+'…');
+  try{
+    activeRequest=new AbortController();
+    const data=await binary(e.file,activeRequest.signal);
+    if(id!==version)return;
+    const next=await engine.readModel(data);
+    if(id!==version){engine.dispose(next);return;}
+    model=next;dirty=true;
+    canvas.dataset.loaded=e.file;$('fly').disabled=false;
+    visible('loader',false);body.classList.remove('loading');
+    const parent=e.style&&e.name!=='Levski'&&catalog.find(other=>other.name===e.parent&&!other.style);
+    if(parent){
+      try{
+        const bytes=await binary(parent.file,activeRequest.signal);
+        if(id!==version)return;
+        const globe=await engine.readModel(bytes);
+        if(id!==version){engine.dispose(globe);return;}
+        orbit={model:globe,parent};dirty=true;
+      }catch{ /* The station remains usable without the background. */ }
+    }
+  }catch(err){
+    if(id===version)failure('Could not load '+e.name+'. Check '+(location.protocol==='file:'?'the Offline folder.':'the Models folder.'));
+  }
+}
+function camera(){
+  const e=wanted,w=e?.art||{},ratio=innerWidth/innerHeight,port=!!e?.style;
+  const narrow=(innerWidth<=820||ratio<=1.2)&&innerHeight>560&&mode!=='approach'&&mode!=='landed';
+  let cx=.691,cy=.47,radius=Math.min(.342,.238*ratio);
+  if(narrow){
+    const top=($('signal').getBoundingClientRect().bottom+11)/innerHeight;
+    const bottom=($('view').getBoundingClientRect().top-10)/innerHeight;
+    radius=Math.max(.055,Math.min(.46*(bottom-top),.36*ratio));
+    cx=.5;cy=(bottom+top)*.5;
+  }
+  let size=zoom,axial=angle,look=pitch,tilt=w.tilt??(e?.style==='hub'?-.57:-.19),sun=light;
+  if(flytime!==null){
+    const p=bounded(flytime/17,0,1),arc=Math.sin(Math.PI*p)**2;
+    size+=(port?2.35-zoom:3.95-zoom)*arc;
+    cx+=((port ? .61:narrow ? .77:1.008)-cx)*arc;
+    cy+=((port ? .57:narrow ? .83:1.12)-cy)*arc+.2*Math.sin(2*Math.PI*p)*arc;
+    axial+=1.08*p*p*(3-2*p);look+=.4*arc;tilt+=.36*arc;sun-=.38*arc;
+  }
+  if(port)radius*=e.view?(narrow?1.05:1.19):e.style==='hub'?1.2:1.1;
+  let planet;
+  if(port&&orbit){
+    const p=orbit.parent;
+    const k=p.kind.endsWith('giant')?1:p.number<4?p.number:4;
+    const round=Math.max(1.55,ratio*1.18);
+    planet={model:orbit.model,state:{k,haze:p.haze,angle:(p.art.yaw||.1)+clock*.004,
+        pitch:-.16,tilt:-.3,radius:round,cx:1.12,cy:round+(narrow ? .51:.63),
+        light:1.24,shift,zoom:2.8,atmosphere:p.atmosphere,clouds:p.cloudLayer&&clouds?1:0}};
+  }
+  return {k:!model?21:port?20:e.kind.endsWith('giant')?1:e.number<4?e.number:4,
+    haze:e?.haze||[.27,.59,.93],angle:axial,pitch:look,tilt,radius:radius*size,cx,cy,light:sun,shift,zoom:size,
+    atmosphere:e?.atmosphere,clouds:e?.cloudLayer&&clouds?1:0,nebula:!!e?.view&&!planet,orbit:planet};
+}
+let frameTime=0;
+function loop(now){
+  requestAnimationFrame(loop);
+  if(document.hidden)return;
+  if(playback)tickRecording(now);
+  recorderTrace.draw(now,playing&&flightFx.moving);
+  const landing=body.classList.contains('landing')||body.classList.contains('systems');
+  if(!dirty&&(!playing||now-frameTime<1000/(flytime!==null?60:30)-1))return;
+  const dt=bounded((now-previous)/1000,0,.12);
+  previous=frameTime=now;
+  if(playing){
+    if(flightFx.moving||flytime!==null){
+      if(!dragging&&!landing)angle+=dt*(wanted?.style ? .048:.043);
+      shift+=dt*.012;
+    }
+    clock+=dt;
+    if(demo){
+      if(simTime<66){simTime+=dt;replay();}
+      else if(!flightFx.settling)pause(true);
+    }
+    if(flytime!==null){
+      flytime+=dt;
+      if(flytime>=17){angle+=1.08;film(false);}
+    }
+  }
+  let view;
+  if(dirty||(!landing&&(flightFx.moving||flytime!==null))||body.hasAttribute('data-atmospheric')){
+    view=camera();flightFx.cameraMove(view);
+    if(engine&&(dirty||!landing))engine.draw(model,view);
+  }
+  flightFx.draw(view);
+  dirty=false;
+}
+function setTitle(name){
+  write('title',name);
+  $('title').className=name.length>20?'longer':name.length>11?'long':'';
+}
+function layout(next,phase=next){
+  if(next!==mode||body.dataset.phase!==phase){film(false);dirty=true;}
+  mode=body.dataset.mode=next;body.dataset.phase=phase;
+  const atlas=next==='atlas',qt=next==='align'||next==='quantum';
+  const landing=phase==='approach'||phase==='touchdown';
+  const systems=['parked','systems','combat'].includes(phase);
+  if($('hangar').open&&(!detailOnly||viewerShip?.extra?!atlas:!systems||shipIndex.resolve(recent)!==viewerShip))$('hangar').close();
+  body.classList.toggle('landing',landing);body.classList.toggle('systems',systems);
+  visible('view',!landing&&!systems);visible('instruments',landing);visible('systemsView',systems);
+  for(const id of ['atlas','source','hint','browse','quick'])visible(id,atlas);
+  for(const id of ['options','ship'])visible(id,!atlas);
+  visible('advance',demo&&phase!=='touchdown');visible('stop',demo);
+  const canPin=!demo&&!playback&&!atlas&&!qt&&next!=='standby'&&next!=='landed';
+  visible('pin',canPin&&!!recent?.flight&&(!landing||manual));
+  write('pin',manual?'Auto view':'Landing instruments');
+  visible('panelToggle',canPin&&!landing&&(!systems||systemsPinned)&&!!recent?.systems);
+  write('panelToggle',systemsPinned?'Auto view':'Ship systems');
+  visible('trip',qt);
+  visible('deckFacts',['cruise','surface','arrival','takeoff'].includes(phase));
+  visible('pause',(!landing&&!systems)||demo);
+  document.querySelector('.controls').hidden=landing||systems||phase==='standby';
+  if(!atlas&&$('library').open)$('library').close();
+  if(atlas)instruments.reset();
+}
+function buttonFor(e,quick){
+  const btn=document.createElement('button'),pic=new Image(),box=document.createElement('span');
+  btn.className=quick?'world':'entry';
+  btn.setAttribute(quick?'aria-pressed':'aria-current',String(selected===e));
+  btn.title=e.name+' · '+e.system;
+  pic.alt='';pic.src=e.thumb;pic.loading='lazy';
+  const name=document.createElement('b'),tag=document.createElement(quick?'span':'small');
+  name.textContent=e.name;
+  if(quick){
+    tag.className='label';
+    tag.textContent=e.group==='Worlds'?e.system+' '+e.code:e.system;
+    box.append(tag,name);
+  }else{
+    tag.textContent=e.system+' · '+e.kind;
+    if(e.status){
+      const status=document.createElement('em');
+      status.textContent=' · '+e.status;tag.append(status);
+    }
+    box.append(name,tag);
+  }
+  btn.append(pic,box);btn.onclick=()=>{$('library').close();choose(e);};return btn;
+}
+function browse(){
+  const query=normalize($('search').value),region=$('region').value,group=$('group').value;
+  const filtered=catalog.filter(e=>(!group||e.group===group)&&(!region||e.system===region)&&e.search.some(v=>v.includes(query)));
+  if(query)filtered.sort((a,b)=>Number(b.search.includes(query))-Number(a.search.includes(query)));
+  write('result',filtered.length+' of '+catalog.length+' models');
+  const container=$('results');container.replaceChildren(...filtered.map(e=>buttonFor(e,false)));
+  if(!filtered.length)container.textContent='No matches. Try another name or clear the filters.';
+  container.scrollTop=0;
+}
+function choose(e){
+  if(online!=='off'||demo||playback)return;
+  flightFx.reset();
+  selected=e;manual=systemsPinned=false;lastDecision=null;previousHeight=null;spoken.clear();recent=null;lastFlight=null;director.reset();historyV.length=0;
+  layout('atlas');visible('sceneNote',false);
+  write('system',e.system+' system');
+  $('source').href='https://robertsspaceindustries.com/galactapedia/article/'+(refs[e.name]||refs[e.system]);
+  visible('compare',e.group==='Stations');
+  $('compare').href='Station-review.html'+(e.view?'#'+e.file.slice(7,-4):'');
+  write('type',[e.group==='Worlds'?e.system+' '+e.code:e.system,e.kind,e.status].filter(Boolean).join('  ·  '));
+  setTitle(e.name);
+  const traits={rest:'A ring of service decks surrounds the main docking spine at this Lagrange point.',
+    rock:'Berths and lit approach lanes follow the contours of the surrounding rock.',
+    gate:'A jump point station with pairs of navigation pylons on either side of its central hub.',
+    derelict:'Broken trusses and irregular service arms mark this industrial site.',
+    quarry:'An installation in the QV industrial network. Some sites are closed or unmarked.',
+    relay:'A communications relay with a central antenna and four banks of solar panels.',
+    laser:'An orbital laser platform with a central emitter and a ring of support equipment.',
+    outpost:'A collection of mining structures and exposed berths built into an asteroid.',
+    defense:'An outlying security installation with radial berths and a reinforced core.',
+    service:'A service station in Nyx. Concentric decks connect its docking arms.',
+    collector:'One of Wikelo’s trading posts in the Stanton system.'};
+  const description=e.name==='Port Tressler'?'Above microTech’s ice fields, Port Tressler connects orbital traffic with New Babbage below.':
+    e.status==='Retired'?'Seraphim Station replaced Port Olisar. This model remains in the historical collection.':
+    e.art.desc||e.desc||traits[e.style]||(e.style?e.parent?'An orbital destination near '+e.parent+'. Explore its docking arms and rotating profile.':
+    'An industrial outpost in the '+e.system+' system. Explore its trusses, lit berths and service decks.':
+    'A natural satellite of '+e.parent+' in the '+e.system+' system.');
+  write('desc',description);
+  write('factA',e.art.city?'City':e.parent?'Primary':'System');write('dataA',e.art.city||e.parent||e.system);
+  write('factB',e.moons?.length?'Moons':'Type');write('dataB',e.moons?.join(', ')||e.kind);
+  const nearby=catalog.filter(other=>other.system===e.system&&other.group===e.group);
+  const from=Math.min(Math.floor(nearby.indexOf(e)/4)*4,Math.max(nearby.length-4,0));
+  const shown=nearby.slice(from,from+4);
+  if(innerWidth<=1080&&shown[3]===e)shown.shift();
+  $('quick').replaceChildren(...shown.map(entry=>buttonFor(entry,true)));
+  loadScene(e);dirty=true;
+}
+const gearName=v=>['—','Up','Deploying','Down','Retracting'][v]||'—';
+const vtolName=v=>['—','Off','Deploying','On','Retracting'][v]||'—';
+const historyV=[];
+function trend(t,v,force=false){
+  while(historyV.length&&historyV[0][0]<t-20000)historyV.shift();
+  if(!valid(v)){historyV.length=0;visible('plot',false);write('plotLimit','Unavailable');return;}
+  visible('plot',true);
+  if(!force&&historyV.length&&t-historyV.at(-1)[0]<100)return;
+  if(historyV.at(-1)?.[0]===t)historyV.pop();
+  historyV.push([t,v]);
+  const limit=Math.max(10,Math.ceil(Math.max(...historyV.map(p=>Math.abs(p[1])))/5)*5);
+  scaleCeiling=limit;
+  const y=65+61*descentLimit/scaleCeiling;
+  $('limitLine').setAttribute('d','M0 '+y+'H400');
+  const points=historyV.map(([stamp,speed])=>[400-(t-stamp)*.02,65-61*speed/limit]);
+  const d='M'+points.map(p=>p.map(x=>x.toFixed(1)).join(' ')).join('L');
+  $('curve').setAttribute('d',d);$('point').setAttribute('cx',400);$('point').setAttribute('cy',points.at(-1)[1]);
+  $('area').setAttribute('d',d+'V130H'+points[0][0]+'Z');
+  write('plotLimit','± '+limit+' m/s');
+}
+const statusText={off:'Connect',connecting:'Connecting',waiting:'Waiting',auth:'Check key',online:'Live',
+  stale:'Signal lost',error:'Issue',version:'SDK mismatch',closed:'Bridge offline'};
+const guidance={
+  off:'',online:'Connected to the telemetry stream.',connecting:'Opening the telemetry stream…',
+  waiting:'Waiting for the game. Check that telemetry is enabled. Starlemetry will retry automatically.',
+  stale:'No fresh frames. Waiting for the game to resume.',
+  auth:'The game rejected the telemetry passphrase. Copy it again from game settings.',
+  version:'No compatible telemetry service was found. Check the game and SDK versions.',
+  error:'The stream stopped. Disconnect and try again.',
+  closed:'The local bridge is unavailable. Start Starlemetry.exe and use the new tab.'
+};
+function telemetryLabel(){
+  write('signalText',playback?playback.meta.source==='game'?'Replay':'Sim replay':demo?'Test flight':fixture?'Simulator':statusText[online]);
+  $('signal').dataset.color=playback||demo||fixture?'gold':online==='online'?'cyan':['auth','stale','version','closed','error'].includes(online)?'red':online==='off'?'':'gold';
+  $('signal').title=playback?'Viewing a saved flight':demo?'Simulated flight':guidance[online]||'Connect game telemetry';
+  $('signal').setAttribute('aria-label',playback?'Replay diagnostics':'Telemetry connection');
+  visible('diagnose',!demo);
+}
+let lastDecision=null,lastSampleTime=0;
+function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
+  const previousPhase=lastDecision?.phase;
+  recent=s;lastSampleTime=now;
+  const d=decision||director.step(s,now),q=s.qt||{},f=s.flight||{},sys=s.systems||{};
+  lastDecision=d;
+  const jumping=['align','quantum'].includes(d.mode);
+  if(jumping||d.mode==='standby'||d.mode==='landed'||s.ship!==lastFlight||playback)manual=systemsPinned=false;
+  if(!s.flight)manual=false;
+  if(d.mode==='approach'||!s.systems)systemsPinned=false;
+  const next=manual?'approach':d.mode;
+  const phase=manual?'approach':systemsPinned?'systems':d.phase==='combat'&&!$('autoCombat').checked?'cruise':d.phase;
+  const landing=phase==='approach'||phase==='touchdown';
+  if(d.mode==='standby'||jumping||s.ship!==lastFlight||phase==='parked')historyV.length=0;
+  if(phase==='touchdown'){
+    // The first landed frame often reads zero. Freeze the graph at the
+    // same airborne sample as the dial, including seeks into the summary.
+    if(previousPhase!=='touchdown'||seek)trend(d.contact.t-d.contact.age,d.contact.vsi,true);
+  }else if(d.mode==='flight'||d.mode==='approach')trend(now,f.vsi,seek);
+  lastFlight=s.ship;
+  layout(next,phase);
+  const e=d.model;
+  loadScene(e);
+  write('system',e?.system?e.system+' system':d.at.system?d.at.system+' system':'Flight deck');
+  write('ship',s.ship||(demo?'Rehearsal':phase==='surface'?d.at.system||'Local environment':'Telemetry  /  Read only'));
+  instruments.update(s,d,phase);
+  checkCallouts(phase==='approach',radarOf(f),now,f);
+  let note='';
+  if(landing){
+    landingDisplay(s,d);
+  }else if(['systems','parked','combat'].includes(phase)){
+    systemsDisplay(s,d);
+  }else if(jumping){
+    const aligning=next==='align';
+    write('type',aligning?'Quantum alignment':'Quantum travel');
+    setTitle(d.target||'Unnamed target');
+    write('jumpLabel',aligning?'Calibration':'Arrival in');
+    write('eta',aligning?percent(q.calibration):eta(q.eta));
+    write('subKey',aligning?'Drive spool':'Distance left');
+    write('distance',aligning?percent(q.spool):q.meters>=1000?measure(q.meters/1000,'km',q.meters<100000?1:0):measure(q.meters,'m'));
+    visible('track',aligning&&valid(q.calibration));
+    $('fill').style.width=percent(q.calibration);
+    if(!d.target)note='No named destination in this frame.';
+    else if(!e)note='Destination reported by the game. No matching model.';
+    else if(![e.name,e.system+' '+e.code].map(normalize).includes(normalize(d.target)))note='Displaying '+e.name;
+    else note=e.kind+(e.status?' · '+e.status:'')+'  /  '+e.system;
+  }else if(phase==='surface'){
+    const env=s.surroundings;
+    write('type',env.eva?'EVA':'On foot');
+    setTitle(placeName(d.at.place)||'Local environment');
+    flightFacts('Outside',measure(env.temp,'°C',1),'Gravity',measure(env.gravity,'g',2));
+    note=[d.at.system,e?.kind].filter(Boolean).join('  /  ');
+  }else if(d.mode==='standby'){
+    write('type',s.status==='online'?'Standby':'Telemetry');
+    setTitle(s.status==='online'?d.reason:statusText[s.status]);
+    note=s.status==='online'?'The display follows your ship when you take the pilot seat.':
+      playback?'Recorded interruption. Flight readings were unavailable.':guidance[s.status];
+  }else{
+    write('type',d.phase==='combat'?'Free flight':d.reason);
+    setTitle(placeName(d.at.place)||'Free flight');
+    if(phase==='takeoff'||valid(radarOf(f))){
+      flightFacts('Radar altitude',measure(radarOf(f),'m'),'Vertical speed',signedRate(f.vsi)+' m/s');
+    }else flightFacts('Shields',percent(sys.shield),'Health',percent(sys.health));
+    const issue=alertName(sys.alerts);
+    note=issue?.text||(phase==='arrival'?[e?.kind,e?.parent||e?.system].filter(Boolean).join('  /  '):
+      [valid(f.heading)?'Heading '+String(Math.round(f.heading)%360).padStart(3,'0')+'°':'',
+        f.coupled==null?'':f.coupled?'Coupled':'Decoupled'].filter(Boolean).join('  ·  '));
+    if(!s.flight)note='Flight instruments unavailable.';
+  }
+  $('sceneNote').classList.toggle('warn',!!alertName(sys.alerts)&&phase==='cruise');
+  visible('sceneNote',!!note);write('sceneNote',note);
+  flightFx.observe(s,d,phase,now,seekEffects);
+  return d;
+}
+function endDemo(){
+  demo=false;simTime=0;telemetryLabel();choose(selected);pause(!preDemoPlay);
+}
+let preDemoPlay;
+$('rehearse').onclick=()=>{
+  if(online!=='off')return;
+  flightFx.reset();
+  preDemoPlay=playing;demo=true;director.reset();simTime=0;telemetryLabel();pause(false);replay();
+};
+$('advance').onclick=advanceDemo;
+$('stop').onclick=endDemo;
+$('pin').onclick=()=>{if(!recent||demo)return;systemsPinned=false;manual=!manual;redrawDeck();};
+function connectionUI(){
+  const offline=!key,connected=online!=='off';
+  visible('auth',!offline&&(!connected||['auth','waiting','error','version'].includes(online)));
+  visible('leave',!offline&&connected&&online!=='closed');
+  visible('terms',!offline);
+  $('phrase').hidden=fixture;$('phrase').required=!fixture;
+  document.querySelector('label[for=phrase]').hidden=fixture;
+  document.querySelector('#auth p').hidden=fixture;
+  write('submit',fixture?'Start simulator':'Connect locally');
+  write('leave','Disconnect and return to atlas');
+  write('instructions',offline?'The HTML file has the offline atlas and test flights. For live data, open Starlemetry.exe in the same folder. It starts a read-only bridge on this PC and opens a new browser tab.':
+    fixture?'Local test server. No real game data or passphrase required.':
+    'In Star Citizen, enable Game Telemetry under Comms, FOIP, VR & Head Tracking. Keep local services set to Local Only and game actions off. Enable Game Telemetry Debug Info for performance readings.');
+  write('message',guidance[online]);
+  $('terms').href=offline?'sdk/LICENSE':'/terms';
+}
+$('signal').onclick=()=>{
+  if(playback){openDiagnostics();return;}
+  if(demo){endDemo();return;}
+  connectionUI();$('connect').showModal();
+};
+$('connect').onclose=()=>{$('phrase').value='';};
+async function post(route,value=''){
+  const res=await fetch('/api/'+route,{method:'POST',headers:{'X-Starlemetry':key,'Content-Type':'text/plain'},body:value});
+  if(!res.ok)throw Error('Cannot '+route);
+}
+$('auth').onsubmit=async ev=>{
+  ev.preventDefault();
+  if(!key)return;
+  $('submit').disabled=true;
+  try{
+    const sent=post('connect',fixture?'':$('phrase').value);
+    $('phrase').value='';await sent;$('connect').close();
+  }catch{write('message','Unable to connect. Check your local bridge and passphrase.');}
+  finally{$('submit').disabled=false;}
+};
+$('leave').onclick=async()=>{
+  try{await post('disconnect');$('connect').close();}
+  catch{write('message',guidance.closed);}
+};
+let lastSignal=0;
+function receive(s){
+  lastSignal=performance.now();
+  if(s.status==='off'&&online==='off')return;
+  if(s.status==='online'&&online==='online'&&recent?.seq===s.seq)return;
+  if(playback&&s.status!=='off')exitRecording();
+  if(demo){demo=false;simTime=0;pause(!preDemoPlay);}
+  if(online!==s.status){
+    if(s.status==='connecting'||online==='off')resetFlightLog();
+    online=s.status;telemetryLabel();connectionUI();
+    if(online==='off'){resetFlightLog();choose(selected);refreshMeter();return;}
+    if(online==='auth'&&!$('connect').open)$('connect').showModal();
+    if(online==='online'&&$('connect').open&&!$('leave').hidden)$('connect').close();
+  }
+  if(online!=='off'){
+    const d=dataFrame(s,lastSignal);
+    observeFlight(s,d,lastSignal);
+    recorderTrace.sample(s,lastSignal);
+  }
+}
+async function readStream(){
+  // The page accepts the session token only from the loopback bridge's HTML response.
+  while(key){
+    const controller=new AbortController();
+    lastSignal=performance.now();
+    const watch=setInterval(()=>{
+      if(performance.now()-lastSignal>3100)controller.abort();
+    },550);
+    try{
+      const response=await fetch('/api/stream',{headers:{'X-Starlemetry':key},signal:controller.signal,cache:'no-store'});
+      if(!response.ok)throw Error('Bridge unavailable');
+      const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer='';
+      while(true){
+        const {value,done}=await reader.read();if(done)break;
+        const lines=(buffer+value).split('\n');
+        buffer=lines.pop();
+        for(const line of lines)if(line)receive(JSON.parse(line));
+      }
+    }catch{}finally{clearInterval(watch);controller.abort();}
+    if(online!=='off')receive({status:'closed'});
+    await new Promise(resolve=>setTimeout(resolve,2000));
+  }
+}
+function interact(){
+  if(flytime!==null)film(false);
+
+  dirty=true;
+}
+function bind(){
+  function toggleMotion(){
+    if(demo&&simTime>=66){
+      director.reset();historyV.length=0;simTime=0;replay();
+    }
+    pause(playing);
+  }
+  $('pause').onclick=toggleMotion;
+  $('fly').onclick=()=>film(true);
+  $('exit').onclick=()=>film(false);
+  $('light').oninput=e=>{light=Number(e.target.value)/100;dirty=true};
+  $('cloud').onclick=()=>{clouds=!clouds;$('cloud').setAttribute('aria-pressed',String(clouds));dirty=true};
+  $('reset').onclick=()=>{film(false);reset()};
+  $('full').onclick=async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+    catch(e){$('full').title='Full screen unavailable in this window'}
+  };
+  document.addEventListener('fullscreenchange',()=>$('full').setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Full screen'));
+  const points=new Map();
+  const span=()=>{const [a,b]=Array.from(points.values());return b?Math.max(5,Math.hypot(a[0]-b[0],a[1]-b[1])):1};
+  canvas.onpointerdown=e=>{
+    interact();
+    points.set(e.pointerId,[e.clientX,e.clientY]);dragging=true;
+    canvas.setPointerCapture(e.pointerId);
+  };
+  canvas.onpointermove=e=>{
+    if(!points.has(e.pointerId))return;
+    const old=points.get(e.pointerId),dist=span();
+    points.set(e.pointerId,[e.clientX,e.clientY]);
+    if(points.size>1)zoom=bounded(zoom*span()/dist,.62,2.5);
+    else{
+      const scale=3.2/Math.min(innerWidth,innerHeight)/zoom;
+      angle+=(e.clientX-old[0])*scale;
+      pitch=bounded(pitch+(e.clientY-old[1])*scale,-1.46,1.46);
+    }
+    dirty=true;
+  };
+  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{points.delete(e.pointerId);dragging=!!points.size};
+  canvas.addEventListener('wheel',e=>{e.preventDefault();interact();zoom=bounded(zoom*Math.exp(-e.deltaY*.0011),.62,2.5)},{passive:false});
+  window.addEventListener('keydown',e=>{
+    if(document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+    if(e.key.toLowerCase()==='d'&&!demo){openDiagnostics();return;}
+    if(e.key.toLowerCase()==='i'){instruments.open();return;}
+    if(playback&&e.key==='Escape'){exitRecording();return;}
+    if(playback&&e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleRecording();return;}
+    if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleMotion();return}
+    if(e.key==='Escape'){film(false);return}
+    if(e.key==='f'||e.key==='F'){$('full').click();return}
+    if(e.key==='r'||e.key==='R'){$('reset').click();return}
+    if(/^[1-4]$/.test(e.key)){choose(catalog[Number(e.key)-1]);return}
+    if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','+','=','-'].includes(e.key))return;
+    e.preventDefault();interact();
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight')angle+=e.key==='ArrowRight'?.1:-.1;
+    else if(e.key==='ArrowUp'||e.key==='ArrowDown')pitch=bounded(pitch+(e.key==='ArrowUp'?-.1:.1),-1.46,1.46);
+    else zoom=bounded(zoom+(e.key==='-'?-.1:.1),.62,2.5);
+  });
+  window.addEventListener('resize',fit);
+  document.addEventListener('visibilitychange',()=>{previous=performance.now();if(playback)playback.then=previous;dirty=true});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failure('Graphics paused. Refresh to reconnect to the GPU.')});
+  canvas.addEventListener('webglcontextrestored',()=>location.reload());
+}
+
+$('browse').onclick=()=>{
+  $('library').showModal();browse();$('search').focus();$('search').select();
+};
+$('search').oninput=$('region').onchange=$('group').onchange=browse;
+$('search').onkeydown=ev=>{if(ev.key==='Enter')$('results').querySelector('.entry')?.click();};
+// Symmetric vector strokes keep the visual center independent of font metrics.
+const closeIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg>';
+document.querySelectorAll('dialog').forEach(d=>{
+  const close=d.querySelector('.close');
+  close.insertAdjacentHTML('afterbegin',closeIcon);
+  close.onclick=()=>d.close();
+  d.onclick=ev=>{
+    const r=d.getBoundingClientRect();
+    if(ev.target===d&&(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom))d.close();
+  };
+});
+const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instruments=createInstruments();
+body.addEventListener('animationend',event=>{
+  if(event.animationName==='bootRail')body.classList.remove('instrumentBoot');
+});
+fit();bind();setupDeck();pause(!playing);
+try{engine=makeRenderer(canvas);}
+catch{failure('WebGL 2 is unavailable. Enable hardware acceleration to see the models.');}
+const startName=location.hash.slice(1);
+telemetryLabel();choose(catalog.find(e=>e.file==='Models/'+startName+'.glb')||selected);requestAnimationFrame(loop);
+if(startName.startsWith('ship/')){
+  const requested=fleet.find(row=>row.id===startName.slice(5)&&(!row.extra||['mauler','javelin'].includes(row.hull)));
+  if(requested)openHangar(!!requested.extra,requested);
+}
+if(key)readStream();

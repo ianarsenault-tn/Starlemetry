@@ -1,0 +1,34 @@
+<dialog id="preferences" aria-labelledby="prefsTitle">
+  <header><div><div class="label">Starlemetry</div><h2 id="prefsTitle">Flight settings</h2></div><button class="icon close" aria-label="Close flight settings"></button></header>
+  <button id="configureMetrics" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 8 0-1 7 4 4v1H5v-1l4-4-1-7m4 12v6" /></svg>
+    <span>Customize instruments<small id="pinSummary">Automatic layout</small></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+  </button>
+  <a id="playerGuide" href="START%20HERE.html" target="_blank" rel="noopener noreferrer">Open the user guide <span aria-hidden="true">↗</span></a>
+  <fieldset id="motionLevel" aria-describedby="motionHelp">
+    <legend>Animation</legend>
+    <div>
+      <label><input type="radio" name="motion" value="minimal"><span>Minimal</span></label>
+      <label><input type="radio" name="motion" value="immersive" checked><span>Immersive</span></label>
+      <label><input type="radio" name="motion" value="cinematic"><span>Cinematic</span></label>
+    </div>
+  </fieldset>
+  <p id="motionHelp" role="status"></p>
+  <div class="prefLine"><label for="sinkLimit">Descent alert</label><output id="limitOutput" for="sinkLimit"></output></div>
+  <input id="sinkLimit" type="range" min="1" max="10" step="0.5" value="4">
+  <p>Highlights a faster descent below 200 m of radar height. This is your display threshold. It cannot predict ship damage.</p>
+  <div class="prefLine"><label for="calls">Altitude callouts</label><input type="checkbox" id="calls"></div>
+  <p>During a live or test approach, call descending crossings at 500, 200, 100, 50, 20, 10 and 5 m. Replays stay silent.</p>
+  <div class="prefLine">
+    <select id="voiceType" aria-label="Callout sound"><option value="speech">Local voice</option><option value="tone">Tones</option></select>
+    <button id="tryCall" class="plain">Test sound</button>
+  </div>
+  <p id="callNote" role="status"></p>
+  <div class="prefLine"><label for="autoCombat">Show defenses in combat</label><input type="checkbox" id="autoCombat" checked></div>
+  <p>Switch when the pilot selects gunnery or missiles, or the ship reports an incoming missile or hit. Landing and quantum travel take priority.</p>
+  <section id="touchPanel">
+    <div class="label" id="historyTitle">Recent touchdowns</div>
+    <div id="touchHistory"></div>
+  </section>
+</dialog>

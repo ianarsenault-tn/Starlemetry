@@ -1,0 +1,16 @@
+/* Shared flight deck and review palette. Warning and recording states
+   also have labels so no reading depends on hue alone. */
+:root{
+  --space-black:#030b15;
+  --panel:#0a1d30;
+  --pane-hi:#12334e;
+  --paper:#edf7ff;
+  --soft:#a2c7e5;
+  --wire:#65bafa50;
+  --cyan:#29deff;
+  --ice:#89d7ff;
+  --hud:#56c4ff;
+  --active:#103e60;
+  --gold:#ffb152;
+  --critical:#ff796d;
+}

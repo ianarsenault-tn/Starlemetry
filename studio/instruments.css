@@ -1,0 +1,196 @@
+/* Flight strip. The first instrument shares its scale and tone with the dial. */
+body.hasReadings .deck{gap:clamp(12px,1.6vw,32px)}
+body.hasReadings #statusBar{
+  min-width:0;max-width:none;display:grid;align-items:center;gap:0;flex:1;
+  grid-template-columns:clamp(45px,4.5vw,85px) repeat(6,minmax(0,1fr))
+}
+#readingsButton{width:100%;justify-content:flex-start;color:var(--cyan);height:52px}
+#readingsButton svg{width:88%;height:auto;max-height:7.8vh;max-width:72px}
+#readingsButton:hover svg{filter:drop-shadow(0 0 6px #29deff80)}
+#instrumentArc{transition:stroke-dasharray .26s ease-out}
+body.hasReadings #statusBar .readingSlot{padding:0;border:0;position:relative;min-width:0}
+body.hasReadings #statusBar .readingSlot+.readingSlot{border-left:1px solid var(--wire)}
+.readingSlot button{display:block;text-align:left;width:100%;padding:1px 7% 1px 12%;min-height:44px;position:relative}
+.readingSlot:first-of-type button{padding-left:7%}
+body.hasReadings #statusBar .label{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 clamp(10px,.8vw,15px)/1.35 var(--mono);letter-spacing:.056em}
+body.hasReadings #statusBar b{margin:4px 0 0;line-height:1.17;font-size:clamp(16px,1.48vw,30px);font-weight:500;letter-spacing:-.027em}
+body.hasReadings #statusBar .readingSlot:first-of-type b{font-size:clamp(18px,1.7vw,34px)}
+.readingSlot:first-of-type button,.readingSlot:first-of-type .label,.readingSlot button:hover .label{color:var(--cyan)}
+.readingSlot svg{display:none;position:absolute;top:3px;left:1%;width:11px;height:11px;color:var(--cyan);stroke-width:2}
+.readingSlot.pinned svg{display:block;fill:var(--cyan)}
+.readingSlot.pinned:first-of-type button{padding-left:12%}
+.readingSlot button:focus-visible{outline-offset:0}
+:is(.readingSlot,.metricChoice)[data-tone=muted] b{color:#7f9eb5}
+:is(.readingSlot,.metricChoice)[data-tone=good] b{color:var(--cyan)}
+:is(#loadout,#metricPanel,#statusBar,#lower) [data-tone=warn]:is(b,button),:is(.readingSlot,.metricChoice)[data-tone=warn] b{color:var(--gold)}
+:is(#loadout,#metricPanel,#statusBar,#lower) [data-tone=danger]:is(b,button),:is(.readingSlot,.metricChoice)[data-tone=danger] b{color:var(--critical)}
+#weaponDetails{gap:.35em;font:inherit;min-height:24px}
+#weaponDetails svg{width:14px;height:14px;color:var(--ice)}
+#missionLine{flex:1;min-width:0;justify-content:flex-start;color:#c0daef;text-align:left;gap:10px;font-size:clamp(13px,1.05vw,20px);height:32px}
+#missionLine svg{color:var(--cyan);width:17px;height:17px}
+#missionLine span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#missionLine b{font:550 .94em var(--mono);color:var(--ice)}
+#missionLine:hover,#resourceAlert:hover{color:var(--cyan)}
+#lower:has(#missionLine:not([hidden])) #ship{max-width:18vw;padding-right:18px;border-right:1px solid var(--wire)}
+#resourceAlert{white-space:nowrap;min-height:28px;font:600 clamp(12px,.98vw,18px) var(--mono)}
+#lower:has(#resourceAlert:not([hidden])) #options{margin-left:auto}
+#configureMetrics{width:100%;text-align:left;padding:13px 15px;border:1px solid var(--wire);border-radius:8px;background:#082139;margin-top:16px;gap:13px;font-size:16px;font-weight:550}
+#configureMetrics>span{flex:1;min-width:0}
+#configureMetrics svg,#pinCount{color:var(--cyan)}
+#configureMetrics small{display:block;color:var(--soft);font-size:13px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+#configureMetrics:hover{border-color:#56c4ffb0}
+#playerGuide{display:inline-flex;gap:6px;color:var(--cyan);font-size:14px;padding:10px 0 3px;text-decoration:none}
+#playerGuide:hover{text-decoration:underline}
+/* Ship layouts are independent of the live, rehearsal and replay sources. */
+#metricPanel{--edge:clamp(18px,2.6vw,38px);padding:0;width:min(94vw,1000px);max-height:min(92dvh,930px);border-radius:15px;
+  background:radial-gradient(ellipse at 18% -20%,#143c5e,transparent 65%),#061525}
+#metricPanel[open]{display:flex;flex-direction:column}
+#metricPanel header{padding:21px var(--edge) 14px}
+#metricPanel h2{margin:4px 0 0;font-size:clamp(26px,2.45vw,36px)}
+#layoutEditor{padding:13px var(--edge) 16px;background:#041626a6;border-block:1px solid var(--wire)}
+#layoutPicker{display:flex;gap:14px;align-items:center}
+#layoutPicker label{color:var(--soft)}
+#layoutScope{flex:1;min-width:0;height:39px;border-radius:6px;background:#0b283f;border:1px solid #497899;
+  font:550 15px var(--sans,system-ui);color:var(--paper);padding:0 10px;text-overflow:ellipsis;color-scheme:dark}
+#layoutScope optgroup{color:#9fc6df;background:#071b30}
+#layoutScope option{color:var(--paper);background:#0b283f}
+#layoutAction{border:1px solid #2cd6ff70;background:#0b3852;border-radius:6px;min-height:39px;color:var(--cyan);padding:0 15px;font-size:14px}
+#layoutAction:hover,#layoutScope:hover{border-color:var(--cyan)}
+#layoutAction[data-confirm=true]{color:var(--gold);border-color:currentColor}
+#layoutHint{color:#a7c5dc;font-size:13px;line-height:1.45;margin:7px 0 10px;overflow-wrap:anywhere}
+#layoutStatus[data-error=true]{color:var(--gold)}
+.pinHeading,#metricFooter{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#metricPanel .pinHeading .label{color:var(--soft);letter-spacing:.08em}
+#pinCount{margin-left:6px}
+#resetPins{font-size:14px;color:var(--cyan);min-height:27px;font-weight:500}
+#resetPins:disabled{color:#7697b4;cursor:default}
+#pinOrder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:9px 0}
+#pinOrder>*{min-width:0;display:flex;align-items:center;justify-content:center;height:38px;font-size:14px;border-radius:6px}
+.autoChip{color:#83a5c1;border:1px dashed #36516b;background:#0d253b70}
+.pinChip{background:#0b3852;color:#c0f5ff;border:1px solid #2cd6ff70;gap:5px;padding:0 8px}
+.pinChip span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pinChip svg{display:block;width:14px;height:14px;stroke-width:2.25;color:var(--cyan);pointer-events:none}
+.pinChip:hover{border-color:var(--cyan)}
+#pinHelp,#layoutStatus,#readingHint,#mountInfo{font-size:13px;line-height:1.5;color:#a7c5dc;margin:0}
+#readingGroups{padding:0 var(--edge);display:flex;gap:clamp(18px,3vw,44px);border-bottom:1px solid var(--wire)}
+#readingGroups button{padding:14px 0 12px;font-weight:560;color:#a8c6de;border-bottom:2px solid transparent}
+#readingGroups button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+#readingGroups button:hover{color:var(--paper)}
+#readingScroll{padding:18px var(--edge);overflow:auto;overscroll-behavior:contain;scrollbar-color:#346b93 transparent;min-height:0}
+#readingGrid,#mountGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metricChoice{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:4px 12px;min-width:0;
+  border:1px solid #4f87b547;border-radius:7px;padding:11px 15px 12px;background:#10294280;color:var(--paper)}
+.metricChoice .choiceLabel{color:#afd0e8;font-size:14px;overflow-wrap:anywhere}
+.metricChoice b{font-size:clamp(18px,1.55vw,24px);font-weight:500;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+.metricChoice svg{width:18px;height:18px;grid-column:2;grid-row:1/3;align-self:center;color:#7a9cba;transform:rotate(32deg)}
+.metricChoice:enabled:hover{border-color:#77eaff99;background:#163d59}
+.metricChoice[aria-pressed=true]{background:#0b374e;border-color:#29deff99}
+.metricChoice[aria-pressed=true] svg{fill:var(--cyan);color:var(--cyan);transform:none}
+.metricChoice[aria-pressed=true] .choiceLabel{color:#bdf4ff}
+.metricChoice:disabled{cursor:default}
+.metricChoice:disabled svg{opacity:.3}
+.metricChoice.longField{grid-column:1/-1}
+#metricPanel h3{margin:20px 0 2px;font-size:19px;font-weight:500}
+#mountGrid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+#mountGrid small{display:block;color:#94afc9;font-size:12px;margin:2px 0}
+#mountGrid b{font-size:17px}
+#readingHint{margin:14px 0 1px;overflow-wrap:anywhere}
+#metricFooter{padding:14px var(--edge);border-top:1px solid var(--wire);background:#091b2d}
+#metricFooter .primary{height:39px;min-width:102px}
+@media(min-width:921px){
+ #readingGrid[data-group=Combat]{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #readingGrid[data-group=Combat] .metricChoice,#mountGrid .metricChoice{padding-block:7px}
+ #metricPanel h3{margin-top:11px}
+}
+@media(max-width:1120px){
+ body.hasReadings .controls{display:none}
+ body.hasReadings #statusBar .label{letter-spacing:.025em}
+ #lower:has(#missionLine:not([hidden]),#resourceAlert:not([hidden])) #ship{display:none}
+}
+@media(max-width:920px){
+ .readingSlot button{padding:1px 5% 1px 8%}
+ .readingSlot.pinned button{padding-left:11%}
+ .readingSlot svg{top:1px;width:9px}
+ body.hasReadings #statusBar .label{font-size:10px;letter-spacing:0}
+ body.hasReadings #statusBar b,body.hasReadings #statusBar .readingSlot:first-of-type b{font-size:15px}
+ #readingGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pinOrder{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #pinOrder>*{height:32px}
+ #lower{gap:10px}
+ #missionLine{gap:6px}
+ #resourceAlert{font-size:11px;white-space:normal;text-align:left;max-width:38%}
+}
+@media(max-width:730px) and (min-height:561px){
+ body.hasReadings{--deck:clamp(112px,14vh,145px)}
+ body.hasReadings #statusBar{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}
+ #readingsButton{display:none}
+ body.hasReadings #statusBar .readingSlot:nth-of-type(3n+1){border:0}
+ body.hasReadings #statusBar b{margin-top:2px}
+ body.hasReadings #statusBar .readingSlot button{padding-left:9%}
+ body.hasReadings #statusBar .readingSlot.pinned button{padding-left:12%}
+ .readingSlot svg{top:4px}
+ body.hasReadings #statusBar .label{font-size:clamp(10px,2.3vw,12px)}
+ body.hasReadings #statusBar b,body.hasReadings #statusBar .readingSlot:first-of-type b{font-size:clamp(13px,3.6vw,18px)}
+}
+@media(max-width:680px){
+ #layoutPicker{gap:7px}
+ #layoutPicker label{position:absolute;clip-path:inset(50%)}
+ #layoutScope,#layoutAction{height:34px;min-height:34px;font-size:13px;padding:0 6px}
+ #layoutHint{font-size:12px;margin:5px 0}
+ #metricPanel{--edge:15px}
+ #metricPanel header{padding-block:12px}
+ #metricPanel h2{font-size:24px}
+ #readingGroups{gap:0;justify-content:space-between;padding-inline:var(--edge)}
+ #readingGroups button{font-size:clamp(11px,2.55vw,14px);padding:13px 0 11px}
+ #layoutEditor{padding-block:8px}
+ #metricPanel .label,#pinCount{font-size:10px}
+ #pinOrder>*{font-size:12px}
+ #pinOrder{gap:5px;margin:6px 0}
+ #pinHelp,#layoutStatus,#readingHint,#mountInfo{font-size:12px}
+ #readingScroll{padding-block:12px}
+ .metricChoice{padding:10px;gap:4px 5px;grid-template-columns:minmax(0,1fr) 14px}
+ .metricChoice svg{width:14px;height:14px}
+ .metricChoice b{font-size:16px}
+ .metricChoice .choiceLabel{font-size:12px}
+ #metricFooter{padding-block:10px}
+ #mountGrid{grid-template-columns:1fr}
+ #metricFooter .primary{height:36px;min-width:80px}
+ #lower:has(#resourceAlert:not([hidden])) #missionLine{display:none}
+ #missionLine b{display:none}
+ #missionLine svg{display:none}
+}
+@media(max-width:430px){
+ #layoutPicker{flex-wrap:wrap}
+ #layoutScope{min-width:min(195px,100%)}
+ #layoutAction{flex:1 0 auto}
+ body.hasReadings #statusBar [data-metric=after] .label{font-size:9px;letter-spacing:-.03em}
+ #readingGroups{display:grid;grid-template-columns:repeat(3,1fr);padding-block:5px;gap:2px 6px}
+ #readingGroups button{padding:6px 0;font-size:12px}
+ #metricPanel{--edge:12px}
+ #pinOrder .pinChip{padding-inline:3px}
+ #readingGrid{gap:6px}
+ #resetPins{font-size:12px}
+ .metricChoice{padding:9px 7px}
+}
+@media(max-height:580px){
+ #layoutHint{margin:3px 0}
+ body.hasReadings #lower{bottom:calc(var(--deck) + 1px)}
+ body.hasReadings #options .plain{height:30px;min-height:30px}
+ #metricPanel[open]{display:block;overflow:auto}
+ #metricPanel header{padding-block:9px}
+ #layoutEditor{padding-block:6px}
+ #metricFooter{padding-block:8px}
+ #readingScroll{overflow:visible}
+ #pinOrder{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #readingGroups button{padding-block:10px}
+ #readingsButton{display:none}
+ body.hasReadings #statusBar{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #pinHelp{display:none}
+ body.hasReadings #statusBar b,body.hasReadings #statusBar .readingSlot:first-of-type b{font-size:13px}
+ #lower:has(#resourceAlert:not([hidden])) #missionLine{display:none}
+}
+@media(max-height:580px) and (max-width:540px){
+ body.hasReadings{--deck:92px}
+ #pinOrder{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.hasReadings #statusBar{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
