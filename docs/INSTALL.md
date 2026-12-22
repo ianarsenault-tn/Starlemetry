@@ -42,7 +42,7 @@ Before connecting, you can explore **Destinations**, select **Flyby** for a came
 
 **Take the controls.** Enter the game world. On foot, look for local conditions and vitals. Pilot a spaceship to see flight instruments or drive a ground vehicle to see driving information. The dashboard follows the vehicle and seat mode reported by the game.
 
-**Personalize the display.** Open **Flight settings**. To add a character portrait, paste a screenshot with **Ctrl+V** or select **Choose image**. Drag and zoom to frame your character, then select **Save portrait**. Turn **Show character portrait** off to hide it. Choose **Economy** under **Rendering quality** if you want to reduce GPU use.
+**Personalize the display.** Open **Flight settings → Personalization**. To add a character portrait, paste a screenshot with **Ctrl+V** or select **Choose image**. Drag and zoom to frame your character, then select **Save portrait**. Turn **Show character portrait** off to hide it. Open **Display** to adjust brightness or enable **Night mode**. Choose **Economy** under **Rendering quality** if you want to reduce GPU use.
 
 The [official telemetry guide](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/) shows the game settings. Starlemetry uses the [CIG sc-5.0.4 SDK](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4) for Star Citizen Alpha 5.0.0.
 

@@ -138,6 +138,7 @@ function validateSample(s){
       (sys.faces!=null&&(!Array.isArray(sys.faces)||sys.faces.length>16||!sys.faces.every(number))))invalidFlight();
     const w=sys.weapons;
     if(w!=null&&(!record(w)||!str(w.preset)||![w.ready,w.total,w.decoys,w.noise].every(number)))invalidFlight();
+    if(!mapOf(w?.aim,bool))invalidFlight();
     if(w?.mounts!=null&&(!Array.isArray(w.mounts)||w.mounts.length>512||
       !w.mounts.every(g=>record(g)&&str(g.name)&&[g.ready,g.powered,g.selected].every(bool))))invalidFlight();
   }

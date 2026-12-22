@@ -14,7 +14,9 @@ def run(browser, directory):
         page.wait_for_timeout(520)
         page.screenshot(path=PROOF/('ops-'+name+'.jpg'),quality=91,type='jpeg')
     def loc(name): return page.locator('#'+name)
-    def settings(): loc('flightSettings').click()
+    def settings():
+        loc('flightSettings').click()
+        loc('tabPersonalization').click()
     def save(action):
         with page.expect_response(lambda r:'/api/display' in r.url and r.request.method=='POST') as event:
             action()
@@ -79,8 +81,14 @@ def run(browser, directory):
         assert saved['Portrait']!=png and saved['ShowPortrait']
         assert base64.b64decode(saved['Portrait']).startswith(b'\xff\xd8')
         assert loc('portraitPreview').evaluate('async i=>{await i.decode();return i.naturalWidth}')==320
+        loc('tabDisplay').click()
+        save(loc('nightMode').click)
+        expect(loc('brightnessValue')).to_have_text('65%')
+        save(lambda:loc('brightness').press('ArrowRight'))
         save(lambda:loc('quality').select_option('eco'))
+        loc('tabFlight').click()
         save(loc('autoFinal').click)
+        loc('tabPersonalization').click()
         save(loc('showPortrait').click)
         expect(loc('portraitPreview')).to_be_hidden()
         assert not json.loads(prefs.read_bytes())['ShowPortrait']
@@ -92,7 +100,13 @@ def run(browser, directory):
         expect(loc('autoFinal')).not_to_be_checked()
         expect(loc('showPortrait')).not_to_be_checked()
         save(loc('showPortrait').click)
+        loc('tabDisplay').click()
+        expect(loc('nightMode')).to_be_checked()
+        expect(loc('brightnessValue')).to_have_text('70%')
+        save(loc('nightMode').click)
+        expect(loc('brightnessValue')).to_have_text('100%')
         save(lambda:loc('quality').select_option('balanced'))
+        loc('tabFlight').click()
         save(loc('autoFinal').click)
         page.keyboard.press('Escape')
         deck('GRIN_ROC',0,'surface')

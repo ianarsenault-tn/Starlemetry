@@ -60,7 +60,11 @@
 .mapItem[data-kind=marker] i:empty::before,.mapItem[data-kind=point] i:empty::before{border-radius:50%;box-shadow:0 0 0 5px #165a733d}
 .mapItem img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
 .mapItem:is(:hover,[aria-current]){background:linear-gradient(90deg,#0b688042,transparent);color:var(--cyan)}
-.mapItem[aria-current]{box-shadow:inset 2px 0 var(--cyan)}
+.mapItem i svg{width:clamp(20px,1.55vw,30px);height:auto;color:#93c5df}
+#starMap .mapItem[aria-current]{box-shadow:inset 3px 0 var(--cyan);background:linear-gradient(90deg,#10415b,#092336)}
+.mapItem[aria-current] i svg{color:var(--cyan)}
+.mapItem[aria-current] small{color:#c2e1ee}
+.mapSelection:has(#mapInfo:not([hidden])){box-shadow:inset 3px 0 var(--cyan)}
 .mapMore{color:var(--cyan);padding:15px;width:100%}
 .mapMain{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;min-width:0;min-height:0;background:linear-gradient(#061424,#020916 75%,#081726)}
 .mapMain>*:not(#mapStage),.mapSelection>div{min-width:0;overflow-wrap:anywhere}
@@ -121,6 +125,7 @@
 #mapTitle{margin:3px 0 0;font-size:clamp(24px,2.15vw,47px);letter-spacing:-.04em;font-weight:550;line-height:1.16;overflow-wrap:anywhere}
 #mapPin{flex:none;background:var(--cyan);color:#042235;padding:12px 18px;font-weight:650;font-size:clamp(14px,1vw,18px);border:1px solid transparent}
 #mapPin[aria-pressed=true]{color:var(--gold);background:#2e251a;border-color:#92602d}
+#mapPin{transition:filter .14s}
 #mapPin:hover{filter:brightness(1.14)}
 #mapPin svg{width:18px;height:18px}
 .mapRoute{padding:clamp(14px,2.2vh,29px) var(--edge);gap:var(--edge)}

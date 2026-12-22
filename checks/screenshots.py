@@ -158,12 +158,34 @@ def capture(browser, url):
     fly('approach','ORIG_M60',58,'approach')
     fly('touchdown','ORIG_M60',66,'touchdown')
     el('flightSettings').click()
-    shoot('settings','label[for=quality]')
+    shoot('settings')
+    el('tabDisplay').click()
+    shoot('display-settings')
     page.keyboard.press('Escape')
     page.mouse.click(5,450)
     fly('preflight','ORIG_M60',5,'parked')
     fly('mining','MISC_Prospector',15,'mining')
+    fly('compact-power','RSI_Perseus',14,'cruise')
     fly('combat','RSI_Perseus',18,'combat')
+    page.evaluate(r"""async()=>{
+        const rows=[{format:'starlemetry-flight',version:1,startedUtc:'2026-12-21T00:00:00Z',source:'simulator'}];
+        for(let n=0;n<=40;n++){
+            const frame=rehearsalSample(16+n/20);
+            frame.seq=String(n+1);
+            frame.systems.weapons.aim={lag:false,single:true,fading:true,locked:false};
+            rows.push({t:n*50,sample:frame});
+        }
+        rows.push({t:2000,frames:41,finish:'complete'});
+        const bytes=new Blob([rows.map(r=>JSON.stringify(r)).join('\n')+'\n']);
+        startReplay(await readFlight(bytes.stream(),index));
+        setRunning(false);seekRecording(2000);
+    }""")
+    page.keyboard.press('c')
+    expect(el('cpPlan')).to_be_visible()
+    expect(el('cpShip')).to_have_text('RSI Perseus')
+    shoot('combat-power')
+    page.keyboard.press('Escape')
+    el('exitFlight').click()
     fly('layout','DRAK_Cutlass_Black',5,'parked')
     page.keyboard.press('i')
     el('layoutAction').click()

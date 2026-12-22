@@ -1,0 +1,92 @@
+/* A non-interactive dimmer covers WebGL and each native modal layer. */
+body.night{--space-black:#01060d;--pane-hi:#071928;--cyan:#58cce6;--paper:#d3e4ef;--wire:#30516a}
+body.night :is(#preferences,#mfd,#starMap){background:#030c16}
+body::after,dialog[open]::after{
+  content:'';position:fixed;inset:0;z-index:2147483646;background:#010610;
+  opacity:var(--shade-level,0);pointer-events:none;
+}
+body:not([data-motion=minimal])::after,body:not([data-motion=minimal]) dialog[open]::after{transition:opacity .2s ease-out}
+@media(prefers-reduced-motion:reduce){body::after,dialog[open]::after{transition:none!important}}
+
+#mfNeedle{transition:transform .2s ease-out}
+#mfd{font-variant-numeric:tabular-nums;--ice:var(--cyan,#46e2ff);--amber:var(--gold,#ffb152)}
+#mfCombat{--red:var(--critical,#ff796d)}
+#mfd #mfCombat #cpBus [data-fault=Major] small,.cpMiniStates [data-fault=Major] em{color:var(--critical,#ff796d)}
+#mfd #cpBus :is([data-fault=Minor],[data-fault=Offline]) small{color:var(--amber)}
+#mfd #mfGauges em,.cpTotals b,#cpFaces path[data-level]{transition-duration:.2s;transition-timing-function:ease-out}
+#mfd #mfGauges .low b{color:var(--amber)}
+#mfd #mfGauges .low em{background:var(--amber)}
+@keyframes panelReveal{from{opacity:.72;transform:translateY(4px)}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.motionPaused):not([data-motion=minimal]) #mfd[open] :is(.mfFlight,.mfConsole,.cpPane,.cpCore,.cpCommands):not([hidden]){
+   animation:panelReveal var(--sweep,.25s) ease-out
+ }
+ body:not(.motionPaused):not([data-motion=minimal]) :is(#mfMessage,#layoutStatus,#actionResponse)[data-tone=accepted]{animation:panelReveal .22s ease-out}
+}
+:is(#mfMessage,#layoutStatus,#actionResponse)[data-tone=accepted]{color:#81e4c6}
+:is(#mfMessage,#layoutStatus,#actionResponse)[data-tone=accepted]:before{content:'✓';margin-right:.6em}
+/* Cockpit mode keeps the command lock, seat, telemetry and exit in reach. */
+.mfTools{display:flex;align-items:center;gap:8px;flex:none}
+#mfd .mfTools button{width:46px;padding:0;min-height:46px;border-radius:9px}
+#mfd .mfTools svg{width:20px;height:20px}
+#mfd .mfTools #mfClose{border-radius:50%}
+#mfd .mfTools button[aria-pressed=true],.night #mfd #mfDim{color:var(--ice);border-color:var(--ice);background:#0f3047}
+#mfd.mfCockpit :is(.mfBrand,#mfEdit,.mfTitle,.mfKey small,#mfPilot){display:none}
+#mfd.mfCockpit .mfTop{padding:6px 14px}
+#mfd.mfCockpit #mfSwitch{margin-right:auto}
+#mfd.mfCockpit .mfBody{max-width:none;padding:var(--gap);gap:var(--gap)}
+#mfd.mfCockpit #mfGrid{gap:clamp(6px,1vmin,14px)}
+#mfd.mfCockpit .mfKey{padding:8px 4px}
+#mfd.mfCockpit .mfKey strong{font-size:clamp(15px,min(1.65vw,3vh),34px);line-height:1.12}
+#mfd.mfCockpit #cpActions button{min-height:62px}
+#mfd.mfCockpit .mfBar{min-height:30px;padding-block:5px}
+@media(min-width:1100px) and (orientation:landscape){
+ #mfd.mfCockpit .mfBody{grid-template-columns:23% minmax(0,1fr)}
+}
+@media(max-width:1140px){
+ #mfd:not(.mfEditing) .mfBrand{display:none}
+ #mfd .mfTop{gap:8px;flex-wrap:wrap}
+ #mfd #mfSwitch{margin-right:auto}
+}
+@media(max-width:600px){
+ #mfd .mfTop,#mfd.mfCockpit .mfTop{display:flex;flex-wrap:wrap;gap:6px;padding:7px 10px}
+ #mfd .mfTools{order:-1;margin-left:auto;gap:6px}
+ #mfd .mfTop #mfSwitch{order:-2;flex:1 0 calc(100% - 104px);padding:0 5px}
+ #mfd .mfTop #mfBadge{margin-right:auto;letter-spacing:.035em}
+ #mfd .mfTop #mfEdit{flex:auto}
+ #mfd .mfTools button,#mfd .mfTools #mfClose{width:44px;min-height:44px}
+ #mfd .mfTop button{min-height:46px;padding-inline:8px}
+ #mfd:has(#mfCombat:not([hidden])) .mfTop #mfSwitch{flex:0 0 46px}
+ #mfd:has(#mfCombat:not([hidden])) .mfTop #mfSwitchText{display:none}
+ #mfd:has(#mfCombat:not([hidden])) .mfTop #mfSwitch svg{display:block}
+ #mfd:has(#mfCombat:not([hidden])) .mfTools{order:2}
+ #mfd.mfEditing .mfTools{order:1}
+ #mfd.mfCockpit .mfBody{flex:1;gap:9px;padding:10px;min-height:max-content}
+ #mfd.mfCockpit .mfConsole{flex:1;min-height:max-content}
+ #mfd.mfCockpit .mfFlight{gap:6px}
+ #mfd.mfCockpit .mfDial{height:94px}
+ #mfd.mfCockpit #mfGrid{flex:1;grid-template-rows:repeat(4,minmax(94px,1fr))}
+ #mfd.mfCockpit .mfKey strong{font-size:clamp(13px,3.7vw,17px)}
+ #mfd.mfCockpit .mfKey svg{width:28px;height:28px}
+ #mfd.mfCockpit .mfTop #mfSwitchText{display:none}
+ #mfd.mfCockpit .mfTop #mfSwitch svg{display:block}
+ #mfd.mfCockpit .mfTop #mfSwitch{flex:0 0 44px;margin:0}
+ #mfd.mfCockpit .mfTools{order:2;margin-left:0}
+ #mfd.mfCockpit #mfBadge{font-size:10px}
+ #mfd.mfCockpit .mfTop button{padding:0 6px}
+ #mfd.mfCockpit .mfTop #mfPractice{display:none}
+ #mfd.mfCockpit .mfTop #mfLink{margin-left:auto}
+ .mfPair b{white-space:nowrap}
+}
+@media(max-width:355px){
+ #mfd .mfTop button{font-size:12px}
+ #mfd.mfCockpit .mfTop #mfDim{display:none}
+ #mfd .mfTop #mfBadge{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:510px) and (min-width:650px){
+ #mfd .mfTop,#mfd.mfCockpit .mfTop{padding:4px 10px}
+ #mfd.mfCockpit .mfKey{padding:4px}
+ #mfd.mfCockpit .mfKey strong{font-size:14px}
+ #mfd.mfCockpit .mfBody{gap:10px}
+ #mfd.mfCockpit #cpActions button{min-height:53px}
+}

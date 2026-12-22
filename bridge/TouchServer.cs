@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
@@ -82,6 +83,27 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             using var reader=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream(name)!);
             return reader.ReadToEnd();
         }
+        // Only send a small top-down scan for the current class. No model paths
+        // or fleet downloads on the paired device.
+        private static string? Preview(string? shipClass){
+            if(string.IsNullOrEmpty(shipClass))return null;
+            using var files=new ZipArchive(Assembly.GetExecutingAssembly().GetManifestResourceStream("touch-hulls.zip")!);
+            using var index=files.GetEntry("classes.json")!.Open();
+            using var classes=JsonDocument.Parse(index);
+            var match=classes.RootElement.EnumerateObject().FirstOrDefault(
+                row=>row.Name.Equals(shipClass,StringComparison.OrdinalIgnoreCase));
+            if(match.Value.ValueKind!=JsonValueKind.String ||
+                files.GetEntry(match.Value.GetString()+".webp") is not {} asset)return null;
+            using var image=asset.Open();
+            var bytes=new byte[asset.Length];
+            image.ReadExactly(bytes);
+            return "data:image/webp;base64,"+Convert.ToBase64String(bytes);
+        }
+        private IResult Hull(){
+            using var doc=JsonDocument.Parse(live.Current);
+            var shipClass=doc.RootElement.TryGetProperty("shipClass",out var id)?id.GetString():null;
+            return Results.Json(new {shipClass,image=Preview(shipClass)});
+        }
         private static X509Certificate2 Identity(IPAddress address) {
             using var key=ECDsa.Create(ECCurve.NamedCurves.nistP256);
             var request=new CertificateRequest("CN=Starlemetry MFD",key,HashAlgorithmName.SHA256);
@@ -143,12 +165,12 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             });
             server=builder.Build();
             var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html"))
-                .Replace("/*STYLE*/",Resource("mfd.css"))
-                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.js")+Resource("touch.js"));
+                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.display.css"))
+                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.combat.js")+Resource("mfd.js")+Resource("touch.js"));
             server.Use(async(ctx,next)=>{
                 var req=ctx.Request;
                 ctx.Response.Headers["Cache-Control"]="no-store";
-                ctx.Response.Headers["Content-Security-Policy"]="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+                ctx.Response.Headers["Content-Security-Policy"]="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
                 ctx.Response.Headers["Referrer-Policy"]="no-referrer";
                 ctx.Response.Headers["X-Content-Type-Options"]="nosniff";
                 if(!Valid || !SameNetwork(ctx.Connection.RemoteIpAddress) ||
@@ -163,6 +185,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             server.MapGet("/",()=>Results.Content(html,"text/html"));
             server.MapPost("/pair",Pair);
             server.MapGet("/api/vehicle",Vehicle);
+            server.MapGet("/api/hull",Hull);
             server.MapGet("/api/mfd",display.ReadMfd);
             server.MapPost("/api/mfd",(Func<HttpContext,Task<IResult>>)display.SaveMfd);
             if(controls){

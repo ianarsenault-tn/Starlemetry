@@ -269,6 +269,8 @@ function createInstruments(){
     else profiles.set(id,list);
     refresh(wasSaved!==profiles.has(id));paint();
     pending++;
+    clearTimeout(savedTimer);
+    $('layoutStatus').dataset.tone='';
     write('layoutStatus','Saving…');
     // Capture scope and value before queueing. A subsequent edit can refer
     // to another ship and must never suppress the previous write.
@@ -289,6 +291,7 @@ function createInstruments(){
         $('layoutStatus').dataset.error=String(!!failed.size);
         write('layoutStatus',failed.size?'Unsaved changes · '+[...failed].map(id=>id?shipName(id):'Shared').join(', '):
           key?'Layout saved on this PC':'Layout saved in this browser');
+        layoutFeedback();
       }
     });
   }
@@ -358,6 +361,16 @@ function createInstruments(){
     visible('mountPanel',g==='Combat');
     details();$('readingScroll').scrollTop=0;
   }
+  let savedTimer;
+  function layoutFeedback(){
+    const status=$('layoutStatus');
+    clearTimeout(savedTimer);
+    status.dataset.tone=failed.size?'':'accepted';
+    if(!failed.size)savedTimer=setTimeout(()=>{
+      status.dataset.tone='';
+      if(!pending&&!failed.size)write('layoutStatus',key?'Saved on this PC':'Saved in this browser');
+    },3600);
+  }
   function open(g,shipId){
     if(!g)g=({surface:'Vitals',align:'Mission',quantum:'Mission',systems:'Combat',combat:'Combat',
       mining:'Vehicle',salvage:'Vehicle',drive:'Vehicle',gravlev:'Vehicle',standby:'Performance'})[phase]||'Flight';
@@ -391,7 +404,13 @@ function createInstruments(){
         deckKey=signature;
         layout.forEach((id,i)=>{
           const {wrap,label,cell}=fields[i];
-          wrap.dataset.metric=id;wrap.classList.toggle('pinned',i<pins.length);
+          if(wrap.dataset.metric!==id){
+            wrap.dataset.metric=id;
+            if(flightFx.moving&&!body.classList.contains('motionPaused'))
+              cell.animate([{opacity:.66,transform:'translateY(3px)'},{opacity:1,transform:'none'}],
+                {duration:body.dataset.motion==='cinematic'?340:220,easing:'ease-out'});
+          }
+          wrap.classList.toggle('pinned',i<pins.length);
           label.textContent=name(id);
           const help=debugMissing&&Object.hasOwn(readingGroups.Performance,id)?debugHint:
             phase==='touchdown'&&touchdownHelp[id];

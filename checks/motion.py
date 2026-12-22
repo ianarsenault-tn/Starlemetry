@@ -33,6 +33,7 @@ def check(browser):
         page.screenshot(path=PROOF/('motion-'+name+'.jpg'),type='jpeg',quality=94)
     def level(value):
         item('flightSettings').click()
+        item('tabDisplay').click()
         item('motionLevel').get_by_text(value,exact=True).click()
         page.keyboard.press('Escape')
         expect(body).to_have_attribute('data-motion',value.lower())

@@ -175,28 +175,48 @@ function createMapScene(state,visit){
   function hit(node,x,y,radius){
     targets.push({node,x,y,radius,contains:(a,b)=>Math.hypot(a-x,b-y)<=Math.max(radius,14)});
   }
-  const boxes=[];
+  const boxes=[],pictograms=new Map();
   function label(node,x,y,r,text=node.name,mini=false,optional=false){
     const color=accent(node),tag=belongs(state.here,node)?'YOU':belongs(state.jump,node)?'QT':belongs(state.plan,node)?'PIN':'';
-    const font=mini||W<610?11:bounded(W*.012,13,17);
+    const selected=node===state.pick,icon=node.symbol;
+    const font=icon?bounded(W*.0105,12,16)+(selected?1:0):mini||W<610?11:bounded(W*.012,13,17);
     ctx.font='600 '+font+'px "Segoe UI", sans-serif';
-    const width=Math.min(ctx.measureText(text).width+18+(tag?35:0),W*.55),height=font+12;
-    const positions=[[x,y+r+18],[x,y-r-18],[x+r+width*.5+10,y],[x-r-width*.5-10,y],[x,y+r+44],[x,y-r-44]];
-    let box,fits=false;
+    const extra=icon?font+9:0,pad=18+extra+(tag?35:0);
+    const width=Math.min(ctx.measureText(text).width+pad,W*(selected?.78:.55)),height=font+(icon?15:12);
+    const offset=r+height/2+7,side=r+width/2+9;
+    const positions=[[x,y+offset],[x,y-offset],[x+side,y],[x-side,y],
+      [x+side,y-offset],[x-side,y-offset],[x+side,y+offset],[x-side,y+offset]];
+    let box;
     for(const [a,b] of positions){
-      box={x:bounded(a-width/2,4,W-width-5),y:bounded(b-height/2,3,H-height-5),w:width,h:height};
-      if(!boxes.some(p=>box.x<p.x+p.w+3&&box.x+width>p.x-3&&box.y<p.y+p.h+3&&box.y+height>p.y-3)){
-        fits=true;break;
-      }
+      const left=bounded(a-width/2,5,W-width-5),top=bounded(b-height/2,4,H-height-5);
+      if(boxes.some(p=>left<p.x+p.w+5&&left+width>p.x-5&&top<p.y+p.h+5&&top+height>p.y-5))continue;
+      box={x:left,y:top,w:width,h:height};break;
     }
-    if(!fits&&optional)return;
+    if(!box){
+      if(optional)return;
+      box={x:bounded(x-width/2,5,W-width-5),y:bounded(y+(y>H/2?-offset:offset)-height/2,4,H-height-5),w:width,h:height};
+    }
     boxes.push(box);
     const bx=box.x,by=box.y;
+    if(icon){
+      const ax=bounded(x,bx+5,bx+width-5),ay=bounded(y,by+4,by+height-4);
+      const dist=Math.hypot(ax-x,ay-y);
+      if(dist>r){
+        ctx.beginPath();ctx.moveTo(x+(ax-x)*r/dist,y+(ay-y)*r/dist);
+        ctx.lineTo(ax,ay);ctx.strokeStyle=color+(selected?'ee':'78');ctx.stroke();
+      }
+    }
     ctx.beginPath();ctx.roundRect(bx,by,width,height,4);
-    ctx.fillStyle=color===white?'#051425ce':'#062133f7';ctx.fill();
-    if(color!==white){ctx.strokeStyle=color+'9c';ctx.stroke();}
-    ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=color;
-    ctx.fillText(text,bx+9,by+height*.5,width-17-(tag?35:0));
+    ctx.fillStyle=selected?color:color===white?'#041122e6':'#062133f7';ctx.fill();
+    if(color!==white&&!selected){ctx.strokeStyle=color+'9c';ctx.stroke();}
+    ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=selected?'#021728':color;
+    if(icon){
+      if(!pictograms.has(icon))pictograms.set(icon,new Path2D(icon.path));
+      ctx.save();ctx.translate(bx+8,by+(height-font-4)/2);ctx.scale((font+4)/24,(font+4)/24);
+      ctx.lineWidth=2;ctx.lineJoin=ctx.lineCap='round';ctx.strokeStyle=selected?'#021728':'#9fe2ff';
+      ctx.stroke(pictograms.get(icon));ctx.restore();
+    }
+    ctx.fillText(text,bx+9+extra,by+height*.5,Math.max(1,width-pad+1));
     if(tag){
       ctx.font='bold 10px Consolas, monospace';ctx.textAlign='right';
       ctx.fillText(tag,bx+width-8,by+height*.5);
@@ -290,7 +310,8 @@ function createMapScene(state,visit){
       const a=x+f*(u*Math.cos(tilt)-v*Math.sin(tilt)),b=y-f*(u*Math.sin(tilt)+v*Math.cos(tilt));
       if(a<0||a>W||b<0||b>H)continue;
       projected.push({site,a,b});
-      boxes.push({x:a-6,y:b-6,w:12,h:12});
+      const keep=site===state.pick?10:5;
+      boxes.push({x:a-keep,y:b-keep,w:keep*2,h:keep*2});
     }
     // Keep the dot on its projected coordinate even in a dense cluster.
     // Only labels yield to the selected site or to a higher priority label.
@@ -300,9 +321,18 @@ function createMapScene(state,visit){
       const color=accent(site);
       circle(a,b,5,'#001021',true);circle(a,b,5,color);circle(a,b,2.4,color,true);
       if(weight(site))circle(a,b,9+Math.sin(tick*2),color+'ac');
+      if(site===state.pick)circle(a,b,13,color+'90');
       hit(site,a,b,6);
     }
-    for(const {site,a,b} of projected)label(site,a,b,8,site.name,true,site!==hover&&site!==state.pick);
+    // All pins keep their exact position and remain interactive. Reveal more
+    // captions as the globe grows, with the pilot's selection always first.
+    let budget=bounded(Math.floor(r*r/4100),3,28);
+    for(const {site,a,b} of projected){
+      if(!weight(site)&&budget<=0)break;
+      const before=boxes.length;
+      label(site,a,b,site===state.pick?13:6,site.name,true,site!==state.pick);
+      if(boxes.length>before)budget--;
+    }
   }
   function local(intro){
     const {focus,pick}=state,port=focus.type==='station';

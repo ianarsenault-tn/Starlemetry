@@ -1,14 +1,23 @@
 # Features
 
+## Flight settings
+
+- **Five sections** organize flight instruments, display preferences, cockpit controls, devices and personalization.
+- **Night mode** offers a darker palette with separate day and night brightness settings. The phone has its own brightness control.
+- **Notifications** briefly confirm connection changes, layout saves and command results. The MFD and Action Deck show command feedback next to their controls.
+
 ## Touch controls and identity
 
+- **Cockpit mode** gives touch controls more space and opens full screen in supported browsers. Choose the corners icon to enter or exit.
+
+- **Combat & power** opens with **C** or from the Vehicle MFD. Check nine system switches, directional shields, weapon readiness, countermeasures and alerts. Select the compact flight strip for details. Supported power commands require confirmation.
 - **Vehicle MFD** opens with **V**. Use 12 configurable touch buttons alongside live vehicle instruments. Choose actions, labels, colors and supported hold times. Swap positions and save layouts by vehicle class.
 - **Pair device** opens a dedicated HTTPS MFD on one phone or tablet on your private network. Game controls are optional and start locked. The main dashboard stays on the gaming PC.
 - **RSI profile** loads public citizen details on request. Use your current telemetry handle or enter a handle manually. Refresh or remove it from Flight settings.
 
 ## Personal navigation
 
-- **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls.
+- **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls. Matching category icons and highlighted selections connect the directory to the map. Zoom in for more labels.
 - **Orbital views** show moons, stations, six orbital markers and L1–L5 reference diagrams. Select a point to see its indexed station where available.
 - **POIs** include 531 surface sites and 50 station facilities with selection details. Use **All POIs** to show or hide 489 approximate globe pins across 25 bodies. Area-only entries open the parent model.
 - **Personal waypoint** lets you keep a destination in view alongside your reported location and current quantum target. It stays in the current tab and sends no actions.

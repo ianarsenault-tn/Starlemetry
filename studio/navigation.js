@@ -52,6 +52,10 @@ function mapDirectory(entries,lookup){
   }
   for(const n of all){
     n.context=n.parent&&n.parent.type!=='system'?n.parent.name:n.system;
+    if(n.type==='site'||n.type==='facility'){
+      n.symbol=poiSymbol(n);
+      n.kind=n.symbol.name;
+    }
     const keys=[n.name,...(n.asset?.alias||[])];
     if(n.type==='point')keys.push('L'+n.slot,'Lagrange '+n.slot);
     n.terms=keys.map(normalize);
@@ -63,6 +67,27 @@ function mapDirectory(entries,lookup){
     return local||n||null;
   }
   return {all,systems,models,resolve};
+}
+
+// Directory and projected labels share one set of pictograms. Names classify
+// landmarks for browsing only. They say nothing about current access.
+const poiSymbols=[
+  ['Spaceport',/Spaceport|Landing Zone/i,'M12 2v20M3 15l9-8 9 8-9-3zM8 21l4-3 4 3'],
+  ['City district',/^(Area\d+.*|Lorville|New Babbage|Orison)$/i,'M2 21h20M4 21V9h5v12M9 10V4h6v17M15 12h5v9M12 4V1'],
+  ['Medical',/Clinic|Hospital|Medstation|Care Center|Orison General|Maria Pure of Heart|Green Imperial Medical|Pharmacy/i,'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'],
+  ['Security',/^HDRSO-|Security|Klescher|Contested Zone|Ghost Arena/i,'M12 2 4 5v6q0 6 8 11 8-5 8-11V5zM12 7v5m0 4v.1'],
+  ['Mining',/^HDMS-|Mining|Mines|Mineral Reserve|Kudre Ore/i,'M4 20 16 8M7 4q11-1 13 13L14 10z'],
+  ['Salvage',/Salvage|Scrap|Reclamation|Waste|Breaker Yard/i,'M5 6h14l-1 15H6zM3 6h18M9 6V3h6v3M10 10v7m4 0v-7'],
+  ['Research',/Research|^Onyx Facility|Data ?Center/i,'M9 3h6M10 3v7L4 20q8 3 16 0l-6-10V3M8 14h8'],
+  ['Agriculture',/Farm|Growery|Hydroponics/i,'M4 20 16 8M7 17Q0 6 20 3q0 20-13 14Z'],
+  ['Logistics',/Distribution|Logistics|Depot|Cargo|Storage|Transport Hub|^HDSF-/i,'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 5l9 5'],
+  ['Industry',/Processing|Production|Workcenter|Manufacturing|^HDPC-/i,'M3 20V4h4l1 9 6-5v5l7-5v12zM7 16h2m4 0h3'],
+  ['Shelter',/Shelter/i,'M2 12 12 3l10 9M5 10v11h14V10M10 21v-7h4v7'],
+  ['Station POI',null,'M3 7h18v10H3zM7 7V4h10v3M7 17v3h10v-3M8 12h8'],
+  ['Surface POI',null,'M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0']
+].map(([name,pattern,path])=>({name,pattern,path}));
+function poiSymbol(node){
+  return poiSymbols.find(s=>s.pattern?.test(node.name))||poiSymbols.at(node.type==='facility'?-2:-1);
 }
 
 // Short offline pilot notes. A directory entry does not guarantee that a
@@ -275,11 +300,12 @@ function setupNavigation(){
       empty.textContent=query?'No matching locations. Try a shorter name.':filter==='Nearby'?'No moons or stations indexed here. Browse POIs or orbital markers.':'No named POIs indexed here.';
       list.append(empty);
     }
-    limit=0;more();
+    // Include the currently selected result even if it lies past the first page.
+    limit=0;more(Math.max(65,rows.indexOf(pick)+1));
     list.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
   }
-  function more(){
-    const end=Math.min(limit+65,rows.length);
+  function more(count=65){
+    const end=Math.min(limit+count,rows.length);
     for(;limit<end;limit++){
       const n=rows[limit],item=button('',()=>visit(n));
       item.className='mapItem';item.dataset.kind=n.type;
@@ -287,6 +313,11 @@ function setupNavigation(){
       if(n.asset){
         const img=document.createElement('img');
         img.alt='';img.src=n.asset.thumb;art.append(img);
+      }else if(n.symbol){
+        const ns='http://www.w3.org/2000/svg',icon=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+        icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
+        path.setAttribute('d',n.symbol.path);icon.append(path);art.append(icon);
+        item.dataset.category=n.symbol.name;
       }
       name.textContent=n.name;
       sub.textContent=n.type==='point'?(n.children[0]?.name||n.parent.name+' · Reference only'):

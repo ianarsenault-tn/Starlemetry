@@ -9,6 +9,7 @@ function setupCockpit(){
     return response.status===204?null:response.json();
   };
   $('openMfd').onclick=()=>{$('preferences').close();mfdDisplay.open()};
+  $('openCombat').onclick=()=>{$('preferences').close();mfdDisplay.open('combat')};
   $('deckMfd').onclick=()=>{$('actionDeck').close();mfdDisplay.open()};
   function profile(value){
     pilotInfo=value;visible('pilotCard',!!value);visible('pilotRemove',!!value);visible('mfPilot',!!value);
@@ -57,6 +58,8 @@ function setupCockpit(){
     visible('touchSetup',!session);visible('touchSession',!!session);
     $('openTouch').classList.toggle('sharing',!!session);
     write('touchLabel',session?'Sharing on':'Pair device');
+    $('quickPair').classList.toggle('sharing',!!session);
+    $('quickPair').querySelector('span').textContent=$('touchLabel').textContent;
     write('touchNote','');
     if(!session){
       $('touchAddress').replaceChildren(...hosts.map(x=>new Option(x.name+' / '+x.address,x.address)));

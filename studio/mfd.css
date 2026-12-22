@@ -66,6 +66,13 @@
 @media(hover:hover){#mfd .mfKey:not(:disabled):hover{border-color:var(--tint);background:#123753}}
 .mfBar{min-height:48px;color:var(--muted);font-size:clamp(14px,1.05vw,20px);border-top:1px solid var(--rule);padding-top:12px}
 #mfMessage{flex:1}
+#mfMessage[data-tone=sending]{color:var(--ice)}
+#mfMessage[data-tone=accepted]{color:#7ce2c6}
+#mfMessage[data-tone=error]{color:var(--amber)}
+#mfBadge.mfLocked:before{width:9px;height:8px;border:1.5px solid currentColor;border-radius:2px;background:none;box-shadow:none}
+#mfBadge.mfLocked{position:relative}
+#mfBadge.mfLocked:after{content:'';position:absolute;left:2px;top:calc(50% - 9px);width:5px;height:5px;border:1.5px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0}
+#mfd #cpActions button.mfPulse{opacity:1;color:var(--ice);border-color:var(--ice);background:#144264}
 #mfEditor{overflow:auto;gap:12px;padding-bottom:12px}
 #mfEditor label,#mfPairing label{color:#b3d1ea;font-size:14px;display:block;flex:1;min-width:0}
 #mfEditor :is(input,select),#mfPairing input{display:block;width:100%;margin-top:5px;font-size:16px;color:#fff;padding:0 10px;font-weight:400}

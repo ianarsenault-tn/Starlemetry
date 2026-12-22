@@ -18,6 +18,40 @@ def check(browser):
         pg.screenshot(path=str(PROOF/('deck-'+name+'.jpg')),quality=93,type='jpeg')
     expect(item('space')).to_have_attribute('data-loaded','Models/Stanton/Port-Tressler.glb')
     click('flightSettings')
+    tabs=pg.locator('#preferences [role=tab]')
+    expect(tabs).to_have_count(5)
+    item('tabFlight').press('End')
+    expect(item('tabPersonalization')).to_be_focused()
+    item('tabPersonalization').press('ArrowDown')
+    expect(item('tabFlight')).to_be_focused()
+    for w,h in [(320,670),(844,390),(1440,900)]:
+        pg.set_viewport_size(dict(width=w,height=h))
+        expect(pg.get_by_role('tablist',name='Settings sections')).to_have_attribute('aria-orientation',
+            'horizontal' if w<=700 or h<=520 else 'vertical')
+        for i in range(5):
+            pg.keyboard.press('ArrowRight')
+            tab=tabs.nth((i+1)%5)
+            expect(tab).to_be_focused()
+            expect(tab).to_have_attribute('aria-selected','true')
+            expect(pg.locator('#preferences [role=tabpanel]:visible')).to_have_count(1)
+            panel=item(tab.get_attribute('aria-controls'))
+            assert panel.evaluate('p=>p.scrollWidth<=p.clientWidth+1 && p.clientHeight>0')
+    click('tabDisplay')
+    pg.evaluate("""()=>{
+      const save=Storage.prototype.setItem;
+      try{
+        Storage.prototype.setItem=()=>{throw new Error('Storage full')};
+        document.getElementById('nightMode').click();
+      }finally{Storage.prototype.setItem=save;}
+    }""")
+    expect(item('preferenceError')).to_contain_text('Could not save')
+    expect(item('nightMode')).not_to_be_checked()
+    click('tabFlight')
+    expect(item('preferenceError')).to_be_visible()
+    click('autoFinal')
+    expect(item('preferenceError')).to_be_hidden()
+    click('autoFinal')
+    print('PASS settings keyboard navigation, narrow panes, visible save failure and recovery')
     expect(item('calls')).not_to_be_checked()
     item('sinkLimit').press('ArrowRight')
     expect(item('limitOutput')).to_have_text('4.5 m/s')
@@ -32,6 +66,10 @@ def check(browser):
     for pos,expected in enumerate(['parked','takeoff','cruise','combat','align','quantum','arrival','approach','approach','approach','touchdown']):
         pg.evaluate('advanceDemo()')
         phase(expected)
+        if expected in ('takeoff','cruise'):
+            expect(item('combatStrip')).to_be_visible()
+            readout=item('combatStrip').locator('.cpMiniRead')
+            expect(readout).to_have_text('Shields 100% · Ready 0 / 4' if expected=='takeoff' else 'Ready 0 / 4')
         if expected in ('cruise','arrival','takeoff','parked'):snapshot(expected)
         if expected=='combat':
             snapshot('combat')

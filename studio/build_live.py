@@ -84,10 +84,11 @@ def build():
     parts['DATA']+='const fleet='+json.dumps(ships+vehicles,ensure_ascii=False,separators=(',',':'))+';const shipPreviews='+json.dumps(previews)+';'
     parts['DECK']+=read('hangar.js')+read('flight-art.js')+read('motion.js')+read('trace.js')+read('instruments.js')+read('operations.js')+read('portrait.js')+read('guidance.js')
     parts['DECK']+=read('action-info.js')+read('actions.js')+read('share.js')
-    parts['DECK']+=read('node_modules/qrcode-generator/dist/qrcode.js')+read('mfd.js')+read('cockpit.js')
-    parts['STYLE']+=read('mfd.css')+read('cockpit.css')
+    parts['DECK']+=read('node_modules/qrcode-generator/dist/qrcode.js')+read('mfd.combat.js')+read('mfd.js')+read('cockpit.js')
+    parts['STYLE']+=read('mfd.css')+read('mfd.combat.css')+read('cockpit.css')
     parts['DECK']+=read('navigation.js')+read('map-scene.js')
-    parts['STYLE']+=read('navigation.css')
+    parts['STYLE']+=read('navigation.css')+read('preferences.css')+read('mfd.display.css')
+    parts['DECK']+=read('preferences.js')
     for section in ('diagnostics','deck','preferences','hangar','instruments','actions','navigation','mfd','cockpit'):
         html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))
     version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')

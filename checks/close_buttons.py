@@ -21,7 +21,9 @@ def run(browser):
     for width,height in [(1440,900),(390,844),(844,390)]:
         page.set_viewport_size(dict(width=width,height=height))
         for trigger,dialog in triggers.items():
-            if trigger in ('openTouch','openPilot'):page.locator('#flightSettings').click()
+            if trigger in ('openTouch','openPilot'):
+                page.locator('#flightSettings').click()
+                page.locator('#tabDevices' if trigger=='openTouch' else '#tabPersonalization').click()
             if trigger in ('i','v'):page.keyboard.press(trigger)
             else:page.locator('#'+trigger).click()
             panel=page.locator('#'+dialog)

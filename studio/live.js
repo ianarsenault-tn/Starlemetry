@@ -293,7 +293,7 @@ function choose(e){
   if(online!=='off'||playback)return;
   flightFx.reset();
   selected=e;manual=systemsPinned=false;lastDecision=null;previousHeight=null;spoken.clear();recent=null;lastFlight=null;director.reset();historyV.length=0;
-  layout('atlas');visible('sceneNote',false);
+  layout('atlas');visible('sceneNote',false);visible('combatStrip',false);
   write('system',e.system+' system');
   $('source').href='https://robertsspaceindustries.com/galactapedia/article/'+(refs[e.name]||refs[e.system]);
   write('type',[e.group==='Worlds'?e.system+' '+e.code:e.system,e.kind,e.status].filter(Boolean).join('  ·  '));
@@ -367,16 +367,32 @@ const guidance={
   error:'The stream stopped. Disconnect and try again.',
   closed:'The local bridge is unavailable. Start Starlemetry.exe and use the new tab.'
 };
+let connectionTimer;
+function connectionNotice(status){
+  const node=$('flightNotice');
+  clearTimeout(connectionTimer);
+  const message={online:fixture?'Simulator connected':'Telemetry connected',off:'Telemetry disconnected',
+    stale:'Signal lost · Waiting for the game',closed:'Local bridge offline',error:'Telemetry interrupted'}[status];
+  node.hidden=!message||document.hidden||!!playback;
+  if(node.hidden)return;
+  node.dataset.tone=status==='online'?'accepted':status==='off'?'neutral':'warn';
+  node.textContent=message;
+  // A reconnect can arrive while the prior notice is fading out.
+  for(const animation of node.getAnimations())animation.currentTime=0;
+  connectionTimer=setTimeout(()=>{node.hidden=true},3200);
+}
 function telemetryLabel(){
   write('signalText',playback?playback.meta.source==='game'?'Replay':'Sim replay':fixture?'Simulator':statusText[online]);
   $('signal').dataset.color=playback||fixture?'gold':online==='online'?'cyan':['auth','stale','version','closed','error'].includes(online)?'red':online==='off'?'':'gold';
   $('signal').title=playback?'Viewing a saved flight':fixture?'Simulator connection':guidance[online]||'Connect game telemetry';
   $('signal').setAttribute('aria-label',playback?'Replay diagnostics':'Telemetry connection');
+  write('prefsStatus',playback?'Replay diagnostics':statusText[online]);
 }
 let lastDecision=null,lastSampleTime=0;
 function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
   const previousPhase=lastDecision?.phase;
   recent=s;lastSampleTime=now;
+  if(playback)mfdDisplay.observe(s);
   const d=decision||director.step(s,now),q=s.qt||{},f=s.flight||{},sys=s.systems||{};
   lastDecision=d;
   const jumping=['align','quantum'].includes(d.mode);
@@ -394,6 +410,10 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
   }else if(d.mode==='flight'||d.mode==='approach')trend(now,f.vsi,seek,landing);
   lastFlight=s.ship;
   layout(next,phase);
+  const inShip=s.status==='online'&&s.vehicleType===1&&!!s.systems;
+  const showAltitude=phase==='takeoff'||valid(radarOf(f));
+  flightPower(sys,inShip&&['cruise','takeoff','arrival'].includes(phase),showAltitude);
+  systemsPower(sys,inShip&&['systems','combat','parked'].includes(phase));
   const e=d.model;
   loadScene(e);
   write('system',e?.system?e.system+' system':d.at.system?d.at.system+' system':'Flight deck');
@@ -443,7 +463,7 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
   }else{
     write('type',d.phase==='combat'?'Free flight':d.reason);
     setTitle(placeName(d.at.place)||'Free flight');
-    if(phase==='takeoff'||valid(radarOf(f))){
+    if(showAltitude){
       flightFacts('Radar altitude',measure(radarOf(f),'m'),'Vertical speed',signedRate(f.vsi)+' m/s');
     }else flightFacts('Shields',percent(sys.shield),'Health',percent(sys.health));
     const issue=alertName(sys.alerts);
@@ -567,7 +587,7 @@ visible('exitLauncher',!!key);
 let lastSignal=0;
 function receive(s){
   actionDeck.observe(s);
-  mfdDisplay.observe(s);
+  if(!playback||s.status!=='off')mfdDisplay.observe(s);
   if(s.status==='exited'){finishExit();return;}
   lastSignal=performance.now();
   if(s.status==='off'&&online==='off')return;
@@ -576,6 +596,7 @@ function receive(s){
   if(online!==s.status){
     if(s.status==='connecting'||online==='off')resetFlightLog();
     online=s.status;telemetryLabel();connectionUI();
+    connectionNotice(online);
     if(online==='off'){resetFlightLog();choose(selected);refreshMeter();}
     if(online==='auth'&&!$('connect').open)$('connect').showModal();
     if(online==='online'&&$('connect').open&&!$('leave').hidden)$('connect').close();
@@ -659,6 +680,7 @@ function bind(){
     if(e.key.toLowerCase()==='i'){instruments.open();return;}
     if(e.key.toLowerCase()==='a'&&!e.repeat){actionDeck.open();return;}
     if(e.key.toLowerCase()==='v'&&!e.repeat){mfdDisplay.open();return;}
+    if(e.key.toLowerCase()==='c'&&!e.repeat){mfdDisplay.open('combat');return;}
     if(e.key.toLowerCase()==='m'&&!e.repeat&&flytime===null){starMap.open();return;}
     if(playback&&e.key==='Escape'){exitRecording();return;}
     if(playback&&e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleRecording();return;}
@@ -698,8 +720,17 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 const hideFlightHelp=setupFlightHelp(),performanceNotice=setupPerformanceNotice();
 const actionDeck=setupActionDeck();
-const mfdDisplay=setupMfd({token:key,simulator:fixture,connect:()=>$('signal').click(),replaying:()=>!!playback});
-setupCockpit();
+const mfdDisplay=setupMfd({token:key,simulator:fixture,connect:()=>$('signal').click(),replaying:()=>!!playback,
+  async drawHull(s,canvas,current){
+    const row=shipIndex.resolve(s);
+    if(!row)return false;
+    const bytes=await getScan(row);
+    return current()&&drawVessel(bytes,canvas,...(row.vehicle?row.angle:[0,Math.PI/2]),1,true);
+  }
+});
+const flightPower=combatStrip($('combatStrip'),()=>mfdDisplay.open('combat'));
+const systemsPower=combatStrip($('combatAccess'),()=>mfdDisplay.open('combat'));
+setupCockpit();setupSettings();
 const starMap=setupNavigation();
 setupShare();
 const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instruments=createInstruments();

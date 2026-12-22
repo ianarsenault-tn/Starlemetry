@@ -29,6 +29,8 @@ Ship variants with identical holograms use the same file through `sharedScans` i
 
 If you restored the previous Preview 2 archive, run the ground generator after `npm ci` and before packaging to replace the earlier vehicle models. It writes the GLBs, offline files and fleet thumbnails. It accepts individual scan IDs such as `gv-roc`. Run `python -B checks/ship_models.py` after rebuilding the dashboard to check the inventory, offline files and rendered views.
 
+The phone display uses the top-down scans in `studio/touch-hulls.zip`. Run `python -B studio/touch_previews.py` after changing a hologram or its vehicle class mapping. This uses Chrome and Python Playwright to render the current models. Rebuild the launcher to include the new scans.
+
 ### Optional vehicle reference check
 
 The [study register](../studio/vehicle-references.json) records the source URL, SHA-256 and previous top, side and front silhouette scores for each of the 31 revised designs. If you have the reference files locally, place them in `.build/ref/vehicle/` as `<reference>.ctm` using the register’s `reference` field, then run `python -B checks/vehicle_silhouettes.py`. The X1 and X1 Force both use `x1.ctm`. Building and running Starlemetry requires no vehicle CTMs.

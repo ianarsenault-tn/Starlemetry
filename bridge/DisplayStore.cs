@@ -4,7 +4,8 @@ using Microsoft.AspNetCore.Http.Features;
 // A local display preference. Never passed to the receiver or the recorder.
 sealed partial class DisplayStore(bool simulator)
 {
-    public record Settings(string Quality, bool FinalApproach, bool ShowPortrait, byte[]? Portrait);
+    public record Settings(string Quality, bool FinalApproach, bool ShowPortrait, byte[]? Portrait,
+        bool NightMode = false, int DayBrightness = 100, int NightBrightness = 65);
     static readonly Settings Defaults = new("balanced", true, false, null);
     readonly string directory = simulator
         ? Path.Combine(Path.GetTempPath(), "Starlemetry-simulator")
@@ -43,6 +44,7 @@ sealed partial class DisplayStore(bool simulator)
 
     static bool Valid(Settings value) =>
         value.Quality is "eco" or "balanced" or "high" &&
+        value.DayBrightness is >= 40 and <= 100 && value.NightBrightness is >= 40 and <= 100 &&
         (value.Portrait is null || value.Portrait is { Length: <= 192 * 1024 } and [255, 216, 255, .., 255, 217]);
 
     Settings Load()

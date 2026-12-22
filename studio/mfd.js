@@ -1,10 +1,13 @@
 // Shared by the dashboard and the small paired-device page. No bridge or
 // permission is inferred from a saved keycap, even if the action ID matches.
-function setupMfd({token,controls=true,remote=false,simulator=false,connect,replaying=()=>false}){
+function setupMfd({token,controls=true,remote=false,simulator=false,connect,replaying=()=>false,drawHull}){
   const el=id=>document.getElementById('mf'+id),panel=document.getElementById('mfd');
   const set=(node,value)=>{if(node.textContent!==value)node.textContent=value};
   const show=(id,value)=>{el(id).hidden=!value};
-  const say=text=>set(el('Message'),text);
+  function say(text,tone=''){
+    set(el('Message'),text);
+    el('Message').dataset.tone=tone;
+  }
   const num=Number.isFinite,dash='—';
   const time=ms=>ms?(ms/1000).toFixed(1)+' s':'Tap';
   const slotNo=i=>String(i+1).padStart(2,'0');
@@ -13,11 +16,52 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   const defaults=()=>sample.slice(0,12).map(x=>slot(x.name));
   const shared='shared',local='starlemetry.mfd.v1';
   let frame,model=shared,fresh=0,lastRender=0,monitor;
-  let practice=false,ticket=null,serial=0,rows=[],loading=false,pending=false,context='',guarded,timeout;
+  let practice=false,ticket=null,serial=0,rows=[],loading=false,pending=false,context='',guarded,timeout,feedback;
   let layouts={},ready=false,edit=null,index=0,moving=false,saving=false;
+  let combat=false,savedMessage='';
+  const expand=el('Expand');
+  let ownsScreen=false;
+  function cockpit(on){
+    panel.classList.toggle('mfCockpit',on);
+    expand.setAttribute('aria-pressed',String(on));
+    expand.title=on?'Exit cockpit mode':'Cockpit mode';
+    expand.firstElementChild.firstElementChild.setAttribute('d',on?
+      'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6':'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6');
+    panel.scrollTop=0;
+    if(!on&&ownsScreen){
+      ownsScreen=false;
+      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    }
+  }
+  expand.onclick=async()=>{
+    if(edit||guarded||pending)return;
+    const enter=!panel.classList.contains('mfCockpit');
+    cockpit(enter);
+    // A compact layout is still usable in browsers without the Fullscreen API.
+    if(!enter||document.fullscreenElement||!document.fullscreenEnabled)return;
+    try{
+      await document.documentElement.requestFullscreen();
+      ownsScreen=true;
+      if(!panel.open||!panel.classList.contains('mfCockpit'))cockpit(false);
+    }catch{/* Keep the in-page cockpit. */}
+  };
+  document.addEventListener('fullscreenchange',()=>{
+    if(ownsScreen&&!document.fullscreenElement)cockpit(false);
+  });
+  if(remote){
+    let brightness=100;
+    show('Dim',true);
+    el('Dim').onclick=()=>{
+      brightness=brightness===100?70:brightness===70?50:100;
+      document.body.classList.toggle('night',brightness<100);
+      document.body.style.setProperty('--shade-level',(100-brightness)/100);
+      el('Dim').title='Display brightness '+brightness+'%';
+      el('Dim').setAttribute('aria-label',el('Dim').title);
+    };
+  }
   const active=()=>edit?.slots??layouts[model]??layouts[shared]??defaults();
   const idOf=s=>/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s?.shipClass||'')?s.shipClass:shared;
-  const freshFrame=()=>frame?.status==='online'&&performance.now()-fresh<=2000;
+  const freshFrame=()=>frame?.status==='online'&&(replaying()||performance.now()-fresh<=2000);
   function state(){
     if(document.hidden||replaying()||!controls||!token)return 'locked';
     if(!freshFrame())return 'offline';
@@ -37,7 +81,10 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   function forget(t){if(t)request('actions/lock',{ticket:t},true).catch(()=>{})}
   function dismiss(){clearTimeout(timeout);guarded=null;if(el('Guard').open)el('Guard').close()}
   function lock(){
-    buttons.forEach(b=>b.classList.remove('mfPulse'));serial++;forget(ticket);ticket=null;pending=loading=false;dismiss();
+    clearTimeout(feedback);
+    savedMessage='';
+    panel.querySelectorAll('.mfPulse').forEach(b=>b.classList.remove('mfPulse'));
+    serial++;forget(ticket);ticket=null;pending=loading=false;dismiss();
     panel.classList.remove('mfHot');
   }
   function catalog(items){
@@ -51,21 +98,38 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   function explain(){
     if(edit)return moving?'Tap a destination to move or swap.':'Choose a button to edit. Controls are locked.';
     if(practice)return 'Practice only. No commands go to the game.';
+    if(ticket&&combat)return 'Power commands require confirmation.';
     if(ticket)return simulator?'Simulator linked. Tap once to send.':'Live controls. One tap sends one command.';
     if(remote&&frame?.status==='lost')return 'Link lost. Check sharing on the PC. Pair again if needed.';
-    if(!controls)return 'Display only. Allow game controls on the PC to unlock.';
+    if(!controls)return 'Display only. Enable controls on the PC before pairing.';
     if(replaying())return 'Replay · Practice only.';
     if(loading)return 'Checking available controls…';
     if(!linked())return remote?'Connect on the PC and return to the game.':'Connect to Star Citizen and return to your character.';
+    if(combat&&rows.length&&!document.querySelector('#cpActions button'))return 'No power commands for this seat.';
     return rows.length?'Unlock to send a command.':'Check Game Telemetry Actions and refresh.';
   }
   function toolbar(){
     panel.classList.toggle('mfEditing',!!edit);
     panel.classList.toggle('mfHot',!!ticket);
-    set(el('Badge'),edit?'Editing':practice?'Practice':ticket?(simulator?'Simulator':'Live'):'Locked');
+    set(el('Badge'),edit?'Editing':practice?'Practice':ticket?(simulator?'Simulator':'Live'):controls?'Locked':'View only');
+    el('Badge').classList.toggle('mfLocked',!edit&&!practice&&!ticket);
     show('Link',!edit&&(controls||practice)&&!replaying()&&!!token);
     show('Practice',!edit&&!practice);
-    show('Edit',!edit);
+    show('Edit',!edit&&!combat);
+    show('Expand',!edit);
+    expand.disabled=pending;
+    show('Switch',!edit);
+    el('Switch').disabled=pending;
+    show('Vehicle',!combat);show('Combat',combat);
+    set(el('Title'),combat?'Combat & power':'Vehicle MFD');
+    set(el('SwitchText'),combat?'Vehicle MFD':'Combat & power');
+    el('Switch').title=el('SwitchText').textContent;
+    el('Switch').setAttribute('aria-label',el('Switch').title);
+    el('SwitchIcon').setAttribute('d',combat?'M3 4h18v13H3zM7 21h10M12 17v4M6 11h3l2-4 3 7 2-3h2':
+      'm12 2 9 4v6q0 5-9 10-9-5-9-10V6zM7 12h3l2-4 2 8 1-4h2');
+    const bar=combat?document.getElementById('cpBar'):el('Save').parentNode;
+    if(el('Message').parentNode!==bar)bar.prepend(el('Message'));
+    if(combat)combatPanel.actions(rows,!!(ticket||practice)&&!pending);
     show('Cancel',!!edit);show('Save',!!edit);show('Flight',!edit);show('Editor',!!edit);
     el('Link').disabled=loading;
     el('Edit').disabled=!ready||pending||loading;
@@ -75,6 +139,23 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     set(el('Layout'),edit?(edit.ship===shared?'Shared layout':edit.ship.replaceAll('_',' ')):
       model!==shared&&Object.hasOwn(layouts,model)?'Vehicle layout':'Shared layout');
   }
+  function activate(item,button,confirmPower=false){
+    if(!usable(item)||pending||guarded||edit||(!ticket&&!practice)||document.hidden)return;
+    const action=names.get(item.name);
+    if(action.guarded||confirmPower){
+      guarded={item,action,button};
+      set(el('Question'),(practice?'Simulate ':simulator?'Send to simulator · ':'Send to game · ')+action.title+'?');
+      set(el('Warning'),action.name+' · '+time(item.holdMs)+' — '+action.help);
+      el('Guard').showModal();timeout=setTimeout(dismiss,8000);
+    }else send(item,action,button,false);
+  }
+  const combatPanel=setupCombat({request,drawHull,invoke:(action,button)=>{
+    if(combat&&names.get(action.name)===action)activate(slot(action.name),button,true);
+  }});
+  el('Switch').onclick=()=>{
+    if(edit||pending||guarded)return;
+    combat=!combat;paint();panel.scrollTop=0;
+  };
   const buttons=Array.from({length:12},(_,i)=>{
     const b=document.createElement('button');
     b.className='mfKey';b.dataset.slot=i;
@@ -85,21 +166,15 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
         if(moving){const s=edit.slots;[s[index],s[i]]=[s[i],s[index]];moving=false}
         index=i;fields();paint();return;
       }
-      const item=active()[i];
-      if(!item||!usable(item)||pending||guarded)return;
-      const action=names.get(item.name);
-      if(action.guarded){
-        guarded={item,action,i};
-        set(el('Question'),(practice?'Simulate ':simulator?'Send to simulator · ':'Send to game · ')+action.title+'?');
-        set(el('Warning'),action.name+' · '+time(item.holdMs)+' — '+action.help);
-        el('Guard').showModal();timeout=setTimeout(dismiss,8000);
-      }else send(item,action,i,false);
+      if(!combat)activate(active()[i],b);
     };
     el('Grid').append(b);return b;
   });
   const usable=k=>k&&names.has(k.name)&&(!k.holdMs||names.get(k.name).holdable);
-  function paint(text=explain()){
-    toolbar();say(text);
+  function paint(text,tone){
+    if(text==null&&savedMessage){text=savedMessage;tone='accepted'}
+    toolbar();say(text??explain(),tone);
+    if(combat){readings();return}
     const slots=active();
     buttons.forEach((b,i)=>{
       const k=slots[i],a=k&&info(k),ok=usable(k);
@@ -115,9 +190,12 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     });
     readings();
   }
+  let lastHeading=null;
   function readings(){
     const s=freshFrame()?frame:null,f=s?.flight||{},x=s?.systems||{};
     const ground=[2,3].includes(s?.vehicleType);
+    const source=!s?'Telemetry offline':(replaying()?'Replay':simulator?'Simulator':'Telemetry')+' / '+(ground?'Ground':s.seated?'In vehicle':'On foot');
+    if(combat){combatPanel.render(s,source);return}
     const gear=['','Up','Deploying','Down','Retracting'][f.gear];
     const stateText=(v,a='On',b='Off')=>v==null?'':v?a:b;
     const values={v_lights:stateText(x.lights),v_deploy_landing_system:gear,
@@ -132,14 +210,21 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
       b.classList.toggle('mfLit',!!state&&['On','Locked','Closed','Down','Spooled'].includes(state));
     });
     if(edit)return;
-    set(el('Source'),!s?'Telemetry offline':(simulator?'Simulator':replaying()?'Replay':'Telemetry')+' / '+(ground?'Ground':s.seated?'In vehicle':'On foot'));
+    set(el('Source'),source);
     set(el('Ship'),s?.ship||s?.shipClass?.replaceAll('_',' ')||'No vehicle');
     set(el('Speed'),num(f.speed)?String(Math.round(f.speed*(ground?3.6:1))):dash);
     set(el('Units'),ground?'km/h':'m/s');
     const degrees=num(f.heading)?(Math.round(f.heading)%360+360)%360:null;
     set(el('Heading'),'HDG '+(degrees===null?dash:String(degrees).padStart(3,'0')+'°'));
     el('Needle').style.display=degrees===null?'none':'';
-    if(degrees!==null)el('Needle').setAttribute('transform','rotate('+degrees+')');
+    // Travel across north by the shorter arc. Reset on stale or missing data.
+    if(degrees===null)lastHeading=null;
+    else{
+      const needle=el('Needle');
+      needle.style.transitionDuration=lastHeading===null?'0s':'';
+      lastHeading=lastHeading===null?degrees:lastHeading+((degrees-lastHeading%360+540)%360-180);
+      needle.style.transform='rotate('+lastHeading+'deg)';
+    }
     set(el('HeightLabel'),ground?'Doors':'Radar altitude');set(el('RateLabel'),ground?'Locks':'Vertical speed');
     set(el('Height'),ground?(values.v_close_all_doors||dash):num(f.radar)?Math.round(f.radar).toLocaleString()+' m':dash);
     set(el('Rate'),ground?(values.v_lock_all_doors||dash):num(f.vsi)?f.vsi.toFixed(1)+' m/s':dash);
@@ -174,12 +259,14 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     }
     ticket=unlock?reply.ticket:null;catalog(reply.actions.map(describeAction));paint();
   }
-  async function send(item,action,i,confirmed){
+  async function send(item,action,button,confirmed){
     if(!panel.open||document.hidden||edit||pending||!usable(item)||(!practice&&!ticket))return;
     if(ticket&&(!linked()||context!==state())){sync(true);return}
     const call=serial;
-    pending=true;paint('Sending · '+action.title);
-    buttons[i].classList.add('mfPulse');
+    clearTimeout(feedback);
+    savedMessage='';
+    pending=true;paint((practice?'Simulating · ':'Sending · ')+action.title,'sending');
+    button.classList.add('mfPulse');
     const start=performance.now();
     let status='simulated';
     if(ticket){
@@ -189,15 +276,24 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     if(call!==serial)return;
     const ok=['accepted','simulated'].includes(status);
     if(!ok&&!['inactive','limited','filtered','hold','failed'].includes(status)){
-      lock();paint(failure[status]||'Response uncertain. Check the game before trying again.');return;
+      lock();paint(failure[status]||'Response uncertain. Check the game before trying again.','error');return;
     }
-    say(ok?(practice?'Simulated · ':'Accepted · ')+action.title+' / '+time(item.holdMs):failure[status]||'Game declined this action.');
-    setTimeout(()=>{if(call===serial){buttons[i].classList.remove('mfPulse');pending=false;paint(el('Message').textContent)}},Math.max(0,Math.max(400,ok?item.holdMs:0)-(performance.now()-start)));
+    const result=ok?(practice?'Simulated · ':'Accepted · ')+action.title+(item.holdMs?' / '+time(item.holdMs):''):
+      failure[status]||'Game declined this action.';
+    const tone=ok?'accepted':'error';
+    say(result,tone);
+    setTimeout(()=>{
+      if(call!==serial)return;
+      button.classList.remove('mfPulse');pending=false;paint(result,tone);
+      feedback=setTimeout(()=>{
+        if(call===serial&&el('Message').textContent===result)say(explain());
+      },3500);
+    },Math.max(0,Math.max(400,ok?item.holdMs:0)-(performance.now()-start)));
   }
   el('Confirm').onclick=e=>{
     if(!guarded||!e.isTrusted||e.detail>1)return;
-    const {item,action,i}=guarded;
-    dismiss();send(item,action,i,true);
+    const {item,action,button}=guarded;
+    dismiss();send(item,action,button,true);
   };
   el('Reject').onclick=dismiss;el('Guard').oncancel=dismiss;
   function sync(force=false){
@@ -205,7 +301,6 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     const next=state(),ship=freshFrame()?idOf(frame):shared;
     if(!force&&next===context&&ship===model)return;
     context=next;model=ship;lock();
-    buttons.forEach(b=>b.classList.remove('mfPulse'));
     if(edit){paint('Editing the selected layout. Save or cancel before controlling the vehicle.');return}
     catalog(practice?sample:[]);paint();
     if(!practice&&linked())discover(false);
@@ -300,28 +395,39 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
       if(token)await request('mfd',{ship,slots});
       else localStorage.setItem(local,JSON.stringify(next));
       layouts=next;edit=null;sync(true);
-      say(inherit?'Layout reset.':'Layout saved · '+(ship===shared?'All vehicles':ship.replaceAll('_',' ')));
+      const message=inherit?'Layout reset.':'Layout saved · '+(ship===shared?'All vehicles':ship.replaceAll('_',' '));
+      savedMessage=message;say(message,'accepted');
+      feedback=setTimeout(()=>{
+        savedMessage='';
+        if(el('Message').textContent===message)say(explain());
+      },3500);
     }catch{say('Save failed. Your draft is still open.')}
     finally{
       saving=false;el('Editor').inert=false;el('Save').disabled=el('Cancel').disabled=false;
-      if(!edit)paint(el('Message').textContent);
+      if(!edit)paint(el('Message').textContent,el('Message').dataset.tone);
     }
   }
   el('Save').onclick=save;
   function cancel(){if(!saving){edit=null;sync(true)}}
   el('Cancel').onclick=cancel;
-  panel.oncancel=e=>{if(remote||edit)e.preventDefault();if(edit)cancel()};
+  panel.oncancel=e=>{
+    if(remote||edit||panel.classList.contains('mfCockpit'))e.preventDefault();
+    if(edit)cancel();
+    else if(panel.classList.contains('mfCockpit'))cockpit(false);
+  };
   panel.addEventListener('keydown',e=>{
     if(e.repeat&&['Enter',' '].includes(e.key)&&e.target.tagName==='BUTTON')e.preventDefault();
   });
-  panel.addEventListener('close',()=>{clearInterval(monitor);lock();edit=null;ready=false});
+  panel.addEventListener('close',()=>{clearInterval(monitor);lock();cockpit(false);edit=null;ready=false});
   document.addEventListener('visibilitychange',()=>{if(panel.open)sync(true)});
   window.addEventListener('pagehide',lock);
   if(remote)show('Close',false);
-  async function open(){
+  async function open(view){
     if(panel.open||saving)return;
+    combat=view==='combat';
     panel.showModal();practice=replaying()||!token;ready=false;layouts={};context='';
     sync(true);
+    panel.scrollTop=0;
     monitor=setInterval(()=>{sync();if(!freshFrame())readings()},400);
     try{
       const data=token?await request('mfd'):JSON.parse(localStorage.getItem(local)||'{}');
