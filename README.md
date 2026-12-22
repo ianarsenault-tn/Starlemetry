@@ -4,11 +4,22 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.7 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.7/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.7)
+**[Download Starlemetry 0.8 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.8/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.8)
 
 [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in version 0.7
+## New in version 0.8
+
+Press **V** to open the [Vehicle MFD](docs/USER-GUIDE.md#use-the-vehicle-mfd). Check speed, heading, shields, hull and fuel while keeping 12 touch controls within reach.
+
+![Anvil Carrack vehicle MFD with simulated readings and 12 Practice buttons](docs/screenshots/touch-mfd.jpg)
+
+- **Pair a phone or tablet.** Choose **Flight settings → Pair device** on your PC. Keep Star Citizen on **Local Only**. On a trusted private network, [follow the pairing guide](docs/USER-GUIDE.md#pair-a-phone-or-tablet) to scan the QR code and enter the eight-digit code. The game passphrase stays on the PC.
+- **Customize the buttons.** Choose **Edit layout** to assign actions, change labels, colors and hold times, or swap positions. Save one default or a layout for each vehicle class. Editing locks live controls.
+- **Try Practice first.** Device sharing and game control permission are optional. After you enable controls and choose **Unlock live**, one tap can send a command immediately.
+- **Load a public RSI profile.** [Look up a handle](docs/USER-GUIDE.md#load-an-rsi-profile) to show the pilot on the PC MFD. The paired display and flight recorder receive no profile fields.
+
+## Action Deck and surface navigation
 
 Press **A** to open the Action Deck. Connect from the deck and browse the controls Star Citizen reports for your session. Choose **Unlock live**, select an action, then press **Send to game**. The deck locks on a seat change or lost signal. **Practice** stays available for offline use.
 

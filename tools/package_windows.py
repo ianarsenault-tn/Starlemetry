@@ -26,7 +26,7 @@ def sources():
     yield ROOT/'Starlemetry.html','Resources/Starlemetry.html'
     for name in ('LICENSE','NOTICE','TRADEMARKS.md','SDK_VERSION.md','sources.json'):
         yield ROOT/'sdk'/name,'Notices/Star-Citizen-SDK/'+name
-    for name in ('protobuf.txt','grpc-dotnet.txt'):
+    for name in ('protobuf.txt','grpc-dotnet.txt','qrcode-generator.txt'):
         yield ROOT/'bridge/notices'/name,'Notices/'+name
     yield ROOT/'studio/node_modules/three/LICENSE','Notices/three-js.txt'
     yield ROOT/'docs/NOTICE.md','Notices/Starlemetry.txt'

@@ -17,11 +17,13 @@ sealed partial class Receiver {
         internal readonly CancellationTokenSource Lifetime = new();
         internal readonly Dictionary<string,TriggerableAction> Allowed = new(StringComparer.Ordinal);
         internal string? Ticket;
+        internal object? Owner;
         internal bool Busy;
         internal long NextCatalog, NextList, NextTrigger;
         internal readonly Dictionary<string,long> Holding = new(StringComparer.Ordinal);
         internal void Lock() {
             Ticket=null;
+            Owner=null;
             Allowed.Clear();
         }
     }
@@ -78,7 +80,10 @@ sealed partial class Receiver {
     public Task<IResult> ActionCatalog(CancellationToken cancel) => DiscoverActions(false,cancel);
     public Task<IResult> ListActions(CancellationToken cancel) => DiscoverActions(true,cancel);
 
-    async Task<IResult> DiscoverActions(bool unlock, CancellationToken cancel) {
+    public void RevokeTouch(object owner) {
+        lock(sync) if(controls is {} link && link.Owner==owner) link.Lock();
+    }
+    public async Task<IResult> DiscoverActions(bool unlock, CancellationToken cancel, object? owner=null) {
         ActionLink link;
         CancellationTokenSource timeout;
         AsyncUnaryCall<ListTriggerableActionsResponse> call;
@@ -115,6 +120,7 @@ sealed partial class Receiver {
                     link.Lock();
                     foreach(var pair in allowed) link.Allowed.Add(pair.Key,pair.Value);
                     link.Ticket=Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
+                    link.Owner=owner;
                     return Results.Json(new { status="ready",ticket=link.Ticket,actions });
                 }
             } catch(RpcException e) {

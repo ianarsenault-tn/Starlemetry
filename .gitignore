@@ -13,6 +13,9 @@ flight-*.ndjson
 instruments.json
 display.json
 action-pins.json
+mfd.json
+pilot.json
+.playwright-cli/
 .env
 .env.*
 dist/

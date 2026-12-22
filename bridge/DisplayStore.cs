@@ -2,7 +2,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Http.Features;
 
 // A local display preference. Never passed to the receiver or the recorder.
-sealed class DisplayStore(bool simulator)
+sealed partial class DisplayStore(bool simulator)
 {
     public record Settings(string Quality, bool FinalApproach, bool ShowPortrait, byte[]? Portrait);
     static readonly Settings Defaults = new("balanced", true, false, null);

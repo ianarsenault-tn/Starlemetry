@@ -198,6 +198,6 @@ if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=CHROME,headless=True,
             args=['--enable-unsafe-swiftshader','--disable-background-networking','--disable-extensions'])
-        with patch.dict(os.environ,TEMP=tmp,TMP=tmp), child('Starlemetry.exe','--simulator','--no-browser') as proc:
+        with patch.dict(os.environ,TEMP=tmp,TMP=tmp), child(os.environ.get('STARLEMETRY_EXE','Starlemetry.exe'),'--simulator','--no-browser') as proc:
             capture(browser,bridge_url(proc))
         browser.close()

@@ -9,7 +9,8 @@ def run(browser):
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto((ROOT/'Starlemetry.html').as_uri())
     triggers={'flightSettings':'preferences','signal':'connect','diagnose':'diagnostics',
-              'browse':'library','browseShips':'hangar','i':'metricPanel','openActions':'actionDeck','openMap':'starMap'}
+              'browse':'library','browseShips':'hangar','i':'metricPanel','openActions':'actionDeck','openMap':'starMap',
+              'v':'mfd','openTouch':'touchDialog','openPilot':'pilotDialog'}
     assert len(triggers)==page.locator('dialog .close').count()
     def aligned(button,both=True):
         dx,dy=button.evaluate("""b=>{
@@ -20,7 +21,8 @@ def run(browser):
     for width,height in [(1440,900),(390,844),(844,390)]:
         page.set_viewport_size(dict(width=width,height=height))
         for trigger,dialog in triggers.items():
-            if trigger=='i':page.keyboard.press(trigger)
+            if trigger in ('openTouch','openPilot'):page.locator('#flightSettings').click()
+            if trigger in ('i','v'):page.keyboard.press(trigger)
             else:page.locator('#'+trigger).click()
             panel=page.locator('#'+dialog)
             close=panel.locator('.close')
@@ -38,9 +40,10 @@ def run(browser):
                     panel.locator('header').screenshot(path=PROOF/'close-header.png')
             close.click()
             expect(panel).to_be_hidden()
+            if trigger in ('openTouch','openPilot'):page.keyboard.press('Escape')
     assert not errors,errors
     page.close()
-    print('PASS centered vector X and dismissal in all eight dialogs and pin controls at three sizes')
+    print('PASS centered vector X and dismissal in all dialogs and pin controls at three sizes')
 
 if __name__=='__main__':
     with sync_playwright() as pw:

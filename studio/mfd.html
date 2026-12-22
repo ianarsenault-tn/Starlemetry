@@ -1,0 +1,46 @@
+<dialog id="mfd" aria-labelledby="mfTitle">
+  <div class="mfTop">
+    <div class="mfBrand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12V5h7m12 0h7v7m0 8v7h-7m-12 0H3v-7M6 17h6l3-7 4 12 2-5h5"/></svg><div><small>Starlemetry</small><h2 id="mfTitle">Vehicle MFD</h2></div></div>
+    <div id="mfBadge">Locked</div>
+    <button id="mfPractice">Practice</button><button id="mfLink" class="mfPrimary">Connect</button>
+    <button id="mfEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l4 4M4 20l5-1L21 7l-4-4L5 15zM13 20h8"/></svg>Edit layout</button>
+    <button id="mfClose" class="icon close" aria-label="Close MFD"></button>
+  </div>
+  <div class="mfBody">
+    <section class="mfFlight" id="mfFlight" aria-label="Vehicle telemetry">
+      <div class="mfShip"><small id="mfSource">Telemetry offline</small><h3 id="mfShip">No vehicle</h3><div id="mfPilot" hidden></div></div>
+      <div class="mfDial">
+        <svg viewBox="-150 -139 300 258" aria-hidden="true">
+          <circle r="102" fill="#093351" fill-opacity=".36" stroke="#29506a"/>
+          <circle r="91" stroke="#214661" stroke-dasharray="2 6"/>
+          <path id="mfTicks" stroke="#659ab7" stroke-width="1.6"/>
+          <g id="mfNeedle" stroke="currentColor"><path d="M0-123l-6 16 6-3 6 3z" fill="currentColor"/><path d="M0-102v14"/></g>
+          <g stroke="#5797b6"><path d="M-146 0h38m216 0h38M-90 83l-14 14h-30m224-14 14 14h30"/></g>
+        </svg>
+        <div class="mfDigital"><small id="mfHeading">HDG —</small><strong id="mfSpeed">—</strong><small id="mfUnits">m/s</small></div>
+      </div>
+      <div class="mfPair"><div><small id="mfHeightLabel">Radar altitude</small><b id="mfHeight">—</b></div><div><small id="mfRateLabel">Vertical speed</small><b id="mfRate">—</b></div></div>
+      <div id="mfGauges"></div>
+    </section>
+    <section id="mfEditor" aria-label="Button editor" hidden>
+      <div class="mfLine"><h3 id="mfSlotName">Button 01</h3><button id="mfClear">Clear</button></div>
+      <label>Save layout for<select id="mfScope"></select></label>
+      <label>Find an action<input id="mfFilter" type="search" placeholder="Name or action ID" autocomplete="off" maxlength="160"></label>
+      <label>Assigned action<select id="mfAssign"></select></label>
+      <small id="mfActionId"></small>
+      <label>Button label<input id="mfLabel" maxlength="24" autocomplete="off" placeholder="Use action name"></label>
+      <div class="mfLine"><label>Accent<select id="mfHue"><option value="cyan">Cyan</option><option value="gold">Amber</option><option value="mint">Mint</option><option value="violet">Violet</option></select></label>
+      <label id="mfTimeWrap">Press<select id="mfTime"></select></label></div>
+      <div class="mfLine"><button id="mfMove">Move button</button><button id="mfDefault">Reset layout</button></div>
+    </section>
+    <section class="mfConsole">
+      <div class="mfLine mfTitle"><small id="mfBoard">Control panel</small><small id="mfLayout">Shared layout</small></div>
+      <div id="mfGrid" aria-label="Vehicle controls"></div>
+      <div class="mfBar"><span id="mfMessage" role="status"></span><button id="mfCancel" hidden>Cancel</button><button id="mfSave" class="mfPrimary" hidden>Save layout</button></div>
+    </section>
+  </div>
+</dialog>
+<dialog id="mfGuard" aria-labelledby="mfQuestion">
+  <small>Confirm action</small><h2 id="mfQuestion"></h2><p id="mfWarning"></p>
+  <div class="mfLine"><button id="mfReject" autofocus>Cancel</button><button id="mfConfirm">Confirm</button></div>
+</dialog>

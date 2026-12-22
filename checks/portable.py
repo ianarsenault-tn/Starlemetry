@@ -35,7 +35,7 @@ def check_files(tmp):
         assert sample<=set(expected)
         for n in z.namelist():
             assert n.startswith('Starlemetry/') and '..' not in Path(n).parts
-            assert not n.lower().endswith(('.ctm','.ndjson','instruments.json','display.json','action-pins.json','.tmp','.log','.env'))
+            assert not n.lower().endswith(('.ctm','.ndjson','instruments.json','display.json','action-pins.json','pilot.json','mfd.json','.tmp','.log','.env'))
             if n in expected:
                 with z.open(n) as model:
                     assert hashlib.file_digest(model,'sha256').hexdigest()==expected[n],n
@@ -65,6 +65,9 @@ def run():
                 assert p.request.get(url+'Station-review.html').status==404
                 expect(p.locator('#rehearse,#advance,#stop,#tryShip,#compare')).to_have_count(0)
                 expect(p.locator('#space')).to_have_attribute('data-loaded','Models/microTech.glb')
+                p.keyboard.press('v')
+                expect(p.locator('#mfGrid button')).to_have_count(12)
+                p.locator('#mfClose').click()
                 p.locator('#openMap').click()
                 expect(p.locator('#mapOverlay')).to_have_attribute('data-loaded','Stanton',timeout=15000)
                 for place,asset in [('Wiley Flats','Wala'),('Port Tressler','Stanton/Port-Tressler')]:
@@ -82,7 +85,8 @@ def run():
                 help.wait_for_load_state()
                 expect(help.locator('h1')).to_have_count(3)
                 assert help.evaluate('[...document.images].every(i=>i.naturalWidth>0) && [...document.querySelectorAll("nav a")].every(a=>document.getElementById(a.hash.slice(1)))')
-                for label,anchor in [('First launch','first-launch'),('Connect','connect-to-star-citizen'),('Exit','close-starlemetry')]:
+                for label,anchor in [('First launch','first-launch'),('Connect','connect-to-star-citizen'),('Exit','close-starlemetry'),
+                                     ('Vehicle MFD','use-the-vehicle-mfd'),('Pair a device','pair-a-phone-or-tablet'),('RSI profile','load-an-rsi-profile')]:
                     help.locator('nav').get_by_text(label,exact=True).click()
                     expect(help.locator('#'+anchor)).to_be_in_viewport()
                 expect(help.locator('main')).to_contain_text('Save & exit')

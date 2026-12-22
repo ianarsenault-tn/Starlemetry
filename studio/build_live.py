@@ -83,10 +83,12 @@ def build():
     previews.update(json.loads(read('ground-previews.json')))
     parts['DATA']+='const fleet='+json.dumps(ships+vehicles,ensure_ascii=False,separators=(',',':'))+';const shipPreviews='+json.dumps(previews)+';'
     parts['DECK']+=read('hangar.js')+read('flight-art.js')+read('motion.js')+read('trace.js')+read('instruments.js')+read('operations.js')+read('portrait.js')+read('guidance.js')
-    parts['DECK']+=read('actions.js')+read('share.js')
+    parts['DECK']+=read('action-info.js')+read('actions.js')+read('share.js')
+    parts['DECK']+=read('node_modules/qrcode-generator/dist/qrcode.js')+read('mfd.js')+read('cockpit.js')
+    parts['STYLE']+=read('mfd.css')+read('cockpit.css')
     parts['DECK']+=read('navigation.js')+read('map-scene.js')
     parts['STYLE']+=read('navigation.css')
-    for section in ('diagnostics','deck','preferences','hangar','instruments','actions','navigation'):
+    for section in ('diagnostics','deck','preferences','hangar','instruments','actions','navigation','mfd','cockpit'):
         html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))
     version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
     html=html.replace('<!--APP_VERSION-->',escape(version))
