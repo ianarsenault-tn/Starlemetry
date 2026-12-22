@@ -75,7 +75,7 @@ const one=q=>document.querySelector(q);
 const all=q=>document.querySelectorAll(q);
 const viewer=one('#viewer');
 const count=i=>String(i).padStart(2,'0');
-const url=i=>'media/'+shots[i][0]+'.jpg?v=beta3p4';
+const url=i=>'media/'+shots[i][0]+'.jpg?v=beta3p5';
 let current=0,feature=1;
 
 function select(index) {
