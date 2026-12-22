@@ -19,7 +19,7 @@ Press **M** in Starlemetry or select the orbit icon beside the Action deck. The 
 1. Select **Stanton**, **Pyro** or **Nyx**. Drag to rotate the view and use the wheel, pinch gesture or **+** and **−** to zoom. **R** resets the camera. Select a model or its name to move closer. Use the path at the top to move back out.
 2. Search across all systems with **/**. Try **Wiley Flats** to open Wala, or **Port Tressler** to explore the station. Press **Enter** to select the first match. Check the parent world or system when names repeat.
 3. On a world, open **Nearby** for moons and stations, **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Select a Lagrange point, then its station in the list. **Reference only** indicates geometry without an indexed station. These points may be unavailable as jump targets in the game.
-4. Use **All POIs** at the top right of a planet or moon to show or hide its surface pins. The counter shows how many sites have coordinates. Rotate the globe to see the far side or zoom in to separate nearby markers. The switch stays in the same position as you browse other worlds in this tab.
+4. Use **All POIs** at the top right of a planet or moon to show or hide its surface pins. The counter shows how many sites have coordinates. Icons in the list and on the globe identify categories such as mining, medical and security. Category labels are based on names and do not confirm current services. Rotate the globe to see the far side or zoom in to reveal more names. Selecting a site highlights it in both views. The switch stays in the same position as you browse other worlds in this tab.
 5. Choose a pin or select a location in **POIs** to read its details below the map. A **Mapped** site rotates into view. Distances between sites follow an approximate surface arc. **Area only** entries, including station facilities, open their parent model. You can still look up locations and read details with pins off. Terrain and orbit spacing are illustrative.
 6. Choose **Set waypoint**. The gold waypoint stays in this tab while you browse or return to flight. Select its name to revisit it or use **Clear waypoint** to remove it. Reloading or closing the tab clears it. Choose your actual route in Star Citizen.
 
@@ -45,7 +45,11 @@ For a walkthrough, choose **Practice**, select **Sensor ping**, adjust its durat
 
 ![Vehicle MFD with an Anvil Carrack and simulated readings](screenshots/touch-mfd.jpg)
 
-Press **V** or choose **Flight settings → Vehicle MFD**. The Action Deck also has a Vehicle MFD button. The display shows heading, speed, radar altitude, vertical speed, shields, hull and fuel when available. On ground vehicles it shows km/h, door and lock states and boost. A dash means the game has not supplied that reading.
+Press **V** or choose **Flight settings → Controls → Vehicle MFD**. The Action Deck also has a Vehicle MFD button. The display shows heading, speed, radar altitude, vertical speed, shields, hull and fuel when available. On ground vehicles it shows km/h, door and lock states and boost. A dash means the game has not supplied that reading.
+
+For larger touch targets, press the four corners icon in the MFD header. **Cockpit mode** hides layout editing and uses full screen when the browser permits it. The lock indicator remains visible. Tap the inward corners to leave cockpit mode before editing. On a phone, the monitor and shield icons switch between the vehicle and combat views.
+
+![Cockpit mode on a paired display with simulated readings](screenshots/cockpit-mode.jpg)
 
 1. Choose **Practice** for local examples. Practice never sends commands. Return with **End practice**.
 2. Choose **Edit layout**. Editing locks live commands. **All vehicles** sets your default. When Star Citizen identifies your vehicle, choose its class under **Save layout for** to make an override for that model.
@@ -56,6 +60,25 @@ Press **V** or choose **Flight settings → Vehicle MFD**. The Action Deck also 
 For live input, follow the [Action Deck setup](#use-the-action-deck). Check the active vehicle, choose **Unlock live**, then tap a button once. **A tap sends the command immediately.** Some commands, including eject and power off, require confirmation. Unavailable buttons cannot send anything. Only one control panel can have permission at a time. A menu, seat change or lost signal invalidates live controls. Check the game before repeating a command.
 
 ![Customizing the Carrack sensor ping button in the MFD editor](screenshots/mfd-layout.jpg)
+
+## Combat and power
+
+During takeoff, cruise and arrival, the **Combat & power** strip shows the power switches for weapons, shield generators and engines. Select the strip to open the full display.
+
+![Compact power switches and weapon readiness in free flight over ArcCorp](screenshots/compact-power.jpg)
+
+You can also press **C** on the PC, choose **Flight settings → Controls → Combat & power** or select **Combat & power** in the Vehicle MFD. Choose **Vehicle MFD** to return to your custom buttons.
+
+![Combat and power with simulated RSI Perseus telemetry and a missile warning](screenshots/combat-power.jpg)
+
+- **Power switches.** A cyan light and **On** mean the system has power. **Off** means the switch is off. A dash means the game supplied no reading. A fault can appear alongside either switch state. For allocated power PIP counts, use the in-game power panel. The [official SDK](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclepowerstate/) only reports switch states.
+- **Defenses.** The shield ring follows the reported layout. A single bubble has no direction. Two faces show front and back. Four add left and right. The percentages measure shield strength and hull health. Watch the top of the panel for incoming missile, hit and proximity alerts.
+- **Weapons.** Cyan slot numbers mark the active preset. The ready count applies to that group. The targeting section shows aiming preferences when available. Targeting PIPs refer to aiming indicators.
+- **Power controls.** Available commands depend on your seat and the game. Choose **Unlock live**, select a command and check the confirmation before sending. The switch indicators follow telemetry. **Practice** simulates the command locally.
+
+On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness for that session. On a phone, tap **Power**, **Weapons** or **Controls** below or beside the shield ring. Turn the phone sideways to keep the shield ring beside the selected tab. Controls appear only when actions are available. To send commands from a paired device, enable **Allow game controls** on the PC before pairing.
+
+![Paired phone in landscape with simulated Anvil Carrack shield readings](screenshots/combat-power-phone.jpg)
 
 ## Pair a phone or tablet
 
@@ -70,7 +93,7 @@ If the page cannot load, check that the PC address is for your home network, bot
 
 ## Load an RSI profile
 
-Open **Flight settings → RSI profile**. Enter a public citizen handle or choose **Use my handle** while connected to your character. Check the name before selecting **Load profile**. Only this last step contacts the RSI website. You never need to enter your RSI password.
+Open **Flight settings → Personalization → RSI profile**. Enter a public citizen handle or choose **Use my handle** while connected to your character. Check the name before selecting **Load profile**. Only this last step contacts the RSI website. You never need to enter your RSI password.
 
 The PC saves a snapshot of the public display name, handle, citizen record, title, enlistment date and main organization when available. Load it again to refresh. **Remove profile** deletes the local copy. The saved identity appears on the PC MFD and stays separate from your portrait. It does not establish account ownership, access a private hangar or identify other players. The paired MFD and flight recorder receive no profile fields.
 
@@ -83,7 +106,7 @@ Open **Flight settings → Share Starlemetry** beside the user guide. Choose **P
 ## Add a character portrait
 
 1. In the game, frame your character’s face. Use **Windows+Shift+S** to capture a snip or use a screenshot you already have.
-2. Open **Flight settings** in Starlemetry. Press **Ctrl+V** or select **Choose image**. Choose a JPG, PNG or WebP up to 32 MB and 40 megapixels.
+2. Open **Flight settings → Personalization** (labeled **Profile** on narrow screens). Press **Ctrl+V** or select **Choose image**. Choose a JPG, PNG or WebP up to 32 MB and 40 megapixels.
 3. Drag the image or use the arrow keys to center the face. Adjust **Zoom** and select **Save portrait**. **Cancel** discards the preview.
 4. Check the larger portrait beside **On foot** and the small image in the vehicle header. **Show character portrait** hides or restores both. **Replace image** changes the crop. **Remove portrait** deletes the saved image and leaves the original screenshot alone.
 
@@ -91,7 +114,7 @@ The launcher stores the 320 × 320 crop, visibility, rendering quality and final
 
 ## Give each ship its own instruments
 
-1. Focus the Starlemetry tab and press **I**, select any bottom reading or open **Flight settings → Customize instruments**.
+1. Focus the Starlemetry tab and press **I**, select any bottom reading or open **Flight settings → Flight → Customize instruments**.
 2. With **Shared layout** selected, pin readings you want across the fleet. Existing pins from older versions become your shared layout.
 3. When flying a ship for the first time, choose **Save for this ship** before changing its pins. That copies your shared pins into an independent layout. To prepare another ship, choose it from **Layout** or open **Fleet** in the atlas, select the ship and choose **Edit layout**. Select **Save layout** or change a reading.
 4. Choose readings in display order. They fill the strip from the left. Select a pinned reading or its **×** to remove it. Pin it again to move it to the end. Unpinned slots adapt to the flight phase. Pin all six to keep them fixed.
@@ -162,13 +185,23 @@ Closing a browser tab alone leaves the launcher running. Use its address to reop
 
 ## Tune the display
 
-Select the sliders icon for **Flight settings**. Choose **Minimal**, **Immersive** (default) or **Cinematic**. Reduced motion in the operating system takes priority. Set the descent alert, use **Play sample** to hear the selected tone or voice, and choose whether combat opens the defenses view. These controls apply to this tab. Ship layouts persist separately.
+Open **Flight settings** with the sliders icon. Select a section or focus its tab and use the arrow keys. Pairing, sharing and the guide are reachable from any section.
+
+- **Flight** includes instrument layouts, descent alerts, altitude callouts, automatic combat view and recent touchdowns. Select **Play sample** to check the local voice or tone.
+- **Display** includes animation, rendering quality and brightness. Choose **Minimal**, **Immersive** (default) or **Cinematic**. System reduced motion takes priority.
+- **Controls** opens the Vehicle MFD, Combat & power or Action Deck.
+- **Devices** manages the game connection and your paired display.
+- **Personalization** manages your public RSI profile and optional local portrait.
+
+![Flight settings and touchdown controls](screenshots/settings.jpg)
+
+**Night mode** starts at 65% brightness, with a darker palette. Day starts at 100%. Set either brightness between 40% and 100%. Starlemetry remembers both levels and which mode you used on this PC. Monitor settings stay unchanged.
 
 **Rendering quality** controls the 3D display. **Economy** reduces GPU use, **Balanced** is the default and **High** allows more detail on larger screens. This setting leaves telemetry and recording rates unchanged.
 
-![Rendering quality help in Flight settings](screenshots/settings.jpg)
+![Display settings with brightness, animation and rendering quality](screenshots/display-settings.jpg)
 
-With Starlemetry focused, **F** toggles full screen, **R** resets the camera, **Space** pauses animation, **I** opens instruments and **D** opens diagnostics. **Escape** closes a panel. Pausing motion leaves live telemetry running. Drag a model to rotate and scroll to zoom.
+With Starlemetry focused, **F** toggles full screen, **R** resets the camera, **Space** pauses animation, **I** opens instruments, **V** opens the Vehicle MFD, **C** opens Combat & power and **D** opens diagnostics. **Escape** closes a panel. Pausing motion leaves live telemetry running. Drag a model to rotate and scroll to zoom.
 
 ## Record and replay
 

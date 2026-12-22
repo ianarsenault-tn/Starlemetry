@@ -18,6 +18,8 @@ def load_samples(page):
 
 @contextmanager
 def child(path,*args):
+    if path=='Starlemetry.exe':
+        path=os.environ.get('STARLEMETRY_EXE',path)
     p=subprocess.Popen([str(ROOT/path),*args],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                        text=True,creationflags=subprocess.CREATE_NO_WINDOW)
     try:yield p

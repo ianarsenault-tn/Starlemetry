@@ -378,6 +378,10 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
             },
             weapons=weapons==null||group==null?null:new {
                 preset=weapons.PresetName,ready=group.Count(w=>w.ReadyToFire),total=group.Length,
+                aim=weapons.Settings is { } settings ? new {
+                    lag=settings.UseLagPips,single=settings.UseSinglePips,fading=settings.UseFadingPips,
+                    locked=settings.GimbalsLocked
+                } : null,
                 decoys=Charges(1),noise=Charges(2),
                 mounts=weapons.Weapons.Select(w=>new {
                     name=Label(w.Name,96),powered=w.IsPowered,ready=w.ReadyToFire,selected=w.ContainedInPreset

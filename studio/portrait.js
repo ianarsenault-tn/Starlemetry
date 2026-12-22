@@ -5,9 +5,22 @@ function setupDisplayPreferences(applyQuality){
   const show=$('showPortrait'),level=$('quality'),final=$('autoFinal'),file=$('portraitFile');
   const choose=$('choosePortrait'),remove=$('removePortrait'),save=$('savePortrait');
   const note=text=>write('displayNote',text);
+  const night=$('nightMode'),light=$('brightness');
   let current={quality:'balanced',finalApproach:true,showPortrait:false,portrait:null};
+  let dayBrightness=100,nightBrightness=65;
+  function lighting(){
+    const amount=night.checked?nightBrightness:dayBrightness;
+    light.value=amount;
+    write('brightnessValue',amount+'%');
+    body.classList.toggle('night',night.checked);
+    body.style.setProperty('--shade-level',(100-amount)/100);
+  }
   function render(value){
     current=value;
+    night.checked=!!value.nightMode;
+    dayBrightness=bounded(value.dayBrightness??100,40,100);
+    nightBrightness=bounded(value.nightBrightness??65,40,100);
+    lighting();
     if(level.value!==value.quality){
       level.value=Object.hasOwn(qualityPresets,value.quality)?value.quality:'balanced';
       applyQuality();
@@ -26,15 +39,16 @@ function setupDisplayPreferences(applyQuality){
     visible('removePortrait',!!value.portrait);
   }
   function busy(active){
-    for(const el of [choose,remove,level,final,save])el.disabled=active;
+    for(const el of [choose,remove,level,final,save,night,light])el.disabled=active;
     show.disabled=active||!current.portrait;
   }
   async function persist(action='',portrait=null){
     const loading=action==='load';
-    const settings={quality:level.value,finalApproach:final.checked,portrait,
+    const settings={quality:level.value,finalApproach:final.checked,portrait,nightMode:night.checked,dayBrightness,nightBrightness,
       showPortrait:action==='replace'||(!action&&show.checked)};
     busy(true);
     note('');
+    write('preferenceError','');
     try{
       if(key){
         const headers={'X-Starlemetry':key,'Content-Type':'application/json'};
@@ -58,10 +72,17 @@ function setupDisplayPreferences(applyQuality){
     }catch{
       if(!action)current={...current,quality:settings.quality,finalApproach:settings.finalApproach};
       render(current);
-      note(loading?'Could not load display preferences.':'Could not save display preferences on this device.');
+      write('preferenceError',loading?'Could not load display preferences.':'Could not save display preferences on this device.');
     }finally{busy(false);}
   }
   level.onchange=()=>{applyQuality();persist();};
+  night.onchange=()=>{lighting();persist()};
+  light.oninput=()=>{
+    if(night.checked)nightBrightness=Number(light.value);
+    else dayBrightness=Number(light.value);
+    lighting();
+  };
+  light.onchange=()=>persist();
   final.onchange=()=>{redrawDeck();persist();};
   show.onchange=()=>persist();
   choose.onclick=()=>file.click();

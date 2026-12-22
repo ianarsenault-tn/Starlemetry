@@ -4,11 +4,30 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.8 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.8/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.8)
+**[Download Starlemetry 0.9 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.9/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.9)
 
 [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in version 0.8
+## New in version 0.9
+
+Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check which shield face took a hit, how many weapons are ready in your active group and which systems are switched on. The ship hologram and shield ring stay in view as readings change.
+
+![RSI Perseus with a weakened left shield, power switches and an incoming missile alert in simulated flight](docs/screenshots/combat-power.jpg)
+
+- **In flight**, select the compact strip for weapons, shield generators and engines. Switch states come from telemetry. For power allocation counts, use the in-game power panel.
+- **On a touchscreen**, use the corners icon for larger controls in cockpit mode. Tap the shield or monitor to switch displays. The sun adjusts brightness on your paired device.
+- **In Flight settings**, use Flight, Display, Controls, Devices and Personalization to find the settings you need. Day and night remember separate brightness levels.
+- **On the star map**, match location icons to the directory, select a destination to highlight it and zoom in to reveal more names.
+
+| Compact flight display | Touchscreen cockpit mode |
+| --- | --- |
+| ![Power switches in flight above ArcCorp](docs/screenshots/compact-power.jpg) | ![Anvil Carrack touch controls in landscape](docs/screenshots/cockpit-mode.jpg) |
+| **Flight settings** | **Day and night brightness** |
+| ![Landing and instrument preferences](docs/screenshots/settings.jpg) | ![Brightness, motion and rendering options](docs/screenshots/display-settings.jpg) |
+
+[Read the 0.9 patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
+
+## Vehicle MFD and phone pairing
 
 Press **V** to open the [Vehicle MFD](docs/USER-GUIDE.md#use-the-vehicle-mfd). Check speed, heading, shields, hull and fuel while keeping 12 touch controls within reach.
 
@@ -23,7 +42,7 @@ Press **V** to open the [Vehicle MFD](docs/USER-GUIDE.md#use-the-vehicle-mfd). C
 
 Press **A** to open the Action Deck. Connect from the deck and browse the controls Star Citizen reports for your session. Choose **Unlock live**, select an action, then press **Send to game**. The deck locks on a seat change or lost signal. **Practice** stays available for offline use.
 
-Press **M**, open a planet or moon, and use **All POIs** to show or hide its pins. Select a site to see its purpose, approximate coordinates and nearby landmarks where available. This release adds **350 mapped positions** and corrects the parent world for 12 microTech security centers.
+Press **M**, open a planet or moon, and use **All POIs** to show or hide its pins. Select a site to see its purpose, approximate coordinates and nearby landmarks where available. Zoom in to separate nearby names. The selected site stays highlighted in the directory and on the globe.
 
 | Connect to the Action Deck | Explore ArcCorp |
 | --- | --- |
@@ -49,7 +68,7 @@ The map uses the SDK’s named locations and schematic orbits. Reference points 
 ## Before your first flight
 
 - **Set up instruments before boarding.** Open **Fleet**, pick a ship or vehicle and select **Edit layout**. Pin up to six readings. Starlemetry loads that layout when you take the controls.
-- **Start from the atlas.** Browse destinations, choose **Flyby** for a camera pass or select **Connect** to follow your game. The old scripted flight and station comparison screens have been retired.
+- **Start from the atlas.** Browse destinations, choose **Flyby** for a camera pass or select **Connect** to follow your game.
 - **Control your ship.** Press **A** to browse the game’s available actions, then [unlock live controls](docs/USER-GUIDE.md#use-the-action-deck) to send an individual command. Choose **Practice** for offline examples or replay.
 
 ![Origin M60 in quantum travel to Port Tressler above microTech](docs/screenshots/quantum.jpg)

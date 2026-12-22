@@ -158,16 +158,27 @@ function paintShield(sys){
   const group=$('shieldArcs');
   const signature=n+':'+shields.map(percent).join('|');
   if(signature===group.dataset.levels)return;
-  group.dataset.levels=signature;group.replaceChildren();
+  group.dataset.levels=signature;
+  // Preserve the actual SVG arcs across frames so charge can move smoothly.
+  if(group.dataset.faces!==String(shields.length)){
+    group.dataset.faces=String(shields.length);group.replaceChildren();
+    for(const a of angles){
+      const d=arc(210,178,139,a-radius,a+radius);
+      svgNode(group,'path',{class:'shieldRail',d});
+      svgNode(group,'path',{class:'shieldGlow',d,pathLength:100,'stroke-dasharray':'100 100'});
+      const [x,y]=polar(210,178,a===90||a===270?177:163,a);
+      svgNode(group,'text',{class:'faceValue',x,y});
+    }
+    if(shields.length===1)svgNode(group,'text',{class:'shieldKind',x:210,y:340});
+  }
   shields.forEach((v,i)=>{
-    const a=angles[i],start=a-radius,end=a+radius;
-    svgNode(group,'path',{class:'shieldRail',d:arc(210,178,139,start,end)});
-    if(valid(v)&&v>0)svgNode(group,'path',{class:'shieldGlow',stroke:v<.2?'var(--critical)':v<.5?'var(--gold)':'var(--hud)',
-      d:arc(210,178,139,start,start+bounded(v,0,1)*(end-start))});
-    const [x,y]=polar(210,178,a===90||a===270?177:163,a);
-    svgNode(group,'text',{class:'faceValue',x,y},percent(v));
+    const glow=group.children[3*i+1];
+    glow.style.display=valid(v)?'':'none';
+    glow.style.strokeDashoffset=100-Math.round(bounded(v||0,0,1)*100);
+    writeAttr(glow,'stroke',v<.2?'var(--critical)':v<.5?'var(--gold)':'var(--hud)');
+    group.children[3*i+2].textContent=percent(v);
   });
-  if(shields.length===1)svgNode(group,'text',{class:'shieldKind',x:210,y:340},n===1?'BUBBLE':total===null?'NO SHIELD DATA':'OVERALL');
+  if(shields.length===1)group.lastChild.textContent=n===1?'BUBBLE':total===null?'NO SHIELD DATA':'OVERALL';
   $('shieldDial').setAttribute('aria-label',(n===4?'Front, back, left and right':n===2?'Front and back':'Shield')+' · '+shields.map(percent).join(', '));
 }
 function systemsDisplay(s,d,phase){

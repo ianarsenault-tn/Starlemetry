@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Product>Starlemetry</Product>
-    <Version>0.8</Version>
+    <Version>0.9</Version>
     <Description>Starlemetry · Star Citizen flight companion</Description>
     <ApplicationIcon>../brand/Starlemetry.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -16,6 +16,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="../studio/mfd.*;../studio/touch.html;../studio/touch.js;../studio/action-info.js" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../studio/touch-hulls.zip" LogicalName="touch-hulls.zip" />
     <PackageReference Include="Grpc.Net.Client" Version="2.85.0" />
     <PackageReference Include="Google.Protobuf" Version="3.37.1" />
     <PackageReference Include="Grpc.Tools" Version="2.86.0" PrivateAssets="All" />

@@ -11,9 +11,7 @@
 #motionLevel :focus-visible+span{outline:2px solid var(--paper);outline-offset:1px}
 #motionLevel:disabled label{cursor:default;opacity:.8}
 #motionHelp{min-height:3.24em}
-#preferences{overscroll-behavior:contain;scrollbar-color:#275777 transparent}
 @media(max-width:380px){
- #preferences{padding:16px}
  #motionLevel span{font-size:11.5px;min-height:42px}
 }
 @media(pointer:coarse){#motionLevel span{min-height:44px}}
@@ -66,6 +64,14 @@ body[data-atmospheric] #sceneFX{mask-image:linear-gradient(90deg,#000,transparen
 @keyframes interference{0%,100%{opacity:0;transform:translateY(-25%)}32%,67%{opacity:.5}to{transform:translateY(45%)}}
 body[data-motion=immersive]{--sweep:.42s;--intro:1.16s}
 body[data-motion=cinematic]{--sweep:.64s;--intro:1.86s}
+body{--gauge-time:.2s;--flight-caption:clamp(11px,.92vw,17px)}
+body:not(.motionPaused):not([data-motion=minimal]){
+ & .shieldGlow{transition:stroke-dashoffset var(--gauge-time) ease-out}
+ & :is(.deltaBar i,.deltaBar b,.segments i,#fill){transition:width var(--gauge-time) ease-out}
+ & #instrumentArc{transition:stroke-dasharray var(--gauge-time) ease-out}
+ & :is(.cpMini,#checks,#operation,.conditionFocus):not([hidden]){animation:illuminate var(--sweep) ease-out}
+}
+body.motionPaused :is(.shieldGlow,.deltaBar i,.deltaBar b,.segments i,#instrumentArc,#fill){transition:none}
 body:not([data-motion=minimal]){
  &.instrumentBoot .emblem path:nth-child(2){transform-origin:center;animation:orbitIn var(--intro) cubic-bezier(.2,.7,.24,1)}
  &.instrumentBoot .emblem circle{transform-origin:center;animation:beacon var(--intro) cubic-bezier(.15,.4,.26,1)}

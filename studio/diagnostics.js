@@ -421,6 +421,7 @@ function exitRecording(){
   if(!playback)return;
   const resume=playback.wasPlaying;
   playback=null;resumeAfterDialog=false;
+  mfdDisplay.observe({status:'off'});
   visible('transport',false);visible('recNotice',false);body.classList.remove('reviewing');
   $('jumpEvent').replaceChildren();$('eventLog').replaceChildren();renderedLog=null;
   director.reset();manual=false;recent=null;lastFlight=null;historyV.length=0;

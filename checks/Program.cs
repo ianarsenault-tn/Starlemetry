@@ -134,6 +134,9 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
                 Weapons=true,Sensors=true,LifeSupport=true,GravityGenerators=true,Coolers=false};
             if(phase=="missile")vehicle.Annunciators=new(){Misl=(VehicleAnnunciator.Types.AnnunciatorState)6};
             frame.Weapons=new(){PresetName="Primary"};
+            if(phase=="defense")frame.Weapons.Settings=new(){UseLagPips=true,UseSinglePips=false,UseFadingPips=true,GimbalsLocked=true};
+            if(phase=="split")vehicle.Annunciators=new(){Prox=(VehicleAnnunciator.Types.AnnunciatorState)3,
+                Wpn=(VehicleAnnunciator.Types.AnnunciatorState)5};
             frame.Weapons.Weapons.Add(new WeaponState{Name="Laser repeater",IsPowered=true,ReadyToFire=true,ContainedInPreset=true});
             frame.Weapons.Weapons.Add(new WeaponState{Name="Ballistic <gun>",ReadyToFire=false,ContainedInPreset=true});
             frame.Weapons.Weapons.Add(new WeaponState{Name="Cannon",IsPowered=true,ReadyToFire=true,ContainedInPreset=false});

@@ -74,6 +74,8 @@ def run(browser):
     elem('mapSearch').press('Enter')
     expect(elem('mapTitle')).to_have_text('Area18')
     expect(elem('mapKind')).to_contain_text('ArcCorp')
+    expect(pg.locator('.mapItem[aria-current=true]')).to_have_attribute('data-category','City district')
+    expect(pg.locator('.mapItem[aria-current=true] i svg')).to_be_visible()
     loaded('Models/ArcCorp.glb')
     expect(elem('mapInfo')).to_contain_text('Cityflight')
     expect(elem('mapCoverage')).to_have_text('7 of 11 mapped')

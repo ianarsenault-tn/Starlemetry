@@ -56,7 +56,10 @@ function setupActionDeck(){
   function note(text=''){
     write('actionNotice',text);visible('actionNotice',!!text);
   }
-  function feedback(text,error=false){
+  let resultTimer;
+  function feedback(text,error=false,success=false){
+    clearTimeout(resultTimer);
+    $('actionResponse').dataset.tone=success?'accepted':'';
     $('actionResponse').classList.toggle('adError',error);
     write('actionResponse',text);
   }
@@ -99,6 +102,7 @@ function setupActionDeck(){
   }
   function needsConnection(){return ['off','auth','error','version','waiting'].includes(context);}
   function revoke(){
+    clearTimeout(resultTimer);
     revision++;
     if(ticket)post('lock',{ticket}).catch(()=>{});
     ticket=seat=null;
@@ -265,6 +269,9 @@ function setupActionDeck(){
     void dial.getBoundingClientRect();
     dial.classList.add('adEnter');
     updatePress();
+    instructions();
+  }
+  function instructions(){
     feedback(practice?'Practice only. Nothing is sent to the game.':ticket?'One press sends one request.':
       'These controls come from the game. Unlock to send a command.');
   }
@@ -311,7 +318,8 @@ function setupActionDeck(){
     }
     const ok=result==='accepted'||result==='simulated';
     if(!ok)dial.classList.remove('adFlash','adTimed');
-    feedback(ok?(ticket?'Accepted · ':'Simulated · ')+label:messages[result]||messages.unconfirmed,!ok);
+    feedback(ok?(ticket?'Accepted · ':'Simulated · ')+label:messages[result]||messages.unconfirmed,!ok,ok);
+    if(ok)resultTimer=setTimeout(instructions,Math.max(ms,400)+3000);
     holdTimer=setTimeout(()=>{
       pending=false;updatePress();
     },Math.max(0,(ok?Math.max(400,ms):400)-(performance.now()-start)));

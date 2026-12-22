@@ -1,12 +1,20 @@
 <dialog id="mfd" aria-labelledby="mfTitle">
   <div class="mfTop">
     <div class="mfBrand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12V5h7m12 0h7v7m0 8v7h-7m-12 0H3v-7M6 17h6l3-7 4 12 2-5h5"/></svg><div><small>Starlemetry</small><h2 id="mfTitle">Vehicle MFD</h2></div></div>
+    <button id="mfSwitch" aria-controls="mfCombat mfVehicle">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="mfSwitchIcon"/></svg>
+      <span id="mfSwitchText">Combat &amp; power</span>
+    </button>
     <div id="mfBadge">Locked</div>
     <button id="mfPractice">Practice</button><button id="mfLink" class="mfPrimary">Connect</button>
     <button id="mfEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l4 4M4 20l5-1L21 7l-4-4L5 15zM13 20h8"/></svg>Edit layout</button>
-    <button id="mfClose" class="icon close" aria-label="Close MFD"></button>
+    <div class="mfTools">
+      <button id="mfDim" hidden aria-label="Display brightness" title="Display brightness"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      <button id="mfExpand" aria-label="Cockpit mode" title="Cockpit mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+      <button id="mfClose" class="icon close" aria-label="Close MFD"></button>
+    </div>
   </div>
-  <div class="mfBody">
+  <div id="mfVehicle" class="mfBody">
     <section class="mfFlight" id="mfFlight" aria-label="Vehicle telemetry">
       <div class="mfShip"><small id="mfSource">Telemetry offline</small><h3 id="mfShip">No vehicle</h3><div id="mfPilot" hidden></div></div>
       <div class="mfDial">
@@ -39,6 +47,50 @@
       <div class="mfBar"><span id="mfMessage" role="status"></span><button id="mfCancel" hidden>Cancel</button><button id="mfSave" class="mfPrimary" hidden>Save layout</button></div>
     </section>
   </div>
+  <section id="mfCombat" data-page="power" aria-label="Combat and power" hidden>
+    <header class="cpHeading">
+      <div><small id="cpSource">Telemetry offline</small><h3 id="cpShip">No vehicle</h3></div>
+      <div id="cpAlerts" role="status" hidden></div>
+    </header>
+    <div id="cpTabs" role="group" aria-label="Combat and power panels">
+      <button data-panel="power" aria-pressed="true">Power</button>
+      <button data-panel="guns" aria-pressed="false">Weapons</button>
+      <button data-panel="controls" aria-pressed="false">Controls</button>
+    </div>
+    <div class="cpBoard">
+      <section class="cpPane cpPower">
+        <div class="cpHeader"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg>Power switches</h3></div>
+        <div id="cpBus"></div>
+      </section>
+      <section class="cpCore" aria-label="Defenses">
+        <div class="cpTotals">
+          <div><small>Shields</small><strong id="cpShield"></strong><i><b></b></i></div>
+          <div><small>Hull</small><strong id="cpHull"></strong><i><b></b></i></div>
+        </div>
+        <div class="cpDial">
+          <svg id="cpScope" viewBox="-180 -180 360 360" role="img" aria-label="Shield strength">
+            <circle r="119" stroke="#2a6483" stroke-width=".7"/>
+            <circle r="108" stroke="#24516e" stroke-dasharray="2 7.425"/>
+            <path d="M0 -114V114M-114 0H114" stroke="#214460" stroke-width=".75" stroke-dasharray="3 6"/>
+            <path id="cpTicks" stroke="#407698" stroke-width="1"/>
+            <g id="cpFaces"></g>
+            <g id="cpGeneric" stroke="#7db2d1" stroke-width="1.5"><path d="M0-53 35 40 0 23-35 40zM0-53V23"/><text y="66">SCHEMATIC</text></g>
+          </svg>
+          <canvas id="cpPlan" width="480" height="480" hidden aria-hidden="true"></canvas>
+          <img id="cpPreview" alt="" hidden>
+        </div>
+        <div class="cpStores"><div><small>Decoys</small><b id="cpDecoys"></b></div><div><small>Noise</small><b id="cpNoise"></b></div></div>
+      </section>
+      <section class="cpPane cpGuns">
+        <div class="cpHeader"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M1 12h5m12 0h5M12 1v5m0 12v5M11 12h2"/></svg>Weapons</h3><small id="cpReady"></small></div>
+        <div id="cpPreset"></div>
+        <div id="cpMounts" tabindex="0" aria-label="Individual weapons"></div>
+        <div class="cpAim" id="cpAim" hidden><small>Targeting</small><div id="cpModes"></div></div>
+      </section>
+    </div>
+    <section class="cpCommands" id="cpCommands" aria-label="Power controls" hidden><div id="cpActions"></div></section>
+    <div id="cpBar" class="mfBar"></div>
+  </section>
 </dialog>
 <dialog id="mfGuard" aria-labelledby="mfQuestion">
   <small>Confirm action</small><h2 id="mfQuestion"></h2><p id="mfWarning"></p>
