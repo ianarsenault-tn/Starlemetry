@@ -59,11 +59,11 @@
   <div class="prefLine" data-help="Set how fast you can descend before the display warns you below 200 m. The threshold does not predict damage."><label for="sinkLimit">Descent alert</label><output id="limitOutput" for="sinkLimit"></output></div>
   <input id="sinkLimit" data-help="Set the descent threshold in metres per second. A lower value warns you at a gentler descent rate." type="range" min="1" max="10" step="0.5" value="4">
   <p>Highlights a faster descent below 200 m of radar height. This is your display threshold. It cannot predict ship damage.</p>
-  <div class="prefLine" data-help="Hear altitude milestones as you descend from 500 m to 5 m in live or test flights. Replays stay silent."><label for="calls">Altitude callouts</label><input type="checkbox" id="calls"></div>
-  <p>During a live or test approach, call descending crossings at 500, 200, 100, 50, 20, 10 and 5 m. Replays stay silent.</p>
+  <div class="prefLine" data-help="Hear altitude milestones as you descend from 500 m to 5 m during live flights. Replays stay silent."><label for="calls">Altitude callouts</label><input type="checkbox" id="calls"></div>
+  <p>During a live approach, call descending crossings at 500, 200, 100, 50, 20, 10 and 5 m. Replays stay silent.</p>
   <div class="prefLine">
     <select id="voiceType" data-help="Choose a local English voice or short tones. Tones also play when no local voice is available." aria-label="Callout sound"><option value="speech">Local voice</option><option value="tone">Tones</option></select>
-    <button id="tryCall" data-help="Play the 50 m sample once without changing whether altitude callouts are enabled." class="plain">Test sound</button>
+    <button id="tryCall" data-help="Play the 50 m sample once without changing whether altitude callouts are enabled." class="plain">Play sample</button>
   </div>
   <p id="callNote" role="status"></p>
   <div class="prefLine" data-help="Show shields and damage when you select gunnery or missiles, take a hit or receive a missile warning. Landing and quantum views take priority."><label for="autoCombat">Show defenses in combat</label><input type="checkbox" id="autoCombat" checked></div>

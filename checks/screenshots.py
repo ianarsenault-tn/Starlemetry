@@ -4,7 +4,7 @@ No live connection, personal flight, portrait, HTML or style overrides.
 import os, tempfile
 from unittest.mock import patch
 from playwright.sync_api import expect, sync_playwright
-from integration import ROOT, CHROME, PROOF, child, bridge_url
+from integration import load_samples, ROOT, CHROME, PROOF, child, bridge_url
 
 def capture(browser, url):
     page=browser.new_page(viewport={'width':1600,'height':900})
@@ -23,7 +23,8 @@ def capture(browser, url):
         print('Captured',name,flush=True)
 
     page.goto(url)
-    expect(el('signalText')).to_have_text('Demo')
+    load_samples(page)
+    expect(el('signalText')).to_have_text('Simulator')
     expect(el('space')).to_have_attribute('data-loaded','Models/microTech.glb')
     page.evaluate("pause(true)")
     el('openActions').click()
@@ -49,7 +50,7 @@ def capture(browser, url):
     el('fleetType').select_option('2')
     page.locator('#shipList [data-ship="ANVL_Centurion"]').click()
     expect(el('shipViewer')).to_have_attribute('data-ship','ANVL_Centurion')
-    expect(el('tryShip')).to_contain_text('Test vehicle')
+    expect(el('editShipLayout')).to_be_enabled()
     shoot('ground')
     page.keyboard.press('Escape')
 
@@ -106,7 +107,7 @@ def capture(browser, url):
             expect(el('master')).to_have_text('Weapon type unknown')
             expect(el('deltaHealth')).to_have_text('−11 pts')
         if name!='layout':
-            expect(el('signalText')).to_have_text('Demo')
+            expect(el('signalText')).to_have_text('Simulator')
             expect(el('exitLauncher')).to_be_visible()
             expect(el('flightSettings')).to_be_visible()
             expect(el('diagnose')).to_have_css('opacity','0')

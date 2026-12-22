@@ -46,12 +46,12 @@
 @media(hover:hover) and (pointer:fine) and (min-width:921px) and (min-height:561px){
   body.hasReadings :is(.top,#lower){pointer-events:auto}
   body.hasReadings .top:not(:hover,:has(:focus-visible)) :is(.motionTools,#diagnose:not(.recording)),
-  body.hasReadings:not(.rehearsing) #lower:not(:hover,:has(:focus-visible)) #options,
+  body.hasReadings #lower:not(:hover,:has(:focus-visible)) #options,
   .systems .shieldSection:not(:hover,:has(:focus-visible)) #inspectLabel,
   .damageView #healthFocus:not(:hover,:has(:focus-visible)) #weaponDetails{opacity:0}
   .top .motionTools,.top #diagnose,#options,#inspectLabel,#weaponDetails{transition:opacity .18s,color .18s}
-  body.hasReadings:not(.rehearsing) #lower:not(:hover,:has(:focus-visible)) #options{position:absolute;right:0;z-index:1}
-  body.hasReadings:not(.rehearsing) #lower:is(:hover,:has(:focus-visible)):has(#options button:not([hidden])) #ship{display:none}
+  body.hasReadings #lower:not(:hover,:has(:focus-visible)) #options{position:absolute;right:0;z-index:1}
+  body.hasReadings #lower:is(:hover,:has(:focus-visible)):has(#options button:not([hidden])) #ship{display:none}
   body.hasReadings #options{margin-left:auto}
 }
 @media(min-width:921px) and (min-height:561px) and (min-aspect-ratio:6/5){

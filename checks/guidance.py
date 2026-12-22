@@ -1,6 +1,6 @@
 """Exercise live-only setup help and landing tooltips in an isolated browser."""
 from playwright.sync_api import sync_playwright, expect
-from integration import ROOT, CHROME, PROOF
+from integration import load_samples, ROOT, CHROME, PROOF
 
 def check(browser):
     page=browser.new_page(viewport=dict(width=1440,height=900))
@@ -113,10 +113,9 @@ def check(browser):
     fits(tip)
     page.keyboard.press('Escape')
     page.set_viewport_size(dict(width=1440,height=900))
-    click('rehearse')
-    if item('pause').get_attribute('aria-label')=='Pause motion':click('pause')
+    load_samples(page);page.evaluate('startSamples()')
     for n in range(11):
-        click('advance')
+        page.evaluate('advanceDemo()')
         if n==8:
             hover('.projection','steady descent')
             hover('.dial','positive')

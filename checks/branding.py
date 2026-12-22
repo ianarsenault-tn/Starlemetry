@@ -1,7 +1,7 @@
 """Check the shipped logo, palette, embedded Windows icons and responsive header."""
 import base64,struct
 from playwright.sync_api import sync_playwright,expect
-from integration import ROOT,CHROME
+from integration import load_samples, ROOT,CHROME
 
 def icons():
     data=(ROOT/'brand/Starlemetry.ico').read_bytes()
@@ -41,9 +41,8 @@ def check(browser):
             }""")
             assert ok,(name,width)
         pg.set_viewport_size({'width':1440,'height':900})
-    pg.locator('#rehearse').click()
-    if pg.locator('#pause').get_attribute('aria-label')=='Pause motion':pg.locator('#pause').click()
-    pg.locator('#advance').click()
+    load_samples(pg);pg.evaluate('startSamples()')
+    pg.evaluate('advanceDemo()')
     expect(pg.locator('body')).to_have_attribute('data-phase','parked')
     expect(pg.locator('#shipPlan')).to_be_visible()
     expect(pg.locator('#healthBar')).to_have_css('background-color','rgb(41, 222, 255)')

@@ -10,6 +10,12 @@ PROOF=ROOT/'output'/'playwright'
 PROOF.mkdir(parents=True,exist_ok=True)
 CHROME=os.environ.get('CHROME',r'C:\Program Files\Google\Chrome\Application\chrome.exe')
 
+def load_samples(page):
+    # A fresh page must not carry a hidden flight simulation or review toolbar.
+    assert page.locator('#rehearse,#advance,#stop,#tryShip,#compare').count()==0
+    assert page.evaluate("typeof rehearsalSample==='undefined' && typeof advanceDemo==='undefined'")
+    page.add_script_tag(content=(ROOT/'checks/samples.js').read_text('utf8'))
+
 @contextmanager
 def child(path,*args):
     p=subprocess.Popen([str(ROOT/path),*args],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
@@ -66,19 +72,14 @@ def run(browser):
         pg.goto(url+'#Stanton/Baijini-Point')
         pg.reload(wait_until='domcontentloaded')
         loaded('Stanton/Baijini-Point')
-        with pg.expect_popup() as tab:
-            pg.get_by_role('link',name='Station review').click()
-        audit=tab.value
-        expect(audit.locator('dialog h2')).to_contain_text('Baijini Point')
-        assert not audit.locator('meta[name="starlemetry-key"]').count()
-        with audit.expect_popup() as model_tab:
-            audit.locator('dialog .model').click()
-        target=model_tab.value
-        expect(target.locator('#space')).to_have_attribute('data-loaded','Models/Stanton/Baijini-Point.glb')
-        target.close()
-        audit.close()
+        expect(pg.get_by_role('link',name='Station review')).to_have_count(0)
+        assert pg.request.get(url+'Station-review.html').status==404
+        expect(pg.locator('#source')).to_be_visible()
+        click('Flyby')
+        pg.keyboard.press('Escape')
+        loaded('Stanton/Baijini-Point')
         pg.goto('about:blank')
-    print('PASS production launcher, setup, browser access and gallery to 3D round trip',flush=True)
+    print('PASS production launcher, setup, browser access and station flyby',flush=True)
     with child('checks/bin/Release/net10.0/win-x64/Simulator.exe') as server,child('Starlemetry.exe','--no-browser','--simulator') as bridge:
         assert 'ready' in server.stdout.readline()
         def send(name):

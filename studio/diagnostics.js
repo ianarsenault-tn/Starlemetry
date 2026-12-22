@@ -204,7 +204,7 @@ function showPanel(library){
   updateRecorder();renderDiagnostics();
 }
 function openDiagnostics(){
-  if(diag.open||demo)return;
+  if(diag.open)return;
   if(flytime!==null)film(false);
   resumeAfterDialog=!!playback?.running;
   if(playback)setRunning(false);
@@ -349,7 +349,6 @@ function replayMetrics(p,point){
 function startReplay(flight){
   flightFx.reset();
   if(playback)exitRecording();
-  if(demo)endDemo();
   if(flytime!==null)film(false);
   meterVersion++;meter=null;manual=false;
   playback={...flight,position:0,cursor:-1,then:performance.now(),running:true,wasPlaying:playing};

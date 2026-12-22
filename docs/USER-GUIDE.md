@@ -2,9 +2,13 @@
 
 For your first session, open **Starlemetry.exe**, leave its launcher window open and move the browser tab to your second monitor. The **Install** section of **START HERE.html** walks through each screen. With the dashboard focused, press **F** to toggle full screen.
 
-## Take a practice flight
+## Explore the atlas and connect
 
-Select **Destinations** and search for **microTech**. Choose **Test flight** for a 66-second simulation from walking to touchdown. Select **Fleet** and then **Test this ship** to start paused on the pad in a particular ship. Press **Space** to resume or use **Next phase** to jump to combat, quantum travel or approach.
+The dashboard opens on microTech. Select **Destinations** to find a planet, moon or station. Choose **Flyby** for a camera pass and press **Escape** to return to the atlas.
+
+Select **Connect** in the top bar to link Star Citizen. Once **Live** appears, your location and flight phase control the view. During a quantum jump, the dashboard shows your destination and the available travel estimates.
+
+Screenshots marked **Simulator** use sample readings to illustrate the instruments. In the game, the readings depend on your seat and the telemetry Star Citizen provides.
 
 ![Starlemetry displaying a simulated jump to Port Tressler above microTech](screenshots/quantum.jpg)
 
@@ -18,7 +22,7 @@ Select **Destinations** and search for **microTech**. Choose **Test flight** for
 4. Select a tile to inspect its name, ID and available readings. The slider appears only for actions that support a hold. The left end sends a tap. A timed press lasts up to 10 seconds and the game handles release.
 5. Choose **Send to game** once. For actions such as ejecting or switching off power, check the warning and choose **Confirm** or **Cancel**. An unanswered confirmation expires. **Accepted** means the game received the request. Check the reported state or the game to verify the result. If a request is blocked, check your seat and mode. There is no automatic retry.
 
-**Lock deck** returns to Practice. Closing the deck, hiding the tab, changing seats, opening a game menu or losing telemetry also locks control. A command already sent may still take effect. Test flights and recordings cannot operate the game. To disable actions for all telemetry clients, turn off **Game Telemetry Actions** in Star Citizen.
+**Lock deck** returns to Practice. Closing the deck, hiding the tab, changing seats, opening a game menu or losing telemetry also locks control. A command already sent may still take effect. During replay the deck stays in Practice. To disable actions for all telemetry clients, turn off **Game Telemetry Actions** in Star Citizen.
 
 ## Share Starlemetry
 
@@ -39,9 +43,9 @@ The launcher stores the 320 × 320 crop, visibility, rendering quality and final
 
 1. Focus the Starlemetry tab and press **I**, select any bottom reading or open **Flight settings → Customize instruments**.
 2. With **Shared layout** selected, pin readings you want across the fleet. Existing pins from older versions become your shared layout.
-3. When flying a ship for the first time, choose **Save for this ship** before changing its pins. That copies your shared pins into an independent layout. To prepare another ship in advance, choose it from **Layout**, then select **Save layout** or change a reading.
+3. When flying a ship for the first time, choose **Save for this ship** before changing its pins. That copies your shared pins into an independent layout. To prepare another ship, choose it from **Layout** or open **Fleet** in the atlas, select the ship and choose **Edit layout**. Select **Save layout** or change a reading.
 4. Choose readings in display order. They fill the strip from the left. Select a pinned reading or its **×** to remove it. Pin it again to move it to the end. Unpinned slots adapt to the flight phase. Pin all six to keep them fixed.
-5. Wait for the saved message and select **Done**. The right layout loads when you pilot that ship again, including after a restart. Test flights and replays in the launcher use the same layouts.
+5. Wait for the saved message and select **Done**. The right layout loads when you pilot that ship again, including after a restart. Replays in the launcher use the same layouts.
 
 ![A saved Cutlass Black layout with four pinned readings and two automatic slots](screenshots/ship-layout.jpg)
 
@@ -59,7 +63,7 @@ For example, try **Speed**, **Weakest face**, **Guns ready** and **Decoys** in a
 
 If client FPS is already updating, the game is sending debug data. Ping needs a server connection and Server FPS can take longer to appear while the server sends its first statistics.
 
-On a desktop display, move the pointer to the header to reveal Diagnostics, pause and full screen. Hover over the row above the six instruments for manual views. Keyboard focus also reveals these controls. The connection indicator, settings, Exit and active recording timer stay visible. **Demo** identifies simulated readings and **Live** indicates a game connection.
+On a desktop display, move the pointer to the header to reveal Diagnostics, pause and full screen. Hover over the row above the six instruments for manual views. Keyboard focus also reveals these controls. The connection indicator, settings, Exit and active recording timer stay visible. **Live** indicates a game connection. **Replay** identifies a saved flight.
 
 On foot, look for breathable air, gravity, temperature and vitals. Once you pilot a spaceship, the display follows takeoff, cruise, combat, quantum travel, approach and landing. Select **Ship systems** or **Landing instruments** for a manual view. Choose **Auto view** to release it. Quantum and landing transitions have priority over the systems panel.
 
@@ -85,7 +89,7 @@ At 100 m of radar height the dial enlarges and shows your margin to the descent 
 
 ## Drive, mine and salvage
 
-Open **Fleet**, filter by **Ground** or **Gravlev**, choose a vehicle and select **Test vehicle**. For a spacecraft, select the **Origin M60** in **Fleet** and choose **Test this ship**. Use the **MISC Prospector** or **Drake Vulture** and press **Next phase** twice for a mining or salvage example. The practice data is simulated.
+Open **Fleet**, filter by **Ground** or **Gravlev** and choose a vehicle. Select **Edit layout** to open its instrument settings. The vehicle readings appear when you take the appropriate seat in the game.
 
 Select **3D** to see the vehicle from the front at an angle. Drag to inspect equipment, or choose **Top** or **Side**. Variants with the same exterior can share a hologram and still have separate instrument layouts.
 
@@ -108,13 +112,13 @@ Closing a browser tab alone leaves the launcher running. Use its address to reop
 
 ## Tune the display
 
-Select the sliders icon for **Flight settings**. Choose **Minimal**, **Immersive** (default) or **Cinematic**. Reduced motion in the operating system takes priority. Set the descent alert, test optional altitude tones or a local voice, and choose whether combat opens the defenses view. These controls apply to this tab. Ship layouts persist separately.
+Select the sliders icon for **Flight settings**. Choose **Minimal**, **Immersive** (default) or **Cinematic**. Reduced motion in the operating system takes priority. Set the descent alert, use **Play sample** to hear the selected tone or voice, and choose whether combat opens the defenses view. These controls apply to this tab. Ship layouts persist separately.
 
 **Rendering quality** controls the 3D display. **Economy** reduces GPU use, **Balanced** is the default and **High** allows more detail on larger screens. This setting leaves telemetry and recording rates unchanged.
 
 ![Rendering quality help in Flight settings](screenshots/settings.jpg)
 
-With Starlemetry focused, **F** toggles full screen, **R** resets the camera, **Space** pauses a test or animation, **I** opens instruments and **D** opens diagnostics outside a test flight. **Escape** closes a panel. Pausing motion leaves live telemetry running. Drag a model to rotate and scroll to zoom.
+With Starlemetry focused, **F** toggles full screen, **R** resets the camera, **Space** pauses animation, **I** opens instruments and **D** opens diagnostics. **Escape** closes a panel. Pausing motion leaves live telemetry running. Drag a model to rotate and scroll to zoom.
 
 ## Record and replay
 

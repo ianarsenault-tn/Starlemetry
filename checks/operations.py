@@ -3,7 +3,7 @@ import base64, json, os, tempfile
 from pathlib import Path
 from unittest.mock import patch
 from playwright.sync_api import sync_playwright, expect
-from integration import ROOT, CHROME, PROOF, child, bridge_url, check_denied
+from integration import load_samples, ROOT, CHROME, PROOF, child, bridge_url, check_denied
 
 def run(browser, directory):
     page=browser.new_page(viewport=dict(width=1440,height=810))
@@ -86,6 +86,7 @@ def run(browser, directory):
         assert not json.loads(prefs.read_bytes())['ShowPortrait']
     with child('Starlemetry.exe','--simulator','--no-browser') as proc:
         page.goto(bridge_url(proc),wait_until='domcontentloaded')
+        load_samples(page)
         settings()
         expect(loc('quality')).to_have_value('eco')
         expect(loc('autoFinal')).not_to_be_checked()

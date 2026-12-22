@@ -238,9 +238,8 @@ function checkCallouts(approach,r,now,f){
   previousHeight=r;lastCueTime=now;
 }
 function renderTouchdowns(){
-  const rows=playback?playback.events.touchdowns.filter(e=>e.t<=playback.position):
-    demo?(lastDecision?.contact?[{loc:placeName(lastDecision.at.place),contact:lastDecision.contact}]:[]):liveLog.touchdowns;
-  write('historyTitle',(playback?'Replay':demo?'Test flight':'Session')+' · Recent touchdowns');
+  const rows=playback?playback.events.touchdowns.filter(e=>e.t<=playback.position):liveLog.touchdowns;
+  write('historyTitle',(playback?'Replay':'Session')+' · Recent touchdowns');
   const list=$('touchHistory');
   list.replaceChildren();
   if(!rows.length){

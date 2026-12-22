@@ -1,5 +1,5 @@
 """Check atmospheric text and quantum target art at the reported display scale."""
-from integration import ROOT, PROOF, CHROME
+from integration import load_samples, ROOT, PROOF, CHROME
 from playwright.sync_api import expect, sync_playwright
 
 def check(browser):
@@ -7,6 +7,7 @@ def check(browser):
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto((ROOT/'Starlemetry.html').as_uri())
+    load_samples(page)
     page.evaluate("""() => {
         pause(true);
         const s=rehearsalSample(0);

@@ -2,7 +2,7 @@
 import json,re,tempfile
 from pathlib import Path
 from playwright.sync_api import expect,sync_playwright
-from integration import ROOT,PROOF,CHROME,child,check_denied
+from integration import load_samples, ROOT,PROOF,CHROME,child,check_denied
 from recorder import simulated_bridge
 
 def run(browser):
@@ -37,11 +37,11 @@ def run(browser):
     expect(page.locator('[data-key="gpu"]')).to_be_disabled()
     click('closeMetrics');page.keyboard.press('Escape')
     page.reload()
-    click('rehearse');click('pause')
+    load_samples(page);page.evaluate('startSamples()')
     order=['speed','g','endurance','after','oxygen','fps']
     assert keys()==order,keys()
     text('h2','—');text('val5','98%')
-    for _ in range(3):click('advance')
+    for _ in range(3):page.evaluate('advanceDemo()')
     assert keys()==order
     text('h2','375 m/s');text('val3','31 min')
     press();snap('pinned');click('resetPins')
@@ -56,7 +56,7 @@ def run(browser):
     section('Performance');snap('performance')
     click('closeMetrics')
     assert keys()[:5]==['speed','boost','fps','ping','deadline']
-    click('advance')
+    page.evaluate('advanceDemo()')
     click('weaponDetails')
     text('reading-gun0','Ready')
     snap('weapons')
@@ -64,7 +64,7 @@ def run(browser):
     item('pinOrder').get_by_role('button',name='Unpin Weapon 1').click()
     text('pinCount','5 / 6')
     click('resetPins');click('closeMetrics')
-    click('advance');click('advance')
+    page.evaluate('advanceDemo()');page.evaluate('advanceDemo()')
     assert keys()==['qfuel','h2','speed','shield','hull','boost'],keys()
     text('arrivalBalance','08:40')
     text('missionTime','Due in 08:50')
@@ -75,7 +75,7 @@ def run(browser):
         if w==390:snap('quantum-mobile')
         if w==1440:snap('quantum')
     layout(1440,900)
-    click('stop')
+    page.evaluate('choose(selected)')
     expect(item('statusBar')).to_be_hidden()
     print('PASS pinned order, automatic layout, offline reload, sizing, clocks and weapon pins',flush=True)
     with tempfile.TemporaryDirectory(dir=ROOT/'.build') as temp:

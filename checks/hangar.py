@@ -1,5 +1,5 @@
 """Test resolving, inspecting and swapping a ship in the shipping viewer."""
-from integration import PROOF, ROOT, CHROME
+from integration import load_samples, PROOF, ROOT, CHROME
 import json
 from playwright.sync_api import sync_playwright,expect
 
@@ -39,14 +39,15 @@ def run(browser):
       return !row||(audit.packs[id]?audit.packs[id]!==row.id:row.matrix!==Number(id));
     })""",audit)
     assert not missing,missing
-    click('browseShips');model('DRAK_Cutlass_Black')
+    click('browseShips');item('shipSearch').fill('DRAK_Cutlass_Black');model('DRAK_Cutlass_Black')
+    item('shipSearch').fill('')
     expect(item('shipList').locator('button')).to_have_count(checks['roster'])
     capture('hangar-cutlass')
     click('viewTop');expect(item('viewTop')).to_have_attribute('aria-pressed','true')
     click('viewSide');item('shipViewer').press('ArrowLeft');expect(item('viewSide')).to_have_attribute('aria-pressed','false')
     click('view3d')
     item('shipSearch').fill('unlisted ship')
-    expect(item('tryShip')).to_be_disabled()
+    expect(item('editShipLayout')).to_be_disabled()
     for code,slug in [('RSI_Constellation_Andromeda_GS','andromeda'),('DRAK_Corsair','corsair'),('AEGS_Avenger_Titan','avenger'),('RSI_Polaris','polaris'),('ANVL_Hornet_F7A_Mk2','hornet')]:
         item('shipSearch').fill(code)
         pg.locator('#shipList button[data-ship="'+code+'"]').click()
@@ -54,19 +55,37 @@ def run(browser):
     capture('hangar-narrow',390,844)
     assert item('hangar').evaluate('(d)=>d.scrollWidth<=d.clientWidth+1&&d.scrollHeight<=d.clientHeight+1')
     capture('hangar-laptop',1280,720)
-    click('tryShip')
+    click('editShipLayout')
+    expect(item('layoutScope')).to_have_value('ANVL_Hornet_F7A_Mk2')
+    expect(item('layoutAction')).to_have_text('Save layout')
+    expect(pg.locator('body')).to_have_attribute('data-phase','atlas')
+    pg.keyboard.press('Escape')
+    click('browseShips')
+    model('ANVL_Hornet_F7A_Mk2')
+    item('fleetType').select_option('2')
+    item('shipSearch').fill('ANVL_Centurion')
+    model('ANVL_Centurion')
+    click('editShipLayout')
+    expect(item('layoutScope')).to_have_value('ANVL_Centurion')
+    click('reading-road')
+    expect(item('layoutStatus')).to_have_text('Layout saved in this browser')
+    pg.keyboard.press('Escape')
+    click('browseShips');click('editShipLayout')
+    expect(item('layoutScope')).to_have_value('ANVL_Centurion')
+    expect(item('pinCount')).to_have_text('1 / 6')
+    pg.keyboard.press('Escape')
+    load_samples(pg)
+    pg.evaluate("demoShip=shipIndex.resolve({shipClass:'ANVL_Hornet_F7A_Mk2'});startSamples();advanceDemo()")
     expect(pg.locator('body')).to_have_attribute('data-phase','parked')
     expect(item('shipPlan')).to_have_attribute('data-ship','ANVL_Hornet_F7A_Mk2')
     expect(item('shipPlan')).to_be_visible()
     capture('hangar-systems')
     click('inspectShip');model('ANVL_Hornet_F7A_Mk2')
-    expect(item('tryShip')).to_be_hidden()
+    expect(item('editShipLayout')).to_be_hidden()
     capture('hangar-inspect')
     pg.keyboard.press('Escape')
-    expect(item('pause')).to_have_attribute('aria-label','Play motion')
-    click('stop')
     assert not errors,errors[:4]
-    print('PASS class and display-name resolution, search, presets, responsive inspector, test ship and orientation')
+    print('PASS class and display-name resolution, search, presets, responsive inspector, layout editing and orientation')
     pg.close()
 if __name__=='__main__':
     with sync_playwright() as pw:

@@ -2,7 +2,7 @@
 import json, tempfile
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
-from integration import CHROME, PROOF, ROOT, child
+from integration import load_samples, CHROME, PROOF, ROOT, child
 from recorder import simulated_bridge
 
 CARRACK='ANVL_Carrack'
@@ -30,7 +30,7 @@ def run(browser):
     p.goto((ROOT/'Starlemetry.html').as_uri())
     p.evaluate("localStorage.setItem('starlemetry.instruments.v1',JSON.stringify(['speed']))")
     p.reload()
-    click('rehearse');click('pause');click('advance')
+    load_samples(p);p.evaluate('startSamples()');p.evaluate('advanceDemo()')
     order('speed');show();status('')
     expect(item('layoutAction')).to_have_text('Save for this ship')
     click('layoutAction');status(CUTLASS)
@@ -48,14 +48,14 @@ def run(browser):
         p.set_viewport_size(dict(width=w,height=h))
         assert item('metricPanel').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
     p.set_viewport_size(dict(width=1440,height=900))
-    p.reload();click('rehearse');click('pause')
+    p.reload();load_samples(p);p.evaluate('startSamples()')
     order('speed','shield')
-    click('advance');order('speed','weakest','ready','decoys')
+    p.evaluate('advanceDemo()');order('speed','weakest','ready','decoys')
     show();status(CUTLASS);choose('DRAK_Cutlass_Red')
     expect(item('pinOrder')).to_contain_text('Ship health')
     done()
     # Catalog variants with the same art must have different layout IDs.
-    p.evaluate("demoShip=shipIndex.resolve({shipClass:'DRAK_Cutlass_Red'});replay()")
+    p.evaluate("demoShip=shipIndex.resolve({shipClass:'DRAK_Cutlass_Red'});sampleFrame()")
     order('speed','hull')
     print('PASS legacy preview, independent variant layouts, phase fallback and editing another ship',flush=True)
     with tempfile.TemporaryDirectory(dir=ROOT/'.build') as temp:

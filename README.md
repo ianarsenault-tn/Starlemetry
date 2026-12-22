@@ -4,19 +4,19 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Beta 3 Preview 3 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.1.0-beta.3.preview.3/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.1.0-beta.3.preview.3)
+**[Download Beta 3 Preview 4 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.1.0-beta.3.preview.4/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.1.0-beta.3.preview.4)
 
 [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in Beta 3 Preview 3
+## New in Beta 3 Preview 4
 
-- **Game Telemetry Action Deck** opens in Practice with **A**. Try a timed sensor ping, search by action name or ID, and star up to nine favorites. [Set up live controls](docs/USER-GUIDE.md#use-the-action-deck) to send a tap or supported hold from your second screen.
-- **Vehicle holograms** have more accurate proportions and equipment on 31 designs covering 42 entries. Open **Fleet → Ground** or **Gravlev** and compare the Cyclone variants, inspect the ROC-DS operator seat or rotate the Centurion turret into view.
-- **Share Starlemetry** in Flight settings lets you copy the public download and setup link or use your browser’s share menu. Your dashboard address and game data stay private.
+- **Set up instruments before boarding.** Open **Fleet**, pick a ship or vehicle and select **Edit layout**. Pin up to six readings. Starlemetry loads that layout when you take the controls.
+- **Start from the atlas.** Browse destinations, choose **Flyby** for a camera pass or select **Connect** to follow your game. The old scripted flight and station comparison screens have been retired.
+- **Practice controls safely.** Press **A** for the Action Deck. Practice sends nothing to Star Citizen and remains available during replay. [Set up live controls](docs/USER-GUIDE.md#use-the-action-deck) when you’re ready.
 
 ![Origin M60 in quantum travel to Port Tressler above microTech](docs/screenshots/quantum.jpg)
 
-*These screenshots show Beta 3 Preview 3 with simulated telemetry. During a flight, move the pointer to the top edge for secondary controls or press **D** for Diagnostics.*
+*These screenshots use simulated telemetry. During a flight, move the pointer to the top edge for secondary controls or press **D** for Diagnostics.*
 
 | Action Deck in Practice | Anvil HM6 Centurion |
 | --- | --- |
@@ -28,15 +28,15 @@ A second-screen companion for Star Citizen on Windows. Track a jump, see how muc
 | **Share Starlemetry** | **Touchdown help** |
 | ![Public download link in Flight settings](docs/screenshots/share.jpg) | ![Last airborne vertical speed explained on the dial](docs/screenshots/touchdown.jpg) |
 
-Browse **Fleet** to try a spacecraft, ground vehicle or gravlev. The [user guide](docs/USER-GUIDE.md) covers combat, mining and salvage, your optional local character portrait and the flight debrief.
+Browse **Fleet** to inspect spacecraft, ground vehicles and gravlevs. The [user guide](docs/USER-GUIDE.md) covers combat, mining and salvage, your optional local character portrait and the flight debrief.
 
 ## First flight
 
 1. On your Windows x64 gaming PC, download **Starlemetry-Windows-x64.zip** under **Assets**. Right-click the ZIP, select **Extract All** and open the extracted **Starlemetry** folder. Keep **Resources** beside **Starlemetry.exe**.
 2. Double-click **Starlemetry.exe**. Leave the launcher window open or minimized. The dashboard opens in your browser. If the tab is missing, use the full local address printed in the launcher.
-3. Move the tab to your second screen and press **F** for full screen. Choose **Test flight** to try it without a game. Select **End test** before connecting.
+3. Move the tab to your second screen and press **F** for full screen.
 4. Follow the [illustrated telemetry setup](docs/INSTALL.md#connect-to-star-citizen). Choose **Connect**, enter the game telemetry passphrase and select **Connect locally**. Look for **Live** and check that **Diagnostics → Fresh frames** increases.
-5. Take the pilot seat, press **I** in the dashboard and choose **Save for this ship**. Pin up to six readings. Unpinned slots follow the current flight phase.
+5. Take the pilot seat and press **I** to view your layout. If this ship still uses the shared layout, choose **Save for this ship** to give it its own pins. Unpinned slots follow the current flight phase.
 
 ![Custom Cutlass Black instruments](docs/screenshots/ship-layout.jpg)
 

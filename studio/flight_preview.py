@@ -1,4 +1,4 @@
-"""Render the integrated test flight, one frame at a time, using the shipping WebGL and DOM.
+"""Render a synthetic trip, one frame at a time, using the shipping WebGL and DOM.
 No telemetry or live game is used for this video.
 """
 from pathlib import Path
@@ -10,8 +10,7 @@ assert not OUT.exists(),'Choose a new output name to keep the previous render'
 fps=24
 # Use a deterministic clock inside a private, offline render of the page.
 frame="""seconds=>{
-  if(seconds>=3&&!demo)$('rehearse').click();
-  if(demo){simTime=Math.min(seconds-3,66); replay();}
+  if(seconds>=3){simTime=Math.min(seconds-3,66); sampleFrame();}
   clock=seconds;
   shift=.03+seconds*.006;
   angle=.44+seconds*.061;
@@ -28,6 +27,7 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e:print(e,flush=True))
     page.add_init_script("window.requestAnimationFrame=()=>1;")
     page.goto((ROOT/'Starlemetry.html').as_uri()+'#Stanton/Port-Tressler')
+    page.add_script_tag(content=(ROOT/'checks/samples.js').read_text('utf8'))
     page.wait_for_function('!!model&&!!orbit',polling=70)
     page.add_style_tag(content='*{animation:none!important;transition:none!important}')
     assert page.locator('h1').inner_text()=='Port Tressler'

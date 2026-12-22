@@ -54,7 +54,7 @@ body.hasReadings #statusBar .readingSlot:first-of-type b{font-size:clamp(18px,1.
 .shareTools .plain{padding:8px 12px;min-height:36px}
 #sharePanel #shareResult{color:var(--cyan);margin:10px 0 0}
 #shareResult:empty{display:none}
-/* Ship layouts are independent of the live, rehearsal and replay sources. */
+/* Ship layouts are independent of live telemetry and replay. */
 #metricPanel{--edge:clamp(18px,2.6vw,38px);padding:0;width:min(94vw,1000px);max-height:min(92dvh,930px);border-radius:15px;
   background:radial-gradient(ellipse at 18% -20%,#143c5e,transparent 65%),#061525}
 #metricPanel[open]{display:flex;flex-direction:column}

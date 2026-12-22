@@ -1,4 +1,5 @@
-// An offline trip with a synthetic ship. Times are seconds in the demo only.
+// Loaded explicitly by the browser checks, never by the dashboard.
+let demoShip=shipIndex.resolve({shipClass:'DRAK_Cutlass_Black'}),simTime=0;
 const demoStages=[0,3,6,12,16,21,25,35,39,55,62,66];
 function rehearsalSample(t){
   const target=selected,origin=catalog.find(e=>e.name===target.parent&&!e.style)||
@@ -58,10 +59,25 @@ function rehearsalSample(t){
       {air:false,gravity:.36,temp:-5.7,pressure:.03,eva:false}:{air:true,gravity:1,temp:20.5,pressure:1,eva:false}):null,
     systems:foot?null:systems,flight:foot?null:f,qt:foot||surfaceVehicle?null:q};
 }
-function replay(seek=false){
-  simTime=Math.min(66,simTime);
-  dataFrame(rehearsalSample(simTime),1000*simTime,null,seek);
-  if(simTime>=66&&!flightFx.settling)pause(true);
+function sampleFrame(seek=false){
+  const s=rehearsalSample(simTime),now=1000*simTime;
+  s.seq=Math.round(now);
+  observeFlight(s,dataFrame(s,now,null,seek),now);
+}
+function startSamples(animate=false){
+  director.reset();flightFx.reset();resetFlightLog();
+  simTime=0;pause(!animate);sampleFrame();
+  if(!animate)return;
+  // Follow the renderer clock so tests can pause and resume motion.
+  let prev=clock;
+  function tick(){
+    if(clock>prev){
+      simTime=Math.min(66,simTime+clock-prev);
+      prev=clock;sampleFrame();
+    }
+    if(simTime<66)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 function advanceDemo(){
   const next=demoStages.find(t=>t>simTime+.001)??66;
@@ -72,5 +88,5 @@ function advanceDemo(){
     if(!s.flight||['quantum','align','landed'].includes(d.mode))historyV.length=0;
     else historyV.push([t*1000,s.flight.vsi]);
   }
-  simTime=next;replay(true);
+  simTime=next;sampleFrame(true);
 }

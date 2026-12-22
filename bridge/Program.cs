@@ -58,7 +58,6 @@ app.Use(async (ctx, next) => {
 });
 app.MapGet("/", () => Results.Content(shell, "text/html", Encoding.UTF8));
 app.MapGet("/START HERE.html", () => Results.File(Path.Combine(home,"START HERE.html"),"text/html; charset=utf-8"));
-app.MapGet("/Station-review.html", () => Results.File(Path.Combine(root,"Station-review.html"),"text/html; charset=utf-8"));
 app.MapGet("/Models/{**file}", (HttpContext c) =>
     files.TryGetValue(c.Request.Path.Value!,out var path)
         ? Results.File(path, "model/gltf-binary") : Results.NotFound());
