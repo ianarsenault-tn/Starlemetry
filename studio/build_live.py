@@ -64,7 +64,9 @@ def build():
            'FLIGHT':read('flight.js')+read('recordings.js'),'APP':read('live.js'),'RECORDER':read('diagnostics.js'),
            'DECK':read('deck.js')}
     html=branded(read('live.html'))
-    html=html.replace('<!--MAP_LICENSE-->','<!--\n'+json.loads(read('map-coordinates.json'))['license']+'\n-->')
+    wiki=json.loads(read('wiki-positions.json'))
+    credits='\n'.join([wiki['source'],wiki['attribution'],wiki['version'],json.loads(read('map-coordinates.json'))['license']])
+    html=html.replace('<!--MAP_LICENSE-->','<!--\n'+credits+'\n-->')
     parts['STYLE']+=read('hangar.css')+read('motion.css')+read('instruments.css')+read('operations.css')+read('focus.css')+read('guidance.css')+read('actions.css')
     ships=json.loads(read('ships.json'))
     references=json.loads(read('ship-references.json'))

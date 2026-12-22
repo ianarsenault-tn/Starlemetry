@@ -39,12 +39,16 @@ function mapDirectory(entries,lookup){
   for(const n of worlds){
     const names=new Set(n.asset.surface?.sites||[]);
     for(const name of n.asset.alias)if(/spaceport$/i.test(name))names.add(name);
+    n.sites=[];
     for(const name of names){
       if(!lookup.resolve({name},n.system)?.style){
         const site=add(n,name,'site','Surface POI');
         site.coords=n.asset.coordinates?.[name];
+        site.unmarked=n.asset.unmarked?.includes(name);
+        n.sites.push(site);
       }
     }
+    n.mapped=n.sites.filter(site=>site.coords);
   }
   for(const n of all){
     n.context=n.parent&&n.parent.type!=='system'?n.parent.name:n.system;
@@ -61,9 +65,83 @@ function mapDirectory(entries,lookup){
   return {all,systems,models,resolve};
 }
 
+// Short offline pilot notes. A directory entry does not guarantee that a
+// service is open, that the site has a QT marker or that landing is permitted.
+const poiNotes={
+  Area18:'ArcCorp’s main landing zone. Cityflight connects the central plaza to Riker Memorial Spaceport.',
+  'Area18 Central':'Central district of Area18. Take Cityflight to reach the spaceport.',
+  'Riker Memorial Spaceport':'Area18’s spaceport. Look for the Y-shaped terminal and Cityflight service to the plaza.',
+  'Bevic Convention Center':'Exhibition venue in Area18. Event access varies.',
+  DefenseCon:'A limited-time Drake exhibition at Area18. Check the event schedule before visiting.',
+  'Wiley Flats':'An outpost on Wala, one of ArcCorp’s two moons.',
+  'Cloudrest Retreat':'A cluster of floating platforms outside Orison.',
+  'Empyrean Park':'A cluster of floating platforms outside Orison.',
+  'Prospect Point':'A cluster of floating platforms outside Orison.',
+  'Admin Center':'An administrative platform in Inspiration Business Park outside Orison.',
+  'Tobin Center':'An event venue in New Babbage.',
+  'Operations Depot Lyria-1':'A remote operations depot on Lyria with restricted access.',
+  Lorville:'Hurston’s industrial capital. Teasa Spaceport connects to the city by train.',
+  'Teasa Spaceport':'Lorville’s spaceport. Take the city train to the residential and commercial districts.',
+  Orison:'Crusader’s floating city. Shuttle lines connect the platforms to August Dunlow Spaceport.',
+  'August Dunlow Spaceport':'Orison’s spaceport, linked to the city platforms by shuttle.',
+  'New Babbage':'The main city on microTech. The Metroloop connects the Commons, Aspire Grand and the spaceport.',
+  'New Babbage Interstellar Spaceport':'The main spaceport for New Babbage. The Metroloop serves the Commons and Aspire Grand.',
+  'Klescher Rehabilitation Facility':'A prison complex on Aberdeen. Access to the compound is restricted.',
+  'Ghost Hollow':'A settlement built around a wrecked Reclaimer on microTech.',
+  'Contested Zone':'An area for armed encounters inside the station. Expect other players.',
+  'Ghost Arena':'An arena inside the station. Check current event access before entering.',
+  'Cargo Center':'Station freight services. Follow signs for the cargo center from the elevators.',
+  Pharmacy:'A station shop for medical supplies.',
+  'Platinum Bay':'A shop for ship components. Stock varies by station.',
+  'Traveler Rentals':'Vehicle rental counter. Check the terminal for available models and rental periods.'
+};
+const poiTypes=[
+  [/^(Solanki|Brushwood|Hartmoore)$/,'A platform in Inspiration Business Park outside Orison.'],
+  [/^Area\d+$/,'An industrial and commercial district on ArcCorp.'],
+  [/Clinic|Hospital|Medstation|Care Center|Orison General|Maria Pure of Heart|Green Imperial Medical/,'Medical facility. Check local terminals for treatment or regeneration services.'],
+  [/^Onyx Facility/,'An inactive ASD research facility with restricted access.'],
+  [/^Farro Data Center/,'A data center supporting ASD science facilities.'],
+  [/^Lazarus Transport Hub/,'An ASD transport center with restricted access.'],
+  [/^HDRSO-/,'A remote Hurston Dynamics security outpost.'],
+  [/^HDSF-/,'A Hurston Dynamics storage facility. Check access restrictions before approaching.'],
+  [/^HDPC-/,'A Hurston Dynamics production center for authorized personnel.'],
+  [/SecurityCenter|Security Post/,'A security installation. Check for restricted airspace before approaching.'],
+  [/DataCenter|Data Center|OpCenter/,'A data or operations facility. Check site access before landing.'],
+  [/PAF-/,'A decommissioned alignment facility for an orbital laser platform.'],
+  [/Mining Compound/,'A mining compound listed as closed due to unstable conditions.'],
+  [/^HDMS-|Mining|Mines|Mineral Reserve|Kudre Ore/,'A mining site. Check local contracts before making a cargo run.'],
+  [/Shelter/,'A surface shelter that can serve as a landmark for ground travel.'],
+  [/Research/,'A surface research outpost.'],
+  [/Salvage|Scrap|Reclamation|Waste|Breaker Yard/,'An industrial salvage or waste handling site.'],
+  [/Farm|Growery|Hydroponics/,'An agricultural outpost.'],
+  [/Processing|Production|Workcenter|Manufacturing/,'An industrial production or processing site.'],
+  [/Distribution|Logistics|Depot/,'A logistics site. Verify the exact delivery address against your contract.'],
+  [/Vision Center|Exhibition Hall/,'An exhibition venue. Event access varies.'],
+  [/^Pyro\d |^Stanton4 /,'A catalog designation. A named destination has not been verified.']
+];
+function poiInfo(pick){
+  const {name,parent,coords,unmarked}=pick;
+  const note=Object.hasOwn(poiNotes,name)?poiNotes[name]:poiTypes.find(([pattern])=>pattern.test(name))?.[1];
+  if(pick.type==='facility')return note||'A facility inside '+parent.name+'. Check the station directory for directions.';
+  const description=note||'An outpost on '+parent.name+(parent.asset.kind==='Moon'?', a moon of '+parent.parent.name:' in '+parent.system)+'.';
+  if(!coords)return description+' No reliable surface position is available.';
+  if(unmarked)return description+' This site may be hidden on the in-game map.';
+  // Surface arc between indexed sites, not distance from the player or a flight route.
+  const [lat,lon]=coords.map(deg=>deg*Math.PI/180);
+  let nearest,km=Infinity;
+  for(const site of parent.mapped){
+    if(site===pick||site.unmarked)continue;
+    const [a,b]=site.coords.map(deg=>deg*Math.PI/180);
+    const dot=Math.sin(lat)*Math.sin(a)+Math.cos(lat)*Math.cos(a)*Math.cos(lon-b);
+    const distance=parent.asset.radiusKm*Math.acos(Math.min(1,Math.max(-1,dot)));
+    if(distance>=1&&distance<km){km=distance;nearest=site;}
+  }
+  return description+(nearest?' About '+Math.round(km).toLocaleString()+' km along the surface to '+nearest.name+'.':'');
+}
+
 function setupNavigation(){
   const dialog=$('starMap'),search=$('mapSearch'),list=$('mapResults'),scope=$('mapFilters');
-  const state={system:null,focus:null,pick:null,points:false,here:null,jump:null,plan:null,filter:''};
+  const state={system:null,focus:null,pick:null,points:false,here:null,jump:null,plan:null,filter:'',showPois:true};
   let directory,scene,decision,rows=[],limit,following=false;
   const button=(text,fn)=>{
     const el=document.createElement('button');el.textContent=text;el.onclick=fn;return el;
@@ -130,9 +208,25 @@ function setupNavigation(){
       }else if(pick.type==='site'||pick.type==='facility')kind+=' · Area only';
     }
     write('mapKind',kind);write('mapTitle',title);
+    const poi=pick.type==='site'||pick.type==='facility';
+    visible('mapInfo',poi);
+    write('mapInfo',poi?poiInfo(pick):'');
+    updateLayer();
     visible('mapPin',!!focus&&!points&&!focus.asset.status);
     results();
     route();
+  }
+  function updateLayer(){
+    const {focus,points,showPois}=state,layer=$('mapPois');
+    const world=focus?.type==='world'&&!points;
+    visible('mapPois',world);
+    if(!world)return;
+    const total=focus.sites.length,mapped=focus.mapped.length;
+    layer.disabled=!mapped;
+    writeAttr(layer,'aria-checked',!!mapped&&showPois);
+    write('mapCoverage',total?mapped+' of '+total+' mapped':'No mapped POIs');
+    layer.title=mapped?'Show or hide all mapped sites on '+focus.name+'. Rotate to see the far side.':
+      'No known surface coordinates on '+focus.name+'.';
   }
   function route(){
     const {pick,plan}=state;
@@ -241,6 +335,10 @@ function setupNavigation(){
   }
   $('openMap').onclick=open;
   $('mapBack').onclick=up;
+  $('mapPois').onclick=()=>{
+    state.showPois=!state.showPois;
+    updateLayer();scene.refresh();
+  };
   $('mapHere').onclick=()=>visit(state.here);
   $('mapJump').onclick=()=>visit(state.jump);
   $('mapFollow').onclick=()=>follow(!following);

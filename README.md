@@ -4,11 +4,21 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.6 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.6/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.6)
+**[Download Starlemetry 0.7 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.7/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.7)
 
 [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in version 0.6
+## New in version 0.7
+
+Press **A** to open the Action Deck. Connect from the deck and browse the controls Star Citizen reports for your session. Choose **Unlock live**, select an action, then press **Send to game**. The deck locks on a seat change or lost signal. **Practice** stays available for offline use.
+
+Press **M**, open a planet or moon, and use **All POIs** to show or hide its pins. Select a site to see its purpose, approximate coordinates and nearby landmarks where available. This release adds **350 mapped positions** and corrects the parent world for 12 microTech security centers.
+
+| Connect to the Action Deck | Explore ArcCorp |
+| --- | --- |
+| ![The locked Action Deck with connection steps and a Practice option](docs/screenshots/action-setup.jpg) | ![Area18 on ArcCorp with the All POIs switch and a surface distance estimate](docs/screenshots/area18.jpg) |
+
+## Navigate the system
 
 Press **M** to explore Stanton, Pyro and Nyx in 3D. Search for **Wiley Flats** to see its location on Wala, or select **Port Tressler** to browse the station’s facilities.
 
@@ -17,7 +27,7 @@ Press **M** to explore Stanton, Pyro and Nyx in 3D. Search for **Wiley Flats** t
 - **Follow your flight.** When connected, select **Follow** to see your current area and watch the map switch to your quantum destination. Time and distance appear when supplied by the game.
 - **Plan your next stop.** Set a personal waypoint in gold while the game’s target stays cyan. Your waypoint lasts for the browser tab and leaves your in-game route unchanged.
 - **Explore orbital markers and Lagrange points.** Select **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Open any of the 27 indexed Lagrange stations from its point.
-- **Find a POI.** Browse 531 surface locations and 50 facilities across 41 stations. The map shows 139 approximate surface pins. Other sites open their parent world or station.
+- **Find a POI.** Browse 531 surface locations and 50 facilities across 41 stations. Toggle **All POIs** to show or hide 489 approximate surface pins. Select a location for details, including nearby landmarks where available.
 
 The map uses the SDK’s named locations and schematic orbits. Reference points may be unavailable as jump targets. [Learn the map controls](docs/USER-GUIDE.md#navigate-with-the-star-map) or [read the patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes).
 
@@ -29,7 +39,7 @@ The map uses the SDK’s named locations and schematic orbits. Reference points 
 
 - **Set up instruments before boarding.** Open **Fleet**, pick a ship or vehicle and select **Edit layout**. Pin up to six readings. Starlemetry loads that layout when you take the controls.
 - **Start from the atlas.** Browse destinations, choose **Flyby** for a camera pass or select **Connect** to follow your game. The old scripted flight and station comparison screens have been retired.
-- **Practice controls safely.** Press **A** for the Action Deck. Practice sends nothing to Star Citizen and remains available during replay. [Set up live controls](docs/USER-GUIDE.md#use-the-action-deck) when you’re ready.
+- **Control your ship.** Press **A** to browse the game’s available actions, then [unlock live controls](docs/USER-GUIDE.md#use-the-action-deck) to send an individual command. Choose **Practice** for offline examples or replay.
 
 ![Origin M60 in quantum travel to Port Tressler above microTech](docs/screenshots/quantum.jpg)
 

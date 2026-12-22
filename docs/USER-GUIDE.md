@@ -19,22 +19,27 @@ Press **M** in Starlemetry or select the orbit icon beside the Action deck. The 
 1. Select **Stanton**, **Pyro** or **Nyx**. Drag to rotate the view and use the wheel, pinch gesture or **+** and **−** to zoom. **R** resets the camera. Select a model or its name to move closer. Use the path at the top to move back out.
 2. Search across all systems with **/**. Try **Wiley Flats** to open Wala, or **Port Tressler** to explore the station. Press **Enter** to select the first match. Check the parent world or system when names repeat.
 3. On a world, open **Nearby** for moons and stations, **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Select a Lagrange point, then its station in the list. **Reference only** indicates geometry without an indexed station. These points may be unavailable as jump targets in the game.
-4. Browse **POIs** for surface sites and station facilities. Selecting a **Mapped** site rotates the globe to an approximate coordinate. **Area only** opens the surrounding world or station. Terrain and orbit spacing are illustrative.
-5. Choose **Set waypoint**. The gold waypoint stays in this tab while you browse or return to flight. Select its name to revisit it or use **Clear waypoint** to remove it. Reloading or closing the tab clears it. Choose your actual route in Star Citizen.
+4. Use **All POIs** at the top right of a planet or moon to show or hide its surface pins. The counter shows how many sites have coordinates. Rotate the globe to see the far side or zoom in to separate nearby markers. The switch stays in the same position as you browse other worlds in this tab.
+5. Choose a pin or select a location in **POIs** to read its details below the map. A **Mapped** site rotates into view. Distances between sites follow an approximate surface arc. **Area only** entries, including station facilities, open their parent model. You can still look up locations and read details with pins off. Terrain and orbit spacing are illustrative.
+6. Choose **Set waypoint**. The gold waypoint stays in this tab while you browse or return to flight. Select its name to revisit it or use **Clear waypoint** to remove it. Reloading or closing the tab clears it. Choose your actual route in Star Citizen.
 
 When connected, select **Reported location** to focus on your last reported area. Choose **Follow** in the top bar to follow the quantum target during a jump and the reported area otherwise. Browsing, searching or closing the map turns Follow off. If the target is unknown it still appears by name. Cyan and gold arcs connect known locations in the same view. They show relationships only. Travel time and distance come from the game, and Starlemetry does not calculate a player position along the line. Replay uses recorded locations.
 
 ## Use the action deck
 
-![Practice with Sensor ping selected and a hold of 2.5 seconds](screenshots/action-deck.jpg)
+![The Action Deck shows how to connect to Star Citizen before your first command](screenshots/action-setup.jpg)
 
-1. Press **A** in the Starlemetry tab or select the four-square icon next to Flight settings. The deck opens in **Practice**. Try **Sensor ping**, adjust the duration slider and press **Try action**. Practice uses examples and sends nothing to Star Citizen.
-2. Search by name or action ID, or filter by category. Select the star to save up to nine **Favorites** on this PC. Favorites missing from the current list appear under **Unavailable favorites**, where you can remove them.
-3. To control the game, enable **Game Telemetry Actions** in **Options → Comms, FOIP, VR & Head Tracking** in Star Citizen. Connect locally, close the game menu and return to your character. Select **Unlock live** to load the non-combat actions reported by the [official SDK](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/#game-actions).
-4. Select a tile to inspect its name, ID and available readings. The slider appears only for actions that support a hold. The left end sends a tap. A timed press lasts up to 10 seconds and the game handles release.
+1. In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Set **Local Services Access** to **Local Only** and both **Game Telemetry** and **Game Telemetry Actions** to **Yes**. Close the game menu and return to your character.
+2. Press **A** in Starlemetry or select the four-square icon. If prompted, choose **Connect locally** and enter the game telemetry passphrase. Use **Check again** after correcting a setting. When connected, the locked deck shows the non-combat actions reported by the [official SDK](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/#game-actions). Opening it sends no command.
+3. Search by name or action ID, or filter by category. Select the star to save up to nine **Favorites** on this PC. Favorites missing from the current list appear under **Unavailable favorites**, where you can remove them.
+4. Choose **Unlock live**. The deck refreshes the list and clears your selection. Select a tile to see its name, ID and available readings. The slider appears only for actions that support a hold. The left end sends a tap. A timed press lasts up to 10 seconds and the game handles release.
 5. Choose **Send to game** once. For actions such as ejecting or switching off power, check the warning and choose **Confirm** or **Cancel**. An unanswered confirmation expires. **Accepted** means the game received the request. Check the reported state or the game to verify the result. If a request is blocked, check your seat and mode. There is no automatic retry.
 
-**Lock deck** returns to Practice. Closing the deck, hiding the tab, changing seats, opening a game menu or losing telemetry also locks control. A command already sent may still take effect. During replay the deck stays in Practice. To disable actions for all telemetry clients, turn off **Game Telemetry Actions** in Star Citizen.
+**Lock deck** stops live input and lets you keep browsing. Closing the deck, hiding the tab, changing seats, opening a game menu or losing telemetry also locks control. A command already sent may still take effect. To disable actions for all telemetry clients, turn off **Game Telemetry Actions** in Star Citizen.
+
+For a walkthrough, choose **Practice**, select **Sensor ping**, adjust its duration and press **Try action**. These examples send nothing to Star Citizen. Choose **Live controls** to return to the locked game list. Replay always stays in Practice.
+
+![Practice with Sensor ping selected and a hold of 2.5 seconds](screenshots/action-deck.jpg)
 
 ## Share Starlemetry
 

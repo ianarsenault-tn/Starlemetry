@@ -44,7 +44,7 @@ Before connecting, you can explore **Destinations**, select **Flyby** for a came
 
 The [official telemetry guide](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/) shows the game settings. Starlemetry uses the [CIG sc-5.0.4 SDK](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4) for Star Citizen Alpha 5.0.0.
 
-**Optional controls.** Press **A** in Starlemetry to practice without sending commands. For live use, set **Game Telemetry Actions** to **Yes** in the same game settings, close the game menu, return to your character and select **Unlock live**. The deck starts locked every time you open it.
+**Optional controls.** Press **A** in Starlemetry. Choose **Practice** for offline examples. For live use, set **Game Telemetry Actions** to **Yes** in the same game settings, close the game menu and return to your character. Once connected, choose **Unlock live**, select an action and press **Send to game**. The deck starts locked every time you open it.
 
 **Share with friends.** In **Flight settings → Share Starlemetry**, choose **Copy link** or **Share via…** where available. Friends can download the published Windows build and open the install guide on the public page.
 

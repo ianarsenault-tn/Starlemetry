@@ -28,6 +28,10 @@
     <div id="mapStage">
       <canvas id="mapOverlay" tabindex="0" aria-label="3D map. Drag to rotate, scroll or pinch to zoom. Arrow keys rotate, plus and minus zoom. Use the locations list to select by keyboard."></canvas>
       <div id="mapNotice" role="status"></div>
+      <button id="mapPois" role="switch" aria-label="All POIs" aria-checked="true" aria-describedby="mapCoverage" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>All POIs<small id="mapCoverage"></small></span><i aria-hidden="true"></i>
+      </button>
       <div class="mapTools">
         <button id="mapPlus" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
         <button id="mapMinus" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
@@ -37,7 +41,7 @@
       <div class="mapScale">Schematic · Not to scale</div>
     </div>
     <div class="mapSelection">
-      <div><span id="mapKind"></span><h3 id="mapTitle"></h3></div>
+      <div><span id="mapKind"></span><h3 id="mapTitle"></h3><p id="mapInfo" hidden></p></div>
       <button id="mapPin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 21V3m0 1c6-5 7 5 15 0v10c-8 5-9-5-15 0"/></svg><span id="mapPinText">Set waypoint</span></button>
     </div>
     <div class="mapRoute">
