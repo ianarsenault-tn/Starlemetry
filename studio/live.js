@@ -43,6 +43,7 @@ catalog.forEach((e,i)=>{
   e.search=[e.name,...e.alias,e.system,e.kind,e.parent,e.status].map(normalize);
 });
 function fit(){
+  if($('starMap').open)return;
   const factor=Math.min(devicePixelRatio||1,quality.scale,Math.sqrt(quality.pixels/(innerWidth*innerHeight)));
   const width=Math.round(innerWidth*factor),height=Math.round(innerHeight*factor);
   if(canvas.width!==width)canvas.width=width;
@@ -73,7 +74,7 @@ function film(on){
   dirty=true;
 }
 const offlineReaders=new Map();
-window.downlinkModel=(file,encoded)=>offlineReaders.get(file)?.(encoded);
+window.downlinkModel=(file,encoded)=>offlineReaders.get(file)?.forEach(done=>done(encoded));
 async function binary(file,signal){
   if(location.protocol!=='file:'){
     const res=await fetch(file,{signal});
@@ -83,13 +84,17 @@ async function binary(file,signal){
   // file:// browsers block direct fetch of a neighbouring GLB. Load a local gzip envelope.
   const encoded=await new Promise((resolve,reject)=>{
     const script=document.createElement('script');
+    // The map and the flight view can request the same offline asset concurrently.
+    if(!offlineReaders.has(file))offlineReaders.set(file,new Set());
+    const waiting=offlineReaders.get(file);
     const done=value=>{
-      script.remove();offlineReaders.delete(file);
+      script.remove();waiting.delete(done);
+      if(!waiting.size)offlineReaders.delete(file);
       signal.removeEventListener('abort',abort);
       if(value)resolve(value);else reject(Error('Missing offline model'));
     };
     const abort=()=>done(null);
-    offlineReaders.set(file,done);
+    waiting.add(done);
     script.onerror=abort;
     script.src='Offline/'+file.replace('.glb','.js');
     signal.addEventListener('abort',abort,{once:true});
@@ -190,6 +195,7 @@ function loop(now){
   requestAnimationFrame(loop);
   if(document.hidden)return;
   if(playback)tickRecording(now);
+  if(starMap.active){starMap.frame(now);return;}
   recorderTrace.draw(now,playing&&flightFx.moving);
   const landing=body.classList.contains('landing')||body.classList.contains('systems');
   if(!dirty&&(!playing||now-frameTime<1000/(flytime!==null?quality.fly:quality.fps)-1))return;
@@ -650,6 +656,7 @@ function bind(){
     if(e.key.toLowerCase()==='d'){openDiagnostics();return;}
     if(e.key.toLowerCase()==='i'){instruments.open();return;}
     if(e.key.toLowerCase()==='a'&&!e.repeat){actionDeck.open();return;}
+    if(e.key.toLowerCase()==='m'&&!e.repeat&&flytime===null){starMap.open();return;}
     if(playback&&e.key==='Escape'){exitRecording();return;}
     if(playback&&e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleRecording();return;}
     if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleMotion();return}
@@ -688,6 +695,7 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 const hideFlightHelp=setupFlightHelp(),performanceNotice=setupPerformanceNotice();
 const actionDeck=setupActionDeck();
+const starMap=setupNavigation();
 setupShare();
 const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instruments=createInstruments();
 body.addEventListener('animationend',event=>{

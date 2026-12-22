@@ -67,6 +67,7 @@ def capture(browser, url):
                 s.qt.eta=103;s.qt.meters=1795000000;
                 if(scene==='surface'){
                   s.qt.dest={name:'Wiley Flats'};
+                  s.places=[{name:'Stanton'},{name:'microTech'}];
                   s.mission.objective='Deliver cargo to Wiley Flats';
                 }
               }
@@ -123,6 +124,30 @@ def capture(browser, url):
 
     fly('quantum','ORIG_M60',27,'quantum')
     fly('surface','ORIG_M60',27,'quantum')
+    el('openMap').click()
+    def map_shot(name,asset):
+        expect(el('mapOverlay')).to_have_attribute('data-loaded',asset,timeout=16000)
+        expect(el('mapNotice')).to_be_empty()
+        shoot(name)
+    el('mapSearch').fill('Lorville')
+    el('mapSearch').press('Enter')
+    expect(el('mapTitle')).to_have_text('Lorville')
+    el('mapPin').click()
+    el('mapSystems').get_by_text('Stanton').click()
+    map_shot('star-map','Stanton')
+    el('mapFollow').click()
+    expect(el('mapTitle')).to_have_text('Wiley Flats')
+    map_shot('surface-map','Models/Wala.glb')
+    el('mapSearch').fill('Port Tressler')
+    el('mapSearch').press('Enter')
+    map_shot('station-map','Models/Stanton/Port-Tressler.glb')
+    el('mapTrail').get_by_text('microTech',exact=True).click()
+    el('mapFilters').get_by_text('Lagrange').click()
+    map_shot('lagrange','Models/microTech.glb')
+    el('mapClear').click()
+    page.keyboard.press('Escape')
+    expect(page.locator('body > #space')).to_be_visible()
+    page.mouse.click(5,450)
     fly('approach','ORIG_M60',58,'approach')
     fly('touchdown','ORIG_M60',66,'touchdown')
     el('flightSettings').click()

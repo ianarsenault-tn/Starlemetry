@@ -1,0 +1,272 @@
+// A waypoint is a local bookmark. This directory has no write path to the game.
+function mapDirectory(entries,lookup){
+  const systems=new Map(),models=new Map(),all=[];
+  const prefixes={Hurston:'HUR',Crusader:'CRU',ArcCorp:'ARC',microTech:'MIC',
+    'Pyro I':'PYR1',Monox:'PYR2',Bloom:'PYR3','Pyro V':'PYR5',Terminus:'PYR6'};
+  function add(parent,name,type,kind,asset=null){
+    const node={parent,name,type,kind,asset,system:parent?.system||name,children:[],points:[]};
+    parent?.children.push(node);
+    if(asset)models.set(asset,node);
+    all.push(node);
+    return node;
+  }
+  for(const e of entries){
+    if(!systems.has(e.system))systems.set(e.system,add(null,e.system,'system','Star system'));
+    if(!e.style) add(null,e.name,'world',e.kind,e).system=e.system;
+  }
+  const worlds=[...models.values()];
+  const world=name=>worlds.find(n=>n.name===name);
+  for(const n of worlds){
+    n.parent=world(n.name==='Pyro IV'?'Pyro V':n.asset.parent)||systems.get(n.system);
+    n.parent.children.push(n);
+    if(n.name==='Delamar')continue;
+    for(let i=1;i<=6;i++)add(n,'OM-'+i,'marker',i===1?'North pole':i===2?'South pole':'Equatorial marker');
+    // L1–L5 are a reference frame. Only associate a model with an indexed station.
+    for(let i=1;i<=5;i++){
+      const code=prefixes[n.name];
+      const point=add(n,(code?code+'-':'')+'L'+i,'point','Lagrange reference');
+      point.slot=i;
+      n.points.push(point);
+    }
+  }
+  for(const e of entries.filter(e=>e.style)){
+    const code=[e.name,...e.alias].map(s=>s.match(/^(ARC|HUR|MIC|CRU|PYR\d)[- ]L([1-5])\b/)).find(Boolean);
+    const primary=code&&worlds.find(n=>prefixes[n.name]===code[1]);
+    const point=primary?.points[Number(code?.[2])-1];
+    const station=add(point||world(e.parent)||systems.get(e.system),e.name,'station',e.kind,e);
+    for(const name of e.facilities||[])add(station,name,'facility','Station POI');
+  }
+  for(const n of worlds){
+    const names=new Set(n.asset.surface?.sites||[]);
+    for(const name of n.asset.alias)if(/spaceport$/i.test(name))names.add(name);
+    for(const name of names){
+      if(!lookup.resolve({name},n.system)?.style){
+        const site=add(n,name,'site','Surface POI');
+        site.coords=n.asset.coordinates?.[name];
+      }
+    }
+  }
+  for(const n of all){
+    n.context=n.parent&&n.parent.type!=='system'?n.parent.name:n.system;
+    const keys=[n.name,...(n.asset?.alias||[])];
+    if(n.type==='point')keys.push('L'+n.slot,'Lagrange '+n.slot);
+    n.terms=keys.map(normalize);
+    n.search=normalize([n.name,n.context,n.system,n.kind,...keys].join(' '));
+  }
+  function resolve(entry,site,place){
+    const n=models.get(entry),ids=[site,place?.name,place?.id].filter(Boolean).map(normalize);
+    const local=n?.children.find(c=>['facility','site','marker','point'].includes(c.type)&&ids.includes(normalize(c.name)));
+    return local||n||null;
+  }
+  return {all,systems,models,resolve};
+}
+
+function setupNavigation(){
+  const dialog=$('starMap'),search=$('mapSearch'),list=$('mapResults'),scope=$('mapFilters');
+  const state={system:null,focus:null,pick:null,points:false,here:null,jump:null,plan:null,filter:''};
+  let directory,scene,decision,rows=[],limit,following=false;
+  const button=(text,fn)=>{
+    const el=document.createElement('button');el.textContent=text;el.onclick=fn;return el;
+  };
+  function viewFor(node){
+    if(node.type==='system')return null;
+    return node.asset?node:node.parent;
+  }
+  function follow(on){
+    following=on;
+    writeAttr($('mapFollow'),'aria-pressed',on);
+    $('mapFollow').querySelector('span').textContent=on?'Following':'Follow';
+    const target=state.jump||state.here;
+    if(on&&target&&target!==state.pick)visit(target,false,null,true);
+  }
+  function visit(node,points=false,category=null,automatic=false){
+    if(!node)return;
+    if(!automatic&&following)follow(false);
+    const focus=viewFor(node),system=directory.systems.get(node.system);
+    points=points||node.type==='point';
+    const changed=system!==state.system||focus!==state.focus||state.points!==points;
+    if(changed&&state.system)scene.capture();
+    Object.assign(state,{system,focus,pick:node,points});
+    search.value='';
+    const nearby=focus?.children.some(n=>n.asset&&!n.asset.status);
+    const hasSites=focus?.children.some(n=>n.type==='site'||n.type==='facility');
+    state.filter=category||(points?'Lagrange':!focus?'Worlds':node.type==='marker'?'Markers':
+      node.type==='site'||node.type==='facility'||focus.type==='station'?'POIs':
+      nearby?'Nearby':hasSites?'POIs':'Markers');
+    if(changed)scene.show();
+    scene.center();
+    render();
+    // The result or breadcrumb that owned focus may have been replaced.
+    if(document.activeElement===body||document.activeElement===search)$('mapOverlay').focus({preventScroll:true});
+  }
+  function up(){
+    const {focus,points,pick,system}=state;
+    visit(points||pick!==focus?focus||system:focus?.parent||system);
+  }
+  function render(){
+    const {focus,pick,points,system}=state;
+    for(const b of $('mapSystems').children)writeAttr(b,'aria-pressed',b.textContent===system.name);
+    const trail=$('mapTrail');
+    trail.replaceChildren();
+    const path=[];
+    for(let n=focus||system;n;n=n.parent)path.unshift(n);
+    for(const n of path)trail.append(button(n.name,()=>visit(n)));
+    if(points)trail.append(button('Lagrange',()=>visit(focus,true)));
+    $('mapBack').disabled=!focus;
+    let title=pick.name,kind=pick.kind;
+    if(!focus){
+      title=system.name+' system';
+      const count=t=>directory.all.filter(n=>n.system===system.name&&n.type===t).length;
+      kind=count('world')+' worlds  ·  '+count('station')+' stations & sites';
+    }else if(points&&pick===focus){
+      title=focus.name+' · L1–L5';kind='Orbital reference · '+focus.parent.name;
+    }else{
+      if(pick.type==='point'&&pick.children.length)kind='Lagrange station · '+pick.children[0].name;
+      else if(pick.type==='point')kind='Reference only · No station indexed';
+      else kind=pick.context+'  /  '+kind+(pick.asset?.status?'  ·  '+pick.asset.status:'');
+      if(pick.coords){
+        const [lat,lon]=pick.coords;
+        kind+=' · ≈ '+Math.abs(lat)+'° '+(lat>=0?'N':'S')+'  '+Math.abs(lon)+'° '+(lon>=0?'E':'W');
+      }else if(pick.type==='site'||pick.type==='facility')kind+=' · Area only';
+    }
+    write('mapKind',kind);write('mapTitle',title);
+    visible('mapPin',!!focus&&!points&&!focus.asset.status);
+    results();
+    route();
+  }
+  function route(){
+    const {pick,plan}=state;
+    const active=plan===pick;
+    writeAttr($('mapPin'),'aria-pressed',active);
+    write('mapPinText',active?'Clear waypoint':'Set waypoint');
+    write('mapPlanName',plan?qualified(plan):'None set');
+    $('mapWaypoint').disabled=!plan;
+    visible('mapClear',!!plan);
+    $('openMap').classList.toggle('hasPlan',!!plan);
+    $('openMap').title=plan?'Star map (M) · '+qualified(plan):'Star map (M)';
+    scene.refresh();
+  }
+  function qualified(n){
+    return n.asset?n.name:n.context+' / '+n.name;
+  }
+  function results(){
+    const {system,focus,points,pick,filter}=state;
+    scope.replaceChildren();list.replaceChildren();list.scrollTop=0;
+    const query=normalize(search.value);
+    const tabs=!focus?['Worlds','Stations','POIs','Lagrange']:focus.type==='station'?['POIs']:
+      ['Nearby','POIs',...(focus.points.length?['Markers','Lagrange']:[])];
+    for(const tab of tabs){
+      const b=button(tab,()=>visit(focus||system,!!focus&&tab==='Lagrange',tab));
+      writeAttr(b,'aria-pressed',!query&&filter===tab);
+      scope.append(b);
+    }
+    const within=focus?focus.children:directory.all.filter(n=>n.system===system.name);
+    const types={Worlds:['world'],Stations:['station'],POIs:['site','facility'],Nearby:['world','station'],Markers:['marker'],Lagrange:['point']};
+    if(query){
+      const words=search.value.split(/\s+/).map(normalize).filter(Boolean);
+      // A city's exact name outranks an alias on its parent world.
+      const rank=n=>n.terms[0]===query?0:n.terms.includes(query)?1:n.terms[0].startsWith(query)?2:
+        n.terms.some(t=>t.startsWith(query))?3:4;
+      rows=directory.all.filter(n=>n.terms.includes(query)||words.every(w=>n.search.includes(w)))
+        .sort((a,b)=>rank(a)-rank(b)||Number(b.system===system.name)-Number(a.system===system.name));
+    }else if(pick.type==='point'&&pick.children.length)rows=pick.children.concat(focus.points);
+    else {
+      rows=within.filter(n=>types[filter].includes(n.type));
+      if(!focus&&filter==='Lagrange')rows=rows.filter(n=>n.parent.parent===system);
+    }
+    write('mapScope',query?'All systems':points?'Lagrange points':focus?.name||system.name+' directory');
+    write('mapCount',rows.length);
+    if(!rows.length){
+      const empty=document.createElement('p');
+      empty.textContent=query?'No matching locations. Try a shorter name.':filter==='Nearby'?'No moons or stations indexed here. Browse POIs or orbital markers.':'No named POIs indexed here.';
+      list.append(empty);
+    }
+    limit=0;more();
+    list.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+  }
+  function more(){
+    const end=Math.min(limit+65,rows.length);
+    for(;limit<end;limit++){
+      const n=rows[limit],item=button('',()=>visit(n));
+      item.className='mapItem';item.dataset.kind=n.type;
+      const art=document.createElement('i'),info=document.createElement('span'),name=document.createElement('strong'),sub=document.createElement('small');
+      if(n.asset){
+        const img=document.createElement('img');
+        img.alt='';img.src=n.asset.thumb;art.append(img);
+      }
+      name.textContent=n.name;
+      sub.textContent=n.type==='point'?(n.children[0]?.name||n.parent.name+' · Reference only'):
+        (n.asset?.status||n.kind)+' · '+n.context+(n.context!==n.system&&search.value?' / '+n.system:'')+(n.coords?' · Mapped':'');
+      info.append(name,sub);item.append(art,info);
+      if(n===state.pick)item.setAttribute('aria-current','true');
+      list.append(item);
+    }
+    if(end<rows.length){
+      const next=button('Show more',()=>{next.remove();more();});
+      next.className='mapMore';list.append(next);
+    }
+  }
+  function sync(){
+    decision=lastDecision;
+    const s=recent,d=s?.status==='online'&&s.game===3?decision:null;
+    const at=d?.at,jumping=['align','quantum'].includes(d?.mode);
+    const location=state.here,destination=state.jump;
+    state.here=at&&(directory.resolve(at.model,at.site,at.place)||directory.systems.get(at.system));
+    state.jump=jumping?directory.resolve(d.model,d.site,s.qt?.dest):null;
+    visible('mapFollow',!!(state.here||state.jump));
+    if(!state.here&&!state.jump&&following)follow(false);
+    if(following&&(location!==state.here||destination!==state.jump))follow(true);
+    $('mapHere').disabled=!state.here;
+    $('mapJump').disabled=!state.jump;
+    write('mapSource',!d?'Location':playback?'Recorded location':fixture?'Simulated location':'Reported location');
+    write('mapLocation',placeName(at?.place)||state.here?.name||(s?.status==='online'?'Unavailable':'No signal'));
+    visible('mapJump',jumping);
+    if(jumping){
+      const q=s.qt,meters=q?.meters;
+      const stats=[valid(q?.eta)?eta(q.eta):'',valid(meters)?meters>=1000?measure(meters/1000,'km'):measure(meters,'m'):''].filter(Boolean);
+      write('mapTravel',d.mode==='align'?'Aligning':stats.join(' · ')||'Quantum travel');
+      write('mapTarget',d.target||'Unnamed target');
+    }
+    if(location!==state.here||destination!==state.jump)scene.refresh();
+  }
+  function open(){
+    if(dialog.open)return;
+    directory??=mapDirectory(catalog,index);
+    scene??=createMapScene(state,visit);
+    dialog.showModal();
+    scene.start();
+    sync();
+    if(!state.system)visit(directory.systems.get(state.here?.system||wanted?.system||'Stanton'));
+    else {scene.show();scene.center();render();}
+  }
+  $('openMap').onclick=open;
+  $('mapBack').onclick=up;
+  $('mapHere').onclick=()=>visit(state.here);
+  $('mapJump').onclick=()=>visit(state.jump);
+  $('mapFollow').onclick=()=>follow(!following);
+  $('mapWaypoint').onclick=()=>visit(state.plan);
+  $('mapClear').onclick=()=>{state.plan=null;route();};
+  $('mapPin').onclick=()=>{state.plan=state.plan===state.pick?null:state.pick;route();};
+  for(const b of $('mapSystems').children)b.onclick=()=>visit(directory.systems.get(b.textContent));
+  search.oninput=()=>{if(following)follow(false);results();};
+  search.onkeydown=e=>{
+    if(e.key==='Enter'&&rows.length){e.preventDefault();visit(rows[0]);}
+    if(e.key==='Escape'&&search.value){e.preventDefault();search.value='';results();}
+  };
+  dialog.addEventListener('keydown',e=>{
+    if(e.target===search||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key.toLowerCase()==='m'&&!e.repeat){e.stopPropagation();dialog.close();}
+    else if(e.key==='/'){e.preventDefault();search.focus();}
+    else if(e.key==='Backspace'){e.preventDefault();up();}
+    else scene.key(e);
+  });
+  dialog.addEventListener('close',()=>{
+    if(dialog.open)return;
+    follow(false);
+    scene.stop();fit();previous=performance.now();dirty=true;
+  });
+  return {open,get active(){return dialog.open;},frame(now){
+    if(decision!==lastDecision)sync();
+    scene.draw(now);
+  }};
+}

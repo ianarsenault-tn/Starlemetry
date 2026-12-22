@@ -1,5 +1,12 @@
 # Features
 
+## Personal navigation
+
+- **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls.
+- **Orbital views** show moons, stations, six orbital markers and L1–L5 reference diagrams. Select a point to see its indexed station where available.
+- **POIs** include surface sites and station facilities. Mapped sites have approximate globe pins. Area-only entries open the parent model.
+- **Personal waypoint** lets you keep a destination in view alongside your reported location and current quantum target. It stays in the current tab and sends no actions.
+
 ## Flight deck
 
 - **Action deck** opens with **A**. Explore simulated controls, filter the current game list, save nine favorites and send individual taps or supported timed holds after unlocking.

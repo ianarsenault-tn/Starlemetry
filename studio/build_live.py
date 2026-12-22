@@ -64,6 +64,7 @@ def build():
            'FLIGHT':read('flight.js')+read('recordings.js'),'APP':read('live.js'),'RECORDER':read('diagnostics.js'),
            'DECK':read('deck.js')}
     html=branded(read('live.html'))
+    html=html.replace('<!--MAP_LICENSE-->','<!--\n'+json.loads(read('map-coordinates.json'))['license']+'\n-->')
     parts['STYLE']+=read('hangar.css')+read('motion.css')+read('instruments.css')+read('operations.css')+read('focus.css')+read('guidance.css')+read('actions.css')
     ships=json.loads(read('ships.json'))
     references=json.loads(read('ship-references.json'))
@@ -81,7 +82,9 @@ def build():
     parts['DATA']+='const fleet='+json.dumps(ships+vehicles,ensure_ascii=False,separators=(',',':'))+';const shipPreviews='+json.dumps(previews)+';'
     parts['DECK']+=read('hangar.js')+read('flight-art.js')+read('motion.js')+read('trace.js')+read('instruments.js')+read('operations.js')+read('portrait.js')+read('guidance.js')
     parts['DECK']+=read('actions.js')+read('share.js')
-    for section in ('diagnostics','deck','preferences','hangar','instruments','actions'):
+    parts['DECK']+=read('navigation.js')+read('map-scene.js')
+    parts['STYLE']+=read('navigation.css')
+    for section in ('diagnostics','deck','preferences','hangar','instruments','actions','navigation'):
         html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))
     version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
     html=html.replace('<!--APP_VERSION-->',escape(version))

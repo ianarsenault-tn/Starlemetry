@@ -4,17 +4,26 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.5 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.5/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.5)
+**[Download Starlemetry 0.6 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.6/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.6)
 
 [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in version 0.5
+## New in version 0.6
 
-- **Lower texture memory use.** Planets and moons keep their full-resolution artwork. The renderer stores cloud and roughness data in a single channel and skips uniform maps.
-- **Fewer loads in orbit.** Fly from microTech to Port Tressler and back using one copy of the planet. Changing destinations also releases unfinished model loads.
-- **Lighter flight instruments.** The altitude scale moves as one piece. Starlemetry keeps the last 20 seconds of vertical speed ready for approach and draws the graph when you open the landing view.
+Press **M** to explore Stanton, Pyro and Nyx in 3D. Search for **Wiley Flats** to see its location on Wala, or select **Port Tressler** to browse the station’s facilities.
 
-Keep your preferred quality and motion settings. Version 0.5 preserves the animation rates and telemetry sampling. Open **Flight settings** to check your installed version. See the [release notes](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.5) for measurements and upgrade steps.
+![Stanton map with a simulated jump from microTech to Wiley Flats and a personal waypoint in Lorville](docs/screenshots/star-map.jpg)
+
+- **Follow your flight.** When connected, select **Follow** to see your current area and watch the map switch to your quantum destination. Time and distance appear when supplied by the game.
+- **Plan your next stop.** Set a personal waypoint in gold while the game’s target stays cyan. Your waypoint lasts for the browser tab and leaves your in-game route unchanged.
+- **Explore orbital markers and Lagrange points.** Select **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Open any of the 27 indexed Lagrange stations from its point.
+- **Find a POI.** Browse 531 surface locations and 50 facilities across 41 stations. The map shows 139 approximate surface pins. Other sites open their parent world or station.
+
+The map uses the SDK’s named locations and schematic orbits. Reference points may be unavailable as jump targets. [Learn the map controls](docs/USER-GUIDE.md#navigate-with-the-star-map) or [read the patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes).
+
+| Wiley Flats on Wala | Lagrange points around microTech |
+| --- | --- |
+| ![Wiley Flats in Follow mode](docs/screenshots/surface-map.jpg) | ![microTech and its five Lagrange stations](docs/screenshots/lagrange.jpg) |
 
 ## Before your first flight
 
