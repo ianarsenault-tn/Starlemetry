@@ -186,3 +186,11 @@ body:has(dialog[open]){overflow:hidden}
  .download{padding:1.12em .85em}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+.map-preview button{display:block;width:100%;padding:0;border:1px solid var(--border);cursor:zoom-in}
+.map-preview button:hover{border-color:var(--cyan)}
+.map-preview img{display:block;width:100%;height:auto}
+.map-preview p{margin:1em 0;color:var(--dim);font-size:max(14px,.9em)}
+.map-preview a{color:var(--cyan)}
+.previous-patch>summary{font-size:clamp(17px,1.35vw,22px)}
+.previous-patch article{padding:0 0 1.7em}

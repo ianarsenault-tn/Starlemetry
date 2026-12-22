@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#030c16">
 <title>Starlemetry - Star Citizen second-screen companion</title>
-<meta name="description" content="A free Windows companion for Star Citizen. Track quantum travel, inspect vehicles, customize instruments and try the optional Action Deck.">
+<meta name="description" content="A free Windows companion for Star Citizen. Explore the 3D star map, track quantum travel and customize flight instruments.">
 <meta property="og:title" content="Starlemetry - Your second screen in the 'verse">
-<meta property="og:description" content="Version 0.5 reduces texture memory use and streamlines the landing instruments. Download the free Windows companion for Star Citizen.">
+<meta property="og:description" content="Explore the 3D star map, follow your quantum destination and set a personal waypoint in Starlemetry 0.6. Download the free Windows companion for Star Citizen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ianarsenault-tn.github.io/Starlemetry/">
-<meta property="og:image" content="https://ianarsenault-tn.github.io/Starlemetry/media/quantum.jpg?v=v0.5">
+<meta property="og:image" content="https://ianarsenault-tn.github.io/Starlemetry/media/star-map.jpg?v=v0.6">
 <meta property="og:image:alt" content="Starlemetry displaying a simulated jump to Port Tressler">
-<link rel="icon" href="./favicon.ico?v=v0.5" type="image/x-icon" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
-<link rel="icon" href="./favicon-16.png?v=v0.5" type="image/png" sizes="16x16">
-<link rel="icon" href="./favicon-32.png?v=v0.5" type="image/png" sizes="32x32">
-<link rel="icon" href="./favicon.svg?v=v0.5" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=v0.5" sizes="256x256">
-<link rel="stylesheet" href="style.css?v=v0.5-notes">
-<script src="site.js?v=v0.5-notes" defer></script>
+<link rel="icon" href="./favicon.ico?v=v0.6" type="image/x-icon" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
+<link rel="icon" href="./favicon-16.png?v=v0.6" type="image/png" sizes="16x16">
+<link rel="icon" href="./favicon-32.png?v=v0.6" type="image/png" sizes="32x32">
+<link rel="icon" href="./favicon.svg?v=v0.6" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=v0.6" sizes="256x256">
+<link rel="stylesheet" href="style.css?v=v0.6">
+<script src="site.js?v=v0.6" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,21 +38,21 @@
   <div class="intro">
     <p class="kicker">Star Citizen companion</p>
     <h1 id="headline">Your second<br>screen in<br><em>the 'verse.</em></h1>
-    <p class="sub">Track shields, jump times and landing data with the official Star Citizen telemetry SDK. Version 0.5 uses less texture memory while keeping full-resolution worlds.</p>
-    <div class="cta"><a class="download" data-zip href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.5/Starlemetry-Windows-x64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download for Windows</a><a class="guide" href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Installation-and-updates">Install guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
-<div class="version"><span><span data-version>Version 0.5</span> for Windows x64 (<span data-size>622 MiB</span> ZIP) | <a data-release href="#patch-notes">Patch notes</a></span></div>
+    <p class="sub">Follow your jump on a 3D star map, pin your next stop and watch your landing instruments take over on approach. Powered by the official Star Citizen telemetry SDK.</p>
+    <div class="cta"><a class="download" data-zip href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.6/Starlemetry-Windows-x64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download for Windows</a><a class="guide" href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Installation-and-updates">Install guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
+<div class="version"><span><span data-version>Version 0.6</span> for Windows x64 (<span data-size>622 MiB</span> ZIP) | <a data-release href="#patch-notes">Patch notes</a></span></div>
   </div>
-  <figure id="screenshots" aria-label="Version 0.5 screenshots" aria-roledescription="carousel">
+  <figure id="screenshots" aria-label="Version 0.6 screenshots" aria-roledescription="carousel">
     <button id="screen" type="button" aria-label="Enlarge screenshot" aria-haspopup="dialog">
       <span class="corners"></span>
-      <img id="heroImage" src="media/quantum.jpg?v=v0.5" alt="Port Tressler in orbit above microTech, with jump time and distance remaining." width="1600" height="900" fetchpriority="high">
+      <img id="heroImage" src="media/star-map.jpg?v=v0.6" alt="Stanton with a jump from microTech toward Wiley Flats and a separate gold waypoint at Lorville." width="1600" height="900" fetchpriority="high">
     </button>
     <figcaption><div class="controls"><button type="button" data-move="-1" aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<span class="counter" aria-live="polite" aria-atomic="true"><b data-count>01 / 14</b><span data-title>Quantum travel</span></span>
+<span class="counter" aria-live="polite" aria-atomic="true"><b data-count>01 / 18</b><span data-title>Star map</span></span>
 <button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="expand" aria-label="View full size" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
     </div>
-    <div class="annotation"><a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Release-notes">Version 0.5</a><span>Simulated telemetry</span></div></figcaption>
+    <div class="annotation"><a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Release-notes">Version 0.6</a><span>Simulated telemetry</span></div></figcaption>
   </figure>
 </section>
 <section id="features" aria-labelledby="inside">
@@ -60,66 +60,100 @@
   <div class="explorer">
     <div class="chapters">
       <details name="chapters" data-slide="1" open>
-        <summary><span>01</span>Game Telemetry Action Deck</summary>
-        <p class="soon"><b>Practice</b> Press A to try a sensor ping without sending a command to the game. Search by action name or ID, save up to nine favorites and choose a tap or a supported hold of up to 10 seconds.</p>
-        <p>Live controls are optional. Enable Game Telemetry Actions in Star Citizen, return to your character and choose Unlock live. Send one available action at a time. Closing the deck locks it again.</p>
+        <summary><span>01</span>Star map &amp; personal navigation</summary>
+        <p class="soon"><b>New in 0.6</b> Press M to explore Stanton, Pyro and Nyx. Select Follow to track your current jump. A personal waypoint keeps your next stop in view.</p>
+        <p>Search for Wiley Flats to see its location on Wala. Open a station to browse its facilities, or choose Lagrange on a planet to inspect its orbital reference points.</p>
         <button type="button" data-enlarge="1">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
-      <details name="chapters" data-slide="7">
-        <summary><span>02</span>Travel & navigation</summary>
-        <p>Follow alignment, spool and calibration, then see jump ETA and distance. Surface stops display their parent world. A jump to Wiley Flats shows Wala. Browse 237 destinations across Stanton, Pyro and Nyx, rotate models or take a flyby. Track your contract, objectives, deadline and estimated time left after arrival.</p>
-        <p class="soon"><b>New in 0.5</b> Fly from microTech to Port Tressler and back without loading the planet twice. Keep the same terrain detail, cloud shadows and station lights.</p>
-        <button type="button" data-enlarge="7">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <details name="chapters" data-slide="5">
+        <summary><span>02</span>Game Telemetry Action Deck</summary>
+        <p class="soon"><b>Practice</b> Press A to try a sensor ping without sending a command to the game. Search by action name or ID, save up to nine favorites and choose a tap or a supported hold of up to 10 seconds.</p>
+        <p>Live controls are optional. Enable Game Telemetry Actions in Star Citizen, return to your character and choose Unlock live. Send one available action at a time. Closing the deck locks it again.</p>
+        <button type="button" data-enlarge="5">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
       <details name="chapters" data-slide="11">
-        <summary><span>03</span>Flight & landing</summary>
-        <p>Watch speed, G load, boost, cruise, limiter, G-Safe, flight mode, gear, VTOL and heading. Track hydrogen, estimated burn and endurance, and quantum fuel. On approach, follow radar height, vertical speed, closure, density and time to terrain. Set descent alerts and optional voice or tone callouts. Hover or use Tab to explore Flight settings, the approach dial and touchdown readings.</p>
-        <p class="soon"><b>New in 0.5</b> The altitude scale moves as one piece. Open the landing instruments to see the last 20 seconds of vertical speed. At 100 m, the dial enlarges and shows your margin to the descent alert.</p>
+        <summary><span>03</span>Travel & navigation</summary>
+        <p>Follow alignment, spool and calibration, then see jump ETA and distance. Surface stops display their parent world. A jump to Wiley Flats shows Wala. Browse 237 destinations across Stanton, Pyro and Nyx, rotate models or take a flyby. Track your contract, objectives, deadline and estimated time left after arrival.</p>
+        <p class="soon">Fly from microTech to Port Tressler and back without loading the planet twice. Keep the same terrain detail, cloud shadows and station lights.</p>
         <button type="button" data-enlarge="11">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
-      <details name="chapters" data-slide="4">
-        <summary><span>04</span>Ship condition & combat</summary>
+      <details name="chapters" data-slide="15">
+        <summary><span>04</span>Flight & landing</summary>
+        <p>Watch speed, G load, boost, cruise, limiter, G-Safe, flight mode, gear, VTOL and heading. Track hydrogen, estimated burn and endurance, and quantum fuel. On approach, follow radar height, vertical speed, closure, density and time to terrain. Set descent alerts and optional voice or tone callouts. Hover or use Tab to explore Flight settings, the approach dial and touchdown readings.</p>
+        <p class="soon">The altitude scale moves as one piece. Open the landing instruments to see the last 20 seconds of vertical speed. At 100 m, the dial enlarges and shows your margin to the descent alert.</p>
+        <button type="button" data-enlarge="15">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </details>
+      <details name="chapters" data-slide="8">
+        <summary><span>05</span>Ship condition & combat</summary>
         <p>Inspect your ship in 3D. Follow shield faces, the weakest side, recharge estimates, health, power, weapon readiness, decoys and noise. Combat warnings open defenses automatically. Quantum travel and landing take priority.</p>
         <p class="soon"><b>Damage monitor</b> Compare shield and health changes over two seconds, including individual shield faces when available. Telemetry does not identify the incoming weapon type.</p>
-        <button type="button" data-enlarge="4">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" data-enlarge="8">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
-      <details name="chapters" data-slide="9">
-        <summary><span>05</span>Layouts, vitals & performance</summary>
+      <details name="chapters" data-slide="13">
+        <summary><span>06</span>Layouts, vitals & performance</summary>
         <p>Pin up to six readings. Starlemetry loads your layout when you take the controls. Unpinned slots adapt as you play. On foot, check atmosphere, gravity, pressure, temperature, health, blood oxygen, pulse, hydration, hunger and radiation. Optional debug data adds FPS, ping, packet loss, GPU time and VRAM. A setup reminder explains how to enable missing performance data. Choose Minimal, Immersive or Cinematic motion.</p>
         <p class="soon"><b>Personalize</b> Choose Fleet, select a ship or vehicle and open Edit layout before connecting. You can also crop and toggle a local portrait, or adjust rendering quality independently of motion.</p>
-        <button type="button" data-enlarge="9">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" data-enlarge="13">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
-      <details name="chapters" data-slide="10">
-        <summary><span>06</span>Recording & diagnostics</summary>
+      <details name="chapters" data-slide="14">
+        <summary><span>07</span>Recording & diagnostics</summary>
         <p>Press D to open Diagnostics. Check frame age, stream rate, repeats, interruptions and unmatched destinations. Record telemetry locally on demand. Scrub a speed trace, jump to an event and replay at 0.5x to 8x. Save and exit from the dashboard while Star Citizen stays open.</p>
         <p class="soon"><b>Flight summary</b> Review time by activity, fuel use, combat losses, peak load and touchdowns in a flight debrief.</p>
-        <button type="button" data-enlarge="10">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" data-enlarge="14">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
-      <details name="chapters" data-slide="2">
-        <summary><span>07</span>Mining, salvage & vehicles</summary>
+      <details name="chapters" data-slide="6">
+        <summary><span>08</span>Mining, salvage & vehicles</summary>
 
         <p>Track time in mining or salvage mode, including idle time. See the readings available from your seat. Check driving speed, heading, doors, lights and vehicle condition. The fleet includes 40 holograms for 53 ground, suit and gravlev entries. The SDK does not report extraction yield or laser intensity.</p>
         <p class="soon"><b>Fleet</b> Inspect 31 refined designs covering 42 entries, from the ROC-DS operator seat to the Centurion turret and the X1 tail fins.</p>
-        <button type="button" data-enlarge="2">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" data-enlarge="6">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
-      <details name="chapters" data-slide="13">
-        <summary><span>08</span>Share Starlemetry</summary>
+      <details name="chapters" data-slide="17">
+        <summary><span>09</span>Share Starlemetry</summary>
         <p class="soon"><b>Share</b> Open Flight settings and select Share Starlemetry. Copy the public installation link or choose a sharing app on supported browsers. Friends receive a link to this page. Your dashboard address, passphrase and flight data stay on your PC.</p>
-        <button type="button" data-enlarge="13">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" data-enlarge="17">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
     </div>
     <div class="inspect">
-      <button class="sample" type="button" aria-haspopup="dialog" aria-label="Enlarge feature screenshot"><img id="featureImage" width="1600" height="900" src="media/action-deck.jpg?v=v0.5" alt="Sensor ping in Practice with a 2.5-second hold and a grid of available controls." loading="lazy"></button>
-      <p class="annotation"><span>Version 0.5</span><span id="featureCaption">Action Deck</span></p>
+      <button class="sample" type="button" aria-haspopup="dialog" aria-label="Enlarge feature screenshot"><img id="featureImage" width="1600" height="900" src="media/surface-map.jpg?v=v0.6" alt="Follow mode centers Wala on Wiley Flats and marks nearby sites with approximate coordinates." loading="lazy"></button>
+      <p class="annotation"><span>Version 0.6</span><span id="featureCaption">Surface locations</span></p>
     </div>
   </div>
   <p class="note">Readings depend on your seat, game version and telemetry settings. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Action-Deck-and-sharing">Read the Action Deck guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>
 </section>
 <section id="patch-notes" aria-labelledby="patch-heading">
   <h2 id="patch-heading">Patch notes</h2>
-  <article data-tag="v0.5" aria-labelledby="patch-title">
+  <article data-tag="v0.6" aria-labelledby="patch-title">
     <div class="patch-meta">
-      <h3 id="patch-title">Version 0.5</h3>
+      <h3 id="patch-title">Version 0.6</h3>
+      <time datetime="2026-12-22">22 Dec 2026</time>
+      <a href="https://github.com/ianarsenault-tn/Starlemetry/releases">All releases <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+    </div>
+    <div class="patch-body">
+      <div class="changes">
+        <h4>Follow a jump and plan the next stop</h4>
+        <p>Press <strong>M</strong> to explore Stanton, Pyro and Nyx. Drag to rotate, scroll or pinch to zoom and select a destination to move closer. The overview loads smaller textures and the selected world or station opens in full detail.</p>
+        <p><strong>Follow</strong> switches between the area reported by Star Citizen and your quantum target. Keep a separate personal waypoint in gold until you clear it or reload the tab. Your in-game route stays unchanged.</p>
+        <p><strong>Markers and Lagrange points.</strong> Inspect OM-1 through OM-6 or choose a point from L1 to L5 to see its station. There are 27 indexed Lagrange stations. Reference points may be unavailable as jump targets.</p>
+        <p><strong>Points of interest.</strong> Search 531 surface locations and 50 facilities across 41 stations. The map shows 139 approximate globe pins. Other sites open the parent world or station.</p>
+      </div>
+      <div class="map-preview">
+        <button type="button" data-enlarge="2" aria-haspopup="dialog" aria-label="Enlarge the microTech Lagrange diagram"><img src="media/lagrange.jpg?v=v0.6" width="1600" height="900" loading="lazy" alt="L1 through L5 and their stations around microTech."></button>
+        <p>Simulated flight. Orbit spacing and route lines are schematic. The SDK reports named areas, so each pin marks a catalog location.</p>
+        <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Star-map-and-navigation">Star map guide</a>
+      </div>
+    </div>
+    <details class="upgrade">
+      <summary>How to update to 0.6</summary>
+      <p>Choose <strong>Exit</strong> or <strong>Save &amp; exit</strong> in your old dashboard. <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.6/Starlemetry-Windows-x64.zip">Download the 0.6 ZIP</a> and extract it into a fresh folder. Keep <strong>Resources</strong> beside <strong>Starlemetry.exe</strong>.</p>
+      <p>Run <strong>Starlemetry.exe</strong>, open <strong>Connect</strong> and enter your game telemetry passphrase locally. Your saved layouts, portrait and recordings stay on this PC. <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.6">Full release and checksum</a></p>
+    </details>
+  </article>
+  <details class="previous-patch">
+    <summary>Version 0.5 &middot; Flight performance</summary>
+  <article data-tag="v0.5" aria-labelledby="patch-title-05">
+    <div class="patch-meta">
+      <h3 id="patch-title-05">Version 0.5</h3>
       <time datetime="2026-12-22">22 Dec 2026</time>
       <a href="https://github.com/ianarsenault-tn/Starlemetry/releases">All releases <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
@@ -148,25 +182,21 @@
         <p>Texture memory is estimated. Dashboard times are the median of 11 simulated descents. Each pair of bars uses its own scale. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Release-notes#how-we-measured-performance">How we measured</a></p>
       </div>
     </div>
-    <details class="upgrade">
-      <summary>How to update to 0.5</summary>
-      <p>Choose <strong>Exit</strong> or <strong>Save &amp; exit</strong> in your old dashboard. <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.5/Starlemetry-Windows-x64.zip">Download the 0.5 ZIP</a> and extract it into a fresh folder. Keep <strong>Resources</strong> beside <strong>Starlemetry.exe</strong>.</p>
-      <p>Run <strong>Starlemetry.exe</strong>, open <strong>Connect</strong> and enter your game telemetry passphrase locally. Your saved layouts, portrait and recordings stay on this PC. <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.5">Full release and checksum</a></p>
-    </details>
   </article>
+  </details>
 </section>
 <section class="start" id="download" aria-labelledby="start">
   <h2 id="start">Your first flight</h2>
   <div class="setup">
     <div>
       <p>Free for Windows x64. Game controls start locked. You can use all instruments with Game Telemetry Actions off. Run it on your gaming PC with Edge or Chrome and WebGL 2. The runtime, models and offline guide are included.</p>
-      <div class="cta"><a class="download" data-zip href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.5/Starlemetry-Windows-x64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download for Windows</a><a class="guide" href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Installation-and-updates">Install guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
-<div class="version"><span><span data-version>Version 0.5</span> for Windows x64 (<span data-size>622 MiB</span> ZIP) | <a data-release href="#patch-notes">Patch notes</a></span></div>
-      <p class="checksum"><a data-checksum href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.5/Starlemetry-Windows-x64.zip.sha256">SHA-256 checksum</a> | <a href="https://github.com/ianarsenault-tn/Starlemetry/releases">All releases</a></p>
+      <div class="cta"><a class="download" data-zip href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.6/Starlemetry-Windows-x64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download for Windows</a><a class="guide" href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Installation-and-updates">Install guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
+<div class="version"><span><span data-version>Version 0.6</span> for Windows x64 (<span data-size>622 MiB</span> ZIP) | <a data-release href="#patch-notes">Patch notes</a></span></div>
+      <p class="checksum"><a data-checksum href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.6/Starlemetry-Windows-x64.zip.sha256">SHA-256 checksum</a> | <a href="https://github.com/ianarsenault-tn/Starlemetry/releases">All releases</a></p>
     </div>
     <ol>
       <li><strong>Extract the ZIP.</strong> Keep the Resources folder beside Starlemetry.exe. Allow about 2 GB for the ZIP and extracted files.</li>
-      <li><strong>Launch Starlemetry.exe.</strong> Leave the launcher open. Move the tab to your other screen. To set up instruments now, choose <b>Fleet</b>, select a ship or vehicle and choose <b>Edit layout</b>.</li>
+      <li><strong>Launch Starlemetry.exe.</strong> Leave the launcher open. Move the tab to your other screen. Press M to open the star map. To set up instruments now, choose <b>Fleet</b>, select a ship or vehicle and choose <b>Edit layout</b>.</li>
       <li><strong>Connect locally.</strong> In Star Citizen, enable Game Telemetry and select Local Only. Copy the telemetry passphrase from Star Citizen and paste it into Starlemetry. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Connecting-to-Star-Citizen">Connection steps <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
     </ol>
   </div>
@@ -178,11 +208,11 @@
   <p>Starlemetry is an unofficial, independent companion for Star Citizen. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.</p>
 </footer>
 <dialog id="viewer" aria-label="Full-size screenshot">
-  <div class="fullscreen"><div class="lightHead"><span>Version 0.5</span><button aria-label="Close gallery" id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="fullscreen"><div class="lightHead"><span>Version 0.6</span><button aria-label="Close gallery" id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <img id="largeImage" alt="">
   <div class="controls"><button type="button" data-move="-1" aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<span class="counter" aria-live="polite" aria-atomic="true"><b data-count>01 / 14</b><span data-title>Quantum travel</span></span>
-<button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a id="original" aria-label="Open original screenshot" target="_blank" rel="noopener" href="media/quantum.jpg?v=v0.5"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></svg></a></div></div>
+<span class="counter" aria-live="polite" aria-atomic="true"><b data-count>01 / 18</b><span data-title>Star map</span></span>
+<button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a id="original" aria-label="Open original screenshot" target="_blank" rel="noopener" href="media/star-map.jpg?v=v0.6"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></svg></a></div></div>
 </dialog>
 </body>
 </html>

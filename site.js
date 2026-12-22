@@ -1,6 +1,26 @@
 'use strict';
 const shots=[
   [
+    "star-map",
+    "Star map",
+    "Stanton with a jump from microTech toward Wiley Flats and a separate gold waypoint at Lorville."
+  ],
+  [
+    "surface-map",
+    "Surface locations",
+    "Follow mode centers Wala on Wiley Flats and marks nearby sites with approximate coordinates."
+  ],
+  [
+    "lagrange",
+    "Lagrange points",
+    "The five Lagrange points of microTech with their associated station names."
+  ],
+  [
+    "station-map",
+    "Station facilities",
+    "The 3D model of Port Tressler alongside its clinic, rental desk and other facilities."
+  ],
+  [
     "quantum",
     "Quantum travel",
     "Port Tressler in orbit above microTech, with jump time and distance remaining."
@@ -75,7 +95,7 @@ const one=q=>document.querySelector(q);
 const all=q=>document.querySelectorAll(q);
 const viewer=one('#viewer');
 const count=i=>String(i).padStart(2,'0');
-const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.5';
+const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.6';
 let current=0,feature=1;
 
 function select(index) {
