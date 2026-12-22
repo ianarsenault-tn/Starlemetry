@@ -75,7 +75,14 @@ function updateRecorder(){
   $('diagnose').title=active?'Recording · '+num(r.frames)+' frames. Open diagnostics to stop.':'Diagnostics and flight recorder (D)';
   visible('recordTimer',active);
   write('recordTimer',active?clockText(r.durationMs)+' · '+sizeText(r.bytes):'');
-  visible('recordButton',!!key&&!playback&&(active||online==='online'));
+  const canRecord=!!key&&!playback&&(active||online==='online');
+  visible('recordButton',canRecord);visible('quickRecord',canRecord);
+  const quick=$('quickRecord');
+  quick.disabled=recordBusy||!meter||loadingFlight;
+  quick.classList.toggle('savingFlight',active);
+  quick.title=active?'Stop and save this flight (Shift+R)':'Record flight data on this PC (Shift+R)';
+  quick.setAttribute('aria-label',active?'Stop and save flight':'Start recording');
+  write('quickRecText',active?'Stop & save':'Record');
   $('recordButton').classList.toggle('stop',active);
   write('recAction',active?'Stop & save':'Start recording');
   $('recordButton').disabled=recordBusy||!meter||loadingFlight;
@@ -203,24 +210,26 @@ function showPanel(library){
   else {listVersion++;$('currentPanel').scrollTop=0;}
   updateRecorder();renderDiagnostics();
 }
-function openDiagnostics(){
+function openDiagnostics(library=false){
   if(diag.open)return;
   if(flytime!==null)film(false);
   resumeAfterDialog=!!playback?.running;
   if(playback)setRunning(false);
   renderedLog=null;onlyUnmatched=false;message();
-  diag.showModal();showPanel(!key&&!playback);
+  diag.showModal();showPanel(library||(!key&&!playback));
   if(playback&&!playback.complete)message('Recovered through the last complete sample. The flight has no closing summary.');
   refreshMeter();
 }
-$('diagnose').onclick=openDiagnostics;
+$('diagnose').onclick=()=>openDiagnostics();
+$('quickFlights').onclick=()=>openDiagnostics(true);
 $('diagNow').onclick=()=>{message();showPanel(false);};
 $('diagLibrary').onclick=()=>{message();showPanel(true);};
 $('diagConnect').onclick=()=>{diag.close();$('signal').click();};
 $('unmatchedOnly').onclick=()=>{onlyUnmatched=!onlyUnmatched;renderedLog=null;renderDiagnostics();};
 $('sampleDetails').ontoggle=renderDiagnostics;
-$('recordButton').onclick=async()=>{
-  if(!key||recordBusy||playback||!meter)return;
+$('quickRecord').onclick=$('recordButton').onclick=async()=>{
+  if(!key||recordBusy||playback||loadingFlight||!meter)return;
+  const report=text=>diag.open?message(text):notifyFlight(text,true);
   const stopping=meter.recording.active;
   recordBusy=true;updateRecorder();message();
   try{
@@ -229,18 +238,20 @@ $('recordButton').onclick=async()=>{
     const r=meter?.recording;
     if(!r)throw Error();
     if(stopping){
-      if(r.reason==='storage')message(resultText(r));
+      if(r.reason==='storage')report(resultText(r));
       else{
         message(resultText(r),true);
-        if(diag.open)showPanel(true);else notifyFlight(resultText(r));
+        if(diag.open)showPanel(true);else notifyFlight(resultText(r)+' · Open Saved flights to replay');
       }
     }else if(r.active){
-      showPanel(false);
-      message('Recording started. Close this panel to return to your flight.',true);
-    }else message('The recording stopped. Check the connection and available disk space.');
+      if(diag.open){
+        showPanel(false);
+        message('Recording started. Close this panel to return to your flight.',true);
+      }else notifyFlight('Recording flight data on this PC · Shift+R to stop and save');
+    }else report('The recording stopped. Check the connection and available disk space.');
   }catch{
     await refreshMeter();
-    message(stopping?'Unable to verify the save. Check Saved flights and the local bridge.':
+    report(stopping?'Unable to verify the save. Check Saved flights and the local bridge.':
        'Unable to start recording. Check for fresh frames, write access and free disk space.');
   }finally{recordBusy=false;updateRecorder();}
 };

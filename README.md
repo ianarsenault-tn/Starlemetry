@@ -6,7 +6,7 @@ A second-screen companion for Star Citizen on Windows. Track a jump, see how muc
 
 **[Download Starlemetry 0.9 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.9/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.9)
 
-[Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
+[Try the interactive console](https://ianarsenault-tn.github.io/Starlemetry/#console) · [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
 ## New in version 0.9
 
@@ -27,26 +27,30 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 
 [Read the 0.9 patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
 
+## Record and replay a flight
+
+Choose **Record** in the dashboard header or press **Shift+R** with Starlemetry focused. Choose **Stop & save** when finished. Open **Saved flights** with the play icon or **L** and select **Replay**. If still connected, **Disconnect & replay** ends live telemetry first. The player supports pause, scrubbing, speed changes and event jumps.
+
 ## Vehicle MFD and phone pairing
 
 Press **V** to open the [Vehicle MFD](docs/USER-GUIDE.md#use-the-vehicle-mfd). Check speed, heading, shields, hull and fuel while keeping 12 touch controls within reach.
 
-![Anvil Carrack vehicle MFD with simulated readings and 12 Practice buttons](docs/screenshots/touch-mfd.jpg)
+![Anvil Carrack vehicle MFD with simulated readings and 12 touch buttons](docs/screenshots/touch-mfd.jpg)
 
 - **Pair a phone or tablet.** Choose **Flight settings → Pair device** on your PC. Keep Star Citizen on **Local Only**. On a trusted private network, [follow the pairing guide](docs/USER-GUIDE.md#pair-a-phone-or-tablet) to scan the QR code and enter the eight-digit code. The game passphrase stays on the PC.
 - **Customize the buttons.** Choose **Edit layout** to assign actions, change labels, colors and hold times, or swap positions. Save one default or a layout for each vehicle class. Editing locks live controls.
-- **Try Practice first.** Device sharing and game control permission are optional. After you enable controls and choose **Unlock live**, one tap can send a command immediately.
+- **Reconnect automatically.** Leave **Remember this device** checked and bookmark the MFD in the same browser. Use **Pause sharing** to temporarily stop access or **Unpair** to forget the device. Device sharing and game control permission are optional. After you enable controls and choose **Unlock live**, one tap can send a command immediately.
 - **Load a public RSI profile.** [Look up a handle](docs/USER-GUIDE.md#load-an-rsi-profile) to show the pilot on the PC MFD. The paired display and flight recorder receive no profile fields.
 
 ## Action Deck and surface navigation
 
-Press **A** to open the Action Deck. Connect from the deck and browse the controls Star Citizen reports for your session. Choose **Unlock live**, select an action, then press **Send to game**. The deck locks on a seat change or lost signal. **Practice** stays available for offline use.
+Press **A** to open the Action Deck. Connect from the deck and browse the controls Star Citizen reports for your session. Choose **Unlock live**, select an action, then press **Send to game**. The deck locks on a seat change or lost signal. Replay is read-only.
 
 Press **M**, open a planet or moon, and use **All POIs** to show or hide its pins. Select a site to see its purpose, approximate coordinates and nearby landmarks where available. Zoom in to separate nearby names. The selected site stays highlighted in the directory and on the globe.
 
 | Connect to the Action Deck | Explore ArcCorp |
 | --- | --- |
-| ![The locked Action Deck with connection steps and a Practice option](docs/screenshots/action-setup.jpg) | ![Area18 on ArcCorp with the All POIs switch and a surface distance estimate](docs/screenshots/area18.jpg) |
+| ![The locked Action Deck with connection steps](docs/screenshots/action-setup.jpg) | ![Area18 on ArcCorp with the All POIs switch and a surface distance estimate](docs/screenshots/area18.jpg) |
 
 ## Navigate the system
 
@@ -69,15 +73,15 @@ The map uses the SDK’s named locations and schematic orbits. Reference points 
 
 - **Set up instruments before boarding.** Open **Fleet**, pick a ship or vehicle and select **Edit layout**. Pin up to six readings. Starlemetry loads that layout when you take the controls.
 - **Start from the atlas.** Browse destinations, choose **Flyby** for a camera pass or select **Connect** to follow your game.
-- **Control your ship.** Press **A** to browse the game’s available actions, then [unlock live controls](docs/USER-GUIDE.md#use-the-action-deck) to send an individual command. Choose **Practice** for offline examples or replay.
+- **Control your ship.** Press **A** to browse the game’s available actions, then [unlock live controls](docs/USER-GUIDE.md#use-the-action-deck) to send an individual command.
 
 ![Origin M60 in quantum travel to Port Tressler above microTech](docs/screenshots/quantum.jpg)
 
 *These screenshots use simulated telemetry. During a flight, move the pointer to the top edge for secondary controls or press **D** for Diagnostics.*
 
-| Action Deck in Practice | Anvil HM6 Centurion |
+| Landing gear controls | Anvil HM6 Centurion |
 | --- | --- |
-| ![Sensor ping selected with a 2.5-second hold](docs/screenshots/action-deck.jpg) | ![Updated Centurion hologram in Fleet](docs/screenshots/ground.jpg) |
+| ![The locked deck with Landing gear selected](docs/screenshots/action-deck.jpg) | ![Updated Centurion hologram in Fleet](docs/screenshots/ground.jpg) |
 | **Combat damage on an RSI Perseus** | **Final approach to Wiley Flats** |
 | ![Shield and health changes over two seconds](docs/screenshots/combat.jpg) | ![Descent alert and radar height at 86 metres](docs/screenshots/approach.jpg) |
 | **Origin M60 in the fleet browser** | **Mining in a MISC Prospector** |

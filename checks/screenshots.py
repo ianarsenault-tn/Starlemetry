@@ -30,12 +30,7 @@ def capture(browser, url):
     el('openActions').click()
     expect(el('actionSetup')).to_be_visible()
     shoot('action-setup')
-    el('actionPractice').click()
-    expect(el('actionMode')).to_have_text('Practice')
-    page.locator('[data-action="v_invoke_ping"]').click()
-    el('actionHold').fill('2500')
-    expect(el('actionDuration')).to_contain_text('2.5 s')
-    shoot('action-deck')
+    # The connected, locked catalog is captured against the SDK fixture in actions.py.
     page.keyboard.press('Escape')
     el('flightSettings').click()
     el('shareStarlemetry').click()

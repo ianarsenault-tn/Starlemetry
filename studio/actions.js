@@ -2,7 +2,7 @@ function actionReading(name,s){
   const f=s?.flight||{},x=s?.systems||{},v=vehicleReadings(s,null,true);
   const on=b=>b==null?'—':b?'On':'Off';
   switch(name){
-    case 'v_deploy_landing_system':return 'Gear · '+(['—','Up','Deploying','Down','Retracting'][f.gear]||'—');
+    case 'v_toggle_landing_system':case 'v_retract_landing_system':case 'v_deploy_landing_system':return 'Gear · '+(['—','Up','Deploying','Down','Retracting'][f.gear]||'—');
     case 'v_lights':case 'v_lights_on':case 'v_lights_off':return 'Lights · '+v.lights;
     case 'v_lock_all_doors':case 'v_unlock_all_doors':return 'Locks · '+v.locks;
     case 'v_open_all_doors':case 'v_close_all_doors':return 'Doors · '+v.doors;
@@ -31,7 +31,7 @@ function setupActionDeck(){
     unconfirmed:'No confirmation. Check the game before pressing again.',unavailable:'Game link unavailable. Check your connection.'
   };
   let ticket=null,rows=[],chosen=null,onlyPins=false,pins=[],pending=false,loading=false,revision=0;
-  let practice=false,context=null;
+  let context=null;
   let seat=null,frame=null,freshAt=0,warnTimer,holdTimer,watch,pinBusy=false;
   const tickPath=Array.from({length:96},(_,i)=>{
     const a=Math.PI*i/48,point=r=>(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2);
@@ -73,7 +73,7 @@ function setupActionDeck(){
     const restarted=s.status==='online'&&frame?.status==='online'&&Number(s.seq)<Number(frame.seq);
     if(s.status!=='online'||s.seq!==frame?.seq)freshAt=performance.now();
     frame=s;
-    if(!panel.open||practice)return;
+    if(!panel.open)return;
     const current=session(s);
     if(restarted||!current||current!==context){
       // receive() updates the connection status immediately after observe().
@@ -87,15 +87,15 @@ function setupActionDeck(){
     hold.disabled=false;
   }
   function setMode(){
-    const ready=!practice&&rows.length>0&&!loading;
-    const connect=!practice&&!ready&&!loading&&needsConnection();
-    visible('actionControls',practice||ready);
-    visible('actionSetup',!practice&&!ready);
-    visible('actionPractice',!practice);
+    const ready=rows.length>0&&!loading;
+    const connect=!ready&&!loading&&needsConnection();
+    visible('actionControls',ready);
+    visible('actionSetup',!ready);
+    visible('actionSteps',!playback);
     panel.classList.toggle('adLinked',!!ticket);
     panel.classList.toggle('adReady',ready&&!ticket);
-    write('actionMode',practice?'Practice':ticket?(fixture?'Simulator':'Live'):'Locked');
-    write('actionLinkText',practice?'Live controls':loading?'Checking…':ticket?'Lock deck':connect?'Connect locally':
+    write('actionMode',playback?'Replay':ticket?(fixture?'Simulator':'Live'):'Locked');
+    write('actionLinkText',playback?'Read only':loading?'Checking…':ticket?'Lock deck':connect?'Connect locally':
       ready?(fixture?'Link simulator':'Unlock live'):'Check again');
     link.disabled=loading||!!playback;
     link.title=ticket?'Stop sending game commands':link.textContent;
@@ -110,10 +110,6 @@ function setupActionDeck(){
     clearTimeout(holdTimer);
     cancelGuard();
   }
-  function rehearse(){
-    revoke();practice=true;load(practiceActions);
-    note(playback?'Only Practice is available during replay. Exit replay to use live controls.':'');
-  }
   function showSetup(title,detail,reason=''){
     write('actionStage',title);write('actionDetail',detail);
     load([]);note(reason);
@@ -123,11 +119,11 @@ function setupActionDeck(){
     showSetup('Live controls locked','Check the steps below, then choose Check again.',reason);
   }
   function syncContext(force=false){
-    if(!panel.open||practice)return;
+    if(!panel.open)return;
     const next=currentContext();
     if(!force&&context===next)return;
     revoke();context=next;
-    if(playback){rehearse();return}
+    if(playback){showSetup('Replay is read-only','Exit replay and connect to your game to use the Action Deck.');return}
     if(available()){discover(false);return}
     const steps={
       launcher:['Open Starlemetry.exe','Start the Windows launcher and use the tab it opens to connect to the game.'],
@@ -165,7 +161,6 @@ function setupActionDeck(){
   }
   function changeLink(event){
     if(!event.isTrusted||event.detail>1||loading)return;
-    if(practice){practice=false;syncContext(true);return}
     if(ticket){
       revoke();
       seat=session(frame);
@@ -261,8 +256,8 @@ function setupActionDeck(){
     write('actionName',row?.title||'Select an action');
     write('actionId',row?.name||'');
     const help=row?.name==='v_invoke_ping'&&!row.holdable?'Send a pulse to reveal nearby contacts.':row?.help;
-    write('actionHelp',help||(practice?'Choose a tile to practice a command.':'Choose a control from the game’s list. Selecting a tile never sends a command.'));
-    write('actionReading',practice?'Local only':row?actionReading(row.name,frame):'Connected');
+    write('actionHelp',help||'Choose a control from the game’s list. Selecting a tile never sends a command.');
+    write('actionReading',row?actionReading(row.name,frame):'Connected');
     $('actionVector').setAttribute('d',actionPaths[row?.icon||'generic']);
     dial.classList.toggle('adDanger',!!row?.guarded);
     dial.classList.remove('adFlash','adEnter','adTimed');
@@ -272,7 +267,7 @@ function setupActionDeck(){
     instructions();
   }
   function instructions(){
-    feedback(practice?'Practice only. Nothing is sent to the game.':ticket?'One press sends one request.':
+    feedback(ticket?'One press sends one request.':
       'These controls come from the game. Unlock to send a command.');
   }
   function updatePress(){
@@ -280,19 +275,19 @@ function setupActionDeck(){
     hold.setAttribute('aria-valuetext',timing());
     hold.style.setProperty('--hold',duration()/100+'%');
     progress.style.strokeDashoffset=String(100-duration()/100);
-    press.disabled=(!practice&&!ticket)||!chosen||pending||loading;
+    press.disabled=!ticket||!chosen||pending||loading;
     press.classList.toggle('adRisk',!!chosen?.guarded);
-    write('actionPressText',pending?'In progress…':!practice&&!ticket?'Controls locked':!chosen?'Awaiting selection':chosen.guarded?'Review action':
-      ticket?(fixture?'Send to simulator':'Send to game'):'Try action');
+    write('actionPressText',pending?'In progress…':!ticket?'Controls locked':!chosen?'Awaiting selection':chosen.guarded?'Review action':
+      fixture?'Send to simulator':'Send to game');
   }
 
   async function send(event,confirmed){
     if(!event.isTrusted||event.detail>1||!panel.open||pending||loading||!chosen||document.hidden)return;
-    if(!practice&&!ticket)return;
-    if(ticket&&(!available()||session(frame)!==seat)){syncContext(true);return}
+    if(!ticket)return;
+    if(!available()||session(frame)!==seat){syncContext(true);return}
     if(chosen.guarded&&!confirmed){
       guard.hidden=false;press.hidden=true;hold.disabled=true;
-      write('actionWarning',(ticket&&!fixture?'Send to Star Citizen':'Simulate')+' · '+chosen.title+'?');
+      write('actionWarning',(fixture?'Send to simulator':'Send to Star Citizen')+' · '+chosen.title+'?');
       $('actionCancel').focus();
       warnTimer=setTimeout(cancelGuard,8000);
       return;
@@ -306,19 +301,17 @@ function setupActionDeck(){
     void dial.getBoundingClientRect();
     dial.classList.add('adFlash');
     dial.classList.toggle('adTimed',!!ms);
-    let result='simulated';
-    if(ticket){
-      feedback('Sending · '+item.title);
-      try{result=(await post('trigger',{ticket,name:item.name,holdMs:ms,confirmed})).status}
-      catch{result='unconfirmed'}
-    }
+    let result;
+    feedback('Sending · '+item.title);
+    try{result=(await post('trigger',{ticket,name:item.name,holdMs:ms,confirmed})).status}
+    catch{result='unconfirmed'}
     if(revision!==call||!panel.open)return;
     if(['locked','offline','disabled','auth','unsupported','unavailable','timeout','unconfirmed'].includes(result)){
       blocked(messages[result]);return;
     }
-    const ok=result==='accepted'||result==='simulated';
+    const ok=result==='accepted';
     if(!ok)dial.classList.remove('adFlash','adTimed');
-    feedback(ok?(ticket?'Accepted · ':'Simulated · ')+label:messages[result]||messages.unconfirmed,!ok,ok);
+    feedback(ok?'Accepted · '+label:messages[result]||messages.unconfirmed,!ok,ok);
     if(ok)resultTimer=setTimeout(instructions,Math.max(ms,400)+3000);
     holdTimer=setTimeout(()=>{
       pending=false;updatePress();
@@ -326,13 +319,12 @@ function setupActionDeck(){
   }
   function open(){
     if(panel.open)return;
-    panel.showModal();practice=false;syncContext(true);
+    panel.showModal();syncContext(true);
     if(!link.disabled)link.focus({preventScroll:true});
     panel.scrollTop=0;
     watch=setInterval(syncContext,400);
   }
   link.onclick=changeLink;
-  $('actionPractice').onclick=rehearse;
   press.onclick=e=>send(e,false);
   $('actionConfirm').onclick=e=>send(e,true);
   $('actionCancel').onclick=()=>{cancelGuard();press.focus()};
@@ -342,7 +334,7 @@ function setupActionDeck(){
   panel.addEventListener('cancel',e=>{if(!guard.hidden){e.preventDefault();cancelGuard();press.focus()}});
   panel.addEventListener('close',()=>{clearInterval(watch);revoke()});
   function suspend(){
-    if(panel.open&&!practice){revoke();context=null;showSetup('Controls locked','Return to this tab to check the connection.')}
+    if(panel.open){revoke();context=null;showSetup('Controls locked','Return to this tab to check the connection.')}
     else cancelGuard();
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});

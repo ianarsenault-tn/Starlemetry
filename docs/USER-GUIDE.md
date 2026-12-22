@@ -37,9 +37,9 @@ When connected, select **Reported location** to focus on your last reported area
 
 **Lock deck** stops live input and lets you keep browsing. Closing the deck, hiding the tab, changing seats, opening a game menu or losing telemetry also locks control. A command already sent may still take effect. To disable actions for all telemetry clients, turn off **Game Telemetry Actions** in Star Citizen.
 
-For a walkthrough, choose **Practice**, select **Sensor ping**, adjust its duration and press **Try action**. These examples send nothing to Star Citizen. Choose **Live controls** to return to the locked game list. Replay always stays in Practice.
+Opening the deck leaves the controls locked until you unlock them. Replay is read-only.
 
-![Practice with Sensor ping selected and a hold of 2.5 seconds](screenshots/action-deck.jpg)
+![Landing gear selected in the locked Action Deck](screenshots/action-deck.jpg)
 
 ## Use the vehicle MFD
 
@@ -51,7 +51,7 @@ For larger touch targets, press the four corners icon in the MFD header. **Cockp
 
 ![Cockpit mode on a paired display with simulated readings](screenshots/cockpit-mode.jpg)
 
-1. Choose **Practice** for local examples. Practice never sends commands. Return with **End practice**.
+1. Check the vehicle name and lock indicator. **Landing gear** toggles up and down. For separate buttons, assign **Deploy gear** and **Retract gear** when the seat offers them. The gear control waits for movement to finish.
 2. Choose **Edit layout**. Editing locks live commands. **All vehicles** sets your default. When Star Citizen identifies your vehicle, choose its class under **Save layout for** to make an override for that model.
 3. Tap a position. Search by action name or ID, then choose **Assigned action**. Change the label and accent color. For actions supporting a hold, choose a press duration up to 10 seconds. Connect to the game to see its full list.
 4. To rearrange buttons, tap one, choose **Move button** and tap another position. They swap. **Clear** leaves a spare position. **Reset layout** restores defaults or returns the selected vehicle to the shared layout.
@@ -74,7 +74,7 @@ You can also press **C** on the PC, choose **Flight settings → Controls → Co
 - **Power switches.** A cyan light and **On** mean the system has power. **Off** means the switch is off. A dash means the game supplied no reading. A fault can appear alongside either switch state. For allocated power PIP counts, use the in-game power panel. The [official SDK](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclepowerstate/) only reports switch states.
 - **Defenses.** The shield ring follows the reported layout. A single bubble has no direction. Two faces show front and back. Four add left and right. The percentages measure shield strength and hull health. Watch the top of the panel for incoming missile, hit and proximity alerts.
 - **Weapons.** Cyan slot numbers mark the active preset. The ready count applies to that group. The targeting section shows aiming preferences when available. Targeting PIPs refer to aiming indicators.
-- **Power controls.** Available commands depend on your seat and the game. Choose **Unlock live**, select a command and check the confirmation before sending. The switch indicators follow telemetry. **Practice** simulates the command locally.
+- **Power controls.** Available commands depend on your seat and the game. Choose **Unlock live**, select a command and check the confirmation before sending. The switch indicators follow telemetry.
 
 On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness for that session. On a phone, tap **Power**, **Weapons** or **Controls** below or beside the shield ring. Turn the phone sideways to keep the shield ring beside the selected tab. Controls appear only when actions are available. To send commands from a paired device, enable **Allow game controls** on the PC before pairing.
 
@@ -83,11 +83,13 @@ On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness f
 ## Pair a phone or tablet
 
 1. Leave Starlemetry running on the gaming PC. Connect both devices to the same trusted home network. Leave Star Citizen on **Local Only**. Keep the game passphrase on the PC.
-2. On the PC, choose **Flight settings → Pair device**. Select the PC's LAN address. Leave **Allow game controls** off for telemetry, Practice and layout editing. Turn it on before pairing if you also want the device to send actions.
-3. Choose **Start pairing**. If Windows asks for network permission, restrict it to the private home network. Scan the QR code or enter the full HTTPS address on the device. The QR contains the address only.
-4. The PC generates a temporary certificate for this session. If the browser displays a trust warning, compare its SHA-256 fingerprint with the one on the PC. Stop if you cannot check the fingerprint or it differs. Some mobile browsers may block the connection.
-5. Enter the eight-digit code shown on the PC within five minutes. One device can pair. On that device, choose **Unlock live** only when you intend to send game commands. Keep the page open. Reloading it requires pairing again.
-6. On the PC, choose **Flight settings → Sharing on → Stop sharing** when finished. Closing the settings panel leaves the connection active. Sharing stops when Starlemetry exits, after two minutes without contact with the paired display or after 12 hours.
+2. On the PC, open **Flight settings → Pair device** and select your home network. Leave **Remember this device** checked to reconnect when Starlemetry starts. Leave **Allow game controls** off for telemetry and layout editing, or turn it on to allow live commands.
+3. Choose **Start pairing**. If Windows asks for network permission, restrict it to your private home network. Scan the QR with your camera or open the displayed HTTPS address in your browser. The QR contains only the address.
+4. The PC creates a local certificate. If Safari cannot verify the connection, stop. The certificate fingerprint is under **Local HTTPS certificate**. The public download site and this local display use different certificates.
+5. Enter the eight-digit code within five minutes. Bookmark the page in your regular browser. One browser can pair at a time. Open the bookmark to reconnect. Controls start locked. Choose **Unlock live** only when ready to send commands.
+6. On the PC, use **Flight settings → Sharing on → Pause sharing** to stop access without forgetting the device. **Resume** restores access. **Unpair** removes access and requires a new code next time.
+
+**When to pair again.** The bookmark depends on the same PC address, port and browser data. A new address, a different browser, cleared site data or an expired cookie can require a fresh pairing. Choose **Unpair**, then pair again. The PC renews the browser cookie for a year on each successful reconnection. Your browser can clear it sooner. If you turn off **Remember this device**, the pairing is temporary and ends on exit, after two minutes without contact or after 12 hours. Reloading a temporary session requires pairing again.
 
 If the page cannot load, check that the PC address is for your home network, both devices share the same subnet and the router allows devices to reach one another. Guest Wi-Fi often isolates devices. Keep the port private. Do not enable router port forwarding.
 
@@ -176,7 +178,7 @@ Press **I** and select **Vehicle** to pin speed in km/h, seat mode, mode time, d
 
 ## Finish a session
 
-- **Stop recording and keep flying.** Press **D**, choose **Stop & save**, then look for **Flight saved** and close the panel.
+- **Stop recording and keep flying.** Choose **Stop & save** or press **Shift+R**. Look for **Flight saved**.
 - **Return to the atlas.** Select the connection indicator labeled **Live**, then **Disconnect and return to atlas**. You can reconnect in the same tab.
 - **Quit completely.** Select **Exit** at the top right, shown as a power symbol on smaller screens. Choose **Exit Starlemetry** or **Save & exit**. The launcher stops for all its tabs. If the browser shows **Launcher closed**, close that tab. Your game stays open.
 - **If saving fails**, choose **Cancel** and check **Diagnostics → Saved flights**. **Exit anyway** closes the launcher without confirming a complete recording.
@@ -207,8 +209,8 @@ With Starlemetry focused, **F** toggles full screen, **R** resets the camera, **
 
 Open **Diagnostics → Flight debrief** while connected to see time airborne, jumps, combat, observed fuel use, shield and health losses, and touchdowns. Driving and work times appear when observed. A replay summarizes the entire saved flight, even when paused at the beginning. Cumulative losses can exceed 100 points when shields recharge between hits.
 
-1. Connect to the game, press **D** and check **Fresh frames**. Select **Start recording** and look for the red **REC** timer. Keep the console open.
-2. Select **REC** or press **D** and select **Stop & save**. Open **Saved flights**. **Disconnect & replay** ends the live connection.
+1. Connect to your character. In the dashboard header choose **Record** or press **Shift+R**. Look for the red recording indicator. Keep the launcher running. **D** opens detailed recorder statistics.
+2. Choose **Stop & save** or press **Shift+R** again. Open **Saved flights** with the play icon or **L**. Choose **Replay** beside a flight. While connected, **Disconnect & replay** ends the live connection before playback.
 3. Pause, scrub or change playback speed. Use **Jump to event** to inspect a landing or signal interruption. **Exit replay** returns to the atlas. Reconnect to resume live telemetry.
 
 **Gaps** counts pauses of 250 milliseconds to 2 seconds between fresh updates. A longer pause counts as a signal loss. Skips in the game’s sequence numbers are common during normal flight. A **Viewer gap** means this browser tab missed an update the launcher received.

@@ -25,3 +25,14 @@
 #touchUrl{overflow-wrap:anywhere}
 #touchStop{color:var(--gold);border-color:currentColor}
 @media(max-width:450px){.cpLine{flex-wrap:wrap}.cpLine button{flex:1}}
+#touchDialog p{line-height:1.45}
+#touchDuration{margin:4px 0 10px 36px}
+#touchInvite{text-align:center}
+#touchInvite details{font-size:14px;color:var(--soft);text-align:left;margin:16px auto}
+#touchInvite summary{cursor:pointer;color:var(--cyan)}
+#touchPrint{padding:10px;background:#061425;border-radius:6px;font-family:var(--mono)}
+#touchPeer{color:var(--cyan);margin-top:6px}
+#touchHint{font-size:14px}
+#touchNote:empty,#touchHint:empty{display:none}
+#touchNote{color:var(--gold)}
+#touchUnpair{margin-left:auto}

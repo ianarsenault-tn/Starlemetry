@@ -127,3 +127,22 @@
 @media(prefers-reduced-motion:reduce){
   .top .motionTools,.top #diagnose,#options,#inspectLabel,#weaponDetails{transition:none}
 }
+
+/* Always within reach, even when the secondary motion controls fade. */
+.recShortcuts{display:flex;align-items:center;border:1px solid #7ecbfb38;border-radius:8px;background:#06162594}
+.recShortcuts button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:38px;padding:0 12px;color:#c7deef;white-space:nowrap;font:600 13px var(--mono);background:transparent;border:0;border-radius:7px}
+.recShortcuts button:hover{color:var(--cyan);background:#15456770}
+.recShortcuts button:disabled{opacity:.6}
+.recShortcuts svg{width:19px;height:19px;color:var(--cyan)}
+#quickRecord i{width:10px;height:10px;background:#ff8078;border-radius:50%;box-shadow:0 0 10px #ff807855}
+#quickRecord.savingFlight{color:#ffa49a;background:#54232d55}
+#quickRecord.savingFlight i{border-radius:2px}
+#quickRecord:not([hidden])+#quickFlights{border-left:1px solid #7ecbfb38;border-radius:0 7px 7px 0}
+.fly .recShortcuts,.top #diagnose:not(.recording) span{display:none}
+@media(max-width:1279px){#quickFlights span{display:none}}
+@media(max-width:1800px){.top .right:has(.recShortcuts){gap:clamp(5px,.84vw,13px)}}
+@media(max-width:1650px){.top .brand #system{display:none}.top .right .icons{gap:6px}}
+@media(max-width:1100px){.recShortcuts button{padding:0;width:36px;min-height:36px}.recShortcuts span{display:none}.top .right:has(.recShortcuts){gap:4px}}
+@media(max-width:920px){.top .brand .wordmark{display:none}}
+@media(max-width:620px){.top .motionTools{display:none}.top .icons{gap:1px}.top .right:has(.recShortcuts){gap:2px}.top #diagnose.recording span{display:none}}
+@media(max-width:490px){.top .brand,.top #portraitCockpit{display:none}.top .right:has(.recShortcuts){width:100%;justify-content:space-between}.recShortcuts button{width:30px;min-height:32px}}

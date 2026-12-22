@@ -30,10 +30,12 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
         if(Phase=="slow")await Task.Delay(900,ctx.CancellationToken);
         foreach(var (id,group) in new[]{
             ("v_invoke_ping","Sensors"),("v_lights","Vehicle"),("v_deploy_landing_system","Flight"),
+            ("v_toggle_landing_system","Flight"),("v_retract_landing_system","Flight"),
             ("v_eject","Flight"),("v_lock_all_doors","Vehicle"),("v_ifcs_speed_limiter_toggle","Flight"),
             ("v_power_set_off","Power"),("v_close_all_doors","Vehicle"),("v_target_hail","Comms"),
             ("newAction<test>","Other <SDK>")
-        })response.Actions.Add(new TriggerableAction{ActionName=id,Category=group,Holdable=id=="v_invoke_ping"});
+        })if(Phase!="directional" || id!="v_toggle_landing_system")
+            response.Actions.Add(new TriggerableAction{ActionName=id,Category=group,Holdable=id=="v_invoke_ping"});
         return response;
     }
     public override Task<TriggerGameActionResponse> TriggerGameAction(

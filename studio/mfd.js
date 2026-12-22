@@ -11,12 +11,30 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   const num=Number.isFinite,dash='—';
   const time=ms=>ms?(ms/1000).toFixed(1)+' s':'Tap';
   const slotNo=i=>String(i+1).padStart(2,'0');
-  const sample=practiceActions.map(describeAction);
-  const slot=name=>({name,label:'',color:'cyan',holdMs:0});
-  const defaults=()=>sample.slice(0,12).map(x=>slot(x.name));
+  const presets=layoutActions.map(describeAction);
+  const toggle='v_toggle_landing_system',down='v_deploy_landing_system',up='v_retract_landing_system';
+  const gearKey=k=>k&&(k.name===toggle||k.name===down||k.name===up);
+  const slot=name=>({name,label:'',color:'cyan',holdMs:0,directional:name===down||name===up});
+  // Older MFDs presented the deploy ID as a toggle. Preserve explicitly
+  // labeled one-way controls and all new directional assignments.
+  function upgrade(data){
+    for(const slots of Object.values(data))for(const k of slots){
+      if(k?.name===down&&!k.directional&&!k.holdMs&&(!k.label||/^(landing )?gear$/i.test(k.label.trim())))k.name=toggle;
+    }
+    return data;
+  }
+  function resolveKey(k){
+    if(!gearKey(k))return k;
+    const gear=freshFrame()?frame.flight?.gear:null;
+    if(gear===2||gear===4)return null;
+    if(k.name!==toggle||names.has(toggle))return k;
+    // Never guess direction. A seat can offer just the two one-way controls.
+    return gear===1?{...k,name:down}:gear===3?{...k,name:up}:null;
+  }
+  const defaults=()=>presets.slice(0,12).map(x=>slot(x.name));
   const shared='shared',local='starlemetry.mfd.v1';
   let frame,model=shared,fresh=0,lastRender=0,monitor;
-  let practice=false,ticket=null,serial=0,rows=[],loading=false,pending=false,context='',guarded,timeout,feedback;
+  let ticket=null,serial=0,rows=[],loading=false,pending=false,context='',guarded,timeout,feedback;
   let layouts={},ready=false,edit=null,index=0,moving=false,saving=false;
   let combat=false,savedMessage='';
   const expand=el('Expand');
@@ -70,7 +88,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   }
   const linked=()=>state().startsWith('[');
   const names=new Map();
-  const info=item=>names.get(item.name)||sample.find(a=>a.name===item.name)||describeAction({name:item.name});
+  const info=item=>names.get(item.name)||presets.find(a=>a.name===item.name)||describeAction({name:item.name});
   async function request(path,body,keepalive=false){
     const result=await fetch('/api/'+path,{method:body?'POST':'GET',keepalive,
       headers:{'Content-Type':'application/json','X-Starlemetry':token},body:body?JSON.stringify(body):undefined,
@@ -97,12 +115,13 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     locked:'Controls locked. Unlock again.',auth:'Reconnect on the PC.',unsupported:'This game version does not offer controls.'};
   function explain(){
     if(edit)return moving?'Tap a destination to move or swap.':'Choose a button to edit. Controls are locked.';
-    if(practice)return 'Practice only. No commands go to the game.';
     if(ticket&&combat)return 'Power commands require confirmation.';
     if(ticket)return simulator?'Simulator linked. Tap once to send.':'Live controls. One tap sends one command.';
-    if(remote&&frame?.status==='lost')return 'Link lost. Check sharing on the PC. Pair again if needed.';
-    if(!controls)return 'Display only. Enable controls on the PC before pairing.';
-    if(replaying())return 'Replay · Practice only.';
+    if(remote&&frame?.status==='lost')return frame.issue||'Link lost. Reconnecting to your PC…';
+    if(remote&&!freshFrame())return 'Waiting for game telemetry on the PC.';
+    if(!controls)return 'View only. Enable controls on the PC to use buttons.';
+    if(replaying())return 'Replay is read-only. Exit replay to use live controls.';
+    if(!token)return 'Run Starlemetry.exe to connect to the game.';
     if(loading)return 'Checking available controls…';
     if(!linked())return remote?'Connect on the PC and return to the game.':'Connect to Star Citizen and return to your character.';
     if(combat&&rows.length&&!document.querySelector('#cpActions button'))return 'No power commands for this seat.';
@@ -111,11 +130,11 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   function toolbar(){
     panel.classList.toggle('mfEditing',!!edit);
     panel.classList.toggle('mfHot',!!ticket);
-    set(el('Badge'),edit?'Editing':practice?'Practice':ticket?(simulator?'Simulator':'Live'):controls?'Locked':'View only');
-    el('Badge').classList.toggle('mfLocked',!edit&&!practice&&!ticket);
-    show('Link',!edit&&(controls||practice)&&!replaying()&&!!token);
-    show('Practice',!edit&&!practice);
-    show('Edit',!edit&&!combat);
+    const lost=remote&&frame?.status==='lost';
+    set(el('Badge'),lost?'Offline':edit?'Editing':replaying()?'Replay':ticket?(simulator?'Simulator':'Live'):controls?'Locked':'View only');
+    el('Badge').classList.toggle('mfLocked',!edit&&!ticket);
+    show('Link',!edit&&controls&&!replaying()&&!!token);
+    show('Edit',!edit&&!combat&&!replaying());
     show('Expand',!edit);
     expand.disabled=pending;
     show('Switch',!edit);
@@ -129,22 +148,22 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
       'm12 2 9 4v6q0 5-9 10-9-5-9-10V6zM7 12h3l2-4 2 8 1-4h2');
     const bar=combat?document.getElementById('cpBar'):el('Save').parentNode;
     if(el('Message').parentNode!==bar)bar.prepend(el('Message'));
-    if(combat)combatPanel.actions(rows,!!(ticket||practice)&&!pending);
+    if(combat)combatPanel.actions(rows,!!ticket&&!pending);
     show('Cancel',!!edit);show('Save',!!edit);show('Flight',!edit);show('Editor',!!edit);
-    el('Link').disabled=loading;
-    el('Edit').disabled=!ready||pending||loading;
-    set(el('Link'),practice?'End practice':ticket?'Lock':!linked()&&!remote&&!freshFrame()?'Connect':
+    el('Link').disabled=loading||(remote&&!linked());
+    el('Edit').disabled=lost||!ready||pending||loading;
+    set(el('Link'),ticket?'Lock':!linked()&&!remote&&!freshFrame()?'Connect':
       !rows.length?'Refresh':simulator?'Link simulator':'Unlock live');
-    set(el('Board'),edit?'Edit controls':practice?'Practice controls':'Vehicle controls');
+    set(el('Board'),edit?'Edit controls':'Vehicle controls');
     set(el('Layout'),edit?(edit.ship===shared?'Shared layout':edit.ship.replaceAll('_',' ')):
       model!==shared&&Object.hasOwn(layouts,model)?'Vehicle layout':'Shared layout');
   }
   function activate(item,button,confirmPower=false){
-    if(!usable(item)||pending||guarded||edit||(!ticket&&!practice)||document.hidden)return;
+    if(!usable(item)||pending||guarded||edit||!ticket||document.hidden)return;
     const action=names.get(item.name);
     if(action.guarded||confirmPower){
       guarded={item,action,button};
-      set(el('Question'),(practice?'Simulate ':simulator?'Send to simulator · ':'Send to game · ')+action.title+'?');
+      set(el('Question'),(simulator?'Send to simulator · ':'Send to game · ')+action.title+'?');
       set(el('Warning'),action.name+' · '+time(item.holdMs)+' — '+action.help);
       el('Guard').showModal();timeout=setTimeout(dismiss,8000);
     }else send(item,action,button,false);
@@ -166,7 +185,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
         if(moving){const s=edit.slots;[s[index],s[i]]=[s[i],s[index]];moving=false}
         index=i;fields();paint();return;
       }
-      if(!combat)activate(active()[i],b);
+      if(!combat)activate(resolveKey(active()[i]),b);
     };
     el('Grid').append(b);return b;
   });
@@ -177,8 +196,8 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     if(combat){readings();return}
     const slots=active();
     buttons.forEach((b,i)=>{
-      const k=slots[i],a=k&&info(k),ok=usable(k);
-      b.disabled=saving||(!edit&&(!ok||(!ticket&&!practice)||pending));
+      const k=slots[i],a=k&&info(k),ok=usable(resolveKey(k));
+      b.disabled=saving||(!edit&&(!ok||!ticket||pending));
       b.dataset.color=k?.color||'cyan';
       b.classList.toggle('mfUnavailable',!edit&&!ok);
       b.classList.toggle('mfSelected',!!edit&&index===i);
@@ -198,15 +217,23 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     if(combat){combatPanel.render(s,source);return}
     const gear=['','Up','Deploying','Down','Retracting'][f.gear];
     const stateText=(v,a='On',b='Off')=>v==null?'':v?a:b;
-    const values={v_lights:stateText(x.lights),v_deploy_landing_system:gear,
+    const values={v_lights:stateText(x.lights),[toggle]:gear,[up]:gear,[down]:gear,
       v_lock_all_doors:['','Unlocked','Locked'][x.locks],v_close_all_doors:['','Open','Closed'][x.doors],
       v_ifcs_speed_limiter_toggle:stateText(f.limiter),v_ifcs_cruise_mode_toggle:stateText(f.cruise),
       v_ifcs_toggle_vector_decoupling:stateText(f.coupled),v_toggle_qdrive_engagement:stateText(x.spooled,'Spooled','Idle')};
     const slots=active();
     buttons.forEach((b,i)=>{
       const k=slots[i],a=k&&info(k);
-      const state=k&&!practice?values[k.name]:'';
-      set(b.querySelector('span'),!k?'':!edit&&!usable(k)?'Unavailable':a.guarded?'Confirm':k.label?a.title:k.holdMs?time(k.holdMs):state||a.group);
+      const state=k?values[k.name]:'';
+      if(!edit&&(!controls||replaying()||!freshFrame())){
+        set(b.querySelector('span'),state||'');
+        b.disabled=true;
+      }else if(gearKey(k)&&!edit){
+        const moving=f.gear===2||f.gear===4,ok=usable(resolveKey(k));
+        b.disabled=saving||!ticket||pending||!ok;
+        b.classList.toggle('mfUnavailable',!ok&&!moving);
+        set(b.querySelector('span'),gear||(!ok?'Unavailable':'Flight'));
+      }else set(b.querySelector('span'),!k?'':!edit&&!usable(k)?'Unavailable':a.guarded?'Confirm':k.label?a.title:k.holdMs?time(k.holdMs):state||a.group);
       b.classList.toggle('mfLit',!!state&&['On','Locked','Closed','Down','Spooled'].includes(state));
     });
     if(edit)return;
@@ -246,7 +273,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     return 'M'+p(i%9?100:96)+'L'+p(i%9?105:112);
   }).join(''));
   async function discover(unlock){
-    if(!linked()||edit||practice||loading)return;
+    if(!linked()||edit||loading)return;
     const call=++serial;loading=true;paint();
     let reply;
     try{reply=await request('actions/'+(unlock?'list':'catalog'),{})}catch{reply={}}
@@ -260,25 +287,23 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     ticket=unlock?reply.ticket:null;catalog(reply.actions.map(describeAction));paint();
   }
   async function send(item,action,button,confirmed){
-    if(!panel.open||document.hidden||edit||pending||!usable(item)||(!practice&&!ticket))return;
-    if(ticket&&(!linked()||context!==state())){sync(true);return}
+    if(!panel.open||document.hidden||edit||pending||!usable(item)||!ticket)return;
+    if(!linked()||context!==state()){sync(true);return}
     const call=serial;
     clearTimeout(feedback);
     savedMessage='';
-    pending=true;paint((practice?'Simulating · ':'Sending · ')+action.title,'sending');
+    pending=true;paint('Sending · '+action.title,'sending');
     button.classList.add('mfPulse');
     const start=performance.now();
-    let status='simulated';
-    if(ticket){
-      try{status=(await request('actions/trigger',{ticket,name:item.name,holdMs:item.holdMs,confirmed})).status}
-      catch{status='uncertain'}
-    }
+    let status;
+    try{status=(await request('actions/trigger',{ticket,name:item.name,holdMs:item.holdMs,confirmed})).status}
+    catch{status='uncertain'}
     if(call!==serial)return;
-    const ok=['accepted','simulated'].includes(status);
+    const ok=status==='accepted';
     if(!ok&&!['inactive','limited','filtered','hold','failed'].includes(status)){
       lock();paint(failure[status]||'Response uncertain. Check the game before trying again.','error');return;
     }
-    const result=ok?(practice?'Simulated · ':'Accepted · ')+action.title+(item.holdMs?' / '+time(item.holdMs):''):
+    const result=ok?'Accepted · '+action.title+(item.holdMs?' / '+time(item.holdMs):''):
       failure[status]||'Game declined this action.';
     const tone=ok?'accepted':'error';
     say(result,tone);
@@ -302,23 +327,21 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     if(!force&&next===context&&ship===model)return;
     context=next;model=ship;lock();
     if(edit){paint('Editing the selected layout. Save or cancel before controlling the vehicle.');return}
-    catalog(practice?sample:[]);paint();
-    if(!practice&&linked())discover(false);
+    catalog([]);paint();
+    if(linked())discover(false);
   }
   function observe(s){
     const restart=s.status==='online'&&frame?.status==='online'&&Number(s.seq)<Number(frame.seq);
-    const changed=s.status!==frame?.status;
+    const changed=s.status!==frame?.status||s.issue!==frame?.issue;
     if(s.seq!==frame?.seq||s.status!=='online')fresh=performance.now();
     frame=s;
     if(!panel.open)return;
     sync(restart||changed);
     if(performance.now()-lastRender>=80){lastRender=performance.now();readings()}
   }
-  el('Practice').onclick=()=>{practice=true;sync(true)};
   el('Link').onclick=e=>{
     if(!e.isTrusted||e.detail>1||edit||loading)return;
-    if(practice){practice=false;sync(true)}
-    else if(ticket){lock();paint()}
+    if(ticket){lock();paint()}
     else if(!freshFrame()&&connect)connect();
     else if(!rows.length)sync(true);
     else discover(true);
@@ -329,7 +352,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     const current=edit.slots[index]?.name;
     const filter=el('Filter').value.toLowerCase().trim();
     const options=[new Option('Empty button','')];
-    const choices=rows.length?rows:sample;
+    const choices=rows.length?rows:presets;
     for(const a of choices){
       if(!filter||(a.title+' '+a.name+' '+a.group).toLowerCase().includes(filter))
         options.push(new Option(a.title+' · '+a.group,a.name));
@@ -425,15 +448,25 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   async function open(view){
     if(panel.open||saving)return;
     combat=view==='combat';
-    panel.showModal();practice=replaying()||!token;ready=false;layouts={};context='';
+    panel.showModal();ready=false;layouts={};context='';
     sync(true);
     panel.scrollTop=0;
     monitor=setInterval(()=>{sync();if(!freshFrame())readings()},400);
+    await loadLayouts();
+  }
+  async function loadLayouts(){
     try{
       const data=token?await request('mfd'):JSON.parse(localStorage.getItem(local)||'{}');
       if(!panel.open)return;
-      layouts=data;ready=true;paint();
+      layouts=upgrade(data);ready=true;paint();
     }catch{say('Could not load layouts. Editing disabled.')}
   }
-  return {observe,open};
+  async function reconnect(session){
+    if(!remote)return;
+    lock();
+    token=session.token;controls=session.controls;
+    if(!edit)await loadLayouts();
+    sync(true);
+  }
+  return {observe,open,reconnect};
 }

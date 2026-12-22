@@ -12,7 +12,7 @@
 
 - **Combat & power** opens with **C** or from the Vehicle MFD. Check nine system switches, directional shields, weapon readiness, countermeasures and alerts. Select the compact flight strip for details. Supported power commands require confirmation.
 - **Vehicle MFD** opens with **V**. Use 12 configurable touch buttons alongside live vehicle instruments. Choose actions, labels, colors and supported hold times. Swap positions and save layouts by vehicle class.
-- **Pair device** opens a dedicated HTTPS MFD on one phone or tablet on your private network. Game controls are optional and start locked. The main dashboard stays on the gaming PC.
+- **Pair device** opens a dedicated HTTPS MFD on one phone or tablet on your private network. Save the pairing, pause sharing, resume or unpair. Game controls are optional and start locked. The main dashboard stays on the gaming PC.
 - **RSI profile** loads public citizen details on request. Use your current telemetry handle or enter a handle manually. Refresh or remove it from Flight settings.
 
 ## Personal navigation
@@ -24,7 +24,7 @@
 
 ## Flight deck
 
-- **Action deck** opens with **A**. Connect from the deck, browse the current game list, save nine favorites and unlock to send individual taps or supported timed holds. Choose **Practice** for offline examples.
+- **Action deck** opens with **A**. Connect from the deck, browse the current game list, save nine favorites and unlock to send individual taps or supported timed holds.
 - **Share Starlemetry** in Flight settings offers a public download and installation link. The system share menu appears in supported browsers.
 
 - **Automatic views** follow the pilot from walking and takeoff through cruise, combat, quantum travel and landing.
@@ -56,7 +56,7 @@
 - **Edit layout** opens the instrument settings for the selected ship or vehicle directly from Fleet, even before you connect.
 - **Diagnostics** shows frame age, update rate, gaps, repeated frames and flight events.
 - **Flight debrief** summarizes time by activity, fuel use, combat losses, peak load and landings for the current session or a full recording.
-- **Flight recorder** stores selected telemetry locally on request. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.
+- **Flight recorder** stores selected telemetry locally on request. **Shift+R** starts or stops recording. **L** opens **Saved flights**. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.
 - **Exit** disconnects all dashboards using the launcher and shuts it down. **Save & exit** finishes an active recording first.
 - **Motion settings** include Minimal, Immersive and Cinematic with subtle star and station lighting effects. Rendering quality is independently adjustable. Altitude audio starts muted.
 
