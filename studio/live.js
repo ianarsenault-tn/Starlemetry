@@ -211,7 +211,7 @@ function setTitle(name){
   $('title').className=name.length>20?'longer':name.length>11?'long':'';
 }
 function layout(next,phase=next){
-  if(next!==mode||body.dataset.phase!==phase){film(false);dirty=true;}
+  if(next!==mode||body.dataset.phase!==phase){hideFlightHelp();film(false);dirty=true;}
   mode=body.dataset.mode=next;body.dataset.phase=phase;
   const atlas=next==='atlas',qt=next==='align'||next==='quantum';
   const landing=phase==='approach'||phase==='touchdown';
@@ -562,7 +562,7 @@ function receive(s){
   if(online!==s.status){
     if(s.status==='connecting'||online==='off')resetFlightLog();
     online=s.status;telemetryLabel();connectionUI();
-    if(online==='off'){resetFlightLog();choose(selected);refreshMeter();return;}
+    if(online==='off'){resetFlightLog();choose(selected);refreshMeter();}
     if(online==='auth'&&!$('connect').open)$('connect').showModal();
     if(online==='online'&&$('connect').open&&!$('leave').hidden)$('connect').close();
   }
@@ -571,6 +571,7 @@ function receive(s){
     observeFlight(s,d,lastSignal);
     recorderTrace.sample(s,lastSignal);
   }
+  if(!fixture)performanceNotice(s,lastSignal);
 }
 async function readStream(){
   // The page accepts the session token only from the loopback bridge's HTML response.
@@ -681,6 +682,7 @@ document.querySelectorAll('dialog').forEach(d=>{
     if(ev.target===d&&(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom))d.close();
   };
 });
+const hideFlightHelp=setupFlightHelp(),performanceNotice=setupPerformanceNotice();
 const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instruments=createInstruments();
 body.addEventListener('animationend',event=>{
   if(event.animationName==='bootRail')body.classList.remove('instrumentBoot');

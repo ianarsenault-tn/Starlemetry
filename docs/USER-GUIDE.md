@@ -37,6 +37,10 @@ For example, try **Speed**, **Weakest face**, **Guns ready** and **Decoys** in a
 
 ## Read the flight deck
 
+**Missing Server FPS or Ping?** If the live connection has no performance data, a setup notice explains how to enable it. In Star Citizen, go to **Options → Comms, FOIP, VR & Head Tracking** and set **Game Telemetry Debug Info** to **Yes**. Leave **Game Telemetry Actions** off. The notice clears as soon as performance data arrives. If you dismiss it, hover over a blank performance instrument or press **I** and choose **Performance** for help.
+
+If client FPS is already updating, the game is sending debug data. Ping needs a server connection and Server FPS can take longer to appear while the server sends its first statistics.
+
 On a desktop display, move the pointer to the header to reveal Diagnostics, pause and full screen. Hover over the row above the six instruments for manual views. Keyboard focus also reveals these controls. The connection indicator, settings, Exit and active recording timer stay visible. **Demo** identifies simulated readings and **Live** indicates a game connection.
 
 On foot, look for breathable air, gravity, temperature and vitals. Once you pilot a spaceship, the display follows takeoff, cruise, combat, quantum travel, approach and landing. Select **Ship systems** or **Landing instruments** for a manual view. Choose **Auto view** to release it. Quantum and landing transitions have priority over the systems panel.
@@ -53,13 +57,21 @@ During alignment and quantum travel, the dashboard keeps the destination name vi
 
 During descent, use radar height and vertical speed together. **Est. to surface** depends on consistent recent samples and cannot identify your assigned hangar. A touchdown reading is the last available sample before contact. The display holds that reading through a brief bounce so you can judge the landing.
 
+Hover over a control in **Flight settings**, an approach or touchdown instrument, or a **Recent touchdowns** entry to see what it means. You can also use **Tab** to focus these items. For example, **Sample before contact** measures the time between the last airborne reading and the moment the game reported touchdown.
+
 At 100 m of radar height the dial enlarges and shows your margin to the descent alert. It returns to the trend view above 115 m. Turn **Focus below 100 m** off in **Flight settings** to keep the 20-second trend in view.
 
 ![Origin M60 approaching Wiley Flats with a descent warning at 86 metres](screenshots/approach.jpg)
 
+![Hover over the touchdown dial to see how the last airborne speed is measured](screenshots/touchdown.jpg)
+
 ## Drive, mine and salvage
 
 Open **Fleet**, filter by **Ground** or **Gravlev**, choose a vehicle and select **Test vehicle**. For a spacecraft, select the **Origin M60** in **Fleet** and choose **Test this ship**. Use the **MISC Prospector** or **Drake Vulture** and press **Next phase** twice for a mining or salvage example. The practice data is simulated.
+
+Select **3D** to see the vehicle from the front at an angle. Drag to inspect equipment, or choose **Top** or **Side**. Variants with the same exterior can share a hologram and still have separate instrument layouts.
+
+![Anvil HM6 Centurion in the Ground filter](screenshots/ground.jpg)
 
 ![MISC Prospector with the mining mode timer and vehicle systems](screenshots/mining.jpg)
 
@@ -81,6 +93,8 @@ Closing a browser tab alone leaves the launcher running. Use its address to reop
 Select the sliders icon for **Flight settings**. Choose **Minimal**, **Immersive** (default) or **Cinematic**. Reduced motion in the operating system takes priority. Set the descent alert, test optional altitude tones or a local voice, and choose whether combat opens the defenses view. These controls apply to this tab. Ship layouts persist separately.
 
 **Rendering quality** controls the 3D display. **Economy** reduces GPU use, **Balanced** is the default and **High** allows more detail on larger screens. This setting leaves telemetry and recording rates unchanged.
+
+![Rendering quality help in Flight settings](screenshots/settings.jpg)
 
 With Starlemetry focused, **F** toggles full screen, **R** resets the camera, **Space** pauses a test or animation, **I** opens instruments and **D** opens diagnostics outside a test flight. **Escape** closes a panel. Pausing motion leaves live telemetry running. Drag a model to rotate and scroll to zoom.
 

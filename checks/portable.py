@@ -16,6 +16,12 @@ def check_files(tmp):
     sample={prefix+'Models/Hurston.glb',prefix+'Models/microTech.glb',prefix+f'Models/Fleet/{hull}.glb'}
     with zipfile.ZipFile(archive) as z:
         assert len(set(z.namelist()))==len(z.namelist())
+        assert prefix+'Ship-review.html' not in z.namelist()
+        assert b'Compare models' not in z.read(prefix+'Starlemetry.html')
+        scans=set(ref['classes'].values())-set(ref['sharedScans'])
+        scans.update(row['scan'] for row in json.loads((ROOT/'studio/ground-vehicles.json').read_bytes()))
+        assert {prefix+f'Models/Fleet/{key}.glb' for key in scans}=={
+            n for n in z.namelist() if n.startswith(prefix+'Models/Fleet/')}
         assert set(expected)=={n for n in z.namelist() if n.endswith('.glb')}
         assert sample<=set(expected)
         for n in z.namelist():
@@ -46,6 +52,7 @@ def run():
                 p.on('pageerror',lambda e:errors.append(str(e)))
                 p.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
                 p.goto(url)
+                assert p.request.get(url+'Ship-review.html').status==404
                 expect(p.locator('#space')).to_have_attribute('data-loaded','Models/microTech.glb')
                 p.locator('#flightSettings').click()
                 with p.expect_popup() as popup:p.locator('#playerGuide').click()

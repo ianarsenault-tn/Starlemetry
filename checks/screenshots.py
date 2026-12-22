@@ -12,8 +12,11 @@ def capture(browser, url):
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     def el(id):return page.locator('#'+id)
-    def shoot(name):
-        page.mouse.move(5,450)
+    def shoot(name,hover=None):
+        if hover:
+            page.locator(hover).hover()
+            expect(el('flightTip')).to_be_visible()
+        else:page.mouse.move(5,450)
         page.wait_for_timeout(650)
         assert not errors, errors
         page.screenshot(type='jpeg',quality=95,path=PROOF/('preview-'+name+'.jpg'))
@@ -31,6 +34,11 @@ def capture(browser, url):
     page.locator('#hangar [aria-current=true]').click()
     page.wait_for_timeout(900)
     shoot('fleet')
+    el('fleetType').select_option('2')
+    page.locator('#shipList [data-ship="ANVL_Centurion"]').click()
+    expect(el('shipViewer')).to_have_attribute('data-ship','ANVL_Centurion')
+    expect(el('tryShip')).to_contain_text('Test vehicle')
+    shoot('ground')
     page.keyboard.press('Escape')
 
     def fly(name,ship,t,phase):
@@ -65,7 +73,7 @@ def capture(browser, url):
               s.mission=null;
             }
             if(scene!=='combat'&&s.systems)Object.assign(s.systems.weapons,{noise:30,decoys:36});
-            if(n===10*t)dataFrame(s,n*100);
+            if(n===10*t||(scene==='touchdown'&&now>=46))dataFrame(s,n*100);
             else director.step(s,n*100);
           }
         }""",[name,ship,t])
@@ -91,7 +99,7 @@ def capture(browser, url):
             expect(el('flightSettings')).to_be_visible()
             expect(el('diagnose')).to_have_css('opacity','0')
             expect(el('statusBar').locator('.readingSlot')).to_have_count(6)
-            shoot(name)
+            shoot(name,'.dial' if name=='touchdown' else None)
             page.mouse.move(800,24)
             expect(el('diagnose')).to_have_css('opacity','1')
             page.mouse.move(800,726)
@@ -103,6 +111,11 @@ def capture(browser, url):
     fly('quantum','ORIG_M60',27,'quantum')
     fly('surface','ORIG_M60',27,'quantum')
     fly('approach','ORIG_M60',58,'approach')
+    fly('touchdown','ORIG_M60',66,'touchdown')
+    el('flightSettings').click()
+    shoot('settings','label[for=quality]')
+    page.keyboard.press('Escape')
+    page.mouse.click(5,450)
     fly('preflight','ORIG_M60',5,'parked')
     fly('mining','MISC_Prospector',15,'mining')
     fly('combat','RSI_Perseus',18,'combat')

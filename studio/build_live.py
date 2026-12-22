@@ -13,7 +13,8 @@ def bundle():
     subprocess.run([exe,'station-renderer.js','--bundle','--minify','--format=iife','--outfile=../.build/shipyard.js'],check=True,cwd=HERE)
     return '/*\n'+read('node_modules/three/LICENSE')+'\n*/\n'+read('../.build/shipyard.js').replace('</script','<\\/script')
 def assets():
-    fleet=json.loads(read('ship-references.json'))['models']
+    refs=json.loads(read('ship-references.json'))
+    fleet=set(refs['models'])-set(refs['sharedScans'])
     ground={row['scan'] for row in json.loads(read('ground-vehicles.json'))}
     files=[e['file'] for e in entries]+[f'Models/Fleet/{id}.glb' for id in sorted(set(fleet)|ground)]
     for name in files:
@@ -61,13 +62,14 @@ def build():
            'FLIGHT':read('flight.js')+read('recordings.js'),'APP':read('live.js'),'RECORDER':read('diagnostics.js'),
            'DECK':read('deck.js')+read('rehearsal.js')}
     html=branded(read('live.html'))
-    parts['STYLE']+=read('hangar.css')+read('motion.css')+read('instruments.css')+read('operations.css')+read('focus.css')
+    parts['STYLE']+=read('hangar.css')+read('motion.css')+read('instruments.css')+read('operations.css')+read('focus.css')+read('guidance.css')
     ships=json.loads(read('ships.json'))
     references=json.loads(read('ship-references.json'))
     lookup=references['classes']
     for row in ships:
-        row['scan']=lookup[row['id']]
-        angle=references['models'][row['scan']].get('angle')
+        model=lookup[row['id']]
+        row['scan']=references['sharedScans'].get(model,model)
+        angle=references['models'][model].get('angle')
         if angle:row['angle']=angle
         assert (ROOT/'Models/Fleet'/f"{row['scan']}.glb").is_file()
     vehicles=json.loads(read('ground-vehicles.json'))
@@ -75,7 +77,7 @@ def build():
     previews=json.loads(read('ship-previews.json'))
     previews.update(json.loads(read('ground-previews.json')))
     parts['DATA']+='const fleet='+json.dumps(ships+vehicles,ensure_ascii=False,separators=(',',':'))+';const shipPreviews='+json.dumps(previews)+';'
-    parts['DECK']+=read('hangar.js')+read('flight-art.js')+read('motion.js')+read('trace.js')+read('instruments.js')+read('operations.js')+read('portrait.js')
+    parts['DECK']+=read('hangar.js')+read('flight-art.js')+read('motion.js')+read('trace.js')+read('instruments.js')+read('operations.js')+read('portrait.js')+read('guidance.js')
     for section in ('diagnostics','deck','preferences','hangar','instruments'):
         html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))
     for key,value in parts.items():html=html.replace('/*'+key+'*/',value)

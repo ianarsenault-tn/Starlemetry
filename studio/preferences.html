@@ -1,59 +1,59 @@
 <dialog id="preferences" aria-labelledby="prefsTitle">
-  <header><div><div class="label">Starlemetry</div><h2 id="prefsTitle">Flight settings</h2></div><button class="icon close" aria-label="Close flight settings"></button></header>
-  <button id="configureMetrics" aria-haspopup="dialog">
+  <header><div><div class="label">Starlemetry</div><h2 id="prefsTitle">Flight settings</h2></div><button class="icon close" aria-label="Close flight settings" data-help="Return to the dashboard. Settings take effect as you change them."></button></header>
+  <button id="configureMetrics" data-help="Pin up to six readings and save layouts for individual vehicles. Unpinned slots change with your flight phase." aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 8 0-1 7 4 4v1H5v-1l4-4-1-7m4 12v6" /></svg>
     <span>Customize instruments<small id="pinSummary">Automatic layout</small></span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
   </button>
-  <a id="playerGuide" href="START%20HERE.html" target="_blank" rel="noopener noreferrer">Open the user guide <span aria-hidden="true">↗</span></a>
+  <a id="playerGuide" data-help="Open the offline guide in another tab for setup, shortcuts and troubleshooting." href="START%20HERE.html" target="_blank" rel="noopener noreferrer">Open the user guide <span aria-hidden="true">↗</span></a>
   <section id="pilotSettings" aria-label="Character portrait">
     <div class="prefLine">
       <img class="pilotPortrait" id="portraitPreview" alt="" hidden>
-      <label for="showPortrait">Show character portrait</label><input type="checkbox" id="showPortrait" disabled>
+      <label for="showPortrait" data-help="Hide your portrait without deleting it. Choose or paste an image first to enable this switch.">Show character portrait</label><input type="checkbox" id="showPortrait" data-help="Show your saved crop on foot and in the cockpit. Turning this off keeps the image on this PC." disabled>
     </div>
     <p>Choose an image or paste a screenshot here with Ctrl+V. Only your crop is saved on this device. It appears on foot and in the cockpit.</p>
     <input type="file" id="portraitFile" hidden accept="image/jpeg,image/png,image/webp">
     <div id="portraitActions">
-      <button id="choosePortrait" class="plain">Choose image</button>
-      <button id="removePortrait" class="plain" hidden>Remove portrait</button>
+      <button id="choosePortrait" data-help="Choose a JPG, PNG or WebP up to 32 MB and 40 megapixels. You can adjust the crop before saving." class="plain">Choose image</button>
+      <button id="removePortrait" data-help="Delete the saved crop from Starlemetry. Your original image stays on this PC." class="plain" hidden>Remove portrait</button>
     </div>
     <div id="portraitEditor" hidden>
-      <canvas id="portraitCrop" width="320" height="320" tabindex="0" aria-label="Portrait preview. Drag or use the arrow keys to position the image."></canvas>
+      <canvas id="portraitCrop" data-help="Drag or use the arrow keys to center the face. Only the square crop is saved." width="320" height="320" tabindex="0" aria-label="Portrait preview. Drag or use the arrow keys to position the image."></canvas>
       <p>Drag to frame your face or use the arrow keys.</p>
-      <div class="prefLine"><label for="portraitZoom">Zoom</label><input id="portraitZoom" type="range" min="1" max="10" step=".05" value="1"></div>
-      <div class="prefLine"><button id="cancelPortrait" class="plain">Cancel</button><button id="savePortrait" class="primary">Save portrait</button></div>
+      <div class="prefLine" data-help="Zoom in to fill the portrait with your face. Drag the preview to reposition it."><label for="portraitZoom">Zoom</label><input id="portraitZoom" type="range" min="1" max="10" step=".05" value="1"></div>
+      <div class="prefLine"><button id="cancelPortrait" data-help="Discard this crop and keep your current portrait." class="plain">Cancel</button><button id="savePortrait" data-help="Save the 320 × 320 crop locally and show it on the dashboard." class="primary">Save portrait</button></div>
     </div>
     <p id="displayNote" role="status"></p>
   </section>
   <fieldset id="motionLevel" aria-describedby="motionHelp">
-    <legend>Animation</legend>
+    <legend data-help="Controls movement in Starlemetry. System reduced motion overrides these choices.">Animation</legend>
     <div>
-      <label><input type="radio" name="motion" value="minimal"><span>Minimal</span></label>
-      <label><input type="radio" name="motion" value="immersive" checked><span>Immersive</span></label>
-      <label><input type="radio" name="motion" value="cinematic"><span>Cinematic</span></label>
+      <label data-help="Keep the display still while live readings and warnings continue to update."><input type="radio" name="motion" value="minimal"><span>Minimal</span></label>
+      <label data-help="Add subtle star twinkle, pulsing beacons, shield responses and smooth arrivals."><input type="radio" name="motion" value="immersive" checked><span>Immersive</span></label>
+      <label data-help="Use longer scans, denser trails and a wider camera move on arrival."><input type="radio" name="motion" value="cinematic"><span>Cinematic</span></label>
     </div>
   </fieldset>
   <p id="motionHelp" role="status"></p>
-  <div class="prefLine"><label for="quality">Rendering quality</label>
+  <div class="prefLine" data-help="Economy reduces GPU use. Balanced and High draw finer detail and allow higher frame rates. Game telemetry updates at the same rate."><label for="quality">Rendering quality</label>
     <select id="quality"><option value="eco">Economy</option><option value="balanced" selected>Balanced</option><option value="high">High</option></select>
   </div>
   <p id="qualityHelp"></p>
-  <div class="prefLine"><label for="autoFinal">Focus below 100 m</label><input type="checkbox" id="autoFinal" checked></div>
+  <div class="prefLine" data-help="Below 100 m of radar height, replace the graph with a larger dial and a descent warning. Switch off to keep the graph."><label for="autoFinal">Focus below 100 m</label><input type="checkbox" id="autoFinal" checked></div>
   <p>Enlarge the descent dial near terrain. Leave this off to keep the 20-second graph.</p>
-  <div class="prefLine"><label for="sinkLimit">Descent alert</label><output id="limitOutput" for="sinkLimit"></output></div>
-  <input id="sinkLimit" type="range" min="1" max="10" step="0.5" value="4">
+  <div class="prefLine" data-help="Set how fast you can descend before the display warns you below 200 m. The threshold does not predict damage."><label for="sinkLimit">Descent alert</label><output id="limitOutput" for="sinkLimit"></output></div>
+  <input id="sinkLimit" data-help="Set the descent threshold in metres per second. A lower value warns you at a gentler descent rate." type="range" min="1" max="10" step="0.5" value="4">
   <p>Highlights a faster descent below 200 m of radar height. This is your display threshold. It cannot predict ship damage.</p>
-  <div class="prefLine"><label for="calls">Altitude callouts</label><input type="checkbox" id="calls"></div>
+  <div class="prefLine" data-help="Hear altitude milestones as you descend from 500 m to 5 m in live or test flights. Replays stay silent."><label for="calls">Altitude callouts</label><input type="checkbox" id="calls"></div>
   <p>During a live or test approach, call descending crossings at 500, 200, 100, 50, 20, 10 and 5 m. Replays stay silent.</p>
   <div class="prefLine">
-    <select id="voiceType" aria-label="Callout sound"><option value="speech">Local voice</option><option value="tone">Tones</option></select>
-    <button id="tryCall" class="plain">Test sound</button>
+    <select id="voiceType" data-help="Choose a local English voice or short tones. Tones also play when no local voice is available." aria-label="Callout sound"><option value="speech">Local voice</option><option value="tone">Tones</option></select>
+    <button id="tryCall" data-help="Play the 50 m sample once without changing whether altitude callouts are enabled." class="plain">Test sound</button>
   </div>
   <p id="callNote" role="status"></p>
-  <div class="prefLine"><label for="autoCombat">Show defenses in combat</label><input type="checkbox" id="autoCombat" checked></div>
+  <div class="prefLine" data-help="Show shields and damage when you select gunnery or missiles, take a hit or receive a missile warning. Landing and quantum views take priority."><label for="autoCombat">Show defenses in combat</label><input type="checkbox" id="autoCombat" checked></div>
   <p>Switch when the pilot selects gunnery or missiles, or the ship reports an incoming missile or hit. Landing and quantum travel take priority.</p>
   <section id="touchPanel">
-    <div class="label" id="historyTitle">Recent touchdowns</div>
+    <div class="label" id="historyTitle" tabindex="0" data-help="Review up to five recent landings, newest first. Each value comes from the last airborne reading before contact.">Recent touchdowns</div>
     <div id="touchHistory"></div>
   </section>
 </dialog>

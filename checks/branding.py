@@ -21,7 +21,7 @@ def check(browser):
     pg.on('pageerror',lambda e:errors.append(str(e)))
     pg.on('request',lambda req:errors.append(req.url[:120]) if req.url.startswith('http') else None)
     tile=(ROOT/'brand/Starlemetry-app.svg').read_text('utf8').encode()
-    for name in ('Ship-review','Station-review','Stanton-preview','Starlemetry'):
+    for name in ('Station-review','Stanton-preview','Starlemetry'):
         pg.goto((ROOT/(name+'.html')).as_uri())
         assert 'Starlemetry' in pg.title()
         expect(pg.get_by_role('img',name='Starlemetry',exact=True)).to_be_visible()
@@ -51,7 +51,7 @@ def check(browser):
     expect(pg.locator('.shieldGlow').first).to_have_css('stroke','rgb(86, 196, 255)')
     assert not errors,errors[:2]
     pg.close()
-    print('PASS all four local views, nine header widths, health and shield colors')
+    print('PASS all three local views, nine header widths, health and shield colors')
 
 if __name__=='__main__':
     icons()

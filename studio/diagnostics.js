@@ -125,8 +125,13 @@ function renderDebrief(stats,replay){
     if(stats[key])facts.push([title,clockText(stats[key])]);
   const list=$('debriefFacts');
   if(list.children.length!==facts.length){
-    list.replaceChildren(...facts.map(()=>{
+    list.replaceChildren(...facts.map(([label])=>{
       const item=document.createElement('div');
+      if(label==='Landings'||label==='Last touchdown'){
+        item.tabIndex=0;
+        item.dataset.help=label==='Landings'?'Returns to the ground observed after airborne flight. Starting on the pad does not count.':
+          'Vertical speed in the last airborne reading before the most recent landing. A negative number means descent.';
+      }
       item.append(document.createElement('dt'),document.createElement('dd'));return item;
     }));
   }

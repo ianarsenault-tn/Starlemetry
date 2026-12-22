@@ -21,12 +21,13 @@
 - **Vehicle** includes speed in km/h, door and lock state, exterior lights, seat mode and time in mode.
 - **Mission** includes the tracked contract and objective, progress, deadline, estimated margin after a jump, ETA and range.
 - **Vitals** includes health, blood oxygen, heart rate, temperature, hunger, hydration, radiation and local conditions.
-- **Performance** includes client and server FPS, latency, packet loss, GPU time and video memory. Enable the optional debug data in the game.
+- **Performance** includes client and server FPS, latency, packet loss, GPU time and video memory. A dismissible setup notice explains how to enable Game Telemetry Debug Info when the live feed has no performance data.
+- **Tooltips** explain Flight settings, approach instruments, touchdown readings and recent landings on hover or keyboard focus.
 
 ## Explore and review
 
 - **3D atlas** includes 237 modeled destinations in Stanton, Pyro and Nyx, including labeled preview and retired entries. Worlds feature varied relief and atmospheric lighting. Stations have illuminated structures and beacons.
-- **Fleet** includes 178 spacecraft models and 40 ground, suit and gravlev holograms covering 53 vehicle entries. Some editions share models. Artwork is illustrative.
+- **Fleet** includes 175 spacecraft holograms for 178 configurations and 40 rebuilt ground, suit and gravlev holograms covering 53 vehicle entries. Some editions share models. Artwork is illustrative.
 - **Test flight** lets you rehearse a route and check layouts without a game connection.
 - **Diagnostics** shows frame age, update rate, gaps, repeated frames and flight events.
 - **Flight debrief** summarizes time by activity, fuel use, combat losses, peak load and landings for the current session or a full recording.

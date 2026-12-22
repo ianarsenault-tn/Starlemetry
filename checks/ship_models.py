@@ -14,8 +14,11 @@ def run():
     assert len(audit['flightReady'])==189 and len(audit['excluded'])==39
     print('PASS',len(audit['flightReady']),'RSI ready spacecraft listings including',len(audit['packs']),'packs,',len(keys),'keys')
     refs=json.loads((ROOT/'studio/ship-references.json').read_bytes())
-    scans=refs['models']
-    assert keys==set(refs['classes']) and set(refs['classes'].values())==set(scans)
+    shared=refs['sharedScans']
+    scans={k:v for k,v in refs['models'].items() if k not in shared}
+    assert keys==set(refs['classes']) and set(refs['classes'].values())==set(refs['models'])
+    assert set(shared.values())<=set(scans) and set(shared)<=set(refs['models'])
+    refs['classes']={k:shared.get(v,v) for k,v in refs['classes'].items()}
     assert set(scans)==set(json.loads((ROOT/'studio/ship-previews.json').read_bytes()))
     vehicles=json.loads((ROOT/'studio/ground-vehicles.json').read_bytes())
     ground={row['scan'] for row in vehicles}
@@ -23,7 +26,8 @@ def run():
     assert len(vehicles)==len({row['id'] for row in vehicles})==53
     assert not keys.intersection(row['id'] for row in vehicles)
     assert len(ground)==40 and ground==set(json.loads((ROOT/'studio/ground-previews.json').read_bytes()))
-    assert set(scans)|ground=={p.stem for p in (ROOT/'Models/Fleet').glob('*.glb')}
+    shipped={name.split('  ')[1] for name in (ROOT/'tools/assets.sha256').read_text().splitlines()}
+    assert {f'Models/Fleet/{k}.glb' for k in set(scans)|ground}=={n for n in shipped if n.startswith('Models/Fleet/')}
     refs['classes'].update({row['id']:row['scan'] for row in vehicles})
     print('PASS',len(vehicles),'vehicle classes and',len(ground),'ground designs',flush=True)
     import gzip,base64,hashlib
@@ -42,6 +46,8 @@ def run():
         if code in scans:
             info=scans[code]
             assert info['pictures'] and refs['classes'][info['primary']]==code
+    assert len(digests)==len(scans)+len(ground)
+    assert all(1.57<row['angle'][0]<3.15 and 0<row['angle'][1]<1.57 for row in vehicles)
     print('PASS',len(scans)+len(ground),'surveys,',len(digests),'distinct payloads with equivalent offline files',flush=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=['--enable-unsafe-swiftshader','--disable-background-networking','--disable-extensions'])
@@ -70,7 +76,7 @@ def run():
               if(opaque<4200||bright<1500||opaque>261000)throw Error(id+' '+opaque+' '+bright);
               if(seen.has(scan))continue;
               seen.add(scan);
-              for(const [yaw,tilt] of [[2.42,.61],[-Math.PI/2,0]]){
+              for(const [yaw,tilt] of [row.angle||[2.42,.61],[-Math.PI/2,0]]){
                 renderer.render(data,surface,yaw,tilt,1,false);
                 const p=surface.getContext('2d').getImageData(0,0,surface.width,surface.height).data;
                 if(!p.some((x,i)=>i%4===3&&x>170))throw Error('Empty projection '+id);
