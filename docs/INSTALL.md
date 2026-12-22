@@ -21,9 +21,9 @@ Keep these files together. To move Starlemetry, move the whole extracted folder.
 3. Look for a new **browser tab** showing the microTech atlas. If it does not open, copy the entire address from the launcher window into Edge or Chrome on this PC. The port can change each time you launch.
 4. Drag the tab to your second monitor. With the dashboard focused, press **F** to enter or leave full screen. The sliders icon opens **Flight settings**, where **Open the user guide** brings you back here.
 
-![The starting atlas with Test flight below microTech, Connect in the top bar and Exit at the far right](screenshots/first-launch.jpg)
+![The starting atlas with Flyby and Fleet below microTech, Connect in the top bar and Exit at the far right](screenshots/first-launch.jpg)
 
-**Try it without the game.** Select **Test flight** below the planet name. Use **Next phase** to preview the flight instruments, quantum travel and landing. Select **End test** to return to the atlas before connecting. You can skip this practice flight.
+Before connecting, you can explore **Destinations**, select **Flyby** for a camera pass or open **Fleet** to set up your instruments.
 
 ## Connect to Star Citizen
 
@@ -34,7 +34,7 @@ Keep these files together. To move Starlemetry, move the whole extracted folder.
 
 ![The Game telemetry dialog with an empty passphrase field and the Connect locally button](screenshots/connect-locally.jpg)
 
-**Check the connection.** Look for **Live** at the top of the dashboard. Move the pointer to the top edge to reveal **Diagnostics** or press **D** in the tab. If **Fresh frames** keeps increasing, data is arriving. Press **Esc** to close the panel. **Demo** means the readings are simulated.
+**Check the connection.** Look for **Live** at the top of the dashboard. Move the pointer to the top edge to reveal **Diagnostics** or press **D** in the tab. If **Fresh frames** keeps increasing, data is arriving. Press **Esc** to close the panel.
 
 **Take the controls.** Enter the game world. On foot, look for local conditions and vitals. Pilot a spaceship to see flight instruments or drive a ground vehicle to see driving information. The dashboard follows the vehicle and seat mode reported by the game.
 

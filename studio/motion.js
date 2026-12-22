@@ -147,7 +147,7 @@ function createFlightMotion(){
   function draw(view){
     const age=clock-start;
     if(!enabled||!previous)return;
-    if(!playing&&!demo&&!playback){clearArt();return;}
+    if(!playing&&!playback){clearArt();return;}
     if(playing&&pendingScan&&instrumentShip&&$('shipPlan').dataset.ship===instrumentShip.id)
       ready(recentScans.get(instrumentShip.scan));
     const drive=phase==='align'||phase==='quantum'||phase==='arrival'&&age<(cinema?3.6:2.2);
@@ -171,6 +171,5 @@ function createFlightMotion(){
       art.landing(height,phase==='touchdown',age,pings,clock,cinema,$('instruments').dataset.level);
     else visible('approachFX',false);
   }
-  return {observe,reset,ready,cameraMove,draw,get moving(){return enabled},
-    get settling(){return enabled&&phase==='touchdown'&&clock-start<(cinema?1.56:1.07)}};
+  return {observe,reset,ready,cameraMove,draw,get moving(){return enabled}};
 }

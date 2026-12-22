@@ -1,4 +1,4 @@
-// One resolver and one state machine for both SDK samples and the offline rehearsal.
+// One resolver and one state machine for live SDK samples and recorded flights.
 function normalize(s){
   return String(s??'').normalize('NFKD').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
 }

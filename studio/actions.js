@@ -105,7 +105,7 @@ function setupActionDeck(){
   $('actionTicks').setAttribute('d',tickPath);
   const session=s=>s?.status==='online'&&s.game===3&&!s.menuOpen&&s.role!=null
     ?JSON.stringify([s.shipClass,s.role,s.locomotion]):null;
-  const available=()=>key&&!demo&&!playback&&online==='online'&&!document.hidden&&
+  const available=()=>key&&!playback&&online==='online'&&!document.hidden&&
     session(frame)&&performance.now()-freshAt<=2000;
   const duration=()=>Number(hold.value);
   const timing=()=>duration()?(duration()/1000).toFixed(1)+' s':'Tap';
@@ -158,7 +158,7 @@ function setupActionDeck(){
     if(!event.isTrusted||loading)return;
     if(ticket){lock();return}
     if(!available()){
-      note(demo||playback?'Practice only during test flights and replays. End the preview and connect locally.':
+      note(playback?'Only Practice is available during replay. Exit replay and connect locally to unlock the deck.':
         !key?'Start Starlemetry.exe and connect locally for live actions.':messages.offline+' '+setup);
       return;
     }

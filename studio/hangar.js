@@ -32,9 +32,8 @@ function shipDirectory(rows){
   return {roster,resolve};
 }
 const shipIndex=shipDirectory(fleet);
-let demoShip=shipIndex.resolve({shipClass:'DRAK_Cutlass_Black'});
 let hanging=null,viewerShip=null,instrumentShip=null,shipKey='',detailOnly=false;
-let viewYaw=2.42,viewPitch=.61,viewZoom=1,drawPending=false,resumeDemo=false,resumeFilm=false;
+let viewYaw=2.42,viewPitch=.61,viewZoom=1,drawPending=false,resumeFilm=false;
 // File and loopback viewers share the same on-demand loader. Keep only the
 // last two complete surveys. Multiple consumers can wait for the same file.
 const pendingScans=new Map(),recentScans=new Map();
@@ -118,7 +117,6 @@ function pickShip(row,focus=false){
   const canvas=$('shipViewer');
   canvas.dataset.ship='';canvas.style.visibility='hidden';
   visible('hullError',false);visible('modelLoading',true);
-  write('testLabel',row.vehicle?'Test vehicle':'Test this ship');
   write('holoNote',['85x','mauler','command'].includes(row.scan)?'Hologram · Estimated shape':'Hologram · Approx. dimensions');
   getScan(row).then(bytes=>{
     if(ticket!==selection)return;
@@ -155,19 +153,19 @@ function findShips(){
   list.replaceChildren(...entries);list.scrollTop=0;
   if(!results.length)list.textContent='No match. Try a name or class.';
   if(results.length&&!results.includes(viewerShip))pickShip(results[0]);
-  $('tryShip').disabled=!results.length;
+  $('editShipLayout').disabled=!results.length;
 }
 function openHangar(single,requested){
-  const row=requested||(single?instrumentShip:demoShip);
+  const lastShip=shipIndex.roster.includes(viewerShip)?viewerShip:shipIndex.roster[0];
+  const row=requested||(single?instrumentShip:lastShip);
   if(!row)return;
   detailOnly=single;
-  resumeDemo=demo&&playing;resumeFilm=!!playback?.running;
-  if(resumeDemo)pause(true);
+  resumeFilm=!!playback?.running;
   if(resumeFilm)setRunning(false);
   const dialog=$('hangar');
   dialog.classList.toggle('single',single);
-  visible('fleetLibrary',!single);visible('tryShip',!single);
-  write('fleetLabel',row.extra?'Encounter ship':single?demo?'Test flight':playback?'Replay':'Telemetry':'Starlemetry  /  Fleet');
+  visible('fleetLibrary',!single);visible('editShipLayout',!single);
+  write('fleetLabel',row.extra?'Encounter ship':single?playback?'Replay':'Telemetry':'Starlemetry  /  Fleet');
   write('fleetTitle',single?(row.vehicle?'Vehicle inspection':'Ship inspection'):'Ships & vehicles');
   $('fleetType').value='all';
   $('shipSearch').value='';
@@ -178,16 +176,14 @@ function openHangar(single,requested){
 function setupHangar(){
   $('browseShips').onclick=()=>openHangar(false);
   $('inspectLabel').onclick=$('inspectShip').onclick=()=>openHangar(true);
-  $('tryShip').onclick=()=>{
-    demoShip=viewerShip;$('hangar').close();
-    if(online!=='off'||demo||playback)return;
-    $('rehearse').click();pause(true);advanceDemo();
+  $('editShipLayout').onclick=()=>{
+    $('hangar').close();
+    instruments.open(viewerShip.vehicle?'Vehicle':'Flight',viewerShip.id);
   };
   $('hangar').addEventListener('close',()=>{
     ++selection;viewerData=null;
-    if(resumeDemo&&demo)pause(false);
     if(resumeFilm&&playback)setRunning(true);
-    resumeDemo=resumeFilm=false;
+    resumeFilm=false;
   });
   $('shipSearch').oninput=findShips;
   $('fleetType').onchange=findShips;

@@ -22,7 +22,7 @@ def check(b):
         p.goto(url+'#ship/VNCL_Mauler')
         p.reload()
         expect(p.locator('#shipViewer')).to_have_attribute('data-ship','VNCL_Mauler',timeout=15000)
-        expect(p.locator('#tryShip')).to_be_hidden()
+        expect(p.locator('#editShipLayout')).to_be_hidden()
     assert not errors,errors[:3]
     p.close()
     print('PASS loopback selection race, bounded cache, direct links and encounter-only preview')

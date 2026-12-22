@@ -30,8 +30,8 @@
 ## Explore and review
 
 - **3D atlas** includes 237 modeled destinations in Stanton, Pyro and Nyx, including labeled preview and retired entries. Worlds feature varied relief and atmospheric lighting. Stations have illuminated structures and beacons.
-- **Fleet** includes 175 spacecraft holograms for 178 configurations and 40 ground, suit and gravlev designs for 53 entries. Preview 3 refines 31 designs used by 42 entries. Inspect the ROC-DS operator seat, Centurion turret, Cyclone equipment and gravlev profiles in 3D. Some editions share a body.
-- **Test flight** lets you rehearse a route and check layouts without a game connection.
+- **Fleet** includes 175 spacecraft holograms for 178 configurations and 40 ground, suit and gravlev designs for 53 entries. Inspect the ROC-DS operator seat, Centurion turret, Cyclone equipment and gravlev profiles in 3D. Some editions share a body.
+- **Edit layout** opens the instrument settings for the selected ship or vehicle directly from Fleet, even before you connect.
 - **Diagnostics** shows frame age, update rate, gaps, repeated frames and flight events.
 - **Flight debrief** summarizes time by activity, fuel use, combat losses, peak load and landings for the current session or a full recording.
 - **Flight recorder** stores selected telemetry locally on request. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.

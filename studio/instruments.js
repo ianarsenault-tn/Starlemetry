@@ -305,7 +305,8 @@ function createInstruments(){
       shared=clean(store.shared);
       for(const [id,list] of rows)profiles.set(id,clean(list));
       ready=true;
-      if(panel.open)editing=profiles.has(current)?current:'';
+      // A Fleet selection made during startup takes priority over the active ship.
+      if(panel.open&&!editing&&profiles.has(current))editing=current;
       refresh(true);paint();
       write('layoutStatus',key?'Saved on this PC':'Saved in this browser');
     }catch{
@@ -346,7 +347,7 @@ function createInstruments(){
     const note=group==='Performance'&&!data.debug?(playback?'Performance readings were not recorded for this part of the flight.':debugHint):
       group==='Mission'&&data.active&&!data.mission?'No contract details reported. Track a contract in the game to see it here.':readingNotes[group];
     write('readingHint',note);
-    write('readingSource',playback?'Flight replay':demo?'Test flight · Simulated':fixture?'Simulator':data.active?'Live telemetry':'Flight deck · Preview');
+    write('readingSource',playback?'Flight replay':fixture?'Simulator':data.active?'Live telemetry':'Layout editor');
   }
   function showGroup(g){
     group=g;weaponsKey='';buttons.clear();
@@ -357,10 +358,10 @@ function createInstruments(){
     visible('mountPanel',g==='Combat');
     details();$('readingScroll').scrollTop=0;
   }
-  function open(g){
+  function open(g,shipId){
     if(!g)g=({surface:'Vitals',align:'Mission',quantum:'Mission',systems:'Combat',combat:'Combat',
       mining:'Vehicle',salvage:'Vehicle',drive:'Vehicle',gravlev:'Vehicle',standby:'Performance'})[phase]||'Flight';
-    editing=profiles.has(current)?current:'';
+    editing=shipId??(profiles.has(current)?current:'');
     panel.showModal();refresh(true);showGroup(g);
   }
   function paint(){
@@ -383,7 +384,7 @@ function createInstruments(){
     const warning=[tone.decoys,tone.noise,tone.boost].includes('danger')?'danger':'warn';
     if($('resourceAlert').dataset.tone!==warning)$('resourceAlert').dataset.tone=warning;
     if(show){
-      const debugMissing=!data.debug&&!demo&&!playback&&!fixture;
+      const debugMissing=!data.debug&&!playback&&!fixture;
       const signature=layout.join('/')+'|'+debugMissing+'|'+(phase==='touchdown');
       if(signature!==deckKey){
         if(deckKey)hideFlightHelp();

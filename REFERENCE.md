@@ -6,19 +6,19 @@ For a packaged copy, start with the [install guide](docs/INSTALL.md) and [user g
 
 Starlemetry is a free second-screen companion for Star Citizen Alpha 5.0.0 on Windows. It uses the [official CIG SDK sc-5.0.4](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4). This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.
 
-## Try a flight
+## Browse the atlas
 
-Open `Starlemetry.html` in Chrome or Edge. Leave the `Offline` folder beside it. Select **Destinations**, search for Port Tressler and choose **Test flight**. The 66-second rehearsal uses simulated readings for the selected ship, initially a Drake Cutlass Black, from walking to boarding, takeoff, cruise, combat, quantum travel, arrival, approach and touchdown. Choose any destination to change the route. Use **Next phase** to skip ahead or **End test** to return to the atlas. The play button restarts a completed rehearsal.
+Open `Starlemetry.html` in Chrome or Edge. Leave the `Offline` folder beside it. Select **Destinations** and search for Port Tressler. For live telemetry, run **Starlemetry.exe** and select **Connect** in the top bar.
 
-Drag or use arrow keys to rotate, scroll or pinch to zoom, and press **R** to reset. **F** toggles full screen. **Flyby** runs a camera pass. **Escape** leaves it. The lighting slider adjusts the sun. Space pauses animation or rehearsal and leaves live instruments running. The model viewer uses WebGL 2 with hardware acceleration.
+Drag or use arrow keys to rotate, scroll or pinch to zoom, and press **R** to reset. **F** toggles full screen. **Flyby** runs a camera pass. **Escape** leaves it. The lighting slider adjusts the sun. Space pauses animation and leaves live instruments running. The model viewer uses WebGL 2 with hardware acceleration.
 
 ## Explore the fleet
 
 Select **Fleet** beside **Flyby**. Search for a name such as **Cutlass Black** or a class such as `RSI_Aurora_MR`. Drag the ship to rotate it, scroll to zoom or select **3D**, **Top** or **Side** to reset the camera. With the model focused, the arrow keys rotate it and + or − changes magnification.
 
-**Test this ship** starts the rehearsal paused on the pad. Select the play icon or **Next phase** to continue. The test uses illustrative power, warning, weapon and fuel readings. The selected ship stays in this tab for subsequent tests. When connected, the SDK selects the model automatically.
+Select **Edit layout** to set up instruments for the selected ship or vehicle. When connected, Starlemetry uses the ship reported by the game to load its model and layout.
 
-The fleet browser includes 262 spacecraft labels across 107 base hull designs plus 53 ground, suit and gravlev entries on 40 original designs. Filter by **Ships**, **Ground** or **Gravlev**. Choose **Test vehicle** to practice driving. The hologram points nose-up inside the shield ring. Select **Inspect** to rotate it. Editions with the same exterior can share a model. The [coverage notes](SOURCES.md#ship-models) distinguish the flyable roster from special editions, bundles and aliases.
+The fleet browser includes 262 spacecraft labels across 107 base hull designs plus 53 ground, suit and gravlev entries on 40 original designs. Filter by **Ships**, **Ground** or **Gravlev**. The hologram points nose-up inside the shield ring. Select **Inspect** to rotate it. Editions with the same exterior can share a model. The [coverage notes](SOURCES.md#ship-models) distinguish the flyable roster from special editions, bundles and aliases.
 
 ## Connect to the game
 
@@ -37,7 +37,7 @@ An in-app preview launched with `--tab --no-browser` shuts itself down after 60 
 
 1. Connect using the Windows launcher. With Starlemetry focused, select **Diagnostics** or press **D**. Check that **Fresh frames** is increasing. The panel works on foot and in the pilot seat.
 2. Select **Start recording**. Close the panel with **Escape** and check for the red **REC** timer. You can switch focus back to the game. The Windows bridge records independently of the browser.
-3. For a first test, fly from New Babbage to Port Tressler. Let alignment and quantum travel complete, deploy gear, land, and wait a few seconds after touchdown.
+3. For a first trip, fly from New Babbage to Port Tressler. Let alignment and quantum travel complete, deploy gear, land, and wait a few seconds after touchdown.
 4. Select **REC** or press **D** in Starlemetry, then choose **Stop & save**. Check the frame count and duration in **Saved flights**. The game connection stays active until you choose to disconnect.
 5. Select **Disconnect & replay** or **Replay**. Pause, scrub or change speed from 0.5× to 8×. **Jump to event** pauses at the selected sample. During replay, open **Diagnostics** to inspect the current sample or select an event. **Exit replay** returns to the atlas. Use **Connect** to start a new live session.
 
@@ -96,7 +96,7 @@ Press **I**, click a reading along the bottom of the display or choose **Flight 
 
 **Save for this ship** copies the shared layout. The **Layout** menu also supports preparing a ship in advance. Select **Use shared layout** and confirm to remove only that override. Resetting the pins leaves a ship-specific automatic layout.
 
-The launcher saves ship class identifiers and ordered reading keys in `%LOCALAPPDATA%\Starlemetry\instruments.json`. The standalone HTML viewer uses separate local browser storage. If saving fails, the layout stays in the current tab. A test flight uses simulated readings and the same layout as live flights and replays in that viewer.
+The launcher saves ship class identifiers and ordered reading keys in `%LOCALAPPDATA%\Starlemetry\instruments.json`. The standalone HTML viewer uses separate local browser storage. If saving fails, the layout stays in the current tab. Live flights and replays use the same layout in the launcher.
 
 | Category | What to look for |
 |---|---|
@@ -121,7 +121,7 @@ Choose **Flight settings → Animation** for this tab. The system's reduced-moti
 | Immersive (default) | Startup sweep, panel transitions, hologram assembly, shield loss and recharge, missile brackets, system faults, quantum alignment, arrival, atmosphere entry and touchdown. |
 | Cinematic | Longer scans, denser travel trails and a wider camera arc on arrival. |
 
-Choose **microTech** and **Test flight** to see an atmospheric approach. A shield ripple follows a drop in the reported face level. A single bubble has no impact bearing. Animated alignment rings track spool and calibration. The arrival camera moves only after the location confirms arrival. The landing dial responds to descent through 20, 10 and 5 m and to the landed signal.
+A shield ripple follows a drop in the reported face level. A single bubble has no impact bearing. Animated alignment rings track spool and calibration. The arrival camera moves only after the location confirms arrival. The landing dial responds to descent through 20, 10 and 5 m and to the landed signal.
 
 [Atmosphere profiles](studio/atmospheres.py) control the cloud layer in the model, flyby and orbital background. Delamar has no atmospheric glow or clouds. Adir retains a faint dust haze without clouds. Entry streaks also require a local density reading above zero and a moving, descending ship. The visual profile never changes a live instrument reading.
 
@@ -138,7 +138,7 @@ During recording, a short speed trace runs beside **REC** on wider screens. Open
 - The [official flight instruments](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehicleflightinstruments/) give vertical speed and height over terrain. The SDK provides no assigned pad range, lateral alignment or approach event. Starlemetry also recognizes a descent faster than 0.6 m/s below 1,500 m radar height sustained for 650 ms. Gear retraction or a sustained climb clears the view when appropriate. A station may have no radar return.
 - **Est. to surface** divides radar height by descent rate. It appears only when recent height changes and vertical speed agree over at least 0.7 seconds, within 1,500 m and a 180-second horizon. It assumes constant descent and level terrain. A gap, climb or inconsistent reading hides it.
 - The dial spans ±20 m/s. The number continues beyond that range. The 20-second graph scales automatically. Select **Descent alert** to set the dashed line from 1 to 10 m/s. The default is 4 m/s. A faster descent or retracted gear during descent triggers an advisory below 200 m, escalating below 50 m. The limit is a personal reference and cannot predict ship damage.
-- **Altitude callouts** start muted. Select a local English voice or tones, then use **Test sound**. Without a local English voice, Starlemetry uses tones. During a live or test approach the cues play on downward crossings of 500, 200, 100, 50, 20, 10 and 5 m. Flight replays have no automatic sound.
+- **Altitude callouts** start muted. Select a local English voice or tones, then use **Play sample**. Without a local English voice, Starlemetry uses tones. During a live approach the cues play on downward crossings of 500, 200, 100, 50, 20, 10 and 5 m. Flight replays have no automatic sound.
 - **Touchdown** displays the last airborne reading if it arrived within one second of contact. The sample age is shown in milliseconds. For up to 2.5 seconds from first contact, the summary ignores a brief loss of ground contact. Gear retraction, a climb above 8 m/s or a radar height more than 15 m above the contact reading releases the hold early. Open **Flight settings** to see up to five recent touchdowns, or jump to **Touchdown** in a replay. The reported speed is a sample before contact. Exact impact speed and force are unavailable.
 
 ### Ship systems
@@ -151,7 +151,7 @@ The [shield layout](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/a
 
 ## Coverage and verification
 
-The [catalog and references](SOURCES.md) describe the 237 original models, including retired, preview and shared-name entries. Models are illustrative. Rotations, geography, structures, orbit backgrounds and the demo trajectory are artistic. The instruments use game values when connected. Preview, test and simulator modes use synthetic data.
+The [catalog and references](SOURCES.md) describe the 237 original models, including retired, preview and shared-name entries. Models are illustrative. Rotations, geography, structures and orbit backgrounds are artistic. The instruments use game values when connected.
 
 Chrome rendered all 237 thumbnails and Blender 5.3.1 imported every GLB. The end-to-end test uses a local gRPC fixture compiled from the same official protobuf definitions. It exercises the real bridge and the browser through on-foot conditions, takeoff, shield layouts, incoming threats, alignment, travel, arrival, target changes, interruption, landing, stale frames and reconnects. A live Star Citizen flight confirmed on-foot telemetry, quantum travel and landing. Automated regression checks cover surface site matching, display scaling, telemetry timing and landing bounces.
 
@@ -159,9 +159,9 @@ Chrome rendered all 237 thumbnails and Blender 5.3.1 imported every GLB. The end
 
 The authenticated loopback display endpoint stores rendering quality, final approach focus, portrait visibility and an optional 320 × 320 JPEG in `%LOCALAPPDATA%\Starlemetry\display.json`. The original screenshot is decoded locally in the dashboard. The recorder has no access to this preference. Offline file mode uses browser storage. Use **Remove portrait** to delete the saved crop.
 
-## Station review
+## Station artwork references
 
-Select **Station review** in the atlas to compare the current station with its earlier Starlemetry model, or [browse all 94 comparisons](https://github.com/ianarsenault-tn/Starlemetry/releases). Select a pair to enlarge it, use the arrow keys to move between stations and select **Open in 3D** to inspect a model. The gallery works offline. The reference links open external sites.
+The standalone developer gallery compares 94 station models with their earlier renders. The build commands below generate the gallery locally. It is excluded from the Windows package.
 
 The reference filter separates 49 individually identified exteriors, 4 partial views, 1 retired station, 37 shared designs and 3 unverified Glaciem transit points. Those three points use navigation symbols. Port Tressler was reviewed separately. The **Sites** category is outside this review.
 

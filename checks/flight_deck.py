@@ -1,5 +1,5 @@
 """Visual and interaction checks for the offline phases, using the production renderer."""
-from integration import ROOT, PROOF, CHROME
+from integration import load_samples, ROOT, PROOF, CHROME
 from playwright.sync_api import sync_playwright, expect
 
 def check(browser):
@@ -27,11 +27,10 @@ def check(browser):
     item('calls').check()
     item('calls').uncheck()
     pg.keyboard.press('Escape')
-    click('rehearse')
-    if item('pause').get_attribute('aria-label')=='Pause motion':click('pause')
+    load_samples(pg);pg.evaluate('startSamples()')
     phase('surface');snapshot('foot')
     for pos,expected in enumerate(['parked','takeoff','cruise','combat','align','quantum','arrival','approach','approach','approach','touchdown']):
-        click('advance')
+        pg.evaluate('advanceDemo()')
         phase(expected)
         if expected in ('cruise','arrival','takeoff','parked'):snapshot(expected)
         if expected=='combat':
@@ -53,12 +52,10 @@ def check(browser):
     click('flightSettings')
     expect(item('touchHistory')).to_contain_text('Port Tressler')
     pg.keyboard.press('Escape')
-    click('pause')
-    phase('surface')
-    click('stop')
+    pg.evaluate('choose(selected)')
     phase('atlas')
     assert not errors,errors
-    print('PASS complete rehearsal, callout defaults, adjustable limit, touchdown log and responsive previews')
+    print('PASS flight phases, callout defaults, adjustable limit, touchdown log and responsive previews')
     pg.close()
 
 if __name__=='__main__':

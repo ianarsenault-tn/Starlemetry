@@ -17,7 +17,7 @@ function eta(v){
   const t=Math.ceil(v),mins=Math.floor(t/60),pad=n=>String(n).padStart(2,'0');
   return (mins>=60?Math.floor(mins/60)+':':'')+pad(mins%60)+':'+pad(t%60);
 }
-let online='off',demo=false,simTime=0,manual=false,recent=null,lastFlight=null,selected=catalog[3],mode='atlas',playback=null;
+let online='off',manual=false,recent=null,lastFlight=null,selected=catalog[3],mode='atlas',playback=null;
 let engine,model=null,orbit=null,wanted,version=0,activeRequest,dirty=true,dragging=false,previous=0,angle=.1,pitch=0,
     zoom=1,light=.32,shift=.05,clock=0,flytime=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,clouds=true;
 const refs={
@@ -189,10 +189,6 @@ function loop(now){
       shift+=dt*.012;
     }
     clock+=dt;
-    if(demo){
-      if(simTime<66){simTime+=dt;replay();}
-      else if(!flightFx.settling)pause(true);
-    }
     if(flytime!==null){
       flytime+=dt;
       if(flytime>=17){angle+=1.08;film(false);}
@@ -227,15 +223,14 @@ function layout(next,phase=next){
   visible('view',!landing&&!systems);visible('instruments',landing);visible('systemsView',systems);
   for(const id of ['atlas','source','hint','browse','quick'])visible(id,atlas);
   for(const id of ['options','ship'])visible(id,!atlas);
-  visible('advance',demo&&phase!=='touchdown');visible('stop',demo);
-  const canPin=!demo&&!playback&&!atlas&&!qt&&next!=='standby'&&next!=='landed';
+  const canPin=!playback&&!atlas&&!qt&&next!=='standby'&&next!=='landed';
   visible('pin',canPin&&recent?.vehicleType===1&&recent?.role===1&&!!recent?.flight&&(!landing||manual));
   write('pin',manual?'Auto view':'Landing instruments');
   visible('panelToggle',canPin&&!landing&&(!systems||systemsPinned)&&!!recent?.systems);
   write('panelToggle',systemsPinned?'Auto view':'Ship systems');
   visible('trip',qt);
   visible('deckFacts',['cruise','surface','arrival','takeoff'].includes(phase));
-  visible('pause',(!landing&&!systems)||demo);
+  visible('pause',!landing&&!systems);
   document.querySelector('.controls').hidden=!atlas;
   if(!atlas&&$('library').open)$('library').close();
   if(atlas)instruments.reset();
@@ -272,14 +267,12 @@ function browse(){
   container.scrollTop=0;
 }
 function choose(e){
-  if(online!=='off'||demo||playback)return;
+  if(online!=='off'||playback)return;
   flightFx.reset();
   selected=e;manual=systemsPinned=false;lastDecision=null;previousHeight=null;spoken.clear();recent=null;lastFlight=null;director.reset();historyV.length=0;
   layout('atlas');visible('sceneNote',false);
   write('system',e.system+' system');
   $('source').href='https://robertsspaceindustries.com/galactapedia/article/'+(refs[e.name]||refs[e.system]);
-  visible('compare',e.group==='Stations');
-  $('compare').href='Station-review.html'+(e.view?'#'+e.file.slice(7,-4):'');
   write('type',[e.group==='Worlds'?e.system+' '+e.code:e.system,e.kind,e.status].filter(Boolean).join('  ·  '));
   setTitle(e.name);
   const traits={rest:'A ring of service decks surrounds the main docking spine at this Lagrange point.',
@@ -340,12 +333,10 @@ const guidance={
   closed:'The local bridge is unavailable. Start Starlemetry.exe and use the new tab.'
 };
 function telemetryLabel(){
-  write('signalText',playback?playback.meta.source==='game'?'Replay':'Sim replay':demo||fixture?'Demo':statusText[online]);
-  $('signal').dataset.color=playback||demo||fixture?'gold':online==='online'?'cyan':['auth','stale','version','closed','error'].includes(online)?'red':online==='off'?'':'gold';
-  $('signal').title=playback?'Viewing a saved flight':demo?'End simulated flight':fixture?'Simulator connection':guidance[online]||'Connect game telemetry';
-  body.classList.toggle('rehearsing',demo);
+  write('signalText',playback?playback.meta.source==='game'?'Replay':'Sim replay':fixture?'Simulator':statusText[online]);
+  $('signal').dataset.color=playback||fixture?'gold':online==='online'?'cyan':['auth','stale','version','closed','error'].includes(online)?'red':online==='off'?'':'gold';
+  $('signal').title=playback?'Viewing a saved flight':fixture?'Simulator connection':guidance[online]||'Connect game telemetry';
   $('signal').setAttribute('aria-label',playback?'Replay diagnostics':'Telemetry connection');
-  visible('diagnose',!demo);
 }
 let lastDecision=null,lastSampleTime=0;
 function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
@@ -371,7 +362,7 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
   const e=d.model;
   loadScene(e);
   write('system',e?.system?e.system+' system':d.at.system?d.at.system+' system':'Flight deck');
-  write('ship',s.ship||(demo?'Rehearsal':phase==='surface'?d.at.system||'Local environment':'Game telemetry'));
+  write('ship',s.ship||(phase==='surface'?d.at.system||'Local environment':'Game telemetry'));
   instruments.update(s,d,phase);
   checkCallouts(phase==='approach',radarOf(f),now,f);
   let note='';
@@ -432,18 +423,7 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
   flightFx.observe(s,d,phase,now,seekEffects);
   return d;
 }
-function endDemo(){
-  demo=false;simTime=0;telemetryLabel();choose(selected);pause(!preDemoPlay);
-}
-let preDemoPlay;
-$('rehearse').onclick=()=>{
-  if(online!=='off')return;
-  flightFx.reset();
-  preDemoPlay=playing;demo=true;director.reset();simTime=0;telemetryLabel();pause(false);replay();
-};
-$('advance').onclick=advanceDemo;
-$('stop').onclick=endDemo;
-$('pin').onclick=()=>{if(!recent||demo)return;systemsPinned=false;manual=!manual;redrawDeck();};
+$('pin').onclick=()=>{if(!recent)return;systemsPinned=false;manual=!manual;redrawDeck();};
 function connectionUI(){
   const offline=!key,connected=online!=='off';
   visible('auth',!offline&&(!connected||['auth','waiting','error','version'].includes(online)));
@@ -454,7 +434,7 @@ function connectionUI(){
   document.querySelector('#auth p').hidden=fixture;
   write('submit',fixture?'Start simulator':'Connect locally');
   write('leave','Disconnect and return to atlas');
-  write('instructions',offline?'The HTML file has the offline atlas and test flights. For live data, open Starlemetry.exe in the same folder. It starts a local bridge on this PC and opens a new browser tab.':
+  write('instructions',offline?'This file lets you browse the atlas and fleet or replay saved flights. For live data, open Starlemetry.exe in the same folder. It starts a local bridge on this PC and opens a new browser tab.':
     fixture?'Local test server. No real game data or passphrase required.':
     'In Star Citizen, enable Game Telemetry under Comms, FOIP, VR & Head Tracking. Keep local services set to Local Only. Game Telemetry Actions is optional for the action deck. Enable Game Telemetry Debug Info for performance readings.');
   write('message',guidance[online]);
@@ -462,7 +442,6 @@ function connectionUI(){
 }
 $('signal').onclick=()=>{
   if(playback){openDiagnostics();return;}
-  if(demo){endDemo();return;}
   connectionUI();$('connect').showModal();
 };
 $('connect').onclose=()=>{$('phrase').value='';};
@@ -559,7 +538,6 @@ function receive(s){
   if(s.status==='off'&&online==='off')return;
   if(s.status==='online'&&online==='online'&&recent?.seq===s.seq)return;
   if(playback&&s.status!=='off')exitRecording();
-  if(demo){demo=false;simTime=0;pause(!preDemoPlay);}
   if(online!==s.status){
     if(s.status==='connecting'||online==='off')resetFlightLog();
     online=s.status;telemetryLabel();connectionUI();
@@ -606,9 +584,6 @@ function interact(){
 }
 function bind(){
   function toggleMotion(){
-    if(demo&&simTime>=66){
-      director.reset();historyV.length=0;simTime=0;replay();
-    }
     pause(playing);
   }
   $('pause').onclick=toggleMotion;
@@ -645,7 +620,7 @@ function bind(){
   canvas.addEventListener('wheel',e=>{e.preventDefault();interact();zoom=bounded(zoom*Math.exp(-e.deltaY*.0011),.62,2.5)},{passive:false});
   window.addEventListener('keydown',e=>{
     if(document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey||['INPUT','SELECT'].includes(e.target.tagName))return;
-    if(e.key.toLowerCase()==='d'&&!demo){openDiagnostics();return;}
+    if(e.key.toLowerCase()==='d'){openDiagnostics();return;}
     if(e.key.toLowerCase()==='i'){instruments.open();return;}
     if(e.key.toLowerCase()==='a'&&!e.repeat){actionDeck.open();return;}
     if(playback&&e.key==='Escape'){exitRecording();return;}

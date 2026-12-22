@@ -60,7 +60,7 @@ def build():
     parts={'STYLE':read('live.css')+read('diagnostics.css')+read('deck.css'),'THREE':three,'RENDERER':read('renderer.js'),'ORIGINAL':read('viewer.js').split('const $=')[0],
            'DATA':'const catalog='+json.dumps(entries,ensure_ascii=False,separators=(',',':'))+';',
            'FLIGHT':read('flight.js')+read('recordings.js'),'APP':read('live.js'),'RECORDER':read('diagnostics.js'),
-           'DECK':read('deck.js')+read('rehearsal.js')}
+           'DECK':read('deck.js')}
     html=branded(read('live.html'))
     parts['STYLE']+=read('hangar.css')+read('motion.css')+read('instruments.css')+read('operations.css')+read('focus.css')+read('guidance.css')+read('actions.css')
     ships=json.loads(read('ships.json'))

@@ -12,12 +12,20 @@ def check_files(tmp):
     expected={prefix+name:sha for sha,name in (row.split('  ',1) for row in
         (ROOT/'tools/assets.sha256').read_text('utf8').splitlines())}
     ref=json.loads((ROOT/'studio/ship-references.json').read_text('utf8'))
-    hull=ref['classes']['DRAK_Cutlass_Black']
-    sample={prefix+'Models/Hurston.glb',prefix+'Models/microTech.glb',prefix+f'Models/Fleet/{hull}.glb'}
+    first=next(row['id'] for row in json.loads((ROOT/'studio/ships.json').read_bytes()) if not row.get('extra'))
+    sample={prefix+'Models/Hurston.glb',prefix+'Models/microTech.glb'}
+    for ship in [first,'DRAK_Cutlass_Black']:
+        hull=ref['classes'][ship]
+        sample.add(prefix+'Models/Fleet/'+ref['sharedScans'].get(hull,hull)+'.glb')
     with zipfile.ZipFile(archive) as z:
         assert len(set(z.namelist()))==len(z.namelist())
         assert prefix+'Ship-review.html' not in z.namelist()
-        assert b'Compare models' not in z.read(prefix+'Starlemetry.html')
+        assert prefix+'Station-review.html' not in z.namelist()
+        for file in (prefix+'Starlemetry.html','Starlemetry/START HERE.html'):
+            content=z.read(file).lower()
+            for obsolete in (b'compare models', b'station review', b'test flight', b'end test',
+                             b'test this ship', b'test vehicle', b'next phase', b'rehearsalsample', b'advancedemo'):
+                assert obsolete not in content,(file,obsolete)
         scans=set(ref['classes'].values())-set(ref['sharedScans'])
         scans.update(row['scan'] for row in json.loads((ROOT/'studio/ground-vehicles.json').read_bytes()))
         assert {prefix+f'Models/Fleet/{key}.glb' for key in scans}=={
@@ -53,6 +61,8 @@ def run():
                 p.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
                 p.goto(url)
                 assert p.request.get(url+'Ship-review.html').status==404
+                assert p.request.get(url+'Station-review.html').status==404
+                expect(p.locator('#rehearse,#advance,#stop,#tryShip,#compare')).to_have_count(0)
                 expect(p.locator('#space')).to_have_attribute('data-loaded','Models/microTech.glb')
                 p.locator('#flightSettings').click()
                 with p.expect_popup() as popup:p.locator('#playerGuide').click()
@@ -73,9 +83,18 @@ def run():
                 help.screenshot(path=PROOF/'help.jpg',type='jpeg',quality=91)
                 help.close()
                 p.keyboard.press('Escape')
-                p.locator('#rehearse').click();p.locator('#pause').click();p.locator('#advance').click()
-                expect(p.locator('#shipPlan')).to_have_attribute('data-ship','DRAK_Cutlass_Black')
-                p.keyboard.press('i')
+                # A selection made before startup settings arrive must stay on that ship.
+                pending=[]
+                p.route('**/api/instruments',lambda route:pending.append(route),times=1)
+                p.reload(wait_until='domcontentloaded')
+                p.locator('#browseShips').click()
+                p.locator('#shipSearch').fill('DRAK_Cutlass_Black')
+                expect(p.locator('#shipViewer')).to_have_attribute('data-ship','DRAK_Cutlass_Black')
+                p.locator('#editShipLayout').click()
+                expect(p.locator('#layoutScope')).to_be_disabled()
+                pending.pop().continue_()
+                expect(p.locator('#layoutScope')).to_be_enabled()
+                expect(p.locator('#layoutScope')).to_have_value('DRAK_Cutlass_Black')
                 p.locator('#layoutAction').click()
                 expect(p.locator('#layoutStatus')).to_have_text('Layout saved on this PC')
                 p.keyboard.press('Escape')
