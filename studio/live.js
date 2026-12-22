@@ -8,9 +8,18 @@ function write(id,text){
   const node=$(id),value=String(text??'—');
   if(node.textContent!==value)node.textContent=value;
 }
+function writeAttr(node,key,value){
+  const text=String(value);
+  if(node.getAttribute(key)!==text)node.setAttribute(key,text);
+}
 const visible=(id,on)=>{if($(id).hidden===!!on)$(id).hidden=!on;};
 const percent=v=>valid(v)?Math.round(bounded(v,0,1)*100)+'%':'—';
-const num=(v,digits=0)=>valid(v)?Number(v.toFixed(digits)).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits}):'—';
+const numberFormats=[];
+function num(v,digits=0){
+  if(!valid(v))return '—';
+  const format=numberFormats[digits]??=new Intl.NumberFormat('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  return format.format(Number(v.toFixed(digits)));
+}
 const measure=(v,unit,d=0)=>valid(v)?num(v,d)+' '+unit:'—';
 function eta(v){
   if(!valid(v))return '—';
@@ -35,7 +44,9 @@ catalog.forEach((e,i)=>{
 });
 function fit(){
   const factor=Math.min(devicePixelRatio||1,quality.scale,Math.sqrt(quality.pixels/(innerWidth*innerHeight)));
-  canvas.width=Math.round(innerWidth*factor);canvas.height=Math.round(innerHeight*factor);
+  const width=Math.round(innerWidth*factor),height=Math.round(innerHeight*factor);
+  if(canvas.width!==width)canvas.width=width;
+  if(canvas.height!==height)canvas.height=height;
   dirty=true;
 }
 function reset(){
@@ -94,12 +105,17 @@ function failure(message){
 }
 async function loadScene(e){
   if(wanted===e)return;
+  // Transfer the already loaded globe between a world and its orbiting stations.
+  // Keep at most one globe, including during rapid destination changes.
+  const parent=e?.style&&e.name!=='Levski'&&catalog.find(other=>other.name===e.parent&&!other.style);
+  const current=orbit||(!wanted?.style&&model?{parent:wanted,model}:null);
+  const reuse=current&&(current.parent===e||current.parent===parent)?current.model:null;
   wanted=e;const id=++version;
   body.classList.toggle('orbital',!!e?.style&&!!e.parent);
   activeRequest?.abort();
-  if(model)engine.dispose(model);
-  if(orbit)engine.dispose(orbit.model);
-  orbit=null;
+  if(model&&model!==reuse)engine.dispose(model);
+  if(orbit&&orbit.model!==reuse)engine.dispose(orbit.model);
+  orbit=parent&&reuse?current:null;
   model=null;dirty=true;reset();
   visible('cloud',!!e?.cloudLayer);$('cloud').disabled=!e?.cloudLayer;
   $('cloud').setAttribute('aria-pressed',String(!!e?.cloudLayer&&clouds));$('fly').disabled=true;
@@ -112,19 +128,15 @@ async function loadScene(e){
   write('loader','Loading '+e.name+'…');
   try{
     activeRequest=new AbortController();
-    const data=await binary(e.file,activeRequest.signal);
-    if(id!==version)return;
-    const next=await engine.readModel(data);
+    const {signal}=activeRequest;
+    const next=(!parent&&reuse)||await engine.readModel(await binary(e.file,signal),signal);
     if(id!==version){engine.dispose(next);return;}
     model=next;dirty=true;
     canvas.dataset.loaded=e.file;$('fly').disabled=false;
     visible('loader',false);body.classList.remove('loading');
-    const parent=e.style&&e.name!=='Levski'&&catalog.find(other=>other.name===e.parent&&!other.style);
-    if(parent){
+    if(parent&&!orbit){
       try{
-        const bytes=await binary(parent.file,activeRequest.signal);
-        if(id!==version)return;
-        const globe=await engine.readModel(bytes);
+        const globe=await engine.readModel(await binary(parent.file,signal),signal);
         if(id!==version){engine.dispose(globe);return;}
         orbit={model:globe,parent};dirty=true;
       }catch{ /* The station remains usable without the background. */ }
@@ -204,34 +216,38 @@ function loop(now){
 }
 function setTitle(name){
   write('title',name);
-  $('title').className=name.length>20?'longer':name.length>11?'long':'';
+  writeAttr($('title'),'class',name.length>20?'longer':name.length>11?'long':'');
 }
 function layout(next,phase=next){
-  if(next!==mode||body.dataset.phase!==phase){hideFlightHelp();film(false);dirty=true;}
-  mode=body.dataset.mode=next;body.dataset.phase=phase;
   const atlas=next==='atlas',qt=next==='align'||next==='quantum';
   const landing=phase==='approach'||phase==='touchdown';
   const operations=next==='operations';
   const systems=operations||['parked','systems','combat'].includes(phase);
-  if(phase!=='combat'&&phase!=='parked')detailPhase='';
+  // Only change screen structure on a transition. Pins, alerts and final
+  // approach can still change on any sample within the current phase.
+  if(next!==mode||body.dataset.phase!==phase){
+    hideFlightHelp();film(false);dirty=true;
+    mode=body.dataset.mode=next;body.dataset.phase=phase;
+    if(phase!=='combat'&&phase!=='parked')detailPhase='';
+    visible('combatDetail',phase==='combat'||phase==='parked');
+    body.classList.toggle('landing',landing);body.classList.toggle('systems',systems);
+    visible('view',!landing&&!systems);visible('instruments',landing);visible('systemsView',systems);
+    for(const id of ['atlas','source','hint','browse','quick'])visible(id,atlas);
+    for(const id of ['options','ship'])visible(id,!atlas);
+    visible('trip',qt);
+    visible('deckFacts',['cruise','surface','arrival','takeoff'].includes(phase));
+    visible('pause',!landing&&!systems);
+    document.querySelector('.controls').hidden=!atlas;
+  }
   body.classList.toggle('finalApproach',phase==='approach'&&lastDecision?.final&&$('autoFinal').checked);
   visible('sinkAdvice',body.classList.contains('finalApproach'));
-  visible('combatDetail',phase==='combat'||phase==='parked');
   write('combatDetail',detailPhase===phase?(phase==='parked'?'Preflight':'Damage monitor'):'All systems');
   if($('hangar').open&&(!detailOnly||viewerShip?.extra?!atlas:!systems||shipIndex.resolve(recent)!==viewerShip))$('hangar').close();
-  body.classList.toggle('landing',landing);body.classList.toggle('systems',systems);
-  visible('view',!landing&&!systems);visible('instruments',landing);visible('systemsView',systems);
-  for(const id of ['atlas','source','hint','browse','quick'])visible(id,atlas);
-  for(const id of ['options','ship'])visible(id,!atlas);
   const canPin=!playback&&!atlas&&!qt&&next!=='standby'&&next!=='landed';
   visible('pin',canPin&&recent?.vehicleType===1&&recent?.role===1&&!!recent?.flight&&(!landing||manual));
   write('pin',manual?'Auto view':'Landing instruments');
   visible('panelToggle',canPin&&!landing&&(!systems||systemsPinned)&&!!recent?.systems);
   write('panelToggle',systemsPinned?'Auto view':'Ship systems');
-  visible('trip',qt);
-  visible('deckFacts',['cruise','surface','arrival','takeoff'].includes(phase));
-  visible('pause',!landing&&!systems);
-  document.querySelector('.controls').hidden=!atlas;
   if(!atlas&&$('library').open)$('library').close();
   if(atlas)instruments.reset();
 }
@@ -304,21 +320,33 @@ function choose(e){
 const gearName=v=>['—','Up','Deploying','Down','Retracting'][v]||'—';
 const vtolName=v=>['—','Off','Deploying','On','Retracting'][v]||'—';
 const historyV=[];
-function trend(t,v,force=false){
+function trend(t,v,force=false,show=true){
   while(historyV.length&&historyV[0][0]<t-20000)historyV.shift();
   if(!valid(v)){historyV.length=0;visible('plot',false);write('plotLimit','Unavailable');return;}
   visible('plot',true);
-  if(!force&&historyV.length&&t-historyV.at(-1)[0]<100)return;
-  if(historyV.at(-1)?.[0]===t)historyV.pop();
-  historyV.push([t,v]);
-  const limit=Math.max(10,Math.ceil(Math.max(...historyV.map(p=>Math.abs(p[1])))/5)*5);
+  if(!force&&historyV.length&&t-historyV.at(-1)[0]<100){
+    if(!show||body.dataset.phase==='approach')return;
+    t=historyV.at(-1)[0];
+  }else{
+    if(historyV.at(-1)?.[0]===t)historyV.pop();
+    historyV.push([t,v]);
+  }
+  // Preserve the full approach history in flight, but only build a path for
+  // the landing display. Manual view changes must show it immediately.
+  if(!show)return;
+  let peak=0;
+  for(const point of historyV)peak=Math.max(peak,Math.abs(point[1]));
+  const limit=Math.max(10,Math.ceil(peak/5)*5);
   scaleCeiling=limit;
   const y=65+61*descentLimit/scaleCeiling;
-  $('limitLine').setAttribute('d','M0 '+y+'H400');
-  const points=historyV.map(([stamp,speed])=>[400-(t-stamp)*.02,65-61*speed/limit]);
-  const d='M'+points.map(p=>p.map(x=>x.toFixed(1)).join(' ')).join('L');
-  $('curve').setAttribute('d',d);$('point').setAttribute('cx',400);$('point').setAttribute('cy',points.at(-1)[1]);
-  $('area').setAttribute('d',d+'V130H'+points[0][0]+'Z');
+  writeAttr($('limitLine'),'d','M0 '+y+'H400');
+  let d='',lastY;
+  for(const [stamp,speed] of historyV){
+    lastY=65-61*speed/limit;
+    d+=(d?'L':'M')+(400-(t-stamp)*.02).toFixed(1)+' '+lastY.toFixed(1);
+  }
+  writeAttr($('curve'),'d',d);writeAttr($('point'),'cy',lastY);
+  writeAttr($('area'),'d',d+'V130H'+(400-(t-historyV[0][0])*.02)+'Z');
   write('plotLimit','± '+limit+' m/s');
 }
 const statusText={off:'Connect',connecting:'Connecting',waiting:'Waiting',auth:'Check key',online:'Live',
@@ -356,7 +384,7 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
     // The first landed frame often reads zero. Freeze the graph at the
     // same airborne sample as the dial, including seeks into the summary.
     if(previousPhase!=='touchdown'||seek)trend(d.contact.t-d.contact.age,d.contact.vsi,true);
-  }else if(d.mode==='flight'||d.mode==='approach')trend(now,f.vsi,seek);
+  }else if(d.mode==='flight'||d.mode==='approach')trend(now,f.vsi,seek,landing);
   lastFlight=s.ship;
   layout(next,phase);
   const e=d.model;
@@ -369,8 +397,7 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
   if(landing){
     landingDisplay(s,d);
   }else if(['systems','parked','combat'].includes(phase)||next==='operations'){
-    systemsDisplay(s,d);
-    operationsDisplay(s,d,phase);
+    systemsDisplay(s,d,phase);
   }else if(jumping){
     const aligning=next==='align';
     write('type',aligning?'Quantum alignment':'Quantum travel');

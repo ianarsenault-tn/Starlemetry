@@ -12,7 +12,7 @@ function flightArtwork(){
   const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
   const lines=Array.from({length:510},()=>[random()*TAU,random(),random(),random()]);
   function begin(el,w,h,x,y,r){
-    el.hidden=false;
+    if(el.hidden)el.hidden=false;
     ctx=el.getContext('2d');
     ctx.setTransform(el.width/w,0,0,el.height/h,0,0);
     ctx.clearRect(0,0,w,h);ctx.translate(x,y);R=r;

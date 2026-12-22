@@ -141,6 +141,8 @@ function makeRenderer(canvas) {
   in vec2 uv;
   uniform sampler2D albedo,relief,weather,cities,roughness;
   uniform float shift,cloudStrength;
+  uniform bool hasCities;
+  uniform float flatRoughness;
   uniform int layer,terrain,detail;
   out vec4 color;
   vec3 sampleSky(vec3 rgb,vec3 n,float nv,float nl){
@@ -171,25 +173,27 @@ function makeRenderer(canvas) {
       vec3 sn=normalize(mat3(t,b,n)*m);
       float diff=max(0.,dot(sn,sun))*.8+max(nl,0.)*.2;
       float direct=day*(.16+diff*1.02);
-      vec2 tex=uv-vec2(shift,0.);
-      vec2 ray=dir*vec2(.001,.002)/max(.15,nl);
-      float c=texture(weather,tex+ray).a;
-      float c2=texture(weather,tex+ray*1.5,1.1).a;
-      float shadow=.41*c+.2*c2;
-      if(detail>0 && cloudStrength>0.){
-        float penumbra=textureLod(weather,tex+ray*.78,2.2).a;
-        shadow=mix(shadow,.32*c+.13*c2+.21*penumbra,.82);
-        if(detail==2)shadow+=.055*texture(weather,tex+ray*2.2,2.).a;
+      if(cloudStrength>0.){
+        vec2 tex=uv-vec2(shift,0.);
+        vec2 ray=dir*vec2(.001,.002)/max(.15,nl);
+        float c=texture(weather,tex+ray).a;
+        float c2=texture(weather,tex+ray*1.5,1.1).a;
+        float shadow=.41*c+.2*c2;
+        if(detail>0){
+          float penumbra=textureLod(weather,tex+ray*.78,2.2).a;
+          shadow=mix(shadow,.32*c+.13*c2+.21*penumbra,.82);
+          if(detail==2)shadow+=.055*texture(weather,tex+ray*2.2,2.).a;
+        }
+        direct*=1.-cloudStrength*shadow;
       }
-      direct*=1.-cloudStrength*shadow;
-      float rough=body==1?1.:texture(roughness,uv).g;
+      float rough=flatRoughness>=0.?flatRoughness:texture(roughness,uv).r;
       vec3 H=normalize(sun+view);
       float glint=pow(clamp1(dot(sn,H)),mix(85.,18.,rough))*(1.-rough)*day;
       vec3 reflected=base*base*(.004+direct)*tint;
       reflected+=vec3(1.,.91,.76)*glint*(body==2?.13:.48);
       reflected+=vec3(.00062,.0012,.0021);
       rgb=sqrt(max(reflected,vec3(0)));
-      if(body!=1){
+      if(hasCities){
         vec3 lamps=texture(cities,uv).rgb;
         vec3 halo=textureLod(cities,uv,3.8).rgb;
         float darkness=1.-smoothstep(-.36,.21,nl);
@@ -213,6 +217,9 @@ function makeRenderer(canvas) {
     rgb+=(hash(gl_FragCoord.xy)-.5)*.006;
     color=vec4(rgb,alpha);
   }`);
+  // Texture units belong to this program and stay fixed between draws.
+  gl.useProgram(globe.p);
+  ['albedo','relief','weather','cities','roughness'].forEach((name,i)=>gl.uniform1i(globe.u[name],i));
   let shipyard;
   function geometry(doc,binary,mesh){
     const vao=gl.createVertexArray(),buffers=[];
@@ -234,7 +241,28 @@ function makeRenderer(canvas) {
     gl.bindVertexArray(null);
     return {vao,buffers,count:doc.accessors[m.indices].count,type:doc.accessors[m.indices].componentType};
   }
-  async function readModel(data){
+  // Exact JPEG fingerprints of the uniform maps emitted by planets.py at
+  // 2048, 3072 and 4096 px. A changed file always falls back to normal decoding.
+  const constantMaps={
+    Cities:{
+      57973:'0b49cc965c9c337a200b4b4d5a250a2405e6ff7607687a340dc70396ea6c46e9',
+      129653:'a25ab344f9fb4de875a89ccc4670d2daf8dd51ac2cde0b06111a73fe45935cdc',
+      230005:'ee8c8b491edb4aa8f4bbba335abf40b02bc649fdc6231cf639e1a1d7fc31d90b'
+    },
+    Roughness:{
+      24908:'3b22f081c74a2111a68b18c6c53e59d2c9a9596acfd4f50190fe6440050d2007',
+      55628:'fd6d50185d108066409ff65e70f2e646869e538a6aa8b83b4cb1ef5834099e43',
+      98636:'22c7feea7ab8b9096d43b6a3aaf027011bcccab5eff252f1f9d7525878366165'
+    }
+  };
+  async function uniformMap(name,bytes){
+    const expected=constantMaps[name]?.[bytes.length];
+    if(!expected||!crypto.subtle)return false;
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')===expected;
+  }
+  async function readModel(data,signal){
+    signal?.throwIfAborted();
     const bytes=data instanceof Uint8Array?data:Uint8Array.fromBase64?Uint8Array.fromBase64(data):Uint8Array.from(atob(data),c=>c.charCodeAt(0));
     const len=new DataView(bytes.buffer).getUint32(12,true);
     const doc=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+len)));
@@ -243,21 +271,42 @@ function makeRenderer(canvas) {
       shipyard??=window.createShipyard(canvas,gl);
       return shipyard.read(doc,bin);
     }
-    const geo=doc.meshes.map(m=>geometry(doc,bin,m));
-    for(const entry of doc.images||[]){
-      const v=doc.bufferViews[entry.bufferView];
-      const source=new Blob([bin.subarray(v.byteOffset,v.byteOffset+v.byteLength)],{type:entry.mimeType});
-      const bitmap=await createImageBitmap(source,{premultiplyAlpha:'none',colorSpaceConversion:'none'});
-      const tex=gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D,tex);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-      if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,4);
-      gl.generateMipmap(gl.TEXTURE_2D);bitmap.close();
-      images[entry.name]=tex;
+    const world={geo:[],images};
+    try{
+      for(const mesh of doc.meshes)world.geo.push(geometry(doc,bin,mesh));
+      for(const entry of doc.images||[]){
+        const v=doc.bufferViews[entry.bufferView],name=entry.name;
+        const pixels=bin.subarray(v.byteOffset,v.byteOffset+v.byteLength);
+        if(await uniformMap(name,pixels)){
+          if(name==='Roughness')world.flatRoughness=237/255;
+          else world.noCities=true;
+          continue;
+        }
+        signal?.throwIfAborted();
+        const source=new Blob([pixels],{type:entry.mimeType});
+        const bitmap=await createImageBitmap(source,{premultiplyAlpha:'none',colorSpaceConversion:'none'});
+        try{
+          signal?.throwIfAborted();
+          const tex=images[name]=gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D,tex);
+          // The generator writes grayscale roughness and alpha-only weather.
+          // Keep the original resolution, mip chain and anisotropic filtering.
+          const format=name==='Roughness'?gl.RED:name==='Clouds'?gl.ALPHA:gl.RGBA;
+          gl.texImage2D(gl.TEXTURE_2D,0,format===gl.RED?gl.R8:format,format,gl.UNSIGNED_BYTE,bitmap);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+          if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,4);
+          gl.generateMipmap(gl.TEXTURE_2D);
+        }finally{bitmap.close();}
+      }
+      signal?.throwIfAborted();
+      const {Albedo,Relief,Clouds,Cities,Roughness}=images;
+      world.textures=[Albedo,Relief,Clouds||Albedo,Cities||Albedo,Roughness||Albedo];
+      return world;
+    }catch(error){
+      dispose(world);
+      throw error;
     }
-    return {geo,images};
   }
   function dispose(model){
     if(model.mesh){model.dispose();return;}
@@ -306,12 +355,12 @@ function makeRenderer(canvas) {
     const u=use(globe);
     gl.uniform1i(u.terrain,state.terrain||0);
     gl.uniform1i(u.detail,state.detail??1);
-    const m=model.images;
-    ['albedo','relief','weather','cities','roughness'].forEach((name,i)=>{
+    gl.uniform1i(u.hasCities,k!==1&&!model.noCities);
+    gl.uniform1f(u.flatRoughness,k===1?1:model.flatRoughness??-1);
+    for(let i=0;i<model.textures.length;i++){
       gl.activeTexture(gl.TEXTURE0+i);
-      gl.bindTexture(gl.TEXTURE_2D,[m.Albedo,m.Relief,m.Clouds||m.Albedo,m.Cities||m.Albedo,m.Roughness||m.Albedo][i]);
-      gl.uniform1i(u[name],i);
-    });
+      gl.bindTexture(gl.TEXTURE_2D,model.textures[i]);
+    }
     gl.uniform1f(u.shift,shift/(2*Math.PI));gl.uniform1f(u.cloudStrength,clouds);
     gl.enable(gl.CULL_FACE);gl.enable(gl.DEPTH_TEST);
     for(let j=0;j<(clouds>0?2:1);j++){

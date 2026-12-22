@@ -21,6 +21,7 @@ function scaleRing(target,x,y,start,end,increment,radius,major,minor){
 }
 let scaleCeiling=10,descentLimit=4,systemsPinned=false;
 const marks=[];
+let tapeStep,tapeMid;
 function buildFlightDial(){
   const dial=$('variometer');
   svgNode(dial,'path',{d:arc(180,180,164,-135,135),class:'fineRing'});
@@ -38,8 +39,9 @@ function buildFlightDial(){
   svgNode(needle,'path',{d:'M180 25V38',class:'dialZero'});
   const tape=$('altTape');
   svgNode(tape,'path',{d:'M84 0V280',class:'fineRing'});
+  const scale=svgNode(tape,'g',{id:'tapeScale'});
   for(let i=-12;i<=12;i++){
-    const g=svgNode(tape,'g',{});
+    const g=svgNode(scale,'g',{transform:'translate(0 '+(-14*i)+')'});
     const path=svgNode(g,'path',{});
     const label=svgNode(g,'text',{x:55,y:0,class:'tapeText'});
     marks.push({g,path,label,i});
@@ -48,12 +50,18 @@ function buildFlightDial(){
   scaleRing($('shieldBase'),210,178,-60,59,3,130,7,3);
 }
 function drawTape(height){
+  const scale=$('tapeScale');
+  scale.style.display=height==null?'none':'';
+  if(height==null)return;
   const step=height<40?1:height<175?5:height<850?20:height<3500?100:height<10000?500:1000;
   const mid=Math.floor(height/step);
+  // Slide the entire scale, changing labels only as a tick passes the pointer.
+  writeAttr(scale,'transform','translate(0 '+(140+(height/step-mid)*14).toFixed(2)+')');
+  if(step===tapeStep&&mid===tapeMid)return;
+  tapeStep=step;tapeMid=mid;
   for(const {g,path,label,i} of marks){
     const n=mid+i,major=n%5===0;
-    g.style.display=height==null||n<0?'none':'';
-    g.setAttribute('transform','translate(0 '+(140+(height/step-n)*14).toFixed(2)+')');
+    g.style.display=n<0?'none':'';
     if(g.dataset.big!==String(major)){
       g.dataset.big=String(major);
       path.setAttribute('d',major?'M63 0H84':'M76 0H84');
@@ -67,8 +75,8 @@ function signedRate(v){return valid(v)?(v>.049?'+':'')+num(v,1):'—';}
 function paintVertical(v){
   const angle=bounded(v||0,-20,20)*6.75;
   $('sinkMarker').style.display=valid(v)?'':'none';
-  $('sinkMarker').setAttribute('transform','rotate('+angle+' 180 180)');
-  $('sinkArc').setAttribute('d',angle?arc(180,180,150,0,angle):'');
+  writeAttr($('sinkMarker'),'transform','rotate('+angle+' 180 180)');
+  writeAttr($('sinkArc'),'d',angle?arc(180,180,150,0,angle):'');
   $('vsi').classList.toggle('wide',Math.abs(v)>=100);
   write('vsi',signedRate(v));
 }
@@ -82,20 +90,21 @@ function alertName(alerts){
 function landingDisplay(s,d){
   const f=s.flight||{},r=radarOf(f),summary=d.phase==='touchdown'?d.contact:null;
   const v=summary?summary.vsi:f.vsi;
-  write('approachTag',summary?'Touchdown':'Approach');
-  write('trigger',summary?'Last airborne sample':manual?'Manual view':d.reason);
+  const final=body.classList.contains('finalApproach');
+  write('approachTag',final?'Final approach':summary?'Touchdown':'Approach');
+  write('trigger',final?'Gear '+gearName(f.gear):summary?'Last airborne sample':manual?'Manual view':d.reason);
   write('local',placeName(d.at.place)||d.model?.name||'Local space');
   write('height',num(r,r<100?1:0));$('height').classList.toggle('wide',r>=10000);
   write('msl',valid(f.msl)?'MSL  '+num(f.msl)+' m':r==null?'No radar return':'MSL unavailable');
   drawTape(r);
-  write('projectionLabel',summary?'Sample before contact':'Est. to surface');
+  write('projectionLabel',final?'Est. to terrain':summary?'Sample before contact':'Est. to surface');
   write('projection',summary?measure(summary.age,'ms'):valid(d.estimate)?measure(d.estimate,'s',1):'—');
   write('dialType',summary?'Before contact':'Vertical speed');
   write('plotEnd',summary?'Contact':'Now');
   write('sense',!valid(v)?'Unavailable':summary?'Touchdown':v<-.15?'↓ Descent':v>.15?'↑ Climb':'Level');
   paintVertical(v);
   const speed=summary?summary.speed:f.speed;
-  write('landGear',gearName(f.gear));$('landGear').className=f.gear===3?'ok':f.gear?'warn':'';
+  write('landGear',gearName(f.gear));writeAttr($('landGear'),'class',f.gear===3?'ok':f.gear?'warn':'');
   write('vtol',vtolName(f.vtol));write('speed',measure(speed,'m/s',1));
   write('speedLabel',summary?'Prior speed':'Speed');
   write('heading',valid(f.heading)?String(Math.round(f.heading)%360).padStart(3,'0')+'°':'—');
@@ -115,9 +124,8 @@ function landingDisplay(s,d){
   else if(r===null){text='Radar unavailable';level='muted';}
   else if(v<-.15)text='Descending';
   else text=v>.15?'Climbing':'Level flight';
-  $('instruments').dataset.level=level;
+  writeAttr($('instruments'),'data-level',level);
   write('cue',text);
-  const final=body.classList.contains('finalApproach');
   // A separate margin already calls out a fast descent. Keep any other
   // warnings, including lost readings and critical alerts, above the dial.
   const ready=final&&f.gear===3&&!alert&&valid(v)&&level!=='danger';
@@ -125,13 +133,10 @@ function landingDisplay(s,d){
   visible('fieldAltitude',final);
   if(final){
     write('fieldMsl',measure(f.msl,'m'));
-    write('approachTag','Final approach');
-    write('trigger','Gear '+gearName(f.gear));
     write('sinkLabel',!valid(v)?'Descent alert':fast?'Above descent limit':v>0?'Climbing':'Within limit');
     write('sinkDelta',fast?measure(-v-descentLimit,'m/s',1):!valid(v)?'—':measure(descentLimit,'m/s',1));
     write('adjustFinal',fast?'Your alert is set to '+measure(descentLimit,'m/s',1):'Adjust descent alert');
     $('sinkAdvice').classList.toggle('over',fast);
-    write('projectionLabel','Est. to terrain');
   }
 }
 const powerChannels=[['plant','Power plants'],['engines','Engines'],['shields','Shield generators'],
@@ -165,20 +170,14 @@ function paintShield(sys){
   if(shields.length===1)svgNode(group,'text',{class:'shieldKind',x:210,y:340},n===1?'BUBBLE':total===null?'NO SHIELD DATA':'OVERALL');
   $('shieldDial').setAttribute('aria-label',(n===4?'Front, back, left and right':n===2?'Front and back':'Shield')+' · '+shields.map(percent).join(', '));
 }
-function systemsDisplay(s,d){
+function systemsDisplay(s,d,phase){
   const sys=s.systems||{},w=sys.weapons,issue=alertName(sys.alerts);
   showVessel(s);
-  write('vessel',(!s.ship||s.ship===s.shipClass)&&instrumentShip?instrumentShip.name:s.ship||s.shipClass||'Ship systems');
-  write('systemsTag',d.phase==='parked'?'On pad':d.phase==='combat'?'Combat systems':'Ship systems');
-  const master=['','Navigation','SCM','Stealth'][sys.master];
-  write('master',master?master+(sys.spooled===false?' · Spooling':''):placeName(d.at.place)||'Flight deck');
-  write('alert',issue?.text||(d.phase==='combat'?sys.seat===5?'Missile mode':sys.seat===3?'Gunnery mode':'Defense watch':
-    placeName(d.at.place)&&master?placeName(d.at.place):'System overview'));
-  $('systemsView').dataset.level=issue?.level||'';
+  writeAttr($('systemsView'),'data-level',issue?.level||'');
   for(const [key] of powerChannels){
     const on=sys.power?.[key],fault=sys.alerts?.[key];
     const label=hasAlert(fault)?(fault>=5?'Major':'Minor'):on==null?'—':on?'On':'Off';
-    write('power-'+key,label);$('power-'+key).dataset.state=label;
+    write('power-'+key,label);writeAttr($('power-'+key),'data-state',label);
   }
   for(const key of ['health','shield']){
     const value=sys[key];
@@ -189,8 +188,9 @@ function systemsDisplay(s,d){
   write('preset',w?.preset||'Weapons');
   write('weaponsReady',valid(w?.total)&&valid(w?.ready)?w.ready+' / '+w.total:'—');
   write('decoys',num(w?.decoys));write('noise',num(w?.noise));
-  for(const id of ['decoys','noise'])$(id).dataset.tone=counterTone(id,w?.[id]);
+  for(const id of ['decoys','noise'])writeAttr($(id),'data-tone',counterTone(id,w?.[id]));
   paintShield(sys);
+  operationsDisplay(s,d,phase,issue);
 }
 
 // Local speech only. A browser with no installed English voice uses Web Audio.

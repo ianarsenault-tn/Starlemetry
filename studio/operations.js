@@ -52,11 +52,22 @@ function conditionReadout(key,value,change){
   write('prior'+name,valid(prev)?percent(prev)+' two seconds ago':valid(value)?'2 s change':'Unavailable');
   write('delta'+name,deltaText(change));
 }
-function operationsDisplay(s,d,phase){
-  const x=s.systems||{},f=s.flight||{},v=vehicleReadings(s,d,true);
+function operationsDisplay(s,d,phase,issue){
+  const x=s.systems||{},f=s.flight||{};
   const focus=phase==='combat'&&detailPhase!==phase;
   const parked=phase==='parked'&&detailPhase!==phase;
   const work=d.mode==='operations'&&phase!=='systems';
+  if(!work){
+    const master=['','Navigation','SCM','Stealth'][x.master],place=placeName(d.at.place);
+    const tag=d.phase==='parked'?'On pad':d.phase==='combat'?'Combat systems':'Ship systems';
+    const hit=hasAlert(x.alerts?.hit)&&!hasAlert(x.alerts?.missile);
+    const status=master?master+(x.spooled===false?' · Spooling':''):place||'Flight deck';
+    write('vessel',(!s.ship||s.ship===s.shipClass)&&instrumentShip?instrumentShip.name:s.ship||s.shipClass||'Ship systems');
+    write('systemsTag',focus?(master?'Combat / '+(x.master===1?'NAV':master):'Combat'):tag);
+    write('master',focus&&hit?'Weapon type unknown':focus&&master&&x.spooled!==false?'':status);
+    write('alert',issue?.text||(d.phase==='combat'?x.seat===5?'Missile mode':x.seat===3?'Gunnery mode':'Defense watch':
+      place&&master?place:'System overview'));
+  }
   body.classList.toggle('damageView',focus);
   visible('powerSection',!focus&&!parked&&!work);visible('loadout',!focus&&!work);
   visible('shieldFocus',focus);visible('healthFocus',focus);
@@ -67,20 +78,16 @@ function operationsDisplay(s,d,phase){
     guns.firstChild.textContent=focus?'Weapon details ':'Ready ';
   }
   if(focus){
-    const mode=['','NAV','SCM','Stealth'][x.master];
-    write('systemsTag',mode?'Combat / '+mode:'Combat');
     conditionReadout('shield',x.shield,d.damage?.shield);
     conditionReadout('health',x.health,d.damage?.health);
     const faces=d.damage?.faces||[];
     const losses=faces.map((n,i)=>n<0?['Front','Rear','Left','Right'][i]+' '+deltaText(n):'').filter(Boolean);
     write('faceLoss',losses.join('  ·  '));
-    const issue=alertName({...x.alerts,hit:0,missile:0});
-    write('systemIssue',issue?.text!==$('alert').textContent?issue?.text||'':'');
-    const hit=hasAlert(x.alerts?.hit)&&!hasAlert(x.alerts?.missile);
-    if(hit)write('master','Weapon type unknown');
-    else if(mode&&x.spooled!==false)write('master','');
+    const fault=alertName({...x.alerts,hit:0,missile:0});
+    write('systemIssue',fault?.text!==$('alert').textContent?fault?.text||'':'');
   }
   if(!parked&&!work)return;
+  const v=vehicleReadings(s,d,true);
   const flag=n=>n==null?'—':n?'On':'Off';
   const check=(field,text,warning)=>{
     write(field,text);$(field).classList.toggle('caution',!!warning);
@@ -96,7 +103,7 @@ function operationsDisplay(s,d,phase){
   visible('checkQtRow',valid(f.qfuel)||parked);
   check('checkQt',percent(f.qfuel),valid(f.qfuel)&&f.qfuel<.15);
   if(!work)return;
-  const task=!!d.activity,issue=alertName(x.alerts);
+  const task=!!d.activity;
   write('vessel',s.ship||s.shipClass||operationNames[phase]);
   write('systemsTag',operationNames[phase]);
   write('master',s.role===1?'Pilot / driver':s.role===2?'Gunner':'Operator');
