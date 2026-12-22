@@ -1,5 +1,11 @@
 # Features
 
+## Touch controls and identity
+
+- **Vehicle MFD** opens with **V**. Use 12 configurable touch buttons alongside live vehicle instruments. Choose actions, labels, colors and supported hold times. Swap positions and save layouts by vehicle class.
+- **Pair device** opens a dedicated HTTPS MFD on one phone or tablet on your private network. Game controls are optional and start locked. The main dashboard stays on the gaming PC.
+- **RSI profile** loads public citizen details on request. Use your current telemetry handle or enter a handle manually. Refresh or remove it from Flight settings.
+
 ## Personal navigation
 
 - **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls.

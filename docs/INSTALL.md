@@ -2,6 +2,8 @@
 
 Starlemetry runs on the same Windows PC as Star Citizen. The launcher reads telemetry and opens the dashboard in your browser. A second monitor is optional.
 
+To use a phone or tablet, open **Flight settings → Pair device** on the PC after launch. The browser on the second device needs no app install. See **Pair a phone or tablet** in the User guide.
+
 Already extracted the ZIP? Start with [First launch](#first-launch). To finish a session, see [Close Starlemetry](#close-starlemetry).
 
 ## Download and extract
@@ -78,6 +80,8 @@ Open **Starlemetry.exe** once, use the new browser tab and reconnect with the cu
 The Windows launcher is unsigned. Download it from the project release page and follow your Windows security policy if it is blocked. To check the ZIP, open PowerShell in the download folder and run `(Get-FileHash .\Starlemetry-Windows-x64.zip -Algorithm SHA256).Hash`. Compare all 64 characters with the checksum on the same release. If they differ, discard the download and get a fresh copy.
 
 ## Update or remove
+
+Touch layouts live in `mfd.json` and an optional public RSI profile lives in `pilot.json` in the data folder below. Pairing codes and live control permissions expire without being saved.
 
 Close Starlemetry before updating. Extract the new ZIP into a fresh folder and launch the new executable. Keep the old folder until you have confirmed the new version opens correctly.
 

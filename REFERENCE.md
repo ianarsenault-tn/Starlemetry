@@ -167,7 +167,11 @@ The reference filter separates 49 individually identified exteriors, 4 partial v
 
 ## Implementation
 
-The launcher serves a web application bound to IPv4 loopback only. Browser API requests use a random per-launch key. The bridge reads only `GameTelemetryService.TelemetryStream` on `127.0.0.1:2942`. It keeps the passphrase in process memory for reconnects and drops the session on disconnect. Request logging is disabled. Only the opt-in [flight recorder](bridge/FlightRecorder.cs) persists selected readings. The [replay reader](studio/recordings.js) uses the same automatic view logic as live telemetry. External Galactapedia links open only on request.
+The main dashboard binds to IPv4 loopback. Browser API requests use a random per-launch key. The bridge uses the [official SDK](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4) on `127.0.0.1:2942` for telemetry, action discovery and individual user commands. It keeps the passphrase in process memory for reconnects and drops the session on disconnect. Request logging is disabled. Only the opt-in [flight recorder](bridge/FlightRecorder.cs) persists selected readings.
+
+The [touchscreen server](bridge/TouchServer.cs) starts only from **Pair device**. A separate HTTPS listener binds to the selected private IPv4 address and an assigned port. The QR contains the address. An eight-digit code expires after five minutes or five failures. One successful pairing grants a device a temporary token for vehicle data and MFD layouts. The PC can also allow the existing action calls. The listener checks the source subnet, paired address, request host, origin and token. Stop sharing to revoke access. No firewall or certificate trust settings are changed. Tests use loopback.
+
+The [profile loader](bridge/Pilot.cs) retrieves the public RSI citizen page only after **Load profile**. It accepts handles, verifies that the response matches, and stores selected text on the PC. It does not authenticate to an RSI account. Site markup can change. The telemetry handle is read through a separate local endpoint and omitted from frame JSON and recordings.
 
 The Windows ZIP includes display files and models under Resources. For a developer checkout, keep the generated viewer, guide, review pages, Models and Offline folders beside the launcher. The standalone preview is an optional developer build.
 

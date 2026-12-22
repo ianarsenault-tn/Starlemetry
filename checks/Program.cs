@@ -75,6 +75,7 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
         };
         if(phase=="menu")return frame;
         var actor=new ActorState{
+            PlayerName="FixturePilot",
             Locomotion=(ActorLocomotionState)(phase=="foot"?1:3),
             CrewRole=(ActorCrewRole)(phase=="foot"?0:phase=="other"?2:1),Location=new()
         };

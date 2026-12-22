@@ -57,6 +57,7 @@ python -B checks/close_buttons.py
 python -B checks/instruments.py
 python -B checks/guidance.py
 python -B checks/actions.py
+python -B checks/mfd.py
 python -B checks/navigation.py
 python -B checks/integration.py
 python -B checks/recorder.py

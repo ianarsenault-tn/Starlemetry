@@ -1,6 +1,7 @@
 {
   "devDependencies": {
     "esbuild": "0.25.12",
+    "qrcode-generator": "2.0.4",
     "three": "0.180.0"
   }
 }

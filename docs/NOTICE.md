@@ -8,4 +8,4 @@ This product includes software developed by Cloud Imperium Games. The official S
 
 The offline location index uses site names, parent locations, radii and positions from the community Star Citizen Wiki API (https://api.star-citizen.wiki/api/locations). Starlemetry converted the system coordinates to approximate body-local latitude and longitude. Other reference positions come from Valalol’s Star-Citizen-Navigation database (MIT license included in Starlemetry.html) and SCUplift location pages. See SOURCES.md for the snapshot version and references.
 
-Third-party notices for .NET, ASP.NET Core, Three.js, gRPC .NET and Protobuf are included in the Windows download. Their respective terms apply. The package includes no game executable or player recordings.
+Third-party notices for .NET, ASP.NET Core, Three.js, QR Code Generator, gRPC .NET and Protobuf are included in the Windows download. Their respective terms apply. The package includes no game executable or player recordings.

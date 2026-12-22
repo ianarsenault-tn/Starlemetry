@@ -39,6 +39,7 @@ var recorder = new FlightRecorder(test);
 var pins = new InstrumentPins(test);
 var display = new DisplayStore(test);
 var live = new Receiver(test,recorder);
+await using var touch = new TouchServer(test,live,display);
 app.Use(async (ctx, next) => {
     var req = ctx.Request;
     var origin = $"http://127.0.0.1:{ctx.Connection.LocalPort}";
@@ -91,6 +92,15 @@ app.MapPost("/api/actions/catalog", live.ActionCatalog);
 app.MapPost("/api/actions/list", live.ListActions);
 app.MapGet("/api/action-pins", (Func<IResult>)display.ActionPins);
 app.MapPost("/api/action-pins", (string[] pins) => display.ActionPins(pins));
+app.MapGet("/api/mfd", display.ReadMfd);
+app.MapPost("/api/mfd", (Func<HttpContext,Task<IResult>>)display.SaveMfd);
+app.MapGet("/api/pilot", display.ReadPilot);
+app.MapGet("/api/pilot/current", live.CurrentHandle);
+app.MapPost("/api/pilot", display.LoadPilot);
+app.MapDelete("/api/pilot", display.RemovePilot);
+app.MapGet("/api/touch", touch.Status);
+app.MapPost("/api/touch", touch.Start);
+app.MapDelete("/api/touch", touch.Stop);
 app.MapPost("/api/actions/trigger", (ActionInput input, HttpContext c) => live.TriggerAction(input,c.RequestAborted));
 app.MapPost("/api/actions/lock", (ActionLock input) => live.LockActions(input));
 app.MapGet("/api/instruments", pins.Read);
@@ -162,7 +172,15 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
     public string Current {
         get { lock(sync) return json; }
     }
+    // User-initiated lookup only. Keep identity out of frames, diagnostics and flight recordings.
+    private string? currentHandle;
+    public IResult CurrentHandle() {
+        lock(sync) return Results.Json(new {
+            handle=streaming && Environment.TickCount64-last<=2000 ? currentHandle : null
+        });
+    }
     private void ResetMeter() {
+        currentHandle=null;
         streaming=false;last=received=repeats=gaps=interruptions=0;
         arrivals.Clear();sequence=null;ForgetContract();
     }
@@ -261,6 +279,7 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
             if(intervalMs>=250)gaps++;
             if(restarted)ForgetContract();
             ObserveActions(frame,client,metadata,restarted);
+            currentHandle=frame.Actor?.State?.PlayerName;
             sequence=seq;received++;last=now;streaming=true;
             arrivals.Enqueue(now);Trim(now);
             json=JsonSerializer.Serialize(Extract(frame,intervalMs));

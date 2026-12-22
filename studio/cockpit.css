@@ -1,0 +1,31 @@
+#cockpitTools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+#cockpitTools button,.cpDialog button:not(.close),.cpDialog input:not([type=checkbox]),.cpDialog select{border-radius:8px;border:1px solid var(--wire);background:#0a2034;min-height:48px;min-width:0;padding:8px 14px;font-weight:600;color:var(--paper)}
+#cockpitTools button{flex-direction:column;gap:6px;padding:12px 4px;font-size:14px}
+#cockpitTools svg{width:24px;height:24px;stroke:var(--cyan);fill:none;stroke-width:1.6;stroke-linejoin:round}
+#cockpitTools button:hover,.cpDialog button:hover{border-color:var(--cyan)}
+#cockpitTools .sharing{border-color:var(--gold)}
+#actionDeck #deckMfd{font:600 12px var(--mono);color:var(--cyan);letter-spacing:.07em;text-transform:uppercase;min-height:26px}
+.cpDialog{width:min(94vw,520px);padding:clamp(16px,4vw,32px);overscroll-behavior:contain}
+.cpDialog label,.cpDialog p,.cpCard dt{color:#b5cee4;font-size:15px}
+.cpDialog label{display:block;margin-bottom:6px}
+.cpDialog .cpCheck{display:flex;gap:12px;align-items:center;margin-top:18px;color:var(--paper)}
+.cpDialog [type=checkbox]{width:24px;height:24px;accent-color:var(--cyan)}
+.cpDialog .cpGo{background:var(--cyan)!important;color:#011423!important}
+.cpDialog [disabled]{opacity:.55;cursor:default}
+.cpDialog select,.cpDialog input:not([type=checkbox]){width:100%;font-size:16px}
+.cpLine,.cpCard{display:flex;gap:10px;align-items:center}
+.cpLine button{flex:none}
+.cpDialog h3{margin:0;font-size:22px;font-weight:600;overflow-wrap:anywhere}
+#touchMode{margin-top:16px}
+.cpCard{border-block:1px solid var(--wire);margin:20px 0;padding:18px 0;flex-wrap:wrap}
+.cpCard>div:nth-child(2){flex:1;min-width:0}
+#pilotTag{font:600 24px var(--mono);display:grid;place-items:center;width:62px;height:62px;border:1px solid var(--cyan);background:#0b354c;color:var(--cyan);border-radius:50%}
+.cpCard a,#touchCode{color:var(--cyan);overflow-wrap:anywhere}
+.cpCard dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;width:100%;margin:8px 0 0}
+.cpCard dd{margin:0;text-align:right;overflow-wrap:anywhere}
+#touchQr svg{display:block;margin:18px auto;width:min(190px,75%);height:auto}
+#touchCode{display:block;text-align:center;font:600 30px var(--mono);letter-spacing:.15em}
+#touchPrint{display:block;overflow-wrap:anywhere;color:var(--soft);font-size:13px}
+#touchUrl{overflow-wrap:anywhere}
+#touchStop{color:var(--gold);border-color:currentColor}
+@media(max-width:450px){.cpLine{flex-wrap:wrap}.cpLine button{flex:1}#cockpitTools button{font-size:12px}}

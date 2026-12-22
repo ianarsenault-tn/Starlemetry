@@ -195,6 +195,7 @@ function loop(now){
   requestAnimationFrame(loop);
   if(document.hidden)return;
   if(playback)tickRecording(now);
+  if($('mfd').open)return;
   if(starMap.active){starMap.frame(now);return;}
   recorderTrace.draw(now,playing&&flightFx.moving);
   const landing=body.classList.contains('landing')||body.classList.contains('systems');
@@ -566,6 +567,7 @@ visible('exitLauncher',!!key);
 let lastSignal=0;
 function receive(s){
   actionDeck.observe(s);
+  mfdDisplay.observe(s);
   if(s.status==='exited'){finishExit();return;}
   lastSignal=performance.now();
   if(s.status==='off'&&online==='off')return;
@@ -656,6 +658,7 @@ function bind(){
     if(e.key.toLowerCase()==='d'){openDiagnostics();return;}
     if(e.key.toLowerCase()==='i'){instruments.open();return;}
     if(e.key.toLowerCase()==='a'&&!e.repeat){actionDeck.open();return;}
+    if(e.key.toLowerCase()==='v'&&!e.repeat){mfdDisplay.open();return;}
     if(e.key.toLowerCase()==='m'&&!e.repeat&&flytime===null){starMap.open();return;}
     if(playback&&e.key==='Escape'){exitRecording();return;}
     if(playback&&e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleRecording();return;}
@@ -695,6 +698,8 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 const hideFlightHelp=setupFlightHelp(),performanceNotice=setupPerformanceNotice();
 const actionDeck=setupActionDeck();
+const mfdDisplay=setupMfd({token:key,simulator:fixture,connect:()=>$('signal').click(),replaying:()=>!!playback});
+setupCockpit();
 const starMap=setupNavigation();
 setupShare();
 const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instruments=createInstruments();
