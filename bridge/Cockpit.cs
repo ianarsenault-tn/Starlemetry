@@ -3,7 +3,7 @@ using System.Text.Json;
 
 sealed partial class DisplayStore
 {
-    public record Keycap(string Name, string Label, string Color, int HoldMs);
+    public record Keycap(string Name, string Label, string Color, int HoldMs, bool Directional = false);
     public record Layout(string Ship, Keycap?[]? Slots);
     static readonly JsonSerializerOptions web = new(JsonSerializerDefaults.Web);
 

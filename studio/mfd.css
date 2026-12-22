@@ -127,7 +127,6 @@
  #mfd .mfTop{display:grid;grid-template-columns:1fr auto auto;gap:7px}
  #mfd .mfBrand small{display:none}
  #mfd .mfTop #mfClose{grid-column:3;grid-row:1}
- #mfd .mfTop #mfPractice{grid-column:1}
  #mfd .mfTop button{padding:0 8px;font-size:13px}
  #mfd .mfTop #mfEdit svg{display:none}
  #mfd #mfBadge{justify-self:end}

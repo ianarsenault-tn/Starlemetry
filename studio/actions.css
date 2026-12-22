@@ -11,9 +11,7 @@
 #actionDeck #actionMode{display:flex;align-items:center;gap:9px;color:var(--gold)}
 #actionMode:before{content:"";width:7px;height:7px;background:currentColor;box-shadow:0 0 12px currentColor;border-radius:50%}
 #actionDeck.adLinked #actionMode{color:var(--cyan)}
-#actionLink,#actionPractice{border:1px solid #65dfff73;padding:0 16px;height:40px;border-radius:7px;background:#123b55a6;font-size:14px;font-weight:600}
-#actionPractice{border-color:var(--rail);background:transparent;color:#bed5e7}
-#actionPractice:hover{background:#10344e;color:var(--paper)}
+#actionLink{border:1px solid #65dfff73;padding:0 16px;height:40px;border-radius:7px;background:#123b55a6;font-size:14px;font-weight:600}
 #actionDeck.adReady #actionLink{background:var(--cyan);color:#031825}
 #actionDeck.adReady #actionLink svg{color:inherit}
 #actionDeck.adReady #actionLink:hover{background:#87ebff}
@@ -171,7 +169,7 @@
  #actionDeck header{gap:8px;flex-wrap:wrap}
  #actionDeck h2{font-size:19px;white-space:nowrap}
  #actionDeck #actionMode{font-size:10px;letter-spacing:.04em;gap:4px}
- #actionLink,#actionPractice{padding:0 9px;font-size:12px;height:34px}
+ #actionLink{padding:0 9px;font-size:12px;height:34px}
  #actionLink svg{display:none}
  #actionDeck .close{width:32px;height:32px}
  .adBody{display:flex;flex-direction:column;min-height:auto}
@@ -185,9 +183,7 @@
 @media(max-width:520px){
  #actionDeck header{display:grid;grid-template-columns:1fr auto auto;gap:8px}
  #actionDeck .close{grid-column:3;grid-row:1}
- #actionDeck #actionPractice{grid-column:1;grid-row:2}
- #actionDeck #actionLink{grid-column:2/4;grid-row:2}
- #actionPractice[hidden]+#actionLink{grid-column:1/-1}
+ #actionDeck #actionLink{grid-column:1/-1;grid-row:2}
 }
 @media(max-width:385px){
  .adInspector{grid-template-columns:65px minmax(0,1fr)}

@@ -101,6 +101,8 @@ app.MapDelete("/api/pilot", display.RemovePilot);
 app.MapGet("/api/touch", touch.Status);
 app.MapPost("/api/touch", touch.Start);
 app.MapDelete("/api/touch", touch.Stop);
+app.MapDelete("/api/touch/pairing", touch.Unpair);
+app.MapPost("/api/touch/resume", touch.Resume);
 app.MapPost("/api/actions/trigger", (ActionInput input, HttpContext c) => live.TriggerAction(input,c.RequestAborted));
 app.MapPost("/api/actions/lock", (ActionLock input) => live.LockActions(input));
 app.MapGet("/api/instruments", pins.Read);
@@ -132,6 +134,7 @@ app.MapGet("/api/stream", async (HttpContext c) => {
 app.Lifetime.ApplicationStopping.Register(()=>live.Stop("exit"));
 using var recorderTimer=new Timer(_=>live.Tick(),null,100,100);
 await app.StartAsync();
+await touch.Restore();
 var url=app.Urls.Single()+"/";
 var version = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
 Console.WriteLine($"Starlemetry {version} {(test?"test simulator":"for Star Citizen")}  |  Actions locked at startup  |  SDK sc-5.0.4");

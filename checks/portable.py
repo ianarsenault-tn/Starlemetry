@@ -25,7 +25,7 @@ def check_files(tmp):
         for file in (prefix+'Starlemetry.html','Starlemetry/START HERE.html'):
             content=z.read(file).lower()
             for obsolete in (b'compare models', b'station review', b'test flight', b'end test',
-                             b'test this ship', b'test vehicle', b'next phase', b'rehearsalsample', b'advancedemo'):
+                             b'test this ship', b'test vehicle', b'next phase', b'rehearsalsample', b'advancedemo', b'mfpractice', b'actionpractice'):
                 assert obsolete not in content,(file,obsolete)
         scans=set(ref['classes'].values())-set(ref['sharedScans'])
         scans.update(row['scan'] for row in json.loads((ROOT/'studio/ground-vehicles.json').read_bytes()))
@@ -35,7 +35,8 @@ def check_files(tmp):
         assert sample<=set(expected)
         for n in z.namelist():
             assert n.startswith('Starlemetry/') and '..' not in Path(n).parts
-            assert not n.lower().endswith(('.ctm','.ndjson','instruments.json','display.json','action-pins.json','pilot.json','mfd.json','.tmp','.log','.env'))
+            assert 'touch-keys/' not in n.lower()
+            assert not n.lower().endswith(('touch-device.bin','.ctm','.ndjson','instruments.json','display.json','action-pins.json','pilot.json','mfd.json','.tmp','.log','.env'))
             if n in expected:
                 with z.open(n) as model:
                     assert hashlib.file_digest(model,'sha256').hexdigest()==expected[n],n
@@ -67,7 +68,11 @@ def run():
                 expect(p.locator('#space')).to_have_attribute('data-loaded','Models/microTech.glb')
                 p.keyboard.press('v')
                 expect(p.locator('#mfGrid button')).to_have_count(12)
+                expect(p.locator('#mfPractice,#actionPractice')).to_have_count(0)
                 p.locator('#mfClose').click()
+                p.locator('#quickFlights').click()
+                expect(p.locator('#flightsPanel')).to_be_visible()
+                p.keyboard.press('Escape')
                 p.locator('#openMap').click()
                 expect(p.locator('#mapOverlay')).to_have_attribute('data-loaded','Stanton',timeout=15000)
                 for place,asset in [('Wiley Flats','Wala'),('Port Tressler','Stanton/Port-Tressler')]:

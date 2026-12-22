@@ -11,72 +11,118 @@ using System.Text.Json;
 // endpoints. Only one explicitly chosen IPv4 interface and one peer per session.
 sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : IAsyncDisposable
 {
-    public record StartRequest(string Address,bool Controls);
+    public record StartRequest(string Address,bool Controls,bool Remember=false);
     public record PairRequest(string Code);
     private readonly SemaphoreSlim gate=new(1);
-    private Session? active;
-    private sealed record Host(IPAddress Address,IPAddress Mask,string Name);
+    private volatile Session? active;
+    private string? error;
+    private sealed record Host(IPAddress Address,IPAddress Mask,string Name,string Adapter);
     private static bool Private(IPAddress ip) => ip.GetAddressBytes() is
         [10,_,_,_] or [192,168,_,_] or [172,>=16 and <=31,_,_];
     private IEnumerable<Host> Hosts() {
-        if(simulator) return [new(IPAddress.Loopback,IPAddress.Parse("255.0.0.0"),"Simulator")];
+        if(simulator) return [new(IPAddress.Loopback,IPAddress.Parse("255.0.0.0"),"Simulator","loopback")];
         return NetworkInterface.GetAllNetworkInterfaces()
             .Where(n=>n.OperationalStatus==OperationalStatus.Up && n.NetworkInterfaceType!=NetworkInterfaceType.Loopback)
             .SelectMany(n=>n.GetIPProperties().UnicastAddresses
                 .Where(u=>u.Address.AddressFamily==AddressFamily.InterNetwork && Private(u.Address) && !u.IPv4Mask.Equals(IPAddress.Any))
-                .Select(u=>new Host(u.Address,u.IPv4Mask,n.Name)));
+                .Select(u=>new Host(u.Address,u.IPv4Mask,n.Name,n.Id)));
     }
     public IResult Status() => Results.Json(new {
         hosts=Hosts().Select(h=>new {address=h.Address.ToString(),h.Name}),
-        session=active?.Info()
+        session=active?.Info(),remembered=display.HasDevice,error
     });
     public async Task<IResult> Start(StartRequest input) {
         await gate.WaitAsync();
         try {
-            if(active!=null)return Results.Conflict();
+            if(active!=null || display.HasDevice)return Results.Conflict();
             var host=Hosts().FirstOrDefault(h=>h.Address.ToString()==input.Address);
             if(host==null)return Results.BadRequest();
-            var session=new Session(host,input.Controls,live,display,simulator);
-            try { await session.Listen(); }
-            catch(Exception e) when(e is IOException or SocketException or InvalidOperationException){
-                await session.DisposeAsync();return Results.StatusCode(503);
-            }
-            active=session;
-            _=Expire(session);
+            await Open(host,input.Controls,input.Remember);
             return Status();
         } finally {gate.Release();}
+    }
+    public async Task Restore(bool resume=false){
+        await gate.WaitAsync();
+        try {
+            if(active!=null || display.ReadDevice() is not {} device || (device.Paused&&!resume))return;
+            var host=Hosts().FirstOrDefault(h=>h.Adapter==device.Adapter &&
+                h.Address.ToString()==device.Address && h.Mask.ToString()==device.Mask);
+            if(host==null){
+                error="Reconnect to the original network and choose Resume. If the PC address changed, unpair and scan again.";
+                return;
+            }
+            await Open(host,device.Controls,true,device);
+        } catch(Exception e) when(DisplayStore.PairingError(e) || e is NetworkInformationException){
+            error="Could not restore this device. Try Resume or unpair and scan again.";
+        } finally {gate.Release();}
+    }
+    private async Task Open(Host host,bool controls,bool remember,TouchPairing? device=null){
+        var session=new Session(host,controls,live,display,simulator,remember,device);
+        try {await session.Listen();}
+        catch(Exception e) when(DisplayStore.PairingError(e) || e is SocketException){
+            await session.DisposeAsync();
+            error="Could not open the saved address. Check your PC network and try again.";
+            return;
+        }
+        active=session;
+        error=null;
+        _=Expire(session);
     }
     private async Task Expire(Session session) {
         while(active==session && session.Valid)await Task.Delay(2000);
         await Close(session);
     }
-    private async Task Close(Session? target=null) {
+    private async Task Close(Session? target=null,bool pause=false,bool forget=false) {
         await gate.WaitAsync();
         try {
             if(active!=null && (target==null || active==target)){
                 var session=active;active=null;
                 await session.DisposeAsync();
             }
+            if(forget)display.SaveDevice(null);
+            else if(pause && display.ReadDevice() is {} device)display.SaveDevice(device with {Paused=true});
+            if(forget||pause)error=null;
         } finally {gate.Release();}
     }
-    public async Task<IResult> Stop(){await Close();return Results.NoContent();}
+    public async Task<IResult> Resume(){await Restore(true);return Status();}
+    public async Task<IResult> Stop(){await Close(pause:true);return Results.NoContent();}
+    public async Task<IResult> Unpair(){await Close(forget:true);return Results.NoContent();}
     public async ValueTask DisposeAsync(){await Close();}
 
-    private sealed class Session(Host host,bool controls,Receiver live,DisplayStore display,bool simulator) : IAsyncDisposable
+    private sealed class Session(Host host,bool controls,Receiver live,DisplayStore display,bool simulator,
+        bool remember,TouchPairing? saved) : IAsyncDisposable
     {
         private readonly string code=RandomNumberGenerator.GetInt32(10000000,100000000).ToString();
-        private readonly string token=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+        private string? token;
         private readonly object sync=new();
         private IPAddress? peer;
         private int attempts;
         private long expires=Environment.TickCount64+300_000;
+        private long lastContact;
         private readonly long deadline=Environment.TickCount64+12*60*60*1000L;
         private WebApplication? server;
         private X509Certificate2? certificate;
         private string url="";
-        public bool Valid { get {lock(sync)return Environment.TickCount64<expires;} }
+        // The browser credential survives. A short-lived connection and its
+        // game permissions never survive a restart, reload or idle timeout.
+        public bool Valid {
+            get {
+                lock(sync){
+                    if(expires==0)return false;
+                    if(Environment.TickCount64<expires)return true;
+                    if(saved==null)return false;
+                    if(peer!=null)Disconnect();
+                    return true;
+                }
+            }
+        }
+        private void Disconnect(){
+            peer=null;token=null;
+            live.RevokeTouch(this);
+        }
         public object Info(){
-            lock(sync)return new {url,controls,code=peer==null?code:null,device=peer?.ToString(),
+            lock(sync)return new {url,controls,remember,code=peer==null&&saved==null?code:null,
+                device=Environment.TickCount64-lastContact<15_000?peer?.ToString():null,
                 fingerprint=certificate?.GetCertHashString(HashAlgorithmName.SHA256)};
         }
         private static string Resource(string name) {
@@ -114,7 +160,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             request.CertificateExtensions.Add(new X509KeyUsageExtension(X509KeyUsageFlags.DigitalSignature,true));
             request.CertificateExtensions.Add(new X509EnhancedKeyUsageExtension(new OidCollection {new Oid("1.3.6.1.5.5.7.3.1")},false));
             var now=DateTimeOffset.UtcNow;
-            using var cert=request.CreateSelfSigned(now.AddMinutes(-5),now.AddDays(1));
+            using var cert=request.CreateSelfSigned(now.AddMinutes(-5),now.AddDays(365));
             return X509CertificateLoader.LoadPkcs12(cert.Export(X509ContentType.Pfx),null,X509KeyStorageFlags.Exportable);
         }
         private bool SameNetwork(IPAddress? address) {
@@ -124,23 +170,61 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             for(int i=0;i<4;i++)if((a[i]&m[i])!=(h[i]&m[i]))return false;
             return true;
         }
+        private static string Cookie(HttpContext ctx)=>"__Host-Starlemetry-"+ctx.Connection.LocalPort;
+        private static byte[] Digest(string value)=>SHA256.HashData(System.Text.Encoding.ASCII.GetBytes(value));
+        private IResult Connect(HttpContext ctx,string? credential) {
+            Disconnect();
+            peer=ctx.Connection.RemoteIpAddress;
+            token=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+            lastContact=Environment.TickCount64;
+            expires=lastContact+120_000;
+            if(credential!=null)ctx.Response.Cookies.Append(Cookie(ctx),credential,new CookieOptions{
+                Path="/",HttpOnly=true,Secure=true,SameSite=SameSiteMode.Strict,MaxAge=TimeSpan.FromDays(365)
+            });
+            return Results.Json(new {token,controls,simulator,remember});
+        }
         private IResult Pair(PairRequest input,HttpContext ctx) {
             lock(sync) {
-                if(!Valid || peer!=null || ++attempts>5)return Results.StatusCode(403);
+                if(!Valid || saved!=null || peer!=null || ++attempts>5)return Results.StatusCode(403);
                 if(input.Code!=code){
                     if(attempts==5)expires=0;
                     return Results.StatusCode(403);
                 }
-                peer=ctx.Connection.RemoteIpAddress;
-                expires=Environment.TickCount64+120_000;
-                return Results.Json(new {token,controls,simulator});
+                if(!remember)return Connect(ctx,null);
+                var secret=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+                var device=new TouchPairing(host.Address.ToString(),host.Adapter,host.Mask.ToString(),
+                    ctx.Connection.LocalPort,Convert.ToHexString(Digest(secret)),
+                    certificate!.Export(X509ContentType.Pfx),controls);
+                try {display.SaveDevice(device);}
+                catch(Exception e) when(DisplayStore.PairingError(e)){
+                    expires=0;
+                    return Results.StatusCode(503);
+                }
+                saved=device;
+                return Connect(ctx,secret);
+            }
+        }
+        private IResult Reconnect(HttpContext ctx) {
+            lock(sync){
+                var mode=ctx.Request.Headers["X-Starlemetry-Resume"].ToString();
+                if(!Valid || mode is not ("open" or "retry"))return Results.StatusCode(403);
+                if(saved==null)return Results.NotFound();
+                if(ctx.Request.Cookies[Cookie(ctx)] is not {Length:64} secret ||
+                    !CryptographicOperations.FixedTimeEquals(Digest(secret),Convert.FromHexString(saved.Verifier)))
+                    return Results.StatusCode(403);
+                // Explicitly opening a tab takes over. Do not let a background
+                // reconnect from a previous tab steal it back.
+                if(mode=="retry" && peer!=null && ctx.Request.Headers["X-Starlemetry"]!=token)
+                    return Results.Conflict();
+                return Connect(ctx,secret);
             }
         }
         private bool Authorized(HttpContext ctx) {
             lock(sync) {
                 if(!Valid || peer==null || !peer.Equals(ctx.Connection.RemoteIpAddress)
                    || ctx.Request.Headers["X-Starlemetry"]!=token)return false;
-                expires=Math.Min(deadline,Environment.TickCount64+120_000);
+                lastContact=Environment.TickCount64;
+                expires=Math.Min(saved!=null?long.MaxValue:deadline,lastContact+120_000);
                 return true;
             }
         }
@@ -156,12 +240,21 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
         public async Task Listen(){
             var builder=WebApplication.CreateSlimBuilder(new WebApplicationOptions{Args=[],EnvironmentName="Production"});
             builder.Logging.ClearProviders();
-            certificate=Identity(host.Address);
+            if(saved==null)certificate=Identity(host.Address);
+            else {
+                certificate=X509CertificateLoader.LoadPkcs12(saved.Identity,null,
+                    X509KeyStorageFlags.Exportable);
+                if(certificate.NotAfter.ToUniversalTime()<=DateTime.UtcNow){
+                    certificate.Dispose();
+                    certificate=Identity(host.Address);
+                    saved=saved with {Identity=certificate.Export(X509ContentType.Pfx),Paused=true};
+                }
+            }
             builder.WebHost.UseKestrelHttpsConfiguration().ConfigureKestrel(k=>{
                 k.AddServerHeader=false;
                 k.Limits.MaxRequestBodySize=1024;
                 k.Limits.MaxConcurrentConnections=24;
-                k.Listen(host.Address,0,o=>o.UseHttps(certificate));
+                k.Listen(host.Address,saved?.Port??0,o=>o.UseHttps(certificate));
             });
             server=builder.Build();
             var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html"))
@@ -177,13 +270,14 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
                    req.Host.Value!=$"{host.Address}:{ctx.Connection.LocalPort}" ||
                    (req.Headers.TryGetValue("Origin",out var origin) && origin!="https://"+req.Host.Value) ||
                    (req.Path!="/" && (req.Headers["Sec-Fetch-Site"].ToString() is "cross-site" or "same-site" ||
-                     (req.Path!="/pair" && !Authorized(ctx))))) {
+                     (req.Path!="/pair" && req.Path!="/resume" && !Authorized(ctx))))) {
                     ctx.Response.StatusCode=403;return;
                 }
                 await next();
             });
             server.MapGet("/",()=>Results.Content(html,"text/html"));
             server.MapPost("/pair",Pair);
+            server.MapPost("/resume",(Func<HttpContext,IResult>)Reconnect);
             server.MapGet("/api/vehicle",Vehicle);
             server.MapGet("/api/hull",Hull);
             server.MapGet("/api/mfd",display.ReadMfd);
@@ -196,6 +290,12 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             }
             await server.StartAsync();
             url=server.Urls.Single()+"/";
+            lock(sync){
+                if(saved is {Paused:true}){
+                    saved=saved with {Paused=false};
+                    display.SaveDevice(saved);
+                }
+            }
         }
         public async ValueTask DisposeAsync(){
             lock(sync)expires=0;

@@ -103,6 +103,8 @@ def run(browser):
         print('PASS compact flight and combat views, power faults, weapons, shields and missile warning',flush=True)
         desktop.click('#flightSettings')
         desktop.click('#quickPair')
+        expect(desktop.locator('#touchRemember')).to_be_checked()
+        desktop.uncheck('#touchRemember')
         desktop.click('#touchStart')
         expect(desktop.locator('#touchQr svg')).to_be_visible()
         print('PASS desktop, pilot handle isolation, per-ship edit, QR',flush=True)
@@ -115,13 +117,14 @@ def run(browser):
             with socket.create_connection(('127.0.0.1',urlparse(url).port),timeout=5) as sock:
                 with ssl._create_unverified_context().wrap_socket(sock,server_hostname='127.0.0.1') as tls:
                     assert hashlib.sha256(tls.getpeercert(True)).hexdigest().upper()==session['fingerprint']
-            page=browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,ignore_https_errors=True)
+            page=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,ignore_https_errors=True).new_page()
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.set_default_timeout(7500)
             assert page.request.get(url+'api/vehicle').status==403
             assert page.request.get(url+'api/hull').status==403
             assert page.request.post(url+'pair',data={'code':'00000000'}).status==403
             page.goto(url)
+            expect(page.locator('#mfPractice')).to_have_count(0)
             assert 'starlemetry-key' not in page.content()
             page.fill('#mfCode',session['code'])
             with page.expect_response(url+'pair') as pair_reply:
@@ -140,8 +143,8 @@ def run(browser):
         expect(page.locator('#mfBadge')).to_have_text('View only')
         assert page.request.post(url+'api/actions/list',headers=auth,data={}).status==404
         assert page.request.post(url+'api/actions/trigger',headers=auth,data={}).status==404
-        page.tap('#mfPractice');page.tap('[data-slot="3"]')
-        expect(page.locator('#mfMessage')).to_contain_text('Simulated')
+        expect(page.locator('#mfPractice')).to_have_count(0)
+        expect(page.locator('[data-slot="3"]')).to_be_disabled()
         phase('defense')
         expect(page.locator('#mfShip')).to_have_text('Anvil Carrack')
         page.wait_for_timeout(600)
@@ -149,7 +152,7 @@ def run(browser):
         page.tap('#mfExpand')
         expect(page.locator('#mfExpand')).to_have_attribute('aria-pressed','true')
         expect(page.locator('#mfEdit')).to_be_hidden()
-        expect(page.locator('#mfBadge')).to_have_text('Practice')
+        expect(page.locator('#mfBadge')).to_have_text('View only')
         for w,h in [(390,844),(320,740),(844,390),(1024,768)]:
             page.set_viewport_size({'width':w,'height':h})
             page.wait_for_timeout(220)
@@ -167,8 +170,7 @@ def run(browser):
         expect(page.locator('body')).to_have_class('touchMfd')
         expect(page.locator('#cpPreview')).to_be_visible()
         assert page.locator('#cpPreview').evaluate('img=>img.naturalWidth===384 && img.naturalHeight===384')
-        expect(page.locator('#cpActions button')).to_have_count(1)
-        expect(page.locator('#cpActions button')).to_contain_text('Power on')
+        expect(page.locator('#cpActions button')).to_have_count(0)
         for w,h in [(390,844),(360,740),(844,390),(768,1024),(1024,768),(1280,800)]:
             page.set_viewport_size({'width':w,'height':h})
             page.wait_for_timeout(110)
@@ -189,17 +191,8 @@ def run(browser):
                 page.tap('#cpTabs [data-panel=guns]')
                 expect(page.locator('#cpMounts')).to_be_visible()
                 expect(page.locator('#cpScope')).to_be_in_viewport()
-                page.tap('#cpTabs [data-panel=controls]')
-                expect(page.locator('#cpActions button')).to_be_visible()
                 page.tap('#cpTabs [data-panel=power]')
-        page.tap('#cpActions button')
-        page.tap('#mfConfirm')
-        expect(page.locator('#mfMessage')).to_contain_text('Simulated')
         assert sent.empty()
-        page.wait_for_timeout(500)
-        page.tap('#mfLink')
-        expect(page.locator('#cpActions button')).to_have_count(0)
-        page.tap('#mfPractice')
         page.tap('#mfSwitch')
         page.set_viewport_size({'width':1600,'height':900})
         page.wait_for_timeout(350)
@@ -212,12 +205,18 @@ def run(browser):
         page.screenshot(path=PROOF/'preview-mfd-layout.jpg',quality=94,type='jpeg')
         page.tap('#mfCancel')
         phase('parked')
-        page.tap('#mfLink')
         expect(page.locator('#mfBadge')).to_have_text('View only')
         assert sent.empty()
         desktop.click('#touchStop')
         expect(desktop.locator('#touchSetup')).to_be_visible()
-        page.close()
+        page.context.close()
+        assert not pc('touch')['remembered']
+        # A 0.9 layout used a deploy-only ID for its generic gear button.
+        old=pc('mfd')['Fixture_Light']
+        old[7]=dict(name='v_deploy_landing_system',label='Gear',holdMs=0,color='mint')
+        old[8]=dict(name='v_deploy_landing_system',label='',holdMs=0,color='gold',directional=True)
+        pc('mfd','POST',dict(ship='Fixture_Light',slots=old))
+        desktop.check('#touchRemember')
         desktop.check('#touchCommands');desktop.click('#touchStart')
         expect(desktop.locator('#touchQr svg')).to_be_visible()
         page,url,auth=pair()
@@ -225,6 +224,21 @@ def run(browser):
         page.tap('#mfLink')
         expect(page.locator('#mfBadge')).to_have_text('Simulator')
         expect(page.locator('[data-slot="3"] strong')).to_have_text('Pulse')
+        gear=page.locator('[data-slot="7"]')
+        expect(gear).to_contain_text('Down')
+        gear.tap()
+        assert sent.get(timeout=3)=='action v_toggle_landing_system tap'
+        phase('cruise')
+        expect(gear).to_contain_text('Up')
+        gear.tap()
+        assert sent.get(timeout=3)=='action v_toggle_landing_system tap'
+        phase('gear');page.wait_for_timeout(450)
+        expect(gear).to_be_disabled()
+        expect(gear).to_contain_text('Deploying')
+        phase('low')
+        expect(gear).to_be_enabled()
+        expect(gear).to_contain_text('Down')
+        phase('parked')
         page.tap('[data-slot="3"]')
         assert sent.get(timeout=3)=='action v_invoke_ping 500'
         expect(page.locator('#mfMessage')).to_contain_text('Accepted')
@@ -261,7 +275,9 @@ def run(browser):
         page.tap('[data-slot="4"]');page.tap('#mfMove');page.tap('[data-slot="6"]')
         page.tap('#mfSave')
         expect(page.locator('#mfBadge')).to_have_text('Locked')
-        assert pc('mfd')['Fixture_Light'][6]['name']=='v_lock_all_doors'
+        slots=pc('mfd')['Fixture_Light']
+        assert slots[6]['name']=='v_lock_all_doors'
+        assert slots[7]['name']=='v_toggle_landing_system' and slots[8]['name']=='v_deploy_landing_system'
         page.wait_for_timeout(950)
         page.tap('#mfLink');expect(page.locator('#mfBadge')).to_have_text('Simulator')
         page.tap('#mfSwitch')
@@ -276,15 +292,71 @@ def run(browser):
         expect(page.locator('#mfLayout')).to_have_text('Shared layout')
         phase('parked')
         expect(page.locator('#mfLayout')).to_have_text('Vehicle layout')
+        page.wait_for_timeout(850)
+        phase('directional')
+        page.reload()
+        expect(page.locator('#mfBadge')).to_have_text('Locked')
+        expect(page.locator('#mfLink')).to_have_text('Link simulator')
+        assert page.request.get(url+'api/vehicle',headers=auth).status==403
+        assert not page.evaluate('document.cookie')
+        other=browser.new_page(ignore_https_errors=True)
+        other.goto(url)
+        expect(other.locator('#mfPairTitle')).to_have_text('Device already paired')
+        assert other.request.post(url+'resume',headers={'X-Starlemetry-Resume':'open'}).status==403
+        other.close()
+        page.tap('#mfLink')
+        expect(page.locator('#mfBadge')).to_have_text('Simulator')
+        gear.tap()
+        assert sent.get(timeout=3)=='action v_deploy_landing_system tap'
+        phase('low');expect(gear).to_contain_text('Down')
+        gear.tap()
+        assert sent.get(timeout=3)=='action v_retract_landing_system tap'
+        page.wait_for_timeout(880)
+        fingerprint=pc('touch')['session']['fingerprint']
+        page.reload()
+        expect(page.locator('#mfBadge')).to_have_text('Locked')
+        expect(page.locator('#mfShip')).to_contain_text('Light freighter')
+        expect(page.locator('#mfPractice')).to_have_count(0)
+        assert not errors and sent.empty(),errors
+        print('PASS authenticated phone, reload, untrusted browser, gear toggle, directional fallback, live lock',flush=True)
+        expect(desktop.locator('#touchUnpair')).to_be_visible()
+        second=page.context.new_page()
+        second.goto(url)
+        expect(second.locator('#mfShip')).to_contain_text('Light freighter')
+        expect(page.locator('#mfMessage')).to_contain_text('another tab')
+        page.close()
+        page=second
         desktop.click('#touchStop')
         expect(page.locator('#mfMessage')).to_contain_text('Link lost')
-        assert not errors and sent.empty(),errors
-        page.close()
-        print('PASS paired TLS, restricted endpoints, view-only, hold, confirmation, layout swap, automatic lock, stop',flush=True)
+        expect(page.locator('#mfLink')).to_be_disabled()
+        expect(page.locator('#mfBadge')).to_have_text('Offline')
     with child(launcher,'--no-browser','--simulator') as again:
         base=bridge_url(again);desktop.goto(base)
-        assert pc('mfd')['Fixture_Light'][3]['label']=='Pulse' and pc('touch')['session'] is None
-        print('PASS launcher restart persistence and sharing off by default')
+        assert pc('mfd')['Fixture_Light'][3]['label']=='Pulse'
+        assert pc('touch')['session'] is None and pc('touch')['remembered']
+        desktop.click('#flightSettings');desktop.click('#quickPair')
+        desktop.click('#touchResume')
+        expect(desktop.locator('#touchUrl')).to_have_text(url)
+        expect(page.locator('#mfBadge')).to_have_text('Locked',timeout=12000)
+        assert pc('touch')['session']['fingerprint']==fingerprint
+    with child(launcher,'--no-browser','--simulator') as again:
+        base=bridge_url(again);desktop.goto(base)
+        saved=pc('touch')['session']
+        assert saved['url']==url and saved['code'] is None and saved['fingerprint']==fingerprint
+        page.reload()
+        expect(page.locator('#mfd')).to_be_visible()
+        expect(page.locator('#mfLink')).to_be_disabled()
+        assert pc('touch')['session']['device']
+        desktop.click('#flightSettings');desktop.click('#quickPair')
+        desktop.click('#touchUnpair')
+        expect(desktop.locator('#touchSetup')).to_be_visible()
+        expect(page.locator('#mfMessage')).to_contain_text('Link lost')
+        assert not pc('touch')['remembered'] and not errors,errors
+        page.context.close()
+    with child(launcher,'--no-browser','--simulator') as again:
+        base=bridge_url(again);desktop.goto(base)
+        assert pc('touch')['session'] is None and not pc('touch')['remembered']
+        print('PASS pause, resume, launcher restart, same certificate, unpair across restart')
     desktop.close()
 
 if __name__=='__main__':

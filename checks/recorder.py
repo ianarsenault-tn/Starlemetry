@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from pathlib import Path
 import json, os, re, tempfile, time, uuid
 from playwright.sync_api import sync_playwright, expect
+from exit_launcher import header
 from integration import ROOT, PROOF, CHROME, bridge_url, child, check_denied
 
 @contextmanager
@@ -55,7 +56,13 @@ def run(browser):
         check('meterShip','Fixture • Light freighter')
         expect(item('meterRate')).to_have_text(re.compile(r'^[1-9][0-9].*Hz$'))
         assert not folder.exists(), 'Unrequested recording'
-        click('recordButton')
+        pg.keyboard.press('Escape')
+        click('quickRecord')
+        check('quickRecText','Stop & save')
+        expect(item('diagnostics')).to_be_hidden()
+        header(pg)
+        pg.set_viewport_size({'width':1440,'height':900})
+        pg.keyboard.press('d')
         check('recAction','Stop & save')
         expect(item('diagnoseText')).to_contain_text('REC')
         phase('defense');check('vessel','Anvil Carrack')
@@ -116,8 +123,11 @@ def run(browser):
         pg.set_viewport_size({'width':390,'height':844})
         fits();shot('recorder-narrow')
         pg.set_viewport_size({'width':1440,'height':900})
-        click('recordButton')
-        expect(item('recStatus')).to_contain_text('Flight saved')
+        pg.keyboard.press('Escape')
+        pg.keyboard.press('Shift+r')
+        expect(item('recNotice')).to_contain_text('Flight saved')
+        click('quickFlights')
+        expect(item('flightsPanel')).to_be_visible()
         expect(item('recMini')).to_be_hidden()
         expect(item('recScope')).to_be_hidden()
         expect(pg.locator('.flightRow')).to_have_count(1)
@@ -147,13 +157,14 @@ def run(browser):
         check('signalText','Sim replay')
         click('openActions')
         expect(item('actionLink')).to_be_disabled()
-        check('actionMode','Practice')
-        expect(item('actionNotice')).to_contain_text('Only Practice is available during replay')
+        check('actionMode','Replay')
+        expect(item('actionStage')).to_contain_text('Replay is read-only')
+        expect(item('actionControls')).to_be_hidden()
         pg.keyboard.press('Escape')
         expect(item('transport')).to_be_visible()
         jump('Combat');check('vessel','Anvil Carrack')
         pg.keyboard.press('c')
-        expect(item('mfBadge')).to_have_text('Practice')
+        expect(item('mfBadge')).to_have_text('Replay')
         expect(item('cpShip')).to_have_text('Anvil Carrack')
         expect(item('cpSource')).to_contain_text('Replay')
         expect(item('cpModes').locator('b')).to_have_text(['Lag','Off','On','Locked'])

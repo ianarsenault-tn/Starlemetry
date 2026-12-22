@@ -46,7 +46,7 @@ Before connecting, you can explore **Destinations**, select **Flyby** for a came
 
 The [official telemetry guide](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/) shows the game settings. Starlemetry uses the [CIG sc-5.0.4 SDK](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4) for Star Citizen Alpha 5.0.0.
 
-**Optional controls.** Press **A** in Starlemetry. Choose **Practice** for offline examples. For live use, set **Game Telemetry Actions** to **Yes** in the same game settings, close the game menu and return to your character. Once connected, choose **Unlock live**, select an action and press **Send to game**. The deck starts locked every time you open it.
+**Optional controls.** Press **A** in Starlemetry. For live use, set **Game Telemetry Actions** to **Yes** in the same game settings, close the game menu and return to your character. Once connected, choose **Unlock live**, select an action and press **Send to game**. The deck starts locked every time you open it.
 
 **Share with friends.** In **Flight settings → Share Starlemetry**, choose **Copy link** or **Share via…** where available. Friends can download the published Windows build and open the install guide on the public page.
 
@@ -64,7 +64,7 @@ The [official telemetry guide](https://developers.robertsspaceindustries.com/sc/
 
 ## Next time you fly
 
-Open **Starlemetry.exe** once, use the new browser tab and reconnect with the current game telemetry passphrase. The launcher keeps the passphrase in memory only during the connection. Saved ship layouts load automatically. Recording starts only when you select **Start recording**.
+Open **Starlemetry.exe** once, use the new browser tab and reconnect with the current game telemetry passphrase. The launcher keeps the passphrase in memory only during the connection. Saved ship layouts load automatically. To record, choose **Record** or press **Shift+R** in the dashboard. Repeat to save. Open **Saved flights** with **L** to replay.
 
 ## Troubleshooting
 
@@ -81,7 +81,7 @@ The Windows launcher is unsigned. Download it from the project release page and 
 
 ## Update or remove
 
-Touch layouts live in `mfd.json` and an optional public RSI profile lives in `pilot.json` in the data folder below. Pairing codes and live control permissions expire without being saved.
+Touch layouts live in `mfd.json` and an optional public RSI profile lives in `pilot.json` in the data folder below. Pairing codes and unlocked controls are temporary. **Remember this device** saves the connection under your Windows account. **Pause sharing** before taking the PC to a different network. Choose **Unpair** to remove access before uninstalling.
 
 Close Starlemetry before updating. Extract the new ZIP into a fresh folder and launch the new executable. Keep the old folder until you have confirmed the new version opens correctly.
 

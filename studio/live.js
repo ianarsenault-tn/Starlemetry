@@ -677,6 +677,11 @@ function bind(){
   window.addEventListener('keydown',e=>{
     if(document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey||['INPUT','SELECT'].includes(e.target.tagName))return;
     if(e.key.toLowerCase()==='d'){openDiagnostics();return;}
+    if(e.key.toLowerCase()==='l'&&!e.repeat){$('quickFlights').click();return}
+    if(e.key.toLowerCase()==='r'&&e.shiftKey){
+      if(!e.repeat&&!$('quickRecord').hidden)$('quickRecord').click();
+      return;
+    }
     if(e.key.toLowerCase()==='i'){instruments.open();return;}
     if(e.key.toLowerCase()==='a'&&!e.repeat){actionDeck.open();return;}
     if(e.key.toLowerCase()==='v'&&!e.repeat){mfdDisplay.open();return;}

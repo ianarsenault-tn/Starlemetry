@@ -13,24 +13,36 @@
 <dialog class="cpDialog" id="touchDialog" aria-labelledby="touchTitle">
   <header><div><div class="label">Vehicle MFD</div><h2 id="touchTitle">Pair a device</h2></div><button class="icon close" aria-label="Close device settings"></button></header>
   <div id="touchSetup">
-    <p>Use a phone or tablet on the same trusted private network. Keep Star Citizen set to Local Only. Sharing sends vehicle data and lets this device edit button layouts.</p>
-    <label for="touchAddress">PC network address</label><select id="touchAddress"></select>
-    <label class="cpCheck"><input id="touchCommands" type="checkbox">Allow game controls on this device</label>
-    <p>Controls start locked. Unlocking on one display replaces the previous display’s permission.</p>
+    <p>Connect your phone or tablet to your home Wi-Fi. Keep Star Citizen on Local Only. Your device can see vehicle data and edit layouts.</p>
+    <label for="touchAddress">PC network</label><select id="touchAddress"></select>
+    <label class="cpCheck"><input id="touchRemember" type="checkbox" checked>Remember this device</label>
+    <p id="touchDuration">Sharing resumes when Starlemetry starts on this network.</p>
+    <label class="cpCheck"><input id="touchCommands" type="checkbox">Allow game controls</label>
+    <p>Controls start locked. Unlocking here locks the previous display.</p>
     <button id="touchStart" class="cpGo" disabled>Start pairing</button>
   </div>
   <div id="touchSession" hidden>
     <h3 id="touchMode"></h3>
+    <p id="touchPeer"></p>
     <div id="touchInvite">
       <div id="touchQr" aria-label="QR code for the MFD address"></div>
-      <p>Scan or open <strong id="touchUrl"></strong> on your device. Enter this one-time code within five minutes.</p>
-      <output id="touchCode"></output>
-      <p>The PC creates a temporary HTTPS certificate. If your browser reports it as untrusted, verify the SHA-256 fingerprint before pairing. If you cannot verify it, stop sharing.</p>
-      <code id="touchPrint"></code>
+      <p>Scan with your camera or open <strong id="touchUrl"></strong></p>
+      <div id="touchPin">
+        <p>Enter this code on your device within five minutes.</p>
+        <output id="touchCode"></output>
+      </div>
+      <p id="touchBookmark">Bookmark this page. Reopen it in the same browser to connect automatically.</p>
+      <details><summary>Local HTTPS certificate</summary>
+        <p>This PC creates the certificate. If the browser cannot verify it, stop and check the connection. The SHA-256 fingerprint is shown below.</p>
+        <code id="touchPrint"></code>
+      </details>
     </div>
-    <p id="touchPeer"></p>
-    <p>After pairing, sharing stops after two minutes without contact or after 12 hours. Closing this panel keeps sharing active. To pair again, stop sharing and start a new session.</p>
-    <button id="touchStop">Stop sharing</button>
+    <p id="touchHint"></p>
+    <div class="cpLine">
+      <button id="touchResume" class="cpGo" hidden>Resume</button>
+      <button id="touchStop">Stop sharing</button>
+      <button id="touchUnpair" hidden>Unpair</button>
+    </div>
   </div>
   <p id="touchNote" role="status"></p>
 </dialog>

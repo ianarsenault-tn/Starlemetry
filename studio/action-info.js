@@ -1,7 +1,9 @@
 // Presentation hints only. The live catalog and hold flags always come from the current game session.
 const actionHints={
   v_invoke_ping:['Sensor ping','radar','Send a pulse to reveal nearby contacts. Choose a hold time to charge the ping.'],
-  v_deploy_landing_system:['Landing gear','gear','Toggle the landing system. Check the reported gear position before touchdown.'],
+  v_toggle_landing_system:['Landing gear','gear','Toggle the landing gear. Check its reported position after each command.'],
+  v_deploy_landing_system:['Deploy gear','gear','Lower the landing gear. This action only deploys it.'],
+  v_retract_landing_system:['Retract gear','gear','Raise the landing gear. This action only retracts it.'],
   v_lights:['Exterior lights','light','Toggle the vehicle’s external lights.'],
   v_toggle_docking_request:['Request docking','radio','Send or cancel a docking request for your current target.'],
   v_lock_all_doors:['Lock doors','lock','Lock the vehicle’s doors to restrict entry.'],
@@ -25,11 +27,12 @@ const actionHints={
   v_self_destruct:['Self-destruct','eject','This action can destroy the ship and endanger its crew.'],
   v_jettison_volatile_cargo:['Jettison cargo','eject','Release volatile cargo. Check your surroundings first.']
 };
-const practiceActions=[
-  ['v_invoke_ping','Sensors',true],['v_deploy_landing_system','Flight'],['v_lights','Vehicle'],
+const layoutActions=[
+  ['v_invoke_ping','Sensors',true],['v_toggle_landing_system','Flight'],['v_lights','Vehicle'],
   ['v_toggle_docking_request','Comms'],['v_lock_all_doors','Vehicle'],['v_close_all_doors','Vehicle'],
   ['v_flightready','Flight'],['v_ifcs_speed_limiter_toggle','Flight'],['v_power_set_on','Vehicle'],
   ['v_target_hail','Comms'],['v_toggle_mining_laser_type','Industry'],['v_salvage_toggle_gimbal_mode','Industry'],
+  ['v_deploy_landing_system','Flight'],['v_retract_landing_system','Flight'],
   ['v_scanning_trigger_scan','Sensors'],['v_toggle_qdrive_engagement','Flight'],['v_eject','Flight',false,true]
 ].map(([name,category,holdable=false,guarded=false])=>({name,category,holdable,guarded}));
 

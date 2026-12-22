@@ -74,7 +74,6 @@ body:not([data-motion=minimal])::after,body:not([data-motion=minimal]) dialog[op
  #mfd.mfCockpit .mfTools{order:2;margin-left:0}
  #mfd.mfCockpit #mfBadge{font-size:10px}
  #mfd.mfCockpit .mfTop button{padding:0 6px}
- #mfd.mfCockpit .mfTop #mfPractice{display:none}
  #mfd.mfCockpit .mfTop #mfLink{margin-left:auto}
  .mfPair b{white-space:nowrap}
 }

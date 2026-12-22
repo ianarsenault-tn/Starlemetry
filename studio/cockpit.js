@@ -54,50 +54,71 @@ function setupCockpit(){
     for(const id of ['pilotInput','pilotLoad','pilotCurrent','touchStart'])$(id).disabled=true;
     write('pilotNote','Run Starlemetry.exe to import a profile.');
   }
-  function status({hosts,session}){
-    visible('touchSetup',!session);visible('touchSession',!!session);
+  function status({hosts,session,remembered,error}){
+    clearInterval(watch);
+    const setup=!session&&!remembered,inviting=!!session?.code;
+    visible('touchSetup',setup);visible('touchSession',!setup);
+    visible('touchResume',remembered&&!session);visible('touchUnpair',remembered);
+    visible('touchStop',!!session);
+    write('touchStop',remembered?'Pause sharing':inviting?'Cancel pairing':'Stop sharing');
+    write('touchTitle',remembered?'Paired device':setup||inviting?'Pair a device':'Connected device');
     $('openTouch').classList.toggle('sharing',!!session);
-    write('touchLabel',session?'Sharing on':'Pair device');
+    write('touchLabel',session?'Sharing on':remembered?'Paired device':'Pair device');
     $('quickPair').classList.toggle('sharing',!!session);
     $('quickPair').querySelector('span').textContent=$('touchLabel').textContent;
-    write('touchNote','');
-    if(!session){
+    write('touchNote',error||'');
+    visible('touchInvite',!!session&&(inviting||remembered));
+    visible('touchPin',inviting);visible('touchBookmark',!!session?.remember);
+    write('touchCode',session?.code||'');
+    if(setup){
       $('touchAddress').replaceChildren(...hosts.map(x=>new Option(x.name+' / '+x.address,x.address)));
       $('touchStart').disabled=!hosts.length;
       if(!hosts.length)write('touchNote','No private network found. Connect your PC to your home router and reopen this panel.');
       $('touchCommands').checked=false;
-      clearInterval(watch);return;
+      return;
+    }
+    if(!session){
+      write('touchMode',error?'Device offline':'Sharing paused');
+      write('touchPeer','Pairing saved');
+      write('touchHint','Resume to reconnect. Unpair removes access and requires a new code.');
+      return;
     }
     write('touchMode',session.controls?'Game controls allowed':'Display and layout editing');
-    visible('touchInvite',!!session.code);
-    if(session.code && session.code!==$('touchCode').textContent){
+    if(session.url!==$('touchUrl').textContent||!$('touchQr').firstChild){
       write('touchUrl',session.url);write('touchPrint',session.fingerprint.match(/../g).join(':'));
       const qr=qrcode(0,'M');qr.addData(session.url);qr.make();
       $('touchQr').innerHTML=qr.createSvgTag(5,20);
-    }else if(!session.code)$('touchQr').replaceChildren();
-    write('touchCode',session.code||'');
-    write('touchPeer',session.device?'Connected · '+session.device:'Waiting for one device');
-    clearInterval(watch);
+    }
+    write('touchPeer',session.device?'Connected · '+session.device:inviting?'Waiting for one device':'Waiting for your device');
+    write('touchHint',remembered?'Pause to stop sharing and keep the pairing. Unpair to remove access.':
+      session.remember?'':'One session only. Sharing ends after two minutes away or after 12 hours.');
     if(touch.open)watch=setInterval(()=>refresh('GET'),3000);
   }
   let pending=false;
-  async function refresh(method){
+  async function refresh(method,path='touch'){
     if(pending)return;
     pending=true;
     $('touchStart').disabled=true;
     try{
       if(!key){write('touchNote','Run Starlemetry.exe to pair a device.');return}
-      const reply=await pc('touch',method,method==='POST'?{address:$('touchAddress').value,controls:$('touchCommands').checked}:null);
+      const reply=await pc(path,method,method==='POST'&&path==='touch'?{
+        address:$('touchAddress').value,controls:$('touchCommands').checked,remember:$('touchRemember').checked
+      }:null);
       status(reply||await pc('touch'));
     }catch{
       write('touchNote','Cannot reach the device service. Check your network and reopen this panel.');
+      $('touchStart').disabled=!$('touchAddress').value;
     }finally{pending=false}
   }
   $('openTouch').onclick=()=>{touch.showModal();refresh('GET')};
   $('preferences').addEventListener('toggle',()=>{
     if(key&&$('preferences').open&&!touch.open)refresh('GET');
   });
+  $('touchRemember').onchange=()=>write('touchDuration',$('touchRemember').checked?
+    'Sharing resumes when Starlemetry starts on this network.':'Pair for this session only.');
   $('touchStart').onclick=()=>refresh('POST');
   $('touchStop').onclick=()=>refresh('DELETE');
+  $('touchResume').onclick=()=>refresh('POST','touch/resume');
+  $('touchUnpair').onclick=()=>refresh('DELETE','touch/pairing');
   touch.addEventListener('close',()=>{clearInterval(watch);write('touchCode','');$('touchQr').replaceChildren()});
 }
