@@ -1,0 +1,312 @@
+{
+  "atls": {
+    "reference": "atls",
+    "source": "https://media.robertsspaceindustries.com/e1ob5s8fr9ahb/source.ctm",
+    "sha256": "5135b40f599d32c0ce070eaa934375eb755cca428569bec6f934e0002d80a339",
+    "baseline": [
+      0.58023,
+      0.54324,
+      0.48569
+    ]
+  },
+  "atls-geo": {
+    "reference": "atls-geo",
+    "source": "https://media.robertsspaceindustries.com/ho14c755erc24/source.ctm",
+    "sha256": "5cc05482f2cf944b370f1387fcf037c6d78ba57c415c72e9f9c8b35ad70e02f3",
+    "baseline": [
+      0.57536,
+      0.52399,
+      0.57543
+    ]
+  },
+  "ballista": {
+    "reference": "ballista",
+    "source": "https://media.robertsspaceindustries.com/uott2v11q7fki/source.ctm",
+    "sha256": "d91411b95fbf7f895d1a2d824080bee526ef9939d6cca78611a9088a4c13259a",
+    "baseline": [
+      0.84462,
+      0.63503,
+      0.67108
+    ]
+  },
+  "centurion": {
+    "reference": "centurion",
+    "source": "https://media.robertsspaceindustries.com/q61pn4wdthpvn/source.ctm",
+    "sha256": "0a684541d9e2cc7fdd9f28f45ec4ef5c4af2fa0125d388593697171386bc0de1",
+    "baseline": [
+      0.85283,
+      0.52684,
+      0.62379
+    ]
+  },
+  "csv": {
+    "reference": "csv",
+    "source": "https://media.robertsspaceindustries.com/9elvwjdpctgyk/source.ctm",
+    "sha256": "853b9c954f434144209c8818197b08d32707a6f95b274d3dc0a7f13a0339f74b",
+    "baseline": [
+      0.81637,
+      0.74294,
+      0.76889
+    ]
+  },
+  "cyclone": {
+    "reference": "cyclone",
+    "source": "https://robertsspaceindustries.com/media/pwj6or2stnrmar/source/Cyclone_31_3.ctm",
+    "sha256": "dfda1284dbbe497d84c8e0c8669797f8c2fa769db7a4ec294ae4c6ba72c89b8e",
+    "baseline": [
+      0.70999,
+      0.69198,
+      0.60638
+    ]
+  },
+  "cyclone-aa": {
+    "reference": "cyclone-aa",
+    "source": "https://robertsspaceindustries.com/media/i1bgu8c0m3r8tr/source/TUMBRIL_CYCLONE_AA.ctm",
+    "sha256": "486b329207c791afbdcd0bf88a773832996d95fefe2d7d96a55b98d11757c1a4",
+    "baseline": [
+      0.67561,
+      0.69545,
+      0.55513
+    ]
+  },
+  "cyclone-mt": {
+    "reference": "cyclone-mt",
+    "source": "https://media.robertsspaceindustries.com/jiwipkd7q2ukc/source.ctm",
+    "sha256": "cdf29527aece4152d210edc2921aaed8aa376a4e30466b6e09f8cab99755dcfc",
+    "baseline": [
+      0.71876,
+      0.45822,
+      0.45653
+    ]
+  },
+  "cyclone-rc": {
+    "reference": "cyclone-rc",
+    "source": "https://robertsspaceindustries.com/media/8cadofq6qo4dyr/source/TUMBRIL_CYCLONE_RC.ctm",
+    "sha256": "0e20ff34cac2101b81a1e12310cada0b3dc12b9be3bfafa771e4cc9020e52932",
+    "baseline": [
+      0.68303,
+      0.70432,
+      0.5437
+    ]
+  },
+  "cyclone-rn": {
+    "reference": "cyclone-rn",
+    "source": "https://robertsspaceindustries.com/media/igt24zjwuo5g9r/source/TUMBRIL_CYCLONE_RN.ctm",
+    "sha256": "43e1483ac31903c98601883942bfc6d898de0b072b3712ffd7fa5e907d030e92",
+    "baseline": [
+      0.67588,
+      0.6295,
+      0.52617
+    ]
+  },
+  "cyclone-tr": {
+    "reference": "cyclone-tr",
+    "source": "https://robertsspaceindustries.com/media/b50t19ut6e94tr/source/TUMBRIL_CYCLONE_TR_.ctm",
+    "sha256": "081ec3b1857f9c272dec31a3b2547d03704a3222ef362b3e8765a592a919b7eb",
+    "baseline": [
+      0.64868,
+      0.62809,
+      0.54415
+    ]
+  },
+  "dragonfly": {
+    "reference": "dragonfly",
+    "source": "https://robertsspaceindustries.com/media/l4f6394uo04qor/source/DRAKE-Dragonfly.ctm",
+    "sha256": "e251cccdabf0b15d7eebb2788a17e7d941f2a6715c1e606b7878ad3229f0f896",
+    "baseline": [
+      0.39398,
+      0.53952,
+      0.42269
+    ]
+  },
+  "hoverquad": {
+    "reference": "hoverquad",
+    "source": "https://media.robertsspaceindustries.com/0axxxncetg92w/source.ctm",
+    "sha256": "24cef23e457efc14268ed01141324ca0e9f15d471b4dc169d1dda9a98913f08e",
+    "baseline": [
+      0.57454,
+      0.63563,
+      0.54755
+    ]
+  },
+  "lynx": {
+    "reference": "lynx",
+    "source": "https://media.robertsspaceindustries.com/k23zfbh7qeb8u/source.ctm",
+    "sha256": "835c2e49c387b96396950a338179da90526f9ef23fde1914f2baefe77458d612",
+    "baseline": [
+      0.80896,
+      0.8944,
+      0.75528
+    ]
+  },
+  "mdc": {
+    "reference": "mdc",
+    "source": "https://media.robertsspaceindustries.com/u86byyribprr4/source.ctm",
+    "sha256": "0ce7ba243bd766e47f93a00139f2bfe73192c7edcb9ac494fb09a24c5d95c239",
+    "baseline": [
+      0.82297,
+      0.71614,
+      0.75366
+    ]
+  },
+  "medivac": {
+    "reference": "medivac",
+    "source": "https://media.robertsspaceindustries.com/01ym5jdsmj116/source.ctm",
+    "sha256": "af91756eba80a39c4b6b6ba70d7698a8880ec43aaa738c35fb863c0f7c3e6af4",
+    "baseline": [
+      0.80242,
+      0.85988,
+      0.69394
+    ]
+  },
+  "mtc": {
+    "reference": "mtc",
+    "source": "https://media.robertsspaceindustries.com/2rvc42zfjg5yn/source.ctm",
+    "sha256": "027299b64728d9f7dca04b56d8cb25e63173b0b63b2ca1cebf81fb33dff81cfc",
+    "baseline": [
+      0.81932,
+      0.73657,
+      0.70875
+    ]
+  },
+  "mule": {
+    "reference": "mule",
+    "source": "https://media.robertsspaceindustries.com/r39oa88712znw/source.ctm",
+    "sha256": "ac4c582a7cbce42ca4ede2039bc53dae840282c8e123984810da5a7ea29cf867",
+    "baseline": [
+      0.61038,
+      0.44204,
+      0.5175
+    ]
+  },
+  "nova": {
+    "reference": "nova",
+    "source": "https://robertsspaceindustries.com/media/dic42iqv0y11cr/source/TUMBRIL_NOVA_TANK.ctm",
+    "sha256": "1d798c20c4e7aa4a67065c645580c1f246c30c14e93827674d6f42ac2faa5bb0",
+    "baseline": [
+      0.75649,
+      0.58374,
+      0.67206
+    ]
+  },
+  "nox": {
+    "reference": "nox",
+    "source": "https://robertsspaceindustries.com/media/nwmuqf5rvz9elr/source/Xian_nox2.ctm",
+    "sha256": "c0b94f94da7d5c40c42a47b204c9cfcb9a9563c8e53b86b05e07109eca396ef1",
+    "baseline": [
+      0.6224,
+      0.69571,
+      0.65039
+    ]
+  },
+  "pulse-lx": {
+    "reference": "pulse-lx",
+    "source": "https://media.robertsspaceindustries.com/glwpu3nj4csmg/source.ctm",
+    "sha256": "ea6a16f4a444c87b20170ff8a510f16462ae4d323f9cfdb3c65ee3d394ca2240",
+    "baseline": [
+      0.68622,
+      0.46387,
+      0.59372
+    ]
+  },
+  "roc": {
+    "reference": "roc",
+    "source": "https://media.robertsspaceindustries.com/z4lomjfwpmz1p/source.ctm",
+    "sha256": "8fd2e2db438465fa34189474904c0d13266240ae229c97bbb634be575c2bfd41",
+    "baseline": [
+      0.41916,
+      0.50482,
+      0.51651
+    ]
+  },
+  "roc-ds": {
+    "reference": "roc-ds",
+    "source": "https://media.robertsspaceindustries.com/lkolu1566gbhk/source.ctm",
+    "sha256": "5dadfd2c69c2604940e1691318e73b22083fee39f82e274e053625fb8b92a81e",
+    "baseline": [
+      0.54227,
+      0.51882,
+      0.60782
+    ]
+  },
+  "spartan": {
+    "reference": "spartan",
+    "source": "https://media.robertsspaceindustries.com/u4dgcppvferjr/source.ctm",
+    "sha256": "9c80ab2c39f3c563cda9d2a75c09d64dd3c31701cfba607b381e956396354bd2",
+    "baseline": [
+      0.85751,
+      0.75753,
+      0.74305
+    ]
+  },
+  "storm": {
+    "reference": "storm",
+    "source": "https://media.robertsspaceindustries.com/n1672tvhloxum/source.ctm",
+    "sha256": "212310741f57b7bbea31e22735b08b3e709e8feb43a35d78ac9f58b263b8fe2f",
+    "baseline": [
+      0.71377,
+      0.58116,
+      0.57131
+    ]
+  },
+  "storm-aa": {
+    "reference": "storm-aa",
+    "source": "https://media.robertsspaceindustries.com/3ktsv52k62t3u/source.ctm",
+    "sha256": "87f3dc11f1b75bb81b0819f5b14fbff75a1e75831064b6c9de170a91da2ce596",
+    "baseline": [
+      0.7149,
+      0.59267,
+      0.56086
+    ]
+  },
+  "stv": {
+    "reference": "stv",
+    "source": "https://media.robertsspaceindustries.com/f9pk8cfy0dclh/source.ctm",
+    "sha256": "3d6cfcdbe0ebe7b9235aa11e09dc0e23d584700d4ab9e43a25e0540810841453",
+    "baseline": [
+      0.84599,
+      0.62152,
+      0.69251
+    ]
+  },
+  "ursa": {
+    "reference": "ursa",
+    "source": "https://robertsspaceindustries.com/media/fb0t5mb4tnmqer/source/RSI_URSA_ROVER.ctm",
+    "sha256": "3405a93260001c8d40a2a07759f2c0c0b5d44907f945956d5eb7a65383ed5f38",
+    "baseline": [
+      0.80397,
+      0.83458,
+      0.68383
+    ]
+  },
+  "x1": {
+    "reference": "x1",
+    "source": "https://robertsspaceindustries.com/media/tyhft6nzbm7car/source/ORIGIN_X1.ctm",
+    "sha256": "263ce3df61e28c3e1f65bf197d0fba06993d9e788d21ad11bb8ba666a251c38a",
+    "baseline": [
+      0.74023,
+      0.66468,
+      0.5483
+    ]
+  },
+  "x1-force": {
+    "reference": "x1",
+    "source": "https://robertsspaceindustries.com/media/tyhft6nzbm7car/source/ORIGIN_X1.ctm",
+    "sha256": "263ce3df61e28c3e1f65bf197d0fba06993d9e788d21ad11bb8ba666a251c38a",
+    "baseline": [
+      0.71392,
+      0.66735,
+      0.52404
+    ]
+  },
+  "x1-velocity": {
+    "reference": "x1-velocity",
+    "source": "https://robertsspaceindustries.com/media/8bzyhqppqtpf0r/source/ORIGIN_X1_VELOCITY.ctm",
+    "sha256": "3ef27cd42cb27d33dc9da391391360b1bfc0a6d909df6501716cb645abc47ad6",
+    "baseline": [
+      0.73213,
+      0.70055,
+      0.51599
+    ]
+  }
+}

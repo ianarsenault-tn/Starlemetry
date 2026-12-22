@@ -28,7 +28,7 @@ Keep these files together. To move Starlemetry, move the whole extracted folder.
 ## Connect to Star Citizen
 
 1. Start Star Citizen on the same PC. In the game, open **Options → Comms, FOIP, VR & Head Tracking**.
-2. Set **Local Services Access** to **Local Only** and **Game Telemetry** to **Yes**. Leave **Game Telemetry Actions** off. For **Server FPS**, **Ping** and other performance readings, set **Game Telemetry Debug Info** to **Yes**.
+2. Set **Local Services Access** to **Local Only** and **Game Telemetry** to **Yes**. You can leave **Game Telemetry Actions** off for the dashboard. For **Server FPS**, **Ping** and other performance readings, set **Game Telemetry Debug Info** to **Yes**.
 3. Copy the **Game Telemetry Passphrase** shown in the game. Keep it private. Never enter your RSI account password in Starlemetry.
 4. In the Starlemetry tab, select **Connect** near the upper right. Paste the passphrase into **Game telemetry passphrase** and select **Connect locally**.
 
@@ -41,6 +41,10 @@ Keep these files together. To move Starlemetry, move the whole extracted folder.
 **Personalize the display.** Open **Flight settings**. To add a character portrait, paste a screenshot with **Ctrl+V** or select **Choose image**. Drag and zoom to frame your character, then select **Save portrait**. Turn **Show character portrait** off to hide it. Choose **Economy** under **Rendering quality** if you want to reduce GPU use.
 
 The [official telemetry guide](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/) shows the game settings. Starlemetry uses the [CIG sc-5.0.4 SDK](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4) for Star Citizen Alpha 5.0.0.
+
+**Optional controls.** Press **A** in Starlemetry to practice without sending commands. For live use, set **Game Telemetry Actions** to **Yes** in the same game settings, close the game menu, return to your character and select **Unlock live**. The deck starts locked every time you open it.
+
+**Share with friends.** In **Flight settings → Share Starlemetry**, choose **Copy link** or **Share via…** where available. Friends can download the published Windows build and open the install guide on the public page.
 
 ## Close Starlemetry
 

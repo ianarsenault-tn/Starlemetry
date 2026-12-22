@@ -43,11 +43,11 @@ def render(file):
             parts.append('<p>'+inline(line)+'</p>')
     return '\n'.join(parts)
 
-def build():
+def build(destination=ROOT/'START HERE.html'):
     template=(ROOT/'tools/guide.html').read_text('utf8')
     body='\n'.join(render(name+'.md') for name in GUIDES)
     logo=data(ROOT/'brand/Starlemetry-horizontal.svg','svg+xml')
     template=template.replace('GUIDE_ICON',data(ROOT/'brand/Starlemetry-app.svg','svg+xml'))
-    (ROOT/'START HERE.html').write_text(template.replace('<!--GUIDES-->',body).replace('LOGO_URL',logo),encoding='utf8')
+    destination.write_text(template.replace('<!--GUIDES-->',body).replace('LOGO_URL',logo),encoding='utf8')
 
 if __name__=='__main__':build()

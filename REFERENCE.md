@@ -23,7 +23,7 @@ The fleet browser includes 262 spacecraft labels across 107 base hull designs pl
 ## Connect to the game
 
 1. Run `Starlemetry.exe` on the gaming PC. It opens a browser tab on a temporary local port. Keep the console window open. The Windows release includes its own x64 runtime.
-2. In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Set **Game Telemetry** to **Yes** and **Local Services Access** to **Local Only**. For the optional performance readings, enable **Game Telemetry Debug Info**. Leave **Game Telemetry Actions** off. See [RSI’s setup instructions](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/).
+2. In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Set **Game Telemetry** to **Yes** and **Local Services Access** to **Local Only**. For the optional performance readings, enable **Game Telemetry Debug Info**. Enable **Game Telemetry Actions** only if you want live controls. See [RSI’s setup instructions](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/).
 3. In the tab opened by Starlemetry, choose **Connect** and enter the **Game Telemetry Passphrase** copied from game settings. Never enter an RSI password. The local app uses the passphrase only to authenticate the SDK stream.
 4. Move the tab to your second monitor. The display follows your surroundings on foot and switches to flight data when you take the pilot seat of a spaceship. Select **Live → Disconnect and return to atlas** to keep the launcher open. To quit, select **Exit** at the top right and confirm **Exit Starlemetry**. If recording, choose **Save & exit**. You can also press **Ctrl+C** in the console. Closing just the browser tab leaves the launcher running.
 
@@ -78,7 +78,17 @@ Short interruptions are preserved and the bridge retries automatically. An expli
 | Airborne to landed | Twelve-second touchdown summary followed by the on-pad systems display |
 | No fresh sequence for over two seconds | Signal loss with the instruments cleared |
 
-While flying, select **Ship systems** or **Landing instruments** to keep that panel open, then **Auto view** to release it. Landing and quantum travel take priority over the systems display. Select the sliders icon in the header for **Flight settings**. Instrument pins, rendering quality, final approach focus and the optional portrait persist across sessions. Other controls apply to the current tab until you reload. Starlemetry never operates the ship.
+While flying, select **Ship systems** or **Landing instruments** to keep that panel open, then **Auto view** to release it. Landing and quantum travel take priority over the systems display. Select the sliders icon in the header for **Flight settings**. Instrument pins, action favorites, rendering quality, final approach focus and the optional portrait persist across sessions.
+
+### Game actions
+
+Press **A** for Practice. **Unlock live** calls `ListTriggerableActions` through the authenticated local receiver. The resulting control session belongs to the current player context. The bridge checks the exact action ID, hold flag and duration, confirmation for high-impact operations and the current session before calling `TriggerGameAction`. The game applies its own filters and rate limits. A successful response acknowledges the request. State indicators continue to come from the telemetry stream.
+
+The bridge enforces a minimum of 250 ms between requests and rejects overlapping holds of the same action. A zero duration omits `hold_ms`. The game handles the release of a timed press. The dashboard never queues or repeats a command. Stream interruption, stale frames, a game menu, a seat change or a new connection invalidate the control session. Locking cannot recall an already accepted command.
+
+Favorites save in `action-pins.json` beside display preferences, or in browser storage for offline file mode. The flight recorder never stores control sessions or command requests. Replays use Practice. See [CIG game actions](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/#game-actions) and the [SDK message definitions](sdk/sc/game/telemetry/v1/api.proto).
+
+**Flight settings → Share Starlemetry** uses the fixed public website URL for the share sheet and clipboard. Sharing is independent of telemetry and the local launch address.
 
 ### Customize instruments
 

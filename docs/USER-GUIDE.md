@@ -6,7 +6,25 @@ For your first session, open **Starlemetry.exe**, leave its launcher window open
 
 Select **Destinations** and search for **microTech**. Choose **Test flight** for a 66-second simulation from walking to touchdown. Select **Fleet** and then **Test this ship** to start paused on the pad in a particular ship. Press **Space** to resume or use **Next phase** to jump to combat, quantum travel or approach.
 
-![Starlemetry displaying a simulated jump to microTech](screenshots/quantum.jpg)
+![Starlemetry displaying a simulated jump to Port Tressler above microTech](screenshots/quantum.jpg)
+
+## Use the action deck
+
+![Practice with Sensor ping selected and a hold of 2.5 seconds](screenshots/action-deck.jpg)
+
+1. Press **A** in the Starlemetry tab or select the four-square icon next to Flight settings. The deck opens in **Practice**. Try **Sensor ping**, adjust the duration slider and press **Try action**. Practice uses examples and sends nothing to Star Citizen.
+2. Search by name or action ID, or filter by category. Select the star to save up to nine **Favorites** on this PC. Favorites missing from the current list appear under **Unavailable favorites**, where you can remove them.
+3. To control the game, enable **Game Telemetry Actions** in **Options → Comms, FOIP, VR & Head Tracking** in Star Citizen. Connect locally, close the game menu and return to your character. Select **Unlock live** to load the non-combat actions reported by the [official SDK](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/#game-actions).
+4. Select a tile to inspect its name, ID and available readings. The slider appears only for actions that support a hold. The left end sends a tap. A timed press lasts up to 10 seconds and the game handles release.
+5. Choose **Send to game** once. For actions such as ejecting or switching off power, check the warning and choose **Confirm** or **Cancel**. An unanswered confirmation expires. **Accepted** means the game received the request. Check the reported state or the game to verify the result. If a request is blocked, check your seat and mode. There is no automatic retry.
+
+**Lock deck** returns to Practice. Closing the deck, hiding the tab, changing seats, opening a game menu or losing telemetry also locks control. A command already sent may still take effect. Test flights and recordings cannot operate the game. To disable actions for all telemetry clients, turn off **Game Telemetry Actions** in Star Citizen.
+
+## Share Starlemetry
+
+![The sharing panel in Flight settings with the public download link](screenshots/share.jpg)
+
+Open **Flight settings → Share Starlemetry** beside the user guide. Choose **Preview** to see the download and setup page, **Copy link** to paste it into a chat, or **Share via…** to choose a sharing app if your browser supports it. If clipboard access is blocked, press **Ctrl+C** on the selected link. Sharing uses the public website. Your local dashboard address, passphrase, portrait, layouts and recordings stay private.
 
 ## Add a character portrait
 
@@ -37,7 +55,7 @@ For example, try **Speed**, **Weakest face**, **Guns ready** and **Decoys** in a
 
 ## Read the flight deck
 
-**Missing Server FPS or Ping?** If the live connection has no performance data, a setup notice explains how to enable it. In Star Citizen, go to **Options → Comms, FOIP, VR & Head Tracking** and set **Game Telemetry Debug Info** to **Yes**. Leave **Game Telemetry Actions** off. The notice clears as soon as performance data arrives. If you dismiss it, hover over a blank performance instrument or press **I** and choose **Performance** for help.
+**Missing Server FPS or Ping?** If the live connection has no performance data, a setup notice explains how to enable it. In Star Citizen, go to **Options → Comms, FOIP, VR & Head Tracking** and set **Game Telemetry Debug Info** to **Yes**. These readings are independent of **Game Telemetry Actions**. The notice clears as soon as performance data arrives. If you dismiss it, hover over a blank performance instrument or press **I** and choose **Performance** for help.
 
 If client FPS is already updating, the game is sending debug data. Ping needs a server connection and Server FPS can take longer to appear while the server sends its first statistics.
 

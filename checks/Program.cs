@@ -17,6 +17,36 @@ await app.StopAsync();
 
 sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
     internal static volatile string Phase="menu";
+    static void CheckCaller(ServerCallContext ctx) {
+        if(ctx.RequestHeaders.GetValue("authorization")!="Bearer starlemetry-test-fixture")
+            throw new RpcException(new Status(StatusCode.Unauthenticated,""));
+        if(Phase=="denied")throw new RpcException(new Status(StatusCode.PermissionDenied,""));
+    }
+    public override async Task<ListTriggerableActionsResponse> ListTriggerableActions(
+        ListTriggerableActionsRequest request, ServerCallContext ctx) {
+        CheckCaller(ctx);
+        var response=new ListTriggerableActionsResponse();
+        if(Phase=="empty")return response;
+        if(Phase=="slow")await Task.Delay(900,ctx.CancellationToken);
+        foreach(var (id,group) in new[]{
+            ("v_invoke_ping","Sensors"),("v_lights","Vehicle"),("v_deploy_landing_system","Flight"),
+            ("v_eject","Flight"),("v_lock_all_doors","Vehicle"),("v_ifcs_speed_limiter_toggle","Flight"),
+            ("v_power_set_off","Power"),("v_close_all_doors","Vehicle"),("v_target_hail","Comms"),
+            ("newAction<test>","Other <SDK>")
+        })response.Actions.Add(new TriggerableAction{ActionName=id,Category=group,Holdable=id=="v_invoke_ping"});
+        return response;
+    }
+    public override Task<TriggerGameActionResponse> TriggerGameAction(
+        TriggerGameActionRequest request, ServerCallContext ctx) {
+        CheckCaller(ctx);
+        Console.WriteLine($"action {request.ActionName} {(request.HasHoldMs?request.HoldMs.ToString():"tap")}");
+        return Task.FromResult(new TriggerGameActionResponse{Status=Phase switch {
+            "limited"=>TriggerGameActionStatus.RateLimited, "inactive"=>TriggerGameActionStatus.MapInactive,
+            "filtered"=>TriggerGameActionStatus.Filtered, "failed"=>TriggerGameActionStatus.Failed,
+            "unknown"=>TriggerGameActionStatus.UnknownAction,"hold"=>TriggerGameActionStatus.HoldNotAllowed,
+            _=>TriggerGameActionStatus.Ok
+        }});
+    }
     public override async Task TelemetryStream(TelemetryStreamRequest request,
         IServerStreamWriter<TelemetryStreamResponse> responseStream,ServerCallContext ctx){
         if(ctx.RequestHeaders.GetValue("authorization")!="Bearer starlemetry-test-fixture")
@@ -41,7 +71,7 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
     private static TelemetryStreamResponse Frame(string phase,ulong seq,bool first){
         var frame=new TelemetryStreamResponse {
             Header=new(){Sequence=seq,GameTimeUnixMs=1800000000000+(long)seq*50},
-            Game=new(){State=(GameState)(phase=="menu"?1:3),GameMode="NOT_PART_OF_FLIGHT_DATA"}
+            Game=new(){State=(GameState)(phase=="menu"?1:3),MenuOpen=phase=="overlay",GameMode="NOT_PART_OF_FLIGHT_DATA"}
         };
         if(phase=="menu")return frame;
         var actor=new ActorState{

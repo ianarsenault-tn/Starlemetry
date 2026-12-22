@@ -13,6 +13,34 @@ sealed class DisplayStore(bool simulator)
     string FilePath => Path.Combine(directory, "display.json");
     readonly object gate = new();
 
+    // Store only action names. The ability to send a command is never saved.
+    public IResult ActionPins() => ActionPins(null);
+    public IResult ActionPins(string[]? pins)
+    {
+        var file=Path.Combine(directory,"action-pins.json");
+        try {
+            lock(gate) {
+                if(pins==null) {
+                    if(!File.Exists(file) || new FileInfo(file).Length>1024) return Results.Json(Array.Empty<string>());
+                    return Results.Json(JsonSerializer.Deserialize<string[]>(File.ReadAllBytes(file)) ?? []);
+                }
+                if(pins.Length>9 || pins.Distinct().Count()!=pins.Length ||
+                   pins.Any(s=>string.IsNullOrWhiteSpace(s) || s.Length>160 || s.Any(char.IsControl)))
+                    return Results.BadRequest();
+                var bytes=JsonSerializer.SerializeToUtf8Bytes(pins);
+                if(bytes.Length>1024) return Results.BadRequest();
+                Directory.CreateDirectory(directory);
+                var temp=Path.Combine(directory,Path.GetRandomFileName());
+                try {
+                    File.WriteAllBytes(temp,bytes);
+                    File.Move(temp,file,true);
+                } finally { File.Delete(temp); }
+                return Results.NoContent();
+            }
+        } catch(JsonException) { return Results.Json(Array.Empty<string>()); }
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException) { return Results.StatusCode(503); }
+    }
+
     static bool Valid(Settings value) =>
         value.Quality is "eco" or "balanced" or "high" &&
         (value.Portrait is null || value.Portrait is { Length: <= 192 * 1024 } and [255, 216, 255, .., 255, 217]);

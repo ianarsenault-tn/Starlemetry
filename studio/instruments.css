@@ -41,6 +41,19 @@ body.hasReadings #statusBar .readingSlot:first-of-type b{font-size:clamp(18px,1.
 #configureMetrics:hover{border-color:#56c4ffb0}
 #playerGuide{display:inline-flex;gap:6px;color:var(--cyan);font-size:14px;padding:10px 0 3px;text-decoration:none}
 #playerGuide:hover{text-decoration:underline}
+.prefLinks,.shareTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px}
+.prefLinks{justify-content:space-between;margin-top:8px}
+.prefLinks #playerGuide{padding:6px 0}
+#shareStarlemetry{gap:7px;color:var(--ice);padding:6px 0}
+#shareStarlemetry[aria-expanded=true],#shareStarlemetry:hover{color:var(--cyan)}
+#shareStarlemetry svg,.shareTools svg{width:16px;height:16px}
+#sharePanel{padding:16px;margin-top:8px;border:1px solid var(--wire);border-radius:10px;background:#0414278c}
+#sharePanel p{font-size:14px;margin:6px 0 10px}
+#sharePanel #shareUrl{width:100%;font:13px var(--mono);color:var(--paper);padding:10px}
+.shareTools{margin-top:12px}
+.shareTools .plain{padding:8px 12px;min-height:36px}
+#sharePanel #shareResult{color:var(--cyan);margin:10px 0 0}
+#shareResult:empty{display:none}
 /* Ship layouts are independent of the live, rehearsal and replay sources. */
 #metricPanel{--edge:clamp(18px,2.6vw,38px);padding:0;width:min(94vw,1000px);max-height:min(92dvh,930px);border-radius:15px;
   background:radial-gradient(ellipse at 18% -20%,#143c5e,transparent 65%),#061525}

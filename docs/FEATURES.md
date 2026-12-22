@@ -2,6 +2,9 @@
 
 ## Flight deck
 
+- **Action deck** opens with **A**. Explore simulated controls, filter the current game list, save nine favorites and send individual taps or supported timed holds after unlocking.
+- **Share Starlemetry** in Flight settings offers a public download and installation link. The system share menu appears in supported browsers.
+
 - **Automatic views** follow the pilot from walking and takeoff through cruise, combat, quantum travel and landing.
 - **Quantum destinations** keep the site name on screen and show the planet or moon for known surface locations. Stations with their own models keep them.
 - **Per-ship layouts** save six ordered slots, with a shared fallback and independent layouts for variants. Set up a ship in advance or save one while flying.
@@ -27,7 +30,7 @@
 ## Explore and review
 
 - **3D atlas** includes 237 modeled destinations in Stanton, Pyro and Nyx, including labeled preview and retired entries. Worlds feature varied relief and atmospheric lighting. Stations have illuminated structures and beacons.
-- **Fleet** includes 175 spacecraft holograms for 178 configurations and 40 rebuilt ground, suit and gravlev holograms covering 53 vehicle entries. Some editions share models. Artwork is illustrative.
+- **Fleet** includes 175 spacecraft holograms for 178 configurations and 40 ground, suit and gravlev designs for 53 entries. Preview 3 refines 31 designs used by 42 entries. Inspect the ROC-DS operator seat, Centurion turret, Cyclone equipment and gravlev profiles in 3D. Some editions share a body.
 - **Test flight** lets you rehearse a route and check layouts without a game connection.
 - **Diagnostics** shows frame age, update rate, gaps, repeated frames and flight events.
 - **Flight debrief** summarizes time by activity, fuel use, combat losses, peak load and landings for the current session or a full recording.
@@ -37,6 +40,6 @@
 
 ## Compatibility
 
-Starlemetry is a read-only Windows companion. It uses [CIG’s telemetry service](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/) on the gaming PC. It cannot fly the ship, operate controls, determine the assigned landing pad or guarantee an exact model for every reported name. Readings depend on the game version, seat, vehicle and enabled telemetry options.
+Starlemetry uses [CIG’s telemetry service](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/) on the gaming PC. Controls start locked. Only individually requested actions on the current game list can be sent. Starlemetry cannot automate flight, determine the assigned landing pad or guarantee an exact model for every reported name. Readings depend on the game version, seat, vehicle and enabled telemetry options.
 
 This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.

@@ -62,7 +62,7 @@ def build():
            'FLIGHT':read('flight.js')+read('recordings.js'),'APP':read('live.js'),'RECORDER':read('diagnostics.js'),
            'DECK':read('deck.js')+read('rehearsal.js')}
     html=branded(read('live.html'))
-    parts['STYLE']+=read('hangar.css')+read('motion.css')+read('instruments.css')+read('operations.css')+read('focus.css')+read('guidance.css')
+    parts['STYLE']+=read('hangar.css')+read('motion.css')+read('instruments.css')+read('operations.css')+read('focus.css')+read('guidance.css')+read('actions.css')
     ships=json.loads(read('ships.json'))
     references=json.loads(read('ship-references.json'))
     lookup=references['classes']
@@ -78,7 +78,8 @@ def build():
     previews.update(json.loads(read('ground-previews.json')))
     parts['DATA']+='const fleet='+json.dumps(ships+vehicles,ensure_ascii=False,separators=(',',':'))+';const shipPreviews='+json.dumps(previews)+';'
     parts['DECK']+=read('hangar.js')+read('flight-art.js')+read('motion.js')+read('trace.js')+read('instruments.js')+read('operations.js')+read('portrait.js')+read('guidance.js')
-    for section in ('diagnostics','deck','preferences','hangar','instruments'):
+    parts['DECK']+=read('actions.js')+read('share.js')
+    for section in ('diagnostics','deck','preferences','hangar','instruments','actions'):
         html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))
     for key,value in parts.items():html=html.replace('/*'+key+'*/',value)
     assert '<!--BRIDGE-->' in html and len(entries)==len(thumbs)
