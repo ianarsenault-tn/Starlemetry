@@ -4,11 +4,18 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.9 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.9/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.9)
+**[Download Starlemetry 0.10 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.10/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.10)
 
 [Try the interactive console](https://ianarsenault-tn.github.io/Starlemetry/#console) · [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in version 0.9
+## New in version 0.10
+
+- **Pair once.** Bookmark the MFD in the same browser. Starlemetry remembers one device and keeps commands locked when you reconnect. Use **Pause sharing** to keep the pairing or **Unpair** to remove it.
+- **Raise and lower your landing gear.** The **Landing gear** button now handles both directions. Separate **Deploy gear** and **Retract gear** commands remain available when the game offers them.
+- **Record and replay from the dashboard.** Press **Shift+R** to start or stop recording and **L** to open your saved flights.
+- **Live controls only.** The desktop and paired controls stay locked until you enable them. Replay is read-only. Explore simulated controls and the Stanton map in the [browser demo](https://ianarsenault-tn.github.io/Starlemetry/#console).
+
+## Combat, power and flight instruments
 
 Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check which shield face took a hit, how many weapons are ready in your active group and which systems are switched on. The ship hologram and shield ring stay in view as readings change.
 
@@ -25,7 +32,7 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 | **Flight settings** | **Day and night brightness** |
 | ![Landing and instrument preferences](docs/screenshots/settings.jpg) | ![Brightness, motion and rendering options](docs/screenshots/display-settings.jpg) |
 
-[Read the 0.9 patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
+[Read the 0.10 patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
 
 ## Record and replay a flight
 
@@ -37,7 +44,7 @@ Press **V** to open the [Vehicle MFD](docs/USER-GUIDE.md#use-the-vehicle-mfd). C
 
 ![Anvil Carrack vehicle MFD with simulated readings and 12 touch buttons](docs/screenshots/touch-mfd.jpg)
 
-- **Pair a phone or tablet.** Choose **Flight settings → Pair device** on your PC. Keep Star Citizen on **Local Only**. On a trusted private network, [follow the pairing guide](docs/USER-GUIDE.md#pair-a-phone-or-tablet) to scan the QR code and enter the eight-digit code. The game passphrase stays on the PC.
+- **Pair a phone or tablet.** Choose **Flight settings → Pair device** on your PC. Keep Star Citizen on **Local Only**. On a trusted private network, [follow the pairing guide](docs/USER-GUIDE.md#pair-a-phone-or-tablet) to scan the QR code and enter the eight-digit code. The game passphrase stays on the PC. The MFD uses a local certificate. Stop if your browser cannot verify the connection.
 - **Customize the buttons.** Choose **Edit layout** to assign actions, change labels, colors and hold times, or swap positions. Save one default or a layout for each vehicle class. Editing locks live controls.
 - **Reconnect automatically.** Leave **Remember this device** checked and bookmark the MFD in the same browser. Use **Pause sharing** to temporarily stop access or **Unpair** to forget the device. Device sharing and game control permission are optional. After you enable controls and choose **Unlock live**, one tap can send a command immediately.
 - **Load a public RSI profile.** [Look up a handle](docs/USER-GUIDE.md#load-an-rsi-profile) to show the pilot on the PC MFD. The paired display and flight recorder receive no profile fields.
