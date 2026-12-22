@@ -4,11 +4,19 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Beta 3 Preview 4 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.1.0-beta.3.preview.4/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.1.0-beta.3.preview.4)
+**[Download Beta 3 Preview 5 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.1.0-beta.3.preview.5/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.1.0-beta.3.preview.5)
 
 [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in Beta 3 Preview 4
+## New in Beta 3 Preview 5
+
+- **Lower texture memory use.** Planets and moons keep their full-resolution artwork. The renderer stores cloud and roughness data in a single channel and skips uniform maps.
+- **Fewer loads in orbit.** Fly from microTech to Port Tressler and back using one copy of the planet. Changing destinations also releases unfinished model loads.
+- **Lighter flight instruments.** The altitude scale moves as one piece. Starlemetry keeps the last 20 seconds of vertical speed ready for approach and draws the graph when you open the landing view.
+
+Keep your preferred quality and motion settings. Preview 5 preserves the animation rates and telemetry sampling. See the [release notes](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.1.0-beta.3.preview.5) for measurements and upgrade steps.
+
+## Before your first flight
 
 - **Set up instruments before boarding.** Open **Fleet**, pick a ship or vehicle and select **Edit layout**. Pin up to six readings. Starlemetry loads that layout when you take the controls.
 - **Start from the atlas.** Browse destinations, choose **Flyby** for a camera pass or select **Connect** to follow your game. The old scripted flight and station comparison screens have been retired.

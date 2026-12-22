@@ -61,6 +61,7 @@ python -B checks/integration.py
 python -B checks/recorder.py
 python -B checks/exit_launcher.py
 python -B checks/flight_deck.py
+python -B checks/render_cost.py
 python -B checks/motion.py
 python -B checks/hangar.py
 python -B checks/catalog_check.py
