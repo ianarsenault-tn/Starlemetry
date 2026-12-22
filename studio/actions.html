@@ -1,0 +1,74 @@
+<dialog id="actionDeck" aria-labelledby="actionTitle">
+  <header>
+    <div class="adHeading">
+      <div class="label">Game telemetry</div>
+      <h2 id="actionTitle">Action deck</h2>
+    </div>
+    <div id="actionMode" class="label">Practice</div>
+    <button id="actionLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg><span id="actionLinkText">Unlock live</span></button>
+    <button class="icon close" aria-label="Close action deck"></button>
+  </header>
+  <div id="actionNotice" role="status" hidden></div>
+  <div class="adBody">
+    <section class="adLibrary" aria-label="Available actions">
+      <div class="adTools">
+        <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="actionSearch" aria-label="Search actions" autocomplete="off" placeholder="Search actions" maxlength="160"></label>
+        <select id="actionCategory" aria-label="Action category"></select>
+      </div>
+      <div class="adTabs">
+        <button id="actionAll" aria-pressed="true">All actions <span id="actionTotal"></span></button>
+        <button id="actionPinned" aria-pressed="false">Favorites <span id="actionCount"></span></button>
+        <span id="actionResults"></span>
+      </div>
+      <div id="actionGrid" role="group" aria-label="Select an action"></div>
+      <details id="actionMissing" hidden><summary>Unavailable favorites</summary><div></div></details>
+      <div id="actionEmpty" hidden><p id="emptyActionsText"></p><button class="plain" id="resetActions">Show all actions</button></div>
+    </section>
+    <section class="adInspector" aria-label="Selected action" id="actionInspector">
+      <div class="adTopLine">
+        <div class="label" id="actionGroup"></div>
+        <button id="actionStar" aria-label="Favorite this action" aria-pressed="false" title="Add to favorites">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5.1 5 .95 7.1L12 18.1l-5.85 3.4.95-7.1L2 9.4l7-.9z"/></svg>
+        </button>
+      </div>
+      <div class="adScope" aria-hidden="true">
+        <svg id="actionDial" viewBox="-140 -121 280 242">
+          <defs>
+            <radialGradient id="adCore"><stop stop-color="#1dc7f8" stop-opacity=".18"/><stop offset="1" stop-color="#29deff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="adScan"><stop stop-color="#39deff" stop-opacity="0"/><stop offset="1" stop-color="#39deff" stop-opacity=".25"/></linearGradient>
+          </defs>
+          <circle r="116" fill="url(#adCore)" stroke="none"/>
+          <g stroke-width="1" stroke="#4289ad">
+            <path id="actionTicks"/>
+            <circle r="99" stroke-opacity=".55"/><circle r="76" stroke-dasharray="1 6" stroke-opacity=".8"/>
+            <path d="M-137 0h72m130 0h72M0-114v50M0 64v50M-85-85l43 43m84 84 43 43M85-85 42-42m-84 84-43 43" stroke-opacity=".4"/>
+          </g>
+          <g class="adSweep"><path d="M0 0-91-19A93 93 0 0 1 0-93Z" fill="url(#adScan)" stroke="none"/><path d="M0-93V-55" stroke-width="1"/></g>
+          <circle class="adOrbit" r="88" pathLength="100" stroke-dasharray="17 3 2 5 15 8" stroke-width="2" opacity=".7"/>
+          <path d="M-115-5l6 5-6 5M115-5l-6 5 6 5" stroke-width="2.5"/>
+          <circle r="59" fill="#08233a" stroke="#1b6686" stroke-width="1"/>
+          <circle r="52" fill="url(#adCore)" stroke="#58dfff" stroke-opacity=".4" stroke-width="1"/>
+          <circle id="actionProgress" r="59" pathLength="100" stroke-width="3" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90)"/>
+          <circle class="adPulse" r="58" stroke-width="2" opacity="0"/>
+          <g id="actionGlyph" transform="translate(-30 -30) scale(2.5)"><path stroke-width="1.2" id="actionVector"/></g>
+        </svg>
+      </div>
+      <div class="adDescription">
+        <h3 id="actionName"></h3>
+        <div id="actionId"></div>
+        <p id="actionHelp"></p>
+      </div>
+      <div class="adExecute">
+        <div class="adReadouts"><span id="actionReading"></span><output id="actionDuration" for="actionHold"></output></div>
+        <input id="actionHold" type="range" aria-label="Hold duration in seconds" min="0" max="10000" step="100" value="0">
+        <button id="actionPress" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></svg><span id="actionPressText">Try action</span></button>
+        <div id="actionGuard" hidden>
+          <p id="actionWarning"></p>
+          <button id="actionConfirm">Confirm</button><button id="actionCancel">Cancel</button>
+        </div>
+        <div id="actionResponse" role="status"></div>
+      </div>
+    </section>
+  </div>
+</dialog>

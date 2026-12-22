@@ -12,6 +12,7 @@ flight-*.ndjson
 *.ndjson
 instruments.json
 display.json
+action-pins.json
 .env
 .env.*
 dist/

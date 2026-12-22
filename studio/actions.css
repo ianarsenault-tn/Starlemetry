@@ -1,0 +1,189 @@
+/* Action deck. Keep the catalog scroll independent of the selected control. */
+#actionDeck{--inset:clamp(16px,2.3vw,32px);--rail:#4e94c54d;--wash:#0e2c46;
+ width:min(1180px,94vw);height:min(748px,92dvh);padding:0;overflow:auto;overscroll-behavior:contain;
+ color:var(--paper);border-color:#569ece94;background:linear-gradient(125deg,#0e253b,#061425 62%);scrollbar-color:#266080 transparent}
+#actionDeck[open]{display:flex;flex-direction:column}
+#actionDeck header{padding:clamp(14px,2.5vh,24px) var(--inset);border-bottom:1px solid var(--rail);gap:18px}
+#actionDeck header .close{flex:none}
+.adHeading{margin-right:auto}
+#actionDeck .label{font:600 11px/1.4 var(--mono);letter-spacing:.13em}
+#actionDeck h2{margin:2px 0 0;font-size:clamp(26px,2.3vw,34px);font-weight:600}
+#actionDeck #actionMode{display:flex;align-items:center;gap:9px;color:var(--gold)}
+#actionMode:before{content:"";width:7px;height:7px;background:currentColor;box-shadow:0 0 12px currentColor;border-radius:50%}
+#actionDeck.adLinked #actionMode{color:var(--cyan)}
+#actionLink{border:1px solid #65dfff73;padding:0 16px;height:40px;border-radius:7px;background:#123b55a6;font-size:14px;font-weight:600}
+#actionLink svg{width:17px;color:var(--cyan)}
+#actionLink:hover{background:#1c4a6b}
+#actionDeck button:disabled{cursor:default;opacity:.58}
+#actionNotice{background:#36291c;color:#ffcf8b;border-bottom:1px solid #bf8d4b75;padding:10px var(--inset);font-size:14px}
+.adBody{display:grid;flex:auto;min-height:min(470px,75dvh);grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);grid-template-rows:100%}
+.adLibrary,.adInspector{min-width:0;min-height:0;display:flex;flex-direction:column;gap:0}
+.adLibrary{padding:var(--inset) 12px 18px var(--inset)}
+.adTools{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-right:12px}
+.adTools label{position:relative;min-width:0}
+.adTools svg{width:18px;position:absolute;left:15px;top:12px;color:var(--soft)}
+.adTools :is(input,select){color:var(--paper);height:46px;padding:0 12px;width:100%;background:#041322a6;font:14px 'Segoe UI',sans-serif;border-color:#356281}
+#actionSearch{padding-left:44px}
+#actionSearch::placeholder{color:#96b4cd}
+.adTools :is(input,select):focus-visible{outline:1px solid var(--cyan);outline-offset:1px}
+.adTools option{background:#071a2b}
+.adTabs{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--rail);margin:8px 12px 14px 0}
+.adTabs button{padding:11px 0 13px;color:#a6c4dd;font-size:14px;font-weight:600;border-bottom:2px solid transparent}
+.adTabs button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.adTabs button span{font:12px var(--mono);padding:1px 5px;background:#457a972d;border-radius:4px}
+#actionResults{margin-left:auto;font:12px var(--mono);color:#91b2cc}
+#actionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(108px,auto);align-content:start;overflow:auto;padding:3px 10px 5px 2px;gap:10px;scrollbar-width:thin;scrollbar-color:#437392 transparent;overscroll-behavior:contain}
+.adTile{position:relative;display:grid;text-align:left;justify-content:stretch;align-items:start;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:4px;padding:14px 15px;
+ color:#ddecfc;background:linear-gradient(125deg,#13365099,#0c233ca1);border:1px solid #3864899c;border-radius:9px;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
+.adTile svg{width:26px;height:26px;color:#91cff4;stroke-width:1.5;transition:transform .24s}
+.adTile span,.adTile small{font:600 10px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.07em;overflow-wrap:anywhere}
+.adTile span{text-align:right;color:var(--gold)}
+.adTile strong,.adTile small{grid-column:1/-1;overflow-wrap:anywhere}
+.adTile strong{font-size:clamp(15px,1.23vw,18px);font-weight:600;line-height:1.24;letter-spacing:-.025em;align-self:end;margin-top:7px}
+.adTile small{color:#93b6d3}
+.adTile:hover{background:#16405c;border-color:#60abc9;transform:translateY(-1px);color:white}
+.adTile:active{transform:scale(.985)}
+.adTile:focus-visible{outline-offset:0}
+.adTile[aria-pressed=true]{background:linear-gradient(132deg,#10516a,#092c48);border-color:#42e4ff;box-shadow:inset 0 0 22px #26d4ff17}
+.adTile[aria-pressed=true]:after{content:"";position:absolute;height:24%;width:3px;left:-1px;top:38%;background:var(--cyan);box-shadow:0 0 13px #2adfff}
+.adTile[aria-pressed=true] :is(svg,small){color:var(--cyan)}
+.adTile[aria-pressed=true] svg{transform:scale(1.09);filter:drop-shadow(0 0 6px #07daff55)}
+.adTile.adCaution svg{color:var(--gold)}
+#actionEmpty{text-align:center;padding:30px 12px}
+#actionEmpty .plain{color:var(--cyan)}
+#actionMissing{font-size:14px;padding:10px;overflow:auto;max-height:42%;flex:none}
+#actionMissing summary{cursor:pointer;color:var(--ice)}
+#actionMissing button{display:block;overflow-wrap:anywhere;text-align:left;margin-top:8px}
+.adInspector{position:relative;background:radial-gradient(ellipse at 50% 29%,#0f3c54a1,transparent 66%),#051424;border-left:1px solid var(--rail);padding:18px var(--inset);overflow:auto}
+.adInspector:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#4ca5dc12 1px,transparent 1px),linear-gradient(#4ca5dc12 1px,transparent 1px);background-size:28px 28px;background-position:center top;mask-image:linear-gradient(transparent,#000 21%,transparent 70%)}
+.adTopLine,.adReadouts{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.adTopLine{min-height:38px}
+#actionGroup{overflow-wrap:anywhere}
+#actionStar{border-radius:50%;width:38px;height:38px;flex:none;color:#93b7d3;border:1px solid var(--rail)}
+#actionStar:hover,#actionStar[aria-pressed=true]{color:var(--gold);border-color:#ffb15277}
+#actionStar[aria-pressed=true] svg{fill:currentColor}
+.adScope{position:relative;flex:1 1 246px;min-height:116px;max-height:260px;pointer-events:none}
+#actionDial{position:absolute;inset:0;width:100%;height:100%;color:var(--cyan)}
+#actionDial.adDanger{color:var(--gold)}
+#actionGlyph{filter:drop-shadow(0 0 5px #4adaff88)}
+#actionProgress{transition:stroke-dashoffset .12s linear}
+.adSweep{animation:adSpin 8s linear infinite}
+.adOrbit{animation:adSpin 46s linear infinite reverse}
+[data-motion=cinematic] .adSweep{animation-duration:4.5s}
+[data-motion=cinematic] .adOrbit{animation-duration:24s}
+.adEnter #actionGlyph path{transform-origin:12px 12px;animation:adChange .38s cubic-bezier(.22,.84,.26,1)}
+.adFlash .adPulse{animation:adSignal var(--adTime) cubic-bezier(.22,.61,.38,1)}
+.adTimed #actionProgress{animation:adElapsed var(--adTime) linear}
+@keyframes adElapsed{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes adSpin{to{transform:rotate(360deg)}}
+@keyframes adChange{from{transform:scale(.78);opacity:.6}}
+@keyframes adSignal{0%{opacity:0;transform:scale(.9)}12%{opacity:1}100%{opacity:0;transform:scale(2)}}
+.adDescription{text-align:center;overflow-wrap:anywhere;flex:none}
+#actionName{font-size:clamp(22px,2vw,31px);letter-spacing:-.04em;line-height:1.15;font-weight:600;margin:12px 0 6px}
+#actionId{font:12px/1.35 var(--mono);color:var(--ice);user-select:text}
+#actionHelp{font-size:14px;line-height:1.45;margin:12px auto 20px;max-width:39ch;text-wrap:pretty}
+.adExecute{padding-top:15px;border-top:1px solid var(--rail);margin-top:auto;flex:none}
+.adReadouts{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#bcdaf1}
+#actionDuration{color:var(--cyan)}
+#actionHold{display:block;background:none;appearance:none;padding:0;width:100%;height:22px;margin:12px 0 0;cursor:pointer;border:none;accent-color:var(--cyan)}
+#actionHold::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--cyan) var(--hold),#33597b var(--hold));border-radius:6px}
+#actionHold::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border:3px solid var(--cyan);border-radius:50%;background:#0b293c;box-shadow:0 0 10px #29deff66;margin-top:-5px}
+#actionPress{width:100%;height:48px;margin:16px 0 10px;background:linear-gradient(110deg,#1cd5f7,#71e4ff);font-size:16px;transition:box-shadow .25s,filter .2s}
+#actionPress:hover:enabled{box-shadow:0 0 25px #00dfff44;filter:brightness(1.12)}
+#actionPress:disabled{background:#214260;color:#b2d4df}
+#actionPress.adRisk,#actionConfirm{background:var(--gold);color:#180e02}
+#actionGuard{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#actionGuard button{padding:10px;font-weight:600;border:1px solid var(--wire);border-radius:6px}
+#actionWarning{margin:0;grid-column:1/-1;text-align:center;overflow-wrap:anywhere;color:var(--gold)}
+#actionResponse{text-align:center;min-height:36px;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+#actionResponse.adError{color:#ffc074}
+
+@media(max-width:1150px),(max-height:760px){
+ #actionDeck{--inset:18px}
+ #actionDeck header{padding-block:12px}
+ #actionGrid{gap:8px;grid-auto-rows:minmax(98px,auto)}
+ .adTile{padding:10px 12px}
+ .adInspector{padding-block:12px}
+ #actionName{margin-top:6px}
+ #actionHelp{margin:8px auto 12px}
+ #actionResponse{min-height:22px}
+}
+@media(max-width:990px){
+ #actionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #actionResults{display:none}
+ .adTabs{gap:16px}
+ .adTools{grid-template-columns:1.25fr 1fr;gap:7px}
+ .adTools svg{left:9px}
+ #actionSearch{padding-left:32px}
+}
+@media(max-width:760px),(max-height:560px){
+ #actionDeck{--inset:12px;width:97vw;max-width:97vw;height:96dvh;max-height:96dvh}
+ #actionDeck header{gap:10px;padding-block:9px}
+ #actionDeck .label{font-size:10px}
+ #actionDeck h2{font-size:21px}
+ .adBody{grid-template-columns:minmax(0,1fr) minmax(288px,.9fr);min-height:330px}
+ .adLibrary{padding:12px 4px 10px 10px}
+ .adTools,.adTabs{margin-right:6px}
+ .adTabs{margin-block:0 7px;gap:12px}
+ .adTabs button{font-size:13px;padding-block:9px}
+ .adTools :is(input,select){font-size:13px;height:38px}
+ .adTools svg{top:9px}
+ #actionGrid{padding-right:4px;grid-auto-rows:minmax(80px,auto);gap:6px}
+ .adTile{padding:9px;grid-template-columns:22px 1fr;gap:2px}
+ .adTile svg{width:21px;height:21px}
+ .adTile strong{font-size:14px;margin-top:5px}
+ .adTile span,.adTile small{font-size:9px}
+ .adReadouts{font-size:11px}
+}
+@media(max-width:660px),(max-height:560px){
+ .adInspector{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:4px 9px;padding:8px 14px;align-content:center}
+ .adTopLine{grid-column:1/-1;min-height:26px}
+ #actionStar{width:32px;height:32px}
+ #actionStar svg{width:17px}
+ .adScope{height:86px;min-height:0}
+ .adDescription{text-align:left}
+ #actionName{font-size:20px;margin:0 0 4px}
+ #actionHelp{margin:4px 0;font-size:12px}
+ #actionId{font-size:10px}
+ .adExecute{grid-column:1/-1;padding-top:8px;margin-top:4px}
+ #actionPress{height:40px;margin:8px 0 6px;font-size:14px}
+ #actionHold{margin:6px 0 0}
+ #actionResponse{font-size:12px;min-height:18px}
+ #actionNotice{font-size:12px;padding-block:6px}
+}
+@media(max-width:660px){
+ #actionDeck .adHeading .label{display:none}
+ #actionDeck header{gap:8px;flex-wrap:wrap}
+ #actionDeck h2{font-size:19px;white-space:nowrap}
+ #actionDeck #actionMode{font-size:10px;letter-spacing:.04em;gap:4px}
+ #actionLink{padding:0 9px;font-size:12px;height:34px}
+ #actionLink svg{display:none}
+ #actionDeck .close{width:32px;height:32px}
+ .adBody{display:flex;flex-direction:column;min-height:auto}
+ .adLibrary{flex:1 0 225px;min-height:225px}
+ .adInspector{border-left:0;border-top:1px solid var(--rail);flex:none}
+ .adTile{min-height:82px}
+ #actionGrid{align-content:start;grid-auto-rows:auto}
+ .adTools{grid-template-columns:1.2fr 1fr}
+ #actionMissing{max-height:70px}
+}
+@media(max-width:385px){
+ #actionDeck header{display:grid;grid-template-columns:1fr auto auto;gap:3px 9px}
+ #actionDeck #actionMode{grid-row:2;grid-column:1}
+ #actionDeck #actionLink,#actionDeck .close{grid-row:1/3}
+ .adInspector{grid-template-columns:65px minmax(0,1fr)}
+}
+@media(max-width:720px){.top .brand .wordmark{display:none}}
+@media(max-width:470px){
+ .top{padding-inline:10px;gap:6px}
+ .top .brand{display:none}
+ .top .right{width:100%;justify-content:space-between;gap:4px}
+ .top .icons{gap:4px}
+}
+@media(max-width:365px){.top .right .icon{width:28px}.top .right{gap:1px}.top .icons{gap:1px}}
+@media(max-height:420px) and (min-width:661px){
+ .adBody{min-height:302px}
+ #actionDeck header{padding-block:6px}
+ .adInspector{align-content:safe center}
+}
+@media(prefers-reduced-motion:reduce){#actionDeck *{animation:none!important;transition:none!important}}

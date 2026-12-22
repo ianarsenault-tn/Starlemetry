@@ -87,6 +87,11 @@ app.MapPost("/api/exit", (HttpContext c) => {
     return Results.NoContent();
 });
 app.MapGet("/api/diagnostics", () => Results.Json(live.Diagnostics()));
+app.MapPost("/api/actions/list", live.ListActions);
+app.MapGet("/api/action-pins", (Func<IResult>)display.ActionPins);
+app.MapPost("/api/action-pins", (string[] pins) => display.ActionPins(pins));
+app.MapPost("/api/actions/trigger", (ActionInput input, HttpContext c) => live.TriggerAction(input,c.RequestAborted));
+app.MapPost("/api/actions/lock", (ActionLock input) => live.LockActions(input));
 app.MapGet("/api/instruments", pins.Read);
 app.MapPost("/api/instruments", pins.Save);
 app.MapDelete("/api/instruments", pins.Remove);
@@ -117,7 +122,7 @@ app.Lifetime.ApplicationStopping.Register(()=>live.Stop("exit"));
 using var recorderTimer=new Timer(_=>live.Tick(),null,100,100);
 await app.StartAsync();
 var url=app.Urls.Single()+"/";
-Console.WriteLine($"Starlemetry {(test?"test simulator":"for Star Citizen")}  |  Read only  |  SDK sc-5.0.4");
+Console.WriteLine($"Starlemetry {(test?"test simulator":"for Star Citizen")}  |  Actions locked at startup  |  SDK sc-5.0.4");
 Console.WriteLine(url);
 Console.WriteLine(tabSession ? "Closes after 60 seconds without a viewer." :
     "Leave this window open while flying. Use Exit in the dashboard or press Ctrl+C here to quit.");
@@ -141,7 +146,7 @@ if(!args.Contains("--no-browser")){
 }
 await app.WaitForShutdownAsync();
 
-sealed class Receiver(bool test,FlightRecorder recorder) {
+sealed partial class Receiver(bool test,FlightRecorder recorder) {
     private readonly object sync = new();
     private CancellationTokenSource? active;
     private string json = "{\"status\":\"off\"}";
@@ -187,6 +192,7 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
     }
     private void CheckStale(long now) {
         if(!streaming||now-last<=2000)return;
+        ResetActions();
         streaming=false;interruptions++;json=stale;
         recorder.Sample(last+2001,stale,false);
     }
@@ -205,6 +211,7 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
             recorder.Stop(Environment.TickCount64,reason);
             if(confirmation!=null&&recorder.SaveFailed&&confirmation!="acknowledge")
                 return StatusCodes.Status507InsufficientStorage;
+            ResetActions();
             old=active;active=null;ResetMeter();
             json=reason=="exit"?ExitNotice:"{\"status\":\"off\"}";
         }
@@ -218,6 +225,7 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
             if(json==ExitNotice)return;
             cts=new CancellationTokenSource();
             recorder.Stop(Environment.TickCount64,"reconnect");
+            ResetActions();
             old=active;active=cts;ResetMeter();json="{\"status\":\"connecting\"}";
         }
         old?.Cancel();
@@ -226,6 +234,7 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
     private void Status(CancellationTokenSource session,string status) {
         lock(sync) {
             if (active!=session)return;
+            ResetActions();
             if(streaming)interruptions++;
             streaming=false;arrivals.Clear();ForgetContract();
             json=JsonSerializer.Serialize(new {status});
@@ -234,7 +243,8 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
             if(status!="waiting")recorder.Stop(now,status);
         }
     }
-    private bool Frame(CancellationTokenSource session,TelemetryStreamResponse frame) {
+    private bool Frame(CancellationTokenSource session,TelemetryStreamResponse frame,
+                       GameTelemetryService.GameTelemetryServiceClient client,Metadata metadata) {
         lock(sync) {
             if(active!=session)return false;
             var seq=frame.Header.Sequence;
@@ -248,6 +258,7 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
             long? intervalMs=streaming&&!restarted?now-last:null;
             if(intervalMs>=250)gaps++;
             if(restarted)ForgetContract();
+            ObserveActions(frame,client,metadata,restarted);
             sequence=seq;received++;last=now;streaming=true;
             arrivals.Enqueue(now);Trim(now);
             json=JsonSerializer.Serialize(Extract(frame,intervalMs));
@@ -272,7 +283,7 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
                     using var rpc=client.TelemetryStream(new TelemetryStreamRequest(),metadata,cancellationToken:timeout.Token);
                     while(await rpc.ResponseStream.MoveNext(timeout.Token)) {
                         var frame=rpc.ResponseStream.Current;
-                        if(frame.Header is null || !Frame(session,frame))continue;
+                        if(frame.Header is null || !Frame(session,frame,client,metadata))continue;
                         timeout.CancelAfter(8000);
                         backoff=1000;
                     }
@@ -359,10 +370,10 @@ sealed class Receiver(bool test,FlightRecorder recorder) {
         var env=f.Actor?.Environment;var vitals=f.Actor?.Vitals;
         var settings=flight?.Settings;
         return new {
-            status="online",seq=f.Header.Sequence.ToString(),game=(int?)f.Game?.State,
+            status="online",seq=f.Header.Sequence.ToString(),game=(int?)f.Game?.State,menuOpen=f.Game?.MenuOpen,
             streamFrame=received,intervalMs,
             gameTimeMs=f.Header.GameTimeUnixMs,shipClass=ship?.ClassName,
-            role=(int?)actor?.CrewRole, seated=actor?.Locomotion==ActorLocomotionState.Seated,
+            role=(int?)actor?.CrewRole, locomotion=(int?)actor?.Locomotion, seated=actor?.Locomotion==ActorLocomotionState.Seated,
             operatorMode=actor?.HasOperatorMode==true?(int?)actor.OperatorMode:null,
             places=actor?.Location?.Hierarchy.Select(Location).ToArray(),
             mission=Tracked(actor?.TrackedContract),performance=Performance(f.Game?.Debug),

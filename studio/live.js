@@ -371,7 +371,7 @@ function dataFrame(s,now,decision=null,seek=false,seekEffects=false){
   const e=d.model;
   loadScene(e);
   write('system',e?.system?e.system+' system':d.at.system?d.at.system+' system':'Flight deck');
-  write('ship',s.ship||(demo?'Rehearsal':phase==='surface'?d.at.system||'Local environment':'Telemetry  /  Read only'));
+  write('ship',s.ship||(demo?'Rehearsal':phase==='surface'?d.at.system||'Local environment':'Game telemetry'));
   instruments.update(s,d,phase);
   checkCallouts(phase==='approach',radarOf(f),now,f);
   let note='';
@@ -454,9 +454,9 @@ function connectionUI(){
   document.querySelector('#auth p').hidden=fixture;
   write('submit',fixture?'Start simulator':'Connect locally');
   write('leave','Disconnect and return to atlas');
-  write('instructions',offline?'The HTML file has the offline atlas and test flights. For live data, open Starlemetry.exe in the same folder. It starts a read-only bridge on this PC and opens a new browser tab.':
+  write('instructions',offline?'The HTML file has the offline atlas and test flights. For live data, open Starlemetry.exe in the same folder. It starts a local bridge on this PC and opens a new browser tab.':
     fixture?'Local test server. No real game data or passphrase required.':
-    'In Star Citizen, enable Game Telemetry under Comms, FOIP, VR & Head Tracking. Keep local services set to Local Only and game actions off. Enable Game Telemetry Debug Info for performance readings.');
+    'In Star Citizen, enable Game Telemetry under Comms, FOIP, VR & Head Tracking. Keep local services set to Local Only. Game Telemetry Actions is optional for the action deck. Enable Game Telemetry Debug Info for performance readings.');
   write('message',guidance[online]);
   $('terms').href=offline?'sdk/LICENSE':'/terms';
 }
@@ -553,6 +553,7 @@ visible('exitLauncher',!!key);
 
 let lastSignal=0;
 function receive(s){
+  actionDeck.observe(s);
   if(s.status==='exited'){finishExit();return;}
   lastSignal=performance.now();
   if(s.status==='off'&&online==='off')return;
@@ -646,6 +647,7 @@ function bind(){
     if(document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey||['INPUT','SELECT'].includes(e.target.tagName))return;
     if(e.key.toLowerCase()==='d'&&!demo){openDiagnostics();return;}
     if(e.key.toLowerCase()==='i'){instruments.open();return;}
+    if(e.key.toLowerCase()==='a'&&!e.repeat){actionDeck.open();return;}
     if(playback&&e.key==='Escape'){exitRecording();return;}
     if(playback&&e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleRecording();return;}
     if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleMotion();return}
@@ -683,6 +685,8 @@ document.querySelectorAll('dialog').forEach(d=>{
   };
 });
 const hideFlightHelp=setupFlightHelp(),performanceNotice=setupPerformanceNotice();
+const actionDeck=setupActionDeck();
+setupShare();
 const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instruments=createInstruments();
 body.addEventListener('animationend',event=>{
   if(event.animationName==='bootRail')body.classList.remove('instrumentBoot');

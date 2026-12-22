@@ -26,7 +26,7 @@ def check_files(tmp):
         assert sample<=set(expected)
         for n in z.namelist():
             assert n.startswith('Starlemetry/') and '..' not in Path(n).parts
-            assert not n.endswith(('.ndjson','instruments.json','display.json','.tmp','.log','.env'))
+            assert not n.lower().endswith(('.ctm','.ndjson','instruments.json','display.json','action-pins.json','.tmp','.log','.env'))
             if n in expected:
                 with z.open(n) as model:
                     assert hashlib.file_digest(model,'sha256').hexdigest()==expected[n],n
@@ -64,6 +64,10 @@ def run():
                     help.locator('nav').get_by_text(label,exact=True).click()
                     expect(help.locator('#'+anchor)).to_be_in_viewport()
                 expect(help.locator('main')).to_contain_text('Save & exit')
+                help.get_by_role('link',name='Action deck',exact=True).click()
+                expect(help.locator('#use-the-action-deck')).to_be_in_viewport()
+                help.get_by_role('link',name='Share',exact=True).click()
+                expect(help.locator('#share-starlemetry')).to_be_in_viewport()
                 help.get_by_text('Ship layouts',exact=True).click()
                 expect(help.locator('#give-each-ship-its-own-instruments')).to_be_in_viewport()
                 help.screenshot(path=PROOF/'help.jpg',type='jpeg',quality=91)

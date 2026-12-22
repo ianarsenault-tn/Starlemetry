@@ -26,7 +26,13 @@ def run():
     assert len(vehicles)==len({row['id'] for row in vehicles})==53
     assert not keys.intersection(row['id'] for row in vehicles)
     assert len(ground)==40 and ground==set(json.loads((ROOT/'studio/ground-previews.json').read_bytes()))
-    shipped={name.split('  ')[1] for name in (ROOT/'tools/assets.sha256').read_text().splitlines()}
+    studies=json.loads((ROOT/'studio/vehicle-references.json').read_bytes())
+    revised={'gv-'+key for key in studies}
+    assert len(revised)==31 and revised<=ground
+    assert sum(row['scan'] in revised for row in vehicles)==42
+    assert len({row['sha256'] for row in studies.values()})==30
+    assert studies['x1-force']['reference']=='x1'
+    shipped={name:digest for digest,name in (line.split('  ',1) for line in (ROOT/'tools/assets.sha256').read_text().splitlines())}
     assert {f'Models/Fleet/{k}.glb' for k in set(scans)|ground}=={n for n in shipped if n.startswith('Models/Fleet/')}
     refs['classes'].update({row['id']:row['scan'] for row in vehicles})
     print('PASS',len(vehicles),'vehicle classes and',len(ground),'ground designs',flush=True)
@@ -39,6 +45,10 @@ def run():
         doc=json.loads(raw[20:20+int.from_bytes(raw[12:16],'little')])
         assert doc['meshes'][0]['primitives'][0]['mode']==0 and doc['accessors'][0]['count']>15000
         digest=hashlib.sha256(raw).hexdigest()
+        assert digest==shipped[name],name
+        if code in revised:
+            assert doc['meshes'][0]['extras']['pitch']==2/(352-4),code
+            assert doc['accessors'][0]['count']>=75000,code
         digests.add(digest)
         pack=(ROOT/'Offline'/name).with_suffix('.js').read_text('ascii')
         file,blob=json.loads('['+pack.removeprefix('window.downlinkModel(').removesuffix(');')+']')

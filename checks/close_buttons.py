@@ -9,7 +9,7 @@ def run(browser):
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto((ROOT/'Starlemetry.html').as_uri())
     triggers={'flightSettings':'preferences','signal':'connect','diagnose':'diagnostics',
-              'browse':'library','browseShips':'hangar','i':'metricPanel'}
+              'browse':'library','browseShips':'hangar','i':'metricPanel','openActions':'actionDeck'}
     assert len(triggers)==page.locator('dialog .close').count()
     def aligned(button,both=True):
         dx,dy=button.evaluate("""b=>{
@@ -40,7 +40,7 @@ def run(browser):
             expect(panel).to_be_hidden()
     assert not errors,errors
     page.close()
-    print('PASS centered vector X and dismissal in all six dialogs and pin controls at three sizes')
+    print('PASS centered vector X and dismissal in all seven dialogs and pin controls at three sizes')
 
 if __name__=='__main__':
     with sync_playwright() as pw:
