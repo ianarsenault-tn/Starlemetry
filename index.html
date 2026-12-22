@@ -10,23 +10,27 @@
 <meta property="og:description" content="Track shield faces, power switches and ready weapons in Starlemetry 0.9. Use cockpit mode on your phone or tablet.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ianarsenault-tn.github.io/Starlemetry/">
-<meta property="og:image" content="https://ianarsenault-tn.github.io/Starlemetry/media/combat-power.jpg?v=v0.9">
+<meta property="og:image" content="https://ianarsenault-tn.github.io/Starlemetry/media/combat-power.jpg?v=console1">
 <meta property="og:image:alt" content="RSI Perseus showing a weakened left shield, power switches, weapon readiness and an incoming missile alert.">
 <link rel="icon" href="./favicon.ico?v=v0.9" type="image/x-icon" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
 <link rel="icon" href="./favicon-16.png?v=v0.9" type="image/png" sizes="16x16">
 <link rel="icon" href="./favicon-32.png?v=v0.9" type="image/png" sizes="32x32">
 <link rel="icon" href="./favicon.svg?v=v0.9" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=v0.9" sizes="256x256">
-<link rel="stylesheet" href="style.css?v=v0.9">
-<script src="site.js?v=v0.9" defer></script>
+<link rel="stylesheet" href="style.css?v=console1">
+<link rel="stylesheet" href="console.css?v=console1">
+<script src="site.js?v=console1" defer></script>
+<script src="console.js?v=console1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="stars" aria-hidden="true"></canvas>
+<div class="scintillation" aria-hidden="true"></div>
 <header class="wrap">
   <a class="brand" href="#top"><img src="media/Starlemetry-horizontal.svg" width="419" height="64" alt="Starlemetry"></a>
   <nav aria-label="Main">
     <a href="#screenshots">Screenshots</a>
+    <a class="tryLink" href="#console">Try console</a>
     <a href="#features">Features</a>
     <a href="#patch-notes">Patch notes</a>
     <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki">Guide</a>
@@ -42,18 +46,102 @@
     <div class="cta"><a class="download" data-zip href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.9/Starlemetry-Windows-x64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download for Windows</a><a class="guide" href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Installation-and-updates">Install guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
 <div class="version"><span><span data-version>Version 0.9</span> for Windows x64 (<span data-size>628 MiB</span> ZIP) | <a data-release href="#patch-notes">Patch notes</a></span></div>
   </div>
-  <figure id="screenshots" aria-label="Version 0.9 screenshots" aria-roledescription="carousel">
+  <figure id="screenshots" aria-label="Starlemetry screenshots" aria-roledescription="carousel">
     <button id="screen" type="button" aria-label="Enlarge screenshot" aria-haspopup="dialog">
       <span class="corners"></span>
-      <img id="heroImage" src="media/combat-power.jpg?v=v0.9" alt="RSI Perseus showing a weakened left shield, power switches, weapon readiness and an incoming missile alert." width="1600" height="900" fetchpriority="high">
+      <img id="heroImage" src="media/combat-power.jpg?v=console1" alt="RSI Perseus showing a weakened left shield, power switches, weapon readiness and an incoming missile alert." width="1600" height="900" fetchpriority="high">
     </button>
     <figcaption><div class="controls"><button type="button" data-move="-1" aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <span class="counter" aria-live="polite" aria-atomic="true"><b data-count>01 / 28</b><span data-title>Combat &amp; power</span></span>
 <button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="expand" aria-label="View full size" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
     </div>
-    <div class="annotation"><a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Release-notes">Version 0.9</a><span>Simulated telemetry</span></div></figcaption>
+    <div class="annotation"><a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Release-notes" data-gallery-version>Interface preview</a><span>Simulated telemetry</span></div></figcaption>
   </figure>
+</section>
+<section id="console" aria-labelledby="tryTitle">
+  <h2 id="tryTitle">Try Starlemetry</h2>
+  <p class="tryLead">Choose a waypoint on the star map, lower the gear or take a hit. Record up to 30 seconds and replay your flight here. This interactive preview uses simulated data and stays in this tab.</p>
+  <div class="trainer" data-view="flight">
+    <div class="consoleHead">
+      <div class="consoleID"><img src="media/Starlemetry.svg" alt="" width="34" height="34"><div>Vehicle MFD<small>Simulated telemetry</small></div></div>
+      <div class="consoleViews" role="group" aria-label="Display">
+        <button aria-pressed="true" data-view="flight">Flight</button>
+        <button aria-pressed="false" data-view="combat">Combat &amp; power</button>
+        <button aria-pressed="false" data-view="map">Star map</button>
+      </div>
+      <button id="demoReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>Reset</button>
+    </div>
+    <div id="destination" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V3m0 1c5-5 9 5 15 0v10c-5 5-10-5-15 0"/></svg>
+      <span>Waypoint</span><strong id="demoTarget"></strong><button id="clearTarget">Clear</button>
+    </div>
+    <div class="demoMap" hidden>
+      <div class="mapField">
+        <div class="mapPath"><button id="allStanton">Stanton</button><span id="mapPath"></span></div>
+        <div class="orbitView" role="group" aria-label="Select a planet, moon or station"></div>
+        <small>Orbital schematic · Not to scale</small>
+      </div>
+      <div class="siteInfo">
+        <small id="objectType"></small><h3 id="objectName"></h3><p id="objectNote"></p>
+        <div id="places"></div>
+        <button id="setTarget">Set waypoint</button>
+      </div>
+    </div>
+    <div class="consoleMain">
+      <div class="instruments">
+        <div><small id="readout">Speed</small><strong id="reading">185</strong><span id="units">m/s</span></div>
+        <dl id="meters"></dl>
+      </div>
+      <div class="scope">
+        <svg viewBox="-176 -176 352 352" fill="none" role="img" aria-label="Ship with four shield faces">
+          <defs>
+            <radialGradient id="haze"><stop stop-color="#1784c4" stop-opacity=".35"/><stop offset="1" stop-color="#1974a8" stop-opacity="0"/></radialGradient>
+            <linearGradient id="wing" x1="0" y1=".25" x2="1" y2=".55"><stop stop-color="#126589"/><stop offset="1" stop-color="#092942"/></linearGradient>
+            <pattern id="raster" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#4dcbfa" stroke-opacity=".28" d="M0 2h4"/></pattern>
+            <g id="half" stroke-linejoin="round">
+              <path fill="url(#wing)" d="M8 -65L21 -28 84 33 84 54 64 49 22 27 12 54Z"/>
+              <path fill="#165373" d="M15 -21L67 29 31 20 14 5Z"/>
+              <path d="M35 -8v42M42 -1v38M52 9v33M75 24v27M17 1l66 40M65 48v-8l-43-22M13 40l29 34-2 7-35-14" />
+              <path fill="#0d354d" d="M17 -28l9 11 5 58-5 18H12L8 9Z"/>
+              <path fill="#1f7196" d="M18 -12l6 8 1 35-10 3Z"/>
+              <path d="M14 42h16M14 47h14M13 52h14M80 27V2M76 25V8"/>
+              <path class="jet" d="M15 61l4 19 5-19" fill="#63eaff"/>
+              <circle class="lamp" cx="83" cy="38" r="2.4" fill="#ffb557" stroke="none"/>
+            </g>
+          </defs>
+          <circle r="174" fill="url(#haze)"/>
+          <g stroke="#2d5976" stroke-width="1">
+            <circle r="153" stroke-dasharray="1 7.01" stroke-width="6"/>
+            <circle r="148"/><circle r="119"/><circle r="92" stroke-dasharray="2 5"/>
+            <path d="M-163 0H163M0 -163V163" stroke-dasharray="2 6"/>
+            <path d="M-103 -103L103 103M-103 103L103 -103" opacity=".32"/>
+          </g>
+          <circle id="pulse" r="130" stroke="#84f5ff" stroke-width="2" opacity="0"/>
+          <g id="arcs" stroke="#52e9ff" stroke-width="6" stroke-linecap="round"></g>
+          <g id="vessel" stroke="#75e4ff" stroke-width="1.15">
+            <use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+            <path fill="#17698c" d="M0 -104L9 -74 13 -36 12 44 7 69H-7L-12 44-13-36-9-74Z"/>
+            <path fill="#03172b" d="M0 -76L6 -56 8 -31 0 -20-8 -31-6 -56Z"/>
+            <path d="M0 -74v51M-6 -52H6M-12 -14L0 -4 12 -14M-12 -6L0 4l12-10M-11 16H11L6 42H-6Z"/>
+            <path fill="url(#raster)" d="M0 -98L14 -35 84 33V54L30 31 14 52 8 69H-8L-14 52-30 31-84 54V33L-14-35Z"/>
+            <path id="struts" stroke="#ffbd61" stroke-width="4" stroke-linecap="round" d="M0 -40v10M-20 24v13M20 24v13"/>
+          </g>
+        </svg>
+        <div id="scopeLabel">Flight systems</div>
+      </div>
+      <div id="pads" role="group" aria-label="Simulated controls"></div>
+    </div>
+    <div class="demoBar">
+      <span id="log" role="status">Ready for your first command.</span>
+      <div class="demoTransport">
+        <button id="demoRecord"><i></i><span>Record</span></button>
+        <button id="demoPlay" disabled>Replay</button>
+        <input id="demoSeek" type="range" min="0" max="30000" step="50" value="0" disabled aria-label="Replay position">
+        <output id="demoTime">0:00</output>
+      </div>
+    </div>
+  </div>
 </section>
 <section id="features" aria-labelledby="inside">
   <h2 id="inside">Inside the flight deck</h2>
@@ -74,7 +162,7 @@
       <details name="chapters" data-slide="26">
         <summary><span>03</span>Touchscreen MFD</summary>
         <p class="soon"><b>Vehicle controls</b> Press V to bring up vehicle readings and 12 controls. Put landing gear and docking side by side, or give your mining ship a separate layout.</p>
-        <p>Use Edit layout to swap buttons and set labels, colors and hold times. Select the corners icon for larger controls in cockpit mode. Choose Pair device in Flight settings to use the MFD on a phone or tablet. Try the controls in Practice before unlocking live commands.</p>
+        <p>Use Edit layout to swap buttons and set labels, colors and hold times. Select the corners icon for larger controls in cockpit mode. Choose Pair device in Flight settings to use the MFD on a phone or tablet. Unlock live commands only when you are ready to send them.</p>
         <button type="button" data-enlarge="26">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
       <details name="chapters" data-slide="6">
@@ -86,7 +174,7 @@
       <details name="chapters" data-slide="24">
         <summary><span>05</span>Game Telemetry Action Deck</summary>
         <p class="soon"><b>Live controls</b> Press A to connect and browse the game&#8217;s action list. Choose Unlock live, select an action and press Send to game. Send a tap or a supported hold of up to 10 seconds.</p>
-        <p>Save up to nine favorites. Changing seats or losing the signal locks controls again. Choose Practice to try a sensor ping offline.</p>
+        <p>Save up to nine favorites. Changing seats or losing the signal locks controls again. Try a sensor ping in the <a href="#console">interactive console</a>.</p>
         <button type="button" data-enlarge="24">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
       <details name="chapters" data-slide="16">
@@ -134,7 +222,7 @@
     </div>
     <div class="inspect">
       <button class="sample" type="button" aria-haspopup="dialog" aria-label="Enlarge feature screenshot"><img id="featureImage" width="1600" height="900" src="media/compact-power.jpg?v=v0.9" alt="Compact power switches and weapon readiness in free flight above ArcCorp." loading="lazy"></button>
-      <p class="annotation"><span>Version 0.9</span><span id="featureCaption">In-flight power</span></p>
+      <p class="annotation"><span id="featureVersion">Version 0.9</span><span id="featureCaption">In-flight power</span></p>
     </div>
   </div>
   <p class="note">Readings depend on your seat, game version and telemetry settings. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Action-Deck-and-sharing">Read the Action Deck guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>
@@ -156,7 +244,7 @@
         <p><strong>Map and instruments.</strong> Selected destinations take priority on the globe. Zoom in for more names and match icons to the directory. Shield and heading changes move smoothly. Brief confirmations clear automatically.</p>
       </div>
       <div class="map-preview">
-        <button type="button" data-enlarge="3" aria-haspopup="dialog" aria-label="Enlarge the Combat and power phone layout"><img src="media/combat-power-phone.jpg?v=v0.9" width="844" height="390" loading="lazy" alt="Shield faces and power switches in landscape on a paired display."></button>
+        <button type="button" data-enlarge="3" aria-haspopup="dialog" aria-label="Enlarge the Combat and power phone layout"><img src="media/combat-power-phone.jpg?v=console1" width="844" height="390" loading="lazy" alt="Shield faces and power switches in landscape on a paired display."></button>
         <p>On a paired phone, tap the shield icon and turn the phone sideways to see the shield ring beside the power panel. Tap the sun to dim the screen independently.</p>
         <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Combat-and-power">Read the Combat &amp; power guide</a>
       </div>
@@ -180,11 +268,11 @@
         <h4>Turn a phone or tablet into a cockpit display</h4>
         <p><strong>Press V</strong> to open the vehicle MFD. Check your speed, heading, radar altitude, vertical speed, shields, hull and fuel at a glance. On the ground, see speed in km/h along with door, lock and boost readings.</p>
         <p><strong>Customize 12 buttons.</strong> Choose Edit layout to assign actions, swap positions, change labels and colors, or set a hold time for supported commands. Save a shared layout or give each vehicle class its own controls.</p>
-        <p><strong>Pair one device</strong> on your trusted home network. Keep Star Citizen on Local Only. You can view readings, edit layouts and use Practice with game controls off. For live commands, enable Game Telemetry Actions in the game, select Allow game controls before pairing, then choose Unlock live on the device. A tap sends a command immediately. Some actions require confirmation.</p>
+        <p><strong>Pair one device</strong> on your trusted home network. Keep Star Citizen on Local Only. You can view readings and edit layouts with game controls off. For live commands, enable Game Telemetry Actions in the game, select Allow game controls before pairing, then choose Unlock live on the device. A tap sends a command immediately. Some actions require confirmation.</p>
         <p><strong>Load your public RSI profile</strong> by handle in Flight settings. It stays on your PC and can be removed at any time.</p>
       </div>
       <div class="map-preview phone-preview">
-        <button type="button" data-enlarge="27" aria-haspopup="dialog" aria-label="Enlarge the MFD phone layout"><img src="media/mfd-phone.jpg?v=v0.9" width="390" height="844" loading="lazy" alt="Phone layout with simulated Carrack readings in Practice mode."></button>
+        <button type="button" data-enlarge="27" aria-haspopup="dialog" aria-label="Enlarge the MFD phone layout"><img src="media/mfd-phone.jpg?v=console1" width="390" height="844" loading="lazy" alt="Phone layout with simulated Carrack readings."></button>
         <p>In Flight settings on the PC, choose Pair device, select your network adapter and start pairing. Scan the QR code and enter the eight-digit code within five minutes. Keep the game passphrase on your PC.</p>
         <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Vehicle-MFD-and-device-pairing">Pairing guide and certificate checks</a>
       </div>
@@ -207,12 +295,12 @@
     <div class="patch-body">
       <div class="changes">
         <h4>Connect the Action Deck and explore more surface sites</h4>
-        <p><strong>Press A</strong> to browse the controls Star Citizen reports. The deck starts locked and shows connection steps if needed. Choose <strong>Unlock live</strong>, select an action and press <strong>Send to game</strong>. Switch to Practice for offline examples.</p>
+        <p><strong>Press A</strong> to browse the controls Star Citizen reports. The deck starts locked and shows connection steps if needed. Choose <strong>Unlock live</strong>, select an action and press <strong>Send to game</strong>.</p>
         <p><strong>Press M</strong> and open a planet or moon. Use <strong>All POIs</strong> to hide or show pins while keeping your personal waypoint. Select a location for details and, where available, the approximate distance to a nearby landmark.</p>
         <p><strong>350 new positions</strong> bring the total to 489 mapped sites. The map now lists 12 security centers under microTech instead of Calliope. All 531 surface entries and 50 station facilities have details. The 42 surface locations without reliable coordinates remain searchable as Area only.</p>
       </div>
       <div class="map-preview">
-        <button type="button" data-enlarge="24" aria-haspopup="dialog" aria-label="Enlarge the Action Deck setup screen"><img src="media/action-setup.jpg?v=v0.9" width="1600" height="900" loading="lazy" alt="The Action Deck explains how to enable live controls."></button>
+        <button type="button" data-enlarge="24" aria-haspopup="dialog" aria-label="Enlarge the Action Deck setup screen"><img src="media/action-setup.jpg?v=console1" width="1600" height="900" loading="lazy" alt="The Action Deck explains how to enable live controls."></button>
         <p>Enable Game Telemetry and Game Telemetry Actions in Star Citizen. Return to your character, then choose Connect locally. Browsing the list sends no game commands.</p>
         <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Action-Deck-and-sharing">Action Deck guide</a>
       </div>
@@ -313,11 +401,11 @@
   <p>Starlemetry is an unofficial, independent companion for Star Citizen. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.</p>
 </footer>
 <dialog id="viewer" aria-label="Full-size screenshot">
-  <div class="fullscreen"><div class="lightHead"><span>Version 0.9</span><button aria-label="Close gallery" id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="fullscreen"><div class="lightHead"><span data-gallery-version>Interface preview</span><button aria-label="Close gallery" id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <img id="largeImage" alt="">
   <div class="controls"><button type="button" data-move="-1" aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <span class="counter" aria-live="polite" aria-atomic="true"><b data-count>01 / 28</b><span data-title>Combat &amp; power</span></span>
-<button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a id="original" aria-label="Open original screenshot" target="_blank" rel="noopener" href="media/combat-power.jpg?v=v0.9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></svg></a></div></div>
+<button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a id="original" aria-label="Open original screenshot" target="_blank" rel="noopener" href="media/combat-power.jpg?v=console1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></svg></a></div></div>
 </dialog>
 </body>
 </html>

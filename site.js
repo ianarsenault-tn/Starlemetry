@@ -28,7 +28,7 @@ const shots=[
   [
     "touch-mfd",
     "Vehicle MFD",
-    "Anvil Carrack telemetry and twelve touchscreen buttons in Practice mode."
+    "Anvil Carrack telemetry and twelve touchscreen buttons."
   ],
   [
     "surface-map",
@@ -53,7 +53,7 @@ const shots=[
   [
     "action-deck",
     "Action Deck",
-    "Sensor ping in Practice with a 2.5-second hold and a grid of available controls."
+    "Landing gear selected in the locked Action Deck, alongside separate deploy and retract actions."
   ],
   [
     "ground",
@@ -138,14 +138,22 @@ const shots=[
   [
     "mfd-phone",
     "Phone layout",
-    "Portrait phone display with Carrack readings and three columns of controls in Practice mode."
+    "Portrait phone display with Carrack readings and three columns of controls."
   ]
 ];
 const one=q=>document.querySelector(q);
 const all=q=>document.querySelectorAll(q);
 const viewer=one('#viewer');
 const count=i=>String(i).padStart(2,'0');
-const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.9';
+const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function reveal(image){
+  if(!lowMotion.matches && image.getClientRects().length)
+    image.animate([{opacity:.34,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
+}
+for(const img of all('#heroImage,#featureImage,#largeImage'))img.addEventListener('load',()=>reveal(img));
+const previews=new Set(['combat-power','cockpit-mode','combat-power-phone','touch-mfd','mfd-phone','action-deck','action-setup','mfd-layout']);
+const galleryVersion=i=>previews.has(shots[i][0])?'Interface preview':'Version 0.9';
+const url=i=>'media/'+shots[i][0]+'.jpg?v='+(previews.has(shots[i][0])?'console1':'v0.9');
 let current=0,feature=1;
 
 function select(index) {
@@ -154,6 +162,7 @@ function select(index) {
   for (const el of [one('#heroImage'),one('#largeImage')]) {
     el.src=url(current); el.alt=description;
   }
+  all('[data-gallery-version]').forEach(el=>el.textContent=galleryVersion(current));
   one('#original').href=url(current);
   all('[data-title]').forEach(el=>el.textContent=title);
   all('[data-count]').forEach(el=>el.textContent=count(current+1)+' / '+count(shots.length));
@@ -173,6 +182,7 @@ all('details[data-slide]').forEach(el=>el.addEventListener('toggle',()=>{
   feature=Number(el.dataset.slide);
   one('#featureImage').src=url(feature);
   one('#featureImage').alt=shots[feature][2];
+  one('#featureVersion').textContent=galleryVersion(feature);
   one('#featureCaption').textContent=shots[feature][1];
 }));
 for(const el of [viewer,one('#screenshots')]){
@@ -216,6 +226,13 @@ function stars(){
   }
 }
 stars();
+// Small independent lights leave the star field static between resizes.
+const shimmer=one('.scintillation');
+for(let i=0;i<36;i++){
+  const point=document.createElement('i');
+  point.style.cssText='left:'+((i*61+7)%100)+'%;top:'+((i*i*17+i*9+3)%96)+'%;animation-delay:-'+(i*.93)+'s;animation-duration:'+(3+i%7)+'s';
+  shimmer.append(point);
+}
 let resizing;
 window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(stars,160);});
 
