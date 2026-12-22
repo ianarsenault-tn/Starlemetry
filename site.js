@@ -1,14 +1,14 @@
 'use strict';
 const shots=[
   [
-    "star-map",
-    "Star map",
-    "Stanton with a jump from microTech toward Wiley Flats and a separate gold waypoint at Lorville."
+    "area18",
+    "Area18 on ArcCorp",
+    "Area18 on ArcCorp with the All POIs switch, mapped districts and a distance estimate to Area06."
   ],
   [
     "surface-map",
     "Surface locations",
-    "Follow mode centers Wala on Wiley Flats and marks nearby sites with approximate coordinates."
+    "Wiley Flats, one of 35 mapped sites on Wala, with a surface distance to a nearby security post."
   ],
   [
     "lagrange",
@@ -89,13 +89,23 @@ const shots=[
     "share",
     "Share Starlemetry",
     "Flight settings with the public installation link and sharing controls."
+  ],
+  [
+    "star-map",
+    "Star map",
+    "Stanton with a jump from microTech toward Wiley Flats and a separate gold waypoint at Lorville."
+  ],
+  [
+    "action-setup",
+    "Connect the Action Deck",
+    "The locked Action Deck explains which Star Citizen settings enable live controls."
   ]
 ];
 const one=q=>document.querySelector(q);
 const all=q=>document.querySelectorAll(q);
 const viewer=one('#viewer');
 const count=i=>String(i).padStart(2,'0');
-const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.6';
+const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.7';
 let current=0,feature=1;
 
 function select(index) {
