@@ -44,13 +44,28 @@ const shots=[
     "debrief",
     "Flight debrief",
     "Flight recorder showing the time spent airborne, fuel consumed, combat losses and touchdown speed."
+  ],
+  [
+    "ground",
+    "Ground vehicles",
+    "Anvil HM6 Centurion with a four-barrel turret in the Fleet browser."
+  ],
+  [
+    "touchdown",
+    "Touchdown help",
+    "The dial explains why the last airborne vertical speed can differ from impact speed."
+  ],
+  [
+    "settings",
+    "Flight settings",
+    "Hover help explains how rendering quality affects graphics and telemetry."
   ]
 ];
 const one=q=>document.querySelector(q);
 const all=q=>document.querySelectorAll(q);
 const viewer=one('#viewer');
 const count=i=>String(i).padStart(2,'0');
-const url=i=>'media/'+shots[i][0]+'.jpg?v=beta3p1';
+const url=i=>'media/'+shots[i][0]+'.jpg?v=beta3p2';
 let current=0,feature=5;
 
 function select(index) {
@@ -144,7 +159,7 @@ async function latest(){
     if(win.browser_download_url!==path)continue;
     all('[data-zip]').forEach(a=>a.href=path);
     all('[data-release]').forEach(a=>a.href=root+'tag/'+tag);
-    all('[data-version]').forEach(x=>x.textContent=tag==='v0.1.0-beta.3.preview.1'?'Beta 3 Preview 1':tag);
+    all('[data-version]').forEach(x=>x.textContent=tag==='v0.1.0-beta.3.preview.2'?'Beta 3 Preview 2':tag);
     all('[data-size]').forEach(x=>x.textContent=Math.round(win.size/1048576)+' MiB');
     one('[data-checksum]').href=asset(filename+'.sha256')?path+'.sha256':root+'tag/'+tag;
     if(!asset(filename+'.sha256'))one('[data-checksum]').textContent='Release details';
