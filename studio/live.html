@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>Starlemetry <!--APP_VERSION--> · Flight companion</title>
 <!--FAVICON-->
+<!--MAP_LICENSE-->
 <!--BRIDGE-->
 <style>/*STYLE*/</style>
 </head>
@@ -29,6 +30,9 @@
     </div>
     <button id="signal" class="label" aria-label="Telemetry connection"><i></i><span id="signalText">Connect</span></button>
     <div class="icons">
+      <button class="icon" id="openMap" title="Star map (M)" aria-label="Star map" aria-haspopup="dialog" aria-keyshortcuts="M">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><ellipse cx="12" cy="12" rx="11.5" ry="5.4" transform="rotate(-38 12 12)"/><path d="M6 2v5M3.5 4.5h5M17 19h4m-2-2v4"/></svg><span>Map</span>
+      </button>
       <button class="icon" id="openActions" title="Action deck (A)" aria-label="Action deck" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
       </button>
@@ -161,6 +165,7 @@
 <!--INSTRUMENTS-->
 <!--HANGAR-->
 <!--ACTIONS-->
+<!--NAVIGATION-->
 <script>
 /*THREE*/
 /*RENDERER*/

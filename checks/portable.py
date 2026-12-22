@@ -14,7 +14,7 @@ def check_files(tmp):
         (ROOT/'tools/assets.sha256').read_text('utf8').splitlines())}
     ref=json.loads((ROOT/'studio/ship-references.json').read_text('utf8'))
     first=next(row['id'] for row in json.loads((ROOT/'studio/ships.json').read_bytes()) if not row.get('extra'))
-    sample={prefix+'Models/Hurston.glb',prefix+'Models/microTech.glb'}
+    sample={prefix+'Models/'+name+'.glb' for name in ('Hurston','Crusader','ArcCorp','microTech','Wala','Stanton/Port-Tressler')}
     for ship in [first,'DRAK_Cutlass_Black']:
         hull=ref['classes'][ship]
         sample.add(prefix+'Models/Fleet/'+ref['sharedScans'].get(hull,hull)+'.glb')
@@ -65,6 +65,14 @@ def run():
                 assert p.request.get(url+'Station-review.html').status==404
                 expect(p.locator('#rehearse,#advance,#stop,#tryShip,#compare')).to_have_count(0)
                 expect(p.locator('#space')).to_have_attribute('data-loaded','Models/microTech.glb')
+                p.locator('#openMap').click()
+                expect(p.locator('#mapOverlay')).to_have_attribute('data-loaded','Stanton',timeout=15000)
+                for place,asset in [('Wiley Flats','Wala'),('Port Tressler','Stanton/Port-Tressler')]:
+                    p.locator('#mapSearch').fill(place)
+                    p.locator('#mapSearch').press('Enter')
+                    expect(p.locator('#mapOverlay')).to_have_attribute('data-loaded','Models/'+asset+'.glb',timeout=15000)
+                    expect(p.locator('#mapNotice')).to_be_empty()
+                p.keyboard.press('Escape')
                 p.locator('#flightSettings').click()
                 version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
                 expect(p.locator('#appVersion')).to_have_text('Starlemetry '+version)

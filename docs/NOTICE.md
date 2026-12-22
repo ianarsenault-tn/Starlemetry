@@ -6,6 +6,6 @@ Star Citizen, Roberts Space Industries and related names, trademarks and designs
 
 This product includes software developed by Cloud Imperium Games. The official Star Citizen SDK sc-5.0.4 telemetry protocol definitions and accompanying license, notice, version and trademark files are unchanged. The generated C# client, local launcher, user interface, visualizations, test fixtures and player guides are Starlemetry additions. See the accompanying Star-Citizen-SDK folder in the Windows package or sdk in the source repository.
 
-The offline surface location index uses site names and parent locations from the community [Star Citizen Wiki API](https://api.star-citizen.wiki/api/locations). See SOURCES.md for the snapshot version.
+The offline location index uses site names and parent locations from the community [Star Citizen Wiki API](https://api.star-citizen.wiki/api/locations). Approximate positions use Valalol’s Star-Citizen-Navigation database (MIT license included in Starlemetry.html) and SCUplift location pages. See SOURCES.md for the snapshot version and references.
 
 Third-party notices for .NET, ASP.NET Core, Three.js, gRPC .NET and Protobuf are included in the Windows download. Their respective terms apply. The package includes no game executable or player recordings.

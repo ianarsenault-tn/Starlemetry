@@ -261,7 +261,7 @@ function makeRenderer(canvas) {
     const digest=await crypto.subtle.digest('SHA-256',bytes);
     return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')===expected;
   }
-  async function readModel(data,signal){
+  async function readModel(data,signal,overviewWidth=0){
     signal?.throwIfAborted();
     const bytes=data instanceof Uint8Array?data:Uint8Array.fromBase64?Uint8Array.fromBase64(data):Uint8Array.from(atob(data),c=>c.charCodeAt(0));
     const len=new DataView(bytes.buffer).getUint32(12,true);
@@ -284,7 +284,9 @@ function makeRenderer(canvas) {
         }
         signal?.throwIfAborted();
         const source=new Blob([pixels],{type:entry.mimeType});
-        const bitmap=await createImageBitmap(source,{premultiplyAlpha:'none',colorSpaceConversion:'none'});
+        const options={premultiplyAlpha:'none',colorSpaceConversion:'none'};
+        if(overviewWidth)Object.assign(options,{resizeWidth:overviewWidth,resizeHeight:overviewWidth/2,resizeQuality:'high'});
+        const bitmap=await createImageBitmap(source,options);
         try{
           signal?.throwIfAborted();
           const tex=images[name]=gl.createTexture();
@@ -343,13 +345,15 @@ function makeRenderer(canvas) {
     }
     gl.viewport(0,0,W,H);gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
-    const sk=use(sky);
-    gl.uniform1f(sk.skyTime,state.time||0);
-    gl.uniform2f(sk.drift,Math.sin(angle)*.018,Math.cos(pitch)*.044);
-    gl.uniform1f(sk.glow,k===1?1.1:.95);
-    gl.uniform1f(sk.transit,state.transit??-1);
-    gl.uniform1f(sk.nebula,state.nebula?1:0);
-    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(!state.skipSky){
+      const sk=use(sky);
+      gl.uniform1f(sk.skyTime,state.time||0);
+      gl.uniform2f(sk.drift,Math.sin(angle)*.018,Math.cos(pitch)*.044);
+      gl.uniform1f(sk.glow,k===1?1.1:.95);
+      gl.uniform1f(sk.transit,state.transit??-1);
+      gl.uniform1f(sk.nebula,state.nebula?1:0);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
     if(!model)return;
     if(k===20){shipyard.draw(model,state);return;}
     const u=use(globe);

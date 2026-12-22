@@ -1,0 +1,138 @@
+"""Run against the built dashboard, with the offline assets and isolated flight samples."""
+from integration import ROOT, CHROME, load_samples
+from playwright.sync_api import sync_playwright, expect
+
+
+def run(browser):
+    pg=browser.new_page(viewport=dict(width=1440,height=900))
+    pg.set_default_timeout(15000)
+    errors=[]
+    pg.on('pageerror',lambda e:errors.append(str(e)))
+    pg.on('request',lambda req:errors.append(req.url) if req.url.startswith('http') else None)
+    pg.goto((ROOT/'Starlemetry.html').as_uri()+'#Stanton/Port-Tressler')
+    def elem(name):return pg.locator('#'+name)
+    def loaded(name):
+        expect(elem('mapOverlay')).to_have_attribute('data-loaded',name,timeout=15000)
+        expect(elem('mapNotice')).to_be_empty()
+    def choose(name):
+        elem('mapSearch').fill(name)
+        elem('mapSearch').press('Enter')
+        expect(elem('mapTitle')).to_have_text(name)
+    def tab(name):
+        elem('mapFilters').get_by_text(name,exact=True).click()
+    def fits(width,height):
+        pg.set_viewport_size(dict(width=width,height=height))
+        pg.wait_for_timeout(120)
+        assert pg.evaluate("""()=>['starMap','mapStage','mapResults','mapPin','mapClear','mapTrail'].every(id=>{
+          const el=$(id),box=el.getBoundingClientRect();
+          return el.hidden||(box.left>=-1&&box.right<=innerWidth+1&&box.top>=-1&&box.bottom<=innerHeight+1)
+        })"""),(width,height)
+    expect(elem('space')).to_have_attribute('data-loaded','Models/Stanton/Port-Tressler.glb')
+    counts=pg.evaluate("""()=>{
+      const {models,all,systems}=mapDirectory(catalog,index);
+      const count=t=>all.filter(n=>n.type===t).length;
+      return {models:models.size,worlds:count('world'),sites:count('site'),mapped:all.filter(n=>n.coords).length,
+        facilities:count('facility'),markers:count('marker'),stations:all.filter(n=>n.parent?.type==='point').length,
+        valid:all.every(n=>{while(n.parent)n=n.parent;return systems.get(n.name)===n})}
+    }""")
+    print('Map inventory',counts,flush=True)
+    assert counts['models']==237 and counts['valid'] and counts['worlds']==32
+    assert counts['mapped']==139 and counts['facilities']==50 and counts['markers']==31*6
+    assert counts['stations']==27 and counts['sites']>=527
+    load_samples(pg)
+    pg.keyboard.press('m')
+    loaded('Stanton')
+    expect(elem('mapHere')).to_be_disabled()
+    # Verify projection and hit testing independently of the directory.
+    pg.wait_for_timeout(700)
+    hud=elem('mapOverlay')
+    w,h=hud.evaluate('e=>[e.clientWidth,e.clientHeight]')
+    pg.mouse.move(hud.bounding_box()['x']+w/2,hud.bounding_box()['y']+h/2)
+    pg.mouse.down()
+    pg.mouse.move(hud.bounding_box()['x']+w*.6,hud.bounding_box()['y']+h*.7,steps=6)
+    pg.mouse.up()
+    elem('mapPlus').click()
+    elem('mapReset').click()
+    pg.wait_for_timeout(250)
+    import math
+    r=min(w*.406,h*.54)
+    factor=1/(1-r*math.sin(.38)*math.cos(.77)/max(w,h)*.38)
+    hud.click(position=dict(x=w*.5+r*math.cos(.38)*factor,y=h*.475+r*math.sin(.38)*math.sin(.77)*factor))
+    loaded('Models/microTech.glb')
+    tab('Lagrange')
+    expect(pg.locator('.mapItem')).to_have_count(5)
+    pg.locator('.mapItem').first.click()
+    expect(elem('mapTitle')).to_have_text('MIC-L1')
+    pg.locator('.mapItem').first.click()
+    expect(elem('mapTitle')).to_contain_text('Shallow Frontier')
+    for city in ['New Babbage','Lorville','Orison','Area18']:
+        elem('mapSearch').fill(city)
+        expect(pg.locator('.mapItem strong').first).to_have_text(city)
+    elem('mapSearch').press('Enter')
+    expect(elem('mapTitle')).to_have_text('Area18')
+    expect(elem('mapKind')).to_contain_text('ArcCorp')
+    choose('Port Tressler')
+    loaded('Models/Stanton/Port-Tressler.glb')
+    pg.locator('.mapItem').filter(has_text='Port Tressler Clinic').click()
+    expect(elem('mapKind')).to_contain_text('Area only')
+    elem('mapPin').click()
+    expect(elem('mapPlanName')).to_contain_text('Port Tressler Clinic')
+    choose('Wiley Flats')
+    loaded('Models/Wala.glb')
+    expect(elem('mapKind')).to_contain_text('32° S')
+    tab('Markers')
+    expect(pg.locator('.mapItem')).to_have_count(6)
+    pg.locator('.mapItem').last.click()
+    expect(elem('mapTitle')).to_have_text('OM-6')
+    tab('Lagrange')
+    pg.locator('.mapItem').last.click()
+    expect(elem('mapKind')).to_contain_text('Reference only')
+    expect(elem('mapPin')).to_be_hidden()
+    pg.keyboard.press('Escape')
+    expect(pg.locator('body > #space')).to_be_visible()
+    assert pg.evaluate("wanted.name==='Port Tressler'&&engine.gl.getError()===0")
+    # Deliberately move the cockpit to another model while the map is active.
+    pg.evaluate("""()=>{const s=rehearsalSample(27);
+      s.places=[{name:'Stanton'},{name:'ArcCorp'},{name:'Wala'},{name:'Wiley Flats'}];
+      s.qt.dest={name:'New Babbage'};dataFrame(s,27000)}""")
+    elem('openMap').click()
+    elem('mapHere').click()
+    loaded('Models/Wala.glb')
+    expect(elem('mapTitle')).to_have_text('Wiley Flats')
+    expect(elem('mapTarget')).to_have_text('New Babbage')
+    for size in [(1440,900),(1024,768),(844,390),(390,844),(320,640)]:fits(*size)
+    elem('mapJump').click()
+    loaded('Models/microTech.glb')
+    expect(elem('mapTitle')).to_have_text('New Babbage')
+    elem('mapWaypoint').click()
+    loaded('Models/Stanton/Port-Tressler.glb')
+    elem('mapClear').click()
+    expect(elem('mapWaypoint')).to_be_disabled()
+    pg.evaluate("dataFrame({status:'stale'},29500)")
+    expect(elem('mapHere')).to_be_disabled()
+    expect(elem('mapJump')).to_be_hidden()
+    pg.emulate_media(reduced_motion='reduce')
+    elem('mapSystems').get_by_text('Pyro').click()
+    loaded('Pyro')
+    choose('Pyro IV')
+    expect(elem('mapTrail')).to_contain_text('Pyro V')
+    choose('Bueno Ravine')
+    loaded('Models/Bloom.glb')
+    elem('mapSystems').get_by_text('Nyx').click()
+    loaded('Nyx')
+    choose('Levski')
+    loaded('Models/Nyx/Levski.glb')
+    expect(pg.locator('.mapFade')).to_have_count(0)
+    pg.keyboard.press('m')
+    expect(pg.locator('body > #space')).to_be_visible()
+    assert pg.evaluate("engine.gl.getError()===0")
+    assert not errors,errors
+    pg.close()
+    print('PASS map hierarchy, model switching, orbit picking, POIs, personal navigation, telemetry, narrow displays and motion')
+
+
+if __name__=='__main__':
+    with sync_playwright() as pw:
+        b=pw.chromium.launch(executable_path=CHROME,headless=True,args=['--enable-unsafe-swiftshader','--disable-background-networking','--disable-extensions'])
+        try:run(b)
+        finally:b.close()

@@ -12,6 +12,18 @@ Screenshots marked **Simulator** use sample readings to illustrate the instrumen
 
 ![Starlemetry displaying a simulated jump to Port Tressler above microTech](screenshots/quantum.jpg)
 
+## Navigate with the star map
+
+Press **M** in Starlemetry or select the orbit icon beside the Action deck. The map works before you connect. Press **Escape** or use the close button to return to the flight display.
+
+1. Select **Stanton**, **Pyro** or **Nyx**. Drag to rotate the view and use the wheel, pinch gesture or **+** and **−** to zoom. **R** resets the camera. Select a model or its name to move closer. Use the path at the top to move back out.
+2. Search across all systems with **/**. Try **Wiley Flats** to open Wala, or **Port Tressler** to explore the station. Press **Enter** to select the first match. Check the parent world or system when names repeat.
+3. On a world, open **Nearby** for moons and stations, **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Select a Lagrange point, then its station in the list. **Reference only** indicates geometry without an indexed station. These points may be unavailable as jump targets in the game.
+4. Browse **POIs** for surface sites and station facilities. Selecting a **Mapped** site rotates the globe to an approximate coordinate. **Area only** opens the surrounding world or station. Terrain and orbit spacing are illustrative.
+5. Choose **Set waypoint**. The gold waypoint stays in this tab while you browse or return to flight. Select its name to revisit it or use **Clear waypoint** to remove it. Reloading or closing the tab clears it. Choose your actual route in Star Citizen.
+
+When connected, select **Reported location** to focus on your last reported area. Choose **Follow** in the top bar to follow the quantum target during a jump and the reported area otherwise. Browsing, searching or closing the map turns Follow off. If the target is unknown it still appears by name. Cyan and gold arcs connect known locations in the same view. They show relationships only. Travel time and distance come from the game, and Starlemetry does not calculate a player position along the line. Replay uses recorded locations.
+
 ## Use the action deck
 
 ![Practice with Sensor ping selected and a hold of 2.5 seconds](screenshots/action-deck.jpg)

@@ -192,8 +192,9 @@ function createShipyard(canvas,gl){
     lamps.setAttribute('lightColor',new THREE.Float32BufferAttribute(colors,3));
     lamps.setAttribute('beacon',new THREE.Float32BufferAttribute(beacons,1));
     mesh.add(new THREE.Points(lamps,glow));
-    return {mesh,dispose(){scene.remove(mesh);geometry.dispose();lamps.dispose();}};
+    return {mesh,dispose(){scene.remove(mesh);if(displayed===mesh)displayed=null;geometry.dispose();lamps.dispose();}};
   }
+  let displayed=null;
   function draw(model,state){
     renderer.resetState();
     const {cx,cy,angle,tilt,pitch,radius,light,zoom}=state;
@@ -210,7 +211,11 @@ function createShipyard(canvas,gl){
     beaconTime.value=state.time||0;
     star.castShadow=state.detail!==0;
     model.mesh.rotation.set(pitch,angle,tilt,'ZXY');
-    if(!model.mesh.parent)scene.add(model.mesh);
+    // The dashboard and map share this renderer, but keep separate model lifetimes.
+    if(displayed!==model.mesh){
+      if(displayed)scene.remove(displayed);
+      scene.add(displayed=model.mesh);
+    }
     renderer.setViewport(0,0,canvas.width,canvas.height);
     renderer.clearDepth();
     renderer.render(scene,camera);

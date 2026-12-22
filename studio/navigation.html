@@ -1,0 +1,61 @@
+<dialog id="starMap" aria-labelledby="mapHeading">
+  <aside class="mapIndex">
+    <div class="mapBrand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8.8"/><ellipse cx="16" cy="16" rx="16" ry="5.3" transform="rotate(-36 16 16)"/><path d="M6 3v6M3 6h6M24 24h4m-2-2v4"/></svg>
+      <h2 id="mapHeading">Star map</h2>
+      <span class="mapKey">M</span>
+    </div>
+    <nav id="mapSystems" aria-label="Star systems">
+      <button>Stanton</button><button>Pyro</button><button>Nyx</button>
+    </nav>
+    <label class="mapFind">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="mapSearch" placeholder="Search all systems" autocomplete="off" aria-label="Find a world, station, orbital marker or point of interest">
+    </label>
+    <div id="mapFilters" aria-label="Location filters"></div>
+    <div class="mapCaption"><span id="mapScope"></span><span id="mapCount"></span></div>
+    <div id="mapResults" aria-label="Locations"></div>
+  </aside>
+  <section class="mapMain">
+    <div class="mapBar">
+      <button id="mapBack" title="Go up one level" aria-label="Go up one level"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <nav id="mapTrail" aria-label="Map path"></nav>
+      <button id="mapFollow" aria-pressed="false" aria-label="Follow flight" title="Follow the quantum target or the reported location" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 21l9-5 9 5z"/></svg><span>Follow</span>
+      </button>
+      <button class="icon close" autofocus aria-label="Close star map" title="Close star map (Esc)"></button>
+    </div>
+    <div id="mapStage">
+      <canvas id="mapOverlay" tabindex="0" aria-label="3D map. Drag to rotate, scroll or pinch to zoom. Arrow keys rotate, plus and minus zoom. Use the locations list to select by keyboard."></canvas>
+      <div id="mapNotice" role="status"></div>
+      <div class="mapTools">
+        <button id="mapPlus" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+        <button id="mapMinus" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+        <button id="mapReset" title="Reset camera (R)" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.6 8.6"/></svg></button>
+      </div>
+      <div class="mapHint">Drag to rotate <i></i> Scroll to zoom</div>
+      <div class="mapScale">Schematic · Not to scale</div>
+    </div>
+    <div class="mapSelection">
+      <div><span id="mapKind"></span><h3 id="mapTitle"></h3></div>
+      <button id="mapPin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 21V3m0 1c6-5 7 5 15 0v10c-8 5-9-5-15 0"/></svg><span id="mapPinText">Set waypoint</span></button>
+    </div>
+    <div class="mapRoute">
+      <button id="mapHere" title="Show my reported location">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1.5"/></svg>
+        <span><small id="mapSource">Location</small><b id="mapLocation"></b></span>
+      </button>
+      <button id="mapJump" title="Show quantum target" hidden>
+        <svg viewBox="0 0 24 24"><path d="m3 12 8-9h10l-8 9zm0 8 8-8"/></svg>
+        <span><small id="mapTravel"></small><b id="mapTarget"></b></span>
+      </button>
+      <div class="mapPlan">
+        <button id="mapWaypoint" title="Show my waypoint">
+          <svg viewBox="0 0 24 24"><path d="M6 21V3m0 1c6-5 7 5 15 0v10c-8 5-9-5-15 0"/></svg>
+          <span><small>Personal waypoint</small><b id="mapPlanName"></b></span>
+        </button>
+        <button id="mapClear" aria-label="Clear personal waypoint" title="Clear personal waypoint" hidden><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+  </section>
+</dialog>

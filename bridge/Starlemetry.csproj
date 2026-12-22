@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Product>Starlemetry</Product>
-    <Version>0.5</Version>
+    <Version>0.6</Version>
     <Description>Starlemetry · Star Citizen flight companion</Description>
     <ApplicationIcon>../brand/Starlemetry.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

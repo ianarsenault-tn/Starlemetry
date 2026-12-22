@@ -148,6 +148,21 @@ for site in entries:
         site['desc']='Ruin Station orbits Terminus. It began as MacEwan Station, a processing hub for Pyro’s exports.'
     elif site['style'] in ('yard','rust'):
         site['desc']='A weathered Pyro station with exposed service trusses, orange deck lighting and irregular dock extensions.'
+# The map augments existing entities. Unpositioned POIs stay in the directory.
+facilities=json.loads((HERE/'station-sites.json').read_text('utf8'))
+coordinates=json.loads((HERE/'map-coordinates.json').read_text('utf8'))['bodies']
+for entry in entries:
+    sites=facilities.pop(entry['system']+'/'+entry['name'],None)
+    if sites:
+        assert entry.get('style')
+        entry['facilities']=sites
+    if entry['name'] in coordinates:
+        points=coordinates.pop(entry['name'])
+        assert points.keys() <= set(entry['surface']['sites'])
+        assert all(-90 <= lat <= 90 and -180 <= lon <= 180 for lat,lon in points.values())
+        entry['coordinates']=points
+assert not facilities and not coordinates
+
 if __name__=='__main__':
     from collections import Counter
     print(Counter(e['group'] for e in entries),Counter(e['system'] for e in entries))
