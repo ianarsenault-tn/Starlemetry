@@ -65,8 +65,11 @@ function createMapScene(state,visit){
   }
   function center(){
     aim=null;redraw=true;
-    if(!state.pick.coords)return;
-    const [lat,lon]=state.pick.coords.map(x=>x*Math.PI/180);
+    const {pick,focus,points,showPois,filter}=state;
+    const landmark=pick===focus&&!points&&showPois&&filter!=='Markers'&&focus?.mapped?.find(n=>!n.unmarked&&focus.asset.alias.includes(n.name));
+    const coords=pick.coords||landmark?.coords;
+    if(!coords)return;
+    const [lat,lon]=coords.map(x=>x*Math.PI/180);
     const {angle,look}=orientation(state.focus.asset),delta=-lon-angle;
     aim={yaw:yaw+Math.atan2(Math.sin(delta),Math.cos(delta)),pitch:pitch+lat-look};
     goal=1;
@@ -173,17 +176,20 @@ function createMapScene(state,visit){
     targets.push({node,x,y,radius,contains:(a,b)=>Math.hypot(a-x,b-y)<=Math.max(radius,14)});
   }
   const boxes=[];
-  function label(node,x,y,r,text=node.name,mini=false){
+  function label(node,x,y,r,text=node.name,mini=false,optional=false){
     const color=accent(node),tag=belongs(state.here,node)?'YOU':belongs(state.jump,node)?'QT':belongs(state.plan,node)?'PIN':'';
     const font=mini||W<610?11:bounded(W*.012,13,17);
     ctx.font='600 '+font+'px "Segoe UI", sans-serif';
     const width=Math.min(ctx.measureText(text).width+18+(tag?35:0),W*.55),height=font+12;
     const positions=[[x,y+r+18],[x,y-r-18],[x+r+width*.5+10,y],[x-r-width*.5-10,y],[x,y+r+44],[x,y-r-44]];
-    let box;
+    let box,fits=false;
     for(const [a,b] of positions){
       box={x:bounded(a-width/2,4,W-width-5),y:bounded(b-height/2,3,H-height-5),w:width,h:height};
-      if(!boxes.some(p=>box.x<p.x+p.w+3&&box.x+width>p.x-3&&box.y<p.y+p.h+3&&box.y+height>p.y-3))break;
+      if(!boxes.some(p=>box.x<p.x+p.w+3&&box.x+width>p.x-3&&box.y<p.y+p.h+3&&box.y+height>p.y-3)){
+        fits=true;break;
+      }
     }
+    if(!fits&&optional)return;
     boxes.push(box);
     const bx=box.x,by=box.y;
     ctx.beginPath();ctx.roundRect(bx,by,width,height,4);
@@ -272,10 +278,9 @@ function createMapScene(state,visit){
   }
   function surfacePins(node,x,y,r){
     const {angle,tilt,look}=orientation(node.asset),distance=3.83;
-    const placed=[];
+    const projected=[];
     const weight=n=>n===state.pick?4:n===hover?3:n===state.plan?2:n===state.here||n===state.jump?1:0;
-    const sites=node.children.filter(n=>n.coords).sort((a,b)=>weight(b)-weight(a));
-    for(const site of sites){
+    for(const site of node.mapped){
       const [lat,lon]=site.coords.map(d=>d*Math.PI/180);
       const u=Math.sin(lon+angle)*Math.cos(lat),h=Math.cos(lon+angle)*Math.cos(lat);
       const v=Math.sin(lat)*Math.cos(look)-h*Math.sin(look);
@@ -283,29 +288,39 @@ function createMapScene(state,visit){
       if(z<=1/distance)continue;
       const f=r*Math.sqrt(distance*distance-1)/(distance-z);
       const a=x+f*(u*Math.cos(tilt)-v*Math.sin(tilt)),b=y-f*(u*Math.sin(tilt)+v*Math.cos(tilt));
-      if(placed.some(p=>Math.hypot(a-p.x,b-p.y)<17))continue;
-      placed.push({x:a,y:b});
+      if(a<0||a>W||b<0||b>H)continue;
+      projected.push({site,a,b});
+      boxes.push({x:a-6,y:b-6,w:12,h:12});
+    }
+    // Keep the dot on its projected coordinate even in a dense cluster.
+    // Only labels yield to the selected site or to a higher priority label.
+    projected.sort((p,q)=>weight(q.site)-weight(p.site));
+    for(let i=projected.length-1;i>=0;i--){
+      const {site,a,b}=projected[i];
       const color=accent(site);
       circle(a,b,5,'#001021',true);circle(a,b,5,color);circle(a,b,2.4,color,true);
       if(weight(site))circle(a,b,9+Math.sin(tick*2),color+'ac');
       hit(site,a,b,6);
-      if(weight(site)||placed.length===1)label(site,a,b,8,site.name,true);
     }
+    for(const {site,a,b} of projected)label(site,a,b,8,site.name,true,site!==hover&&site!==state.pick);
   }
   function local(intro){
     const {focus,pick}=state,port=focus.type==='station';
     const markers=state.filter==='Markers',sites=state.filter==='POIs';
     const nearby=focus.children.filter(n=>n.asset&&!n.asset.status);
-    const radius=Math.min(W,H)*zoom*(port?.425:markers?.264:sites?.354:nearby.length?.239:.309);
+    // Leave space above the globe for the layer switch on short map panels.
+    const inset=!port&&H<415?Math.min(52,H*.18):0;
+    const radius=Math.min(W,H-inset)*zoom*(port?.425:markers?.264:sites?.354:nearby.length?.239:.309);
     const x=W*.5+((origin?.x??W*.5)-W*.5)*(1-intro);
-    const y=H*.47+((origin?.y??H*.47)-H*.47)*(1-intro);
+    const cy=inset+(H-inset)*.47;
+    const y=cy+((origin?.y??cy)-cy)*(1-intro);
     const r=radius*intro+(origin?.radius??radius*.58)*(1-intro);
     drawModel(focus,x,y,r,false);
     if(intro<.72)return;
+    if(!port&&state.showPois)surfacePins(focus,x,y,r);
     if(markers){orbitalMarkers(focus,x,y,r);return;}
     if(sites){
-      if(!port)surfacePins(focus,x,y,r);
-      if(pick!==focus&&!pick.coords)label(pick,x,H*.83,0,pick.name,true);
+      if(port&&pick!==focus)label(pick,x,H*.83,0,pick.name,true);
       return;
     }
     if(!port&&nearby.length){
@@ -350,6 +365,10 @@ function createMapScene(state,visit){
     const intro=animate?1-Math.pow(1-bounded((now-arrival)/650,0,1),3):1;
     targets.length=boxes.length=0;ctx.clearRect(0,0,W,H);
     boxes.push({x:W-58,y:H/2-72,w:58,h:144});
+    if(view==='local'&&state.focus.type==='world'){
+      const w=W<530?166:236;
+      boxes.push({x:W-w,y:0,w,h:W<530?57:78});
+    }
     if(view!=='local'||!cache.has(state.focus)){
       engine?.draw(null,{k:21,haze:[.12,.43,.78],angle:yaw,pitch,radius:.5,cx:.5,cy:.5,light:.4,zoom:1,time:tick});
     }
@@ -363,7 +382,18 @@ function createMapScene(state,visit){
     yaw+=dx*.007;
     pitch=bounded(pitch+dy*.006,...(view==='local'?[-1.3,1.3]:[.18,1.53]));redraw=true;
   }
-  function find(x,y){return targets.findLast(t=>t.contains(x,y));}
+  function find(x,y){
+    let nearest,distance=Infinity;
+    for(let i=targets.length-1;i>=0;i--){
+      const t=targets[i];
+      if(!state.showPois&&t.node.type==='site')continue;
+      if(!t.contains(x,y))continue;
+      if(t.node.type!=='site'||!t.radius)return t;
+      const d=Math.hypot(t.x-x,t.y-y);
+      if(d<distance){nearest=t;distance=d;}
+    }
+    return nearest;
+  }
   const distance=()=>{const [a,b]=pointers.values();return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));};
   hud.onpointerdown=e=>{
     if(e.button!==0)return;

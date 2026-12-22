@@ -18,7 +18,7 @@ sealed partial class Receiver {
         internal readonly Dictionary<string,TriggerableAction> Allowed = new(StringComparer.Ordinal);
         internal string? Ticket;
         internal bool Busy;
-        internal long NextList, NextTrigger;
+        internal long NextCatalog, NextList, NextTrigger;
         internal readonly Dictionary<string,long> Holding = new(StringComparer.Ordinal);
         internal void Lock() {
             Ticket=null;
@@ -74,7 +74,11 @@ sealed partial class Receiver {
         }
     }
 
-    public async Task<IResult> ListActions(CancellationToken cancel) {
+    // Browsing the catalog must never grant control or replace another tab's ticket.
+    public Task<IResult> ActionCatalog(CancellationToken cancel) => DiscoverActions(false,cancel);
+    public Task<IResult> ListActions(CancellationToken cancel) => DiscoverActions(true,cancel);
+
+    async Task<IResult> DiscoverActions(bool unlock, CancellationToken cancel) {
         ActionLink link;
         CancellationTokenSource timeout;
         AsyncUnaryCall<ListTriggerableActionsResponse> call;
@@ -82,8 +86,9 @@ sealed partial class Receiver {
             if(controls is not {} current || !Fresh(current)) return ActionResult("offline");
             link=current;
             var now=Environment.TickCount64;
-            if(link.Busy || now<link.NextList) return ActionResult("limited");
-            link.NextList=now+750;
+            if(link.Busy || now<(unlock?link.NextList:link.NextCatalog)) return ActionResult("limited");
+            if(unlock) link.NextList=now+750;
+            else link.NextCatalog=now+750;
             timeout=CancellationTokenSource.CreateLinkedTokenSource(cancel,link.Lifetime.Token);
             timeout.CancelAfter(3500);
             call=link.Client.ListTriggerableActionsAsync(new(),link.Metadata,cancellationToken:timeout.Token);
@@ -94,19 +99,29 @@ sealed partial class Receiver {
                 var reply=await call.ResponseAsync;
                 lock(sync) {
                     if(!Fresh(link) || timeout.IsCancellationRequested) return ActionResult("offline");
-                    link.Lock();
+                    var allowed=new Dictionary<string,TriggerableAction>(StringComparer.Ordinal);
                     foreach(var item in reply.Actions) {
                         if(item.ActionName.Length is <1 or >160 || item.ActionName.Any(char.IsControl)) continue;
-                        link.Allowed.TryAdd(item.ActionName,item);
+                        allowed.TryAdd(item.ActionName,item);
                     }
-                    if(link.Allowed.Count==0) return ActionResult("empty");
-                    link.Ticket=Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
-                    var actions=link.Allowed.Values.Select(a=>new {
+                    if(allowed.Count==0) {
+                        link.Lock();
+                        return ActionResult("empty");
+                    }
+                    var actions=allowed.Values.Select(a=>new {
                         name=a.ActionName,category=Label(a.Category,80),holdable=a.Holdable,guarded=Guarded(a.ActionName)
                     }).ToArray();
+                    if(!unlock) return Results.Json(new { status="ready",actions });
+                    link.Lock();
+                    foreach(var pair in allowed) link.Allowed.Add(pair.Key,pair.Value);
+                    link.Ticket=Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
                     return Results.Json(new { status="ready",ticket=link.Ticket,actions });
                 }
-            } catch(RpcException e) { return ActionResult(Failure(e)); }
+            } catch(RpcException e) {
+                var error=Failure(e);
+                if(error is "disabled" or "auth" or "unsupported") lock(sync) link.Lock();
+                return ActionResult(error);
+            }
               catch(OperationCanceledException) { return ActionResult("timeout"); }
             finally { lock(sync) link.Busy=false; }
         }

@@ -4,12 +4,26 @@
       <div class="label">Game telemetry</div>
       <h2 id="actionTitle">Action deck</h2>
     </div>
-    <div id="actionMode" class="label">Practice</div>
+    <div id="actionMode" class="label" role="status">Locked</div>
+    <button id="actionPractice" title="Lock live controls and try sample actions">Practice</button>
     <button id="actionLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg><span id="actionLinkText">Unlock live</span></button>
     <button class="icon close" aria-label="Close action deck"></button>
   </header>
   <div id="actionNotice" role="status" hidden></div>
-  <div class="adBody">
+  <section id="actionSetup" aria-labelledby="actionStage">
+    <div>
+      <div class="label">Live controls</div>
+      <h3 id="actionStage" role="status">Checking game connection…</h3>
+      <p id="actionDetail"></p>
+      <ol>
+        <li>In Star Citizen, open <strong>Options → Comms, FOIP, VR &amp; Head Tracking</strong>. Set <strong>Local Services Access</strong> to <strong>Local Only</strong>.</li>
+        <li>Set both <strong>Game Telemetry</strong> and <strong>Game Telemetry Actions</strong> to <strong>Yes</strong>. Close the game menu and return to your character.</li>
+        <li>Connect locally in Starlemetry using your game telemetry passphrase. When the game’s controls appear, choose <strong>Unlock live</strong>.</li>
+      </ol>
+      <p>Opening the deck never sends a command. Choose Practice to try sample controls offline.</p>
+    </div>
+  </section>
+  <div class="adBody" id="actionControls" hidden>
     <section class="adLibrary" aria-label="Available actions">
       <div class="adTools">
         <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>

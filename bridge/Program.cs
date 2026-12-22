@@ -87,6 +87,7 @@ app.MapPost("/api/exit", (HttpContext c) => {
     return Results.NoContent();
 });
 app.MapGet("/api/diagnostics", () => Results.Json(live.Diagnostics()));
+app.MapPost("/api/actions/catalog", live.ActionCatalog);
 app.MapPost("/api/actions/list", live.ListActions);
 app.MapGet("/api/action-pins", (Func<IResult>)display.ActionPins);
 app.MapPost("/api/action-pins", (string[] pins) => display.ActionPins(pins));

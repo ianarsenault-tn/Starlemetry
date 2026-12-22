@@ -151,17 +151,24 @@ for site in entries:
 # The map augments existing entities. Unpositioned POIs stay in the directory.
 facilities=json.loads((HERE/'station-sites.json').read_text('utf8'))
 coordinates=json.loads((HERE/'map-coordinates.json').read_text('utf8'))['bodies']
+supplement=json.loads((HERE/'wiki-positions.json').read_text('utf8'))['bodies']
 for entry in entries:
     sites=facilities.pop(entry['system']+'/'+entry['name'],None)
     if sites:
         assert entry.get('style')
         entry['facilities']=sites
-    if entry['name'] in coordinates:
-        points=coordinates.pop(entry['name'])
+    if entry['name'] in supplement:
+        world_data=supplement.pop(entry['name'])
+        points=coordinates.pop(entry['name'],{})
+        assert not points.keys() & world_data['positions'].keys()
+        points.update(world_data['positions'])
         assert points.keys() <= set(entry['surface']['sites'])
+        assert set(world_data['hidden']) <= points.keys()
         assert all(-90 <= lat <= 90 and -180 <= lon <= 180 for lat,lon in points.values())
         entry['coordinates']=points
-assert not facilities and not coordinates
+        entry['radiusKm']=world_data['radiusKm']
+        entry['unmarked']=world_data['hidden']
+assert not facilities and not coordinates and not supplement
 
 if __name__=='__main__':
     from collections import Counter

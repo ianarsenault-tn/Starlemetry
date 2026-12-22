@@ -1,5 +1,5 @@
 """Run against the built dashboard, with the offline assets and isolated flight samples."""
-from integration import ROOT, CHROME, load_samples
+from integration import ROOT, CHROME, PROOF, load_samples
 from playwright.sync_api import sync_playwright, expect
 
 
@@ -23,7 +23,7 @@ def run(browser):
     def fits(width,height):
         pg.set_viewport_size(dict(width=width,height=height))
         pg.wait_for_timeout(120)
-        assert pg.evaluate("""()=>['starMap','mapStage','mapResults','mapPin','mapClear','mapTrail'].every(id=>{
+        assert pg.evaluate("""()=>['starMap','mapStage','mapResults','mapPin','mapClear','mapTrail','mapPois','mapInfo'].every(id=>{
           const el=$(id),box=el.getBoundingClientRect();
           return el.hidden||(box.left>=-1&&box.right<=innerWidth+1&&box.top>=-1&&box.bottom<=innerHeight+1)
         })"""),(width,height)
@@ -33,11 +33,14 @@ def run(browser):
       const count=t=>all.filter(n=>n.type===t).length;
       return {models:models.size,worlds:count('world'),sites:count('site'),mapped:all.filter(n=>n.coords).length,
         facilities:count('facility'),markers:count('marker'),stations:all.filter(n=>n.parent?.type==='point').length,
-        valid:all.every(n=>{while(n.parent)n=n.parent;return systems.get(n.name)===n})}
+        valid:all.every(n=>{while(n.parent)n=n.parent;return systems.get(n.name)===n}),
+        described:all.filter(n=>['site','facility'].includes(n.type)).every(n=>poiInfo(n).length>15),
+        placed:all.filter(n=>n.coords).every(n=>n.parent.mapped.includes(n)&&n.parent.asset.coordinates[n.name]===n.coords&&n.parent.asset.radiusKm>0)}
     }""")
     print('Map inventory',counts,flush=True)
     assert counts['models']==237 and counts['valid'] and counts['worlds']==32
-    assert counts['mapped']==139 and counts['facilities']==50 and counts['markers']==31*6
+    assert counts['mapped']==489 and counts['facilities']==50 and counts['markers']==31*6
+    assert counts['described'] and counts['placed']
     assert counts['stations']==27 and counts['sites']>=527
     load_samples(pg)
     pg.keyboard.press('m')
@@ -71,20 +74,66 @@ def run(browser):
     elem('mapSearch').press('Enter')
     expect(elem('mapTitle')).to_have_text('Area18')
     expect(elem('mapKind')).to_contain_text('ArcCorp')
+    loaded('Models/ArcCorp.glb')
+    expect(elem('mapInfo')).to_contain_text('Cityflight')
+    expect(elem('mapCoverage')).to_have_text('7 of 11 mapped')
+    expect(elem('mapPois')).to_have_attribute('aria-checked','true')
+    pg.evaluate("""()=>{
+      const c=$('mapOverlay').getContext('2d'), clear=c.clearRect.bind(c), text=c.fillText.bind(c);
+      window.labels={};
+      c.clearRect=(...a)=>{labels={};return clear(...a)};
+      c.fillText=(s,x,y,...a)=>{labels[s]={x:x+7,y};return text(s,x,y,...a)};
+    }""")
+    pg.wait_for_function("labels.Area18")
+    pg.wait_for_timeout(950)
+    elem('mapPin').click()
+    expect(elem('mapPlanName')).to_contain_text('Area18')
+    pg.screenshot(path=PROOF/'poi-arccorp.jpg',type='jpeg',quality=90)
+    hud.click(position=pg.evaluate('labels.Area06'))
+    expect(elem('mapTitle')).to_have_text('Area06')
+    expect(elem('mapInfo')).to_contain_text('commercial district')
+    elem('mapWaypoint').click()
+    elem('mapPois').click()
+    pg.wait_for_function("!Object.keys(labels).length")
+    expect(elem('mapTitle')).to_have_text('Area18')
+    expect(elem('mapPlanName')).to_contain_text('Area18')
+    expect(elem('mapInfo')).to_be_visible()
+    expect(elem('mapPois')).to_have_attribute('aria-checked','false')
+    choose('Wala')
+    expect(elem('mapPois')).to_have_attribute('aria-checked','false')
+    expect(elem('mapCoverage')).to_have_text('35 of 35 mapped')
+    elem('mapPois').click()
+    choose('MT SecurityCenter 4HJ-LVE-A')
+    expect(elem('mapKind')).to_contain_text('microTech')
+    expect(elem('mapKind')).to_contain_text('86.46° E')
+    choose('MT SecurityCenter 6EE-GVH-9')
+    expect(elem('mapKind')).to_contain_text('Calliope')
+    choose('DefenseCon')
+    expect(elem('mapKind')).to_contain_text('Area only')
+    expect(elem('mapInfo')).to_contain_text('exhibition')
     choose('Port Tressler')
     loaded('Models/Stanton/Port-Tressler.glb')
     pg.locator('.mapItem').filter(has_text='Port Tressler Clinic').click()
     expect(elem('mapKind')).to_contain_text('Area only')
+    expect(elem('mapPois')).to_be_hidden()
+    expect(elem('mapInfo')).to_contain_text('Medical facility')
     elem('mapPin').click()
     expect(elem('mapPlanName')).to_contain_text('Port Tressler Clinic')
     choose('Wiley Flats')
     loaded('Models/Wala.glb')
     expect(elem('mapKind')).to_contain_text('32° S')
+    expect(elem('mapInfo')).to_contain_text('outpost on Wala')
+    pg.wait_for_timeout(1100)
+    pg.screenshot(path=PROOF/'poi-wala.jpg',type='jpeg',quality=90)
+    fits(390,844)
+    pg.screenshot(path=PROOF/'poi-phone.jpg',type='jpeg',quality=92)
+    fits(1440,900)
     tab('Markers')
     expect(pg.locator('.mapItem')).to_have_count(6)
     pg.locator('.mapItem').last.click()
     expect(elem('mapTitle')).to_have_text('OM-6')
     tab('Lagrange')
+    expect(elem('mapPois')).to_be_hidden()
     pg.locator('.mapItem').last.click()
     expect(elem('mapKind')).to_contain_text('Reference only')
     expect(elem('mapPin')).to_be_hidden()

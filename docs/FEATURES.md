@@ -4,12 +4,12 @@
 
 - **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls.
 - **Orbital views** show moons, stations, six orbital markers and L1–L5 reference diagrams. Select a point to see its indexed station where available.
-- **POIs** include surface sites and station facilities. Mapped sites have approximate globe pins. Area-only entries open the parent model.
+- **POIs** include 531 surface sites and 50 station facilities with selection details. Use **All POIs** to show or hide 489 approximate globe pins across 25 bodies. Area-only entries open the parent model.
 - **Personal waypoint** lets you keep a destination in view alongside your reported location and current quantum target. It stays in the current tab and sends no actions.
 
 ## Flight deck
 
-- **Action deck** opens with **A**. Explore simulated controls, filter the current game list, save nine favorites and send individual taps or supported timed holds after unlocking.
+- **Action deck** opens with **A**. Connect from the deck, browse the current game list, save nine favorites and unlock to send individual taps or supported timed holds. Choose **Practice** for offline examples.
 - **Share Starlemetry** in Flight settings offers a public download and installation link. The system share menu appears in supported browsers.
 
 - **Automatic views** follow the pilot from walking and takeoff through cruise, combat, quantum travel and landing.

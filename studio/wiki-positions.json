@@ -1,0 +1,1693 @@
+{
+  "source": "Star Citizen Wiki · https://api.star-citizen.wiki/api/locations/positions",
+  "attribution": "Community API · https://docs.star-citizen.wiki/ · coordinates converted to body-local degrees by Starlemetry",
+  "version": "4.10.3-LIVE.13165946",
+  "bodies": {
+    "Aberdeen": {
+      "radiusKm": 274.0,
+      "positions": {
+        "Boondoggle": [
+          -31.66,
+          -54.82
+        ],
+        "Onyx Facility S1B1": [
+          12.37,
+          -29.22
+        ],
+        "Onyx Facility S1B10": [
+          66.32,
+          -64.9
+        ],
+        "Onyx Facility S1B2": [
+          25.84,
+          30.17
+        ],
+        "Onyx Facility S1B3": [
+          -5.33,
+          115.77
+        ],
+        "Onyx Facility S1B4": [
+          -19.61,
+          -155.58
+        ],
+        "Onyx Facility S1B5": [
+          24.07,
+          -89.22
+        ],
+        "Onyx Facility S1B6": [
+          9.49,
+          150.37
+        ],
+        "Onyx Facility S1B7": [
+          3.05,
+          -137.42
+        ],
+        "Onyx Facility S1B8": [
+          -56.15,
+          117.31
+        ],
+        "Onyx Facility S1B9": [
+          -14.6,
+          -77.5
+        ],
+        "Ruptura PAF-I": [
+          56.44,
+          152.61
+        ],
+        "Ruptura PAF-II": [
+          55.17,
+          153.94
+        ],
+        "Ruptura PAF-III": [
+          54.93,
+          151.26
+        ],
+        "The Grove": [
+          -23.21,
+          137.75
+        ],
+        "Vivere PAF-I": [
+          -38.09,
+          26.18
+        ],
+        "Vivere PAF-II": [
+          -40.08,
+          25.09
+        ],
+        "Vivere PAF-III": [
+          -39.76,
+          27.52
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S1B1",
+        "Onyx Facility S1B10",
+        "Onyx Facility S1B2",
+        "Onyx Facility S1B3",
+        "Onyx Facility S1B4",
+        "Onyx Facility S1B5",
+        "Onyx Facility S1B6",
+        "Onyx Facility S1B7",
+        "Onyx Facility S1B8",
+        "Onyx Facility S1B9"
+      ]
+    },
+    "Adir": {
+      "radiusKm": 431.0,
+      "positions": {
+        "Prophet's Peak": [
+          20.97,
+          -125.46
+        ]
+      },
+      "hidden": []
+    },
+    "ArcCorp": {
+      "radiusKm": 800.0,
+      "positions": {
+        "Empire Health Services Medstation": [
+          -19.11,
+          -171.12
+        ]
+      },
+      "hidden": [
+        "Empire Health Services Medstation"
+      ]
+    },
+    "Arial": {
+      "radiusKm": 344.5,
+      "positions": {
+        "Coven": [
+          -23.88,
+          64.74
+        ],
+        "Onyx Facility S1A1": [
+          -36.88,
+          -61.74
+        ],
+        "Onyx Facility S1A10": [
+          -4.48,
+          -48.27
+        ],
+        "Onyx Facility S1A2": [
+          11.7,
+          67.02
+        ],
+        "Onyx Facility S1A3": [
+          32.69,
+          146.12
+        ],
+        "Onyx Facility S1A4": [
+          17.58,
+          -137.96
+        ],
+        "Onyx Facility S1A5": [
+          29.21,
+          0.27
+        ],
+        "Onyx Facility S1A6": [
+          -23.57,
+          -162.95
+        ],
+        "Onyx Facility S1A7": [
+          -0.98,
+          148.89
+        ],
+        "Onyx Facility S1A8": [
+          4.94,
+          88.04
+        ],
+        "Onyx Facility S1A9": [
+          40.1,
+          31.55
+        ],
+        "Smokestack": [
+          -1.77,
+          -154.7
+        ],
+        "The Dregs": [
+          37.54,
+          -58.3
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S1A1",
+        "Onyx Facility S1A10",
+        "Onyx Facility S1A2",
+        "Onyx Facility S1A3",
+        "Onyx Facility S1A4",
+        "Onyx Facility S1A5",
+        "Onyx Facility S1A6",
+        "Onyx Facility S1A7",
+        "Onyx Facility S1A8",
+        "Onyx Facility S1A9"
+      ]
+    },
+    "Bloom": {
+      "radiusKm": 413.9,
+      "positions": {
+        "Carver's Ridge": [
+          -6.66,
+          -61.54
+        ],
+        "Frigid Knot": [
+          -55.93,
+          5.9
+        ],
+        "Narena's Rest": [
+          -1.63,
+          162.73
+        ],
+        "Prospect Depot": [
+          -6.28,
+          -66.71
+        ],
+        "Shadowfall": [
+          -7.92,
+          102.92
+        ],
+        "Shepherd's Rest": [
+          -29.23,
+          85.33
+        ],
+        "The Golden Riviera": [
+          0.8,
+          158.26
+        ],
+        "The Yard": [
+          18.61,
+          28.77
+        ],
+        "Windfall": [
+          -1.69,
+          -71.75
+        ]
+      },
+      "hidden": []
+    },
+    "Calliope": {
+      "radiusKm": 240.333,
+      "positions": {
+        "Blighter's Run": [
+          27.42,
+          -14.03
+        ],
+        "Hard Knocks": [
+          20.59,
+          -166.49
+        ],
+        "Hasbin Hall": [
+          -11.23,
+          -39.47
+        ],
+        "MT SecurityCenter 6EE-GVH-9": [
+          -5.17,
+          129.93
+        ],
+        "MT SecurityCenter CTB-B3U-1": [
+          -6.86,
+          126.68
+        ],
+        "MT SecurityCenter DXC-25G-L": [
+          -7.97,
+          121.7
+        ],
+        "MT SecurityCenter FQ5-URX-8": [
+          -19.75,
+          117.95
+        ],
+        "MT SecurityCenter H36-YBG-R": [
+          -24.96,
+          108.36
+        ],
+        "MT SecurityCenter JWB-D9L-4": [
+          -23.54,
+          101.84
+        ],
+        "MT SecurityCenter KWS-GPZ-5": [
+          -30.24,
+          97.83
+        ],
+        "MT SecurityCenter PLM-9YW-Q": [
+          -34.09,
+          101.16
+        ],
+        "MT SecurityCenter VD9-87R-P": [
+          -23.14,
+          90.13
+        ],
+        "Onyx Facility S4A1": [
+          -9.26,
+          -85.02
+        ],
+        "Onyx Facility S4A10": [
+          57.17,
+          -63.43
+        ],
+        "Onyx Facility S4A2": [
+          -29.86,
+          -144.69
+        ],
+        "Onyx Facility S4A3": [
+          4.77,
+          129.73
+        ],
+        "Onyx Facility S4A4": [
+          33.97,
+          33.15
+        ],
+        "Onyx Facility S4A5": [
+          -31.49,
+          74.73
+        ],
+        "Onyx Facility S4A6": [
+          11.1,
+          41.87
+        ],
+        "Onyx Facility S4A7": [
+          -58.38,
+          10.38
+        ],
+        "Onyx Facility S4A8": [
+          36.24,
+          150.71
+        ],
+        "Onyx Facility S4A9": [
+          19.32,
+          108.16
+        ],
+        "Regiment Downs": [
+          -12.69,
+          104.86
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S4A1",
+        "Onyx Facility S4A10",
+        "Onyx Facility S4A2",
+        "Onyx Facility S4A3",
+        "Onyx Facility S4A4",
+        "Onyx Facility S4A5",
+        "Onyx Facility S4A6",
+        "Onyx Facility S4A7",
+        "Onyx Facility S4A8",
+        "Onyx Facility S4A9"
+      ]
+    },
+    "Cellin": {
+      "radiusKm": 260.333,
+      "positions": {
+        "Consumption": [
+          19.08,
+          -74.85
+        ],
+        "Fetch": [
+          -19.01,
+          -11.02
+        ],
+        "Onyx Facility S2A1": [
+          1.63,
+          94.75
+        ],
+        "Onyx Facility S2A10": [
+          -28.06,
+          -60.69
+        ],
+        "Onyx Facility S2A2": [
+          14.84,
+          -46.4
+        ],
+        "Onyx Facility S2A3": [
+          71.35,
+          -75.69
+        ],
+        "Onyx Facility S2A4": [
+          -10.2,
+          -37.07
+        ],
+        "Onyx Facility S2A5": [
+          -8.22,
+          94.39
+        ],
+        "Onyx Facility S2A6": [
+          -12.49,
+          161.02
+        ],
+        "Onyx Facility S2A7": [
+          -23.71,
+          -104.18
+        ],
+        "Onyx Facility S2A8": [
+          58.45,
+          -101.26
+        ],
+        "Onyx Facility S2A9": [
+          -34.17,
+          -129.94
+        ],
+        "PRIVATE PROPERTY": [
+          39.96,
+          -60.64
+        ],
+        "Security Post Awala": [
+          20.73,
+          7.76
+        ],
+        "Security Post Birbari": [
+          18.19,
+          -127.94
+        ],
+        "Security Post Chilad": [
+          14.89,
+          -152.62
+        ],
+        "Security Post Gandan": [
+          44.95,
+          -76.21
+        ],
+        "Security Post Kota": [
+          63.43,
+          -54.75
+        ],
+        "Security Post Pakote": [
+          63.04,
+          -37.13
+        ],
+        "Security Post Saktigar": [
+          55.98,
+          -29.57
+        ],
+        "Security Post Sharga": [
+          63.47,
+          -28.4
+        ],
+        "Stone's Throw": [
+          -39.63,
+          -159.09
+        ],
+        "The Hollows": [
+          39.43,
+          89.16
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S2A1",
+        "Onyx Facility S2A10",
+        "Onyx Facility S2A2",
+        "Onyx Facility S2A3",
+        "Onyx Facility S2A4",
+        "Onyx Facility S2A5",
+        "Onyx Facility S2A6",
+        "Onyx Facility S2A7",
+        "Onyx Facility S2A8",
+        "Onyx Facility S2A9"
+      ]
+    },
+    "Clio": {
+      "radiusKm": 337.167,
+      "positions": {
+        "Kant's Peak": [
+          47.23,
+          106.14
+        ],
+        "Onyx Facility S4B1": [
+          31.36,
+          -11.33
+        ],
+        "Onyx Facility S4B10": [
+          -30.5,
+          60.76
+        ],
+        "Onyx Facility S4B2": [
+          -23.77,
+          40.03
+        ],
+        "Onyx Facility S4B3": [
+          -58.38,
+          104.74
+        ],
+        "Onyx Facility S4B4": [
+          -21.9,
+          -85.86
+        ],
+        "Onyx Facility S4B5": [
+          17.37,
+          178.73
+        ],
+        "Onyx Facility S4B6": [
+          13.51,
+          -132.0
+        ],
+        "Onyx Facility S4B7": [
+          30.06,
+          -139.99
+        ],
+        "Onyx Facility S4B8": [
+          23.2,
+          -88.44
+        ],
+        "Onyx Facility S4B9": [
+          -39.49,
+          -35.33
+        ],
+        "Tremonte": [
+          18.59,
+          -57.76
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S4B1",
+        "Onyx Facility S4B10",
+        "Onyx Facility S4B2",
+        "Onyx Facility S4B3",
+        "Onyx Facility S4B4",
+        "Onyx Facility S4B5",
+        "Onyx Facility S4B6",
+        "Onyx Facility S4B7",
+        "Onyx Facility S4B8",
+        "Onyx Facility S4B9"
+      ]
+    },
+    "Crusader": {
+      "radiusKm": 7450.0,
+      "positions": {
+        "Cloudrest Retreat": [
+          0.22,
+          -169.13
+        ],
+        "Empyrean Park": [
+          11.55,
+          81.51
+        ],
+        "Orison General": [
+          44.55,
+          -9.26
+        ],
+        "Prospect Point": [
+          62.51,
+          -20.63
+        ],
+        "Vision Center": [
+          44.9,
+          -9.06
+        ]
+      },
+      "hidden": [
+        "Orison General",
+        "Vision Center"
+      ]
+    },
+    "Daymar": {
+      "radiusKm": 295.167,
+      "positions": {
+        "Attritus PAF-I": [
+          60.45,
+          116.79
+        ],
+        "Attritus PAF-II": [
+          60.95,
+          113.87
+        ],
+        "Attritus PAF-III": [
+          62.33,
+          116.25
+        ],
+        "Hospice": [
+          -75.84,
+          97.15
+        ],
+        "Jumptown": [
+          -30.0,
+          71.66
+        ],
+        "Lamina PAF-I": [
+          -23.07,
+          -105.17
+        ],
+        "Lamina PAF-II": [
+          -21.3,
+          -106.69
+        ],
+        "Lamina PAF-III": [
+          -23.21,
+          -107.47
+        ],
+        "Minlo Spire": [
+          45.71,
+          -81.06
+        ],
+        "Nuen Waste Management": [
+          4.95,
+          93.69
+        ],
+        "Onyx Facility S2B1": [
+          -2.58,
+          -34.82
+        ],
+        "Onyx Facility S2B10": [
+          54.0,
+          -116.89
+        ],
+        "Onyx Facility S2B2": [
+          8.66,
+          -120.1
+        ],
+        "Onyx Facility S2B3": [
+          -28.78,
+          12.3
+        ],
+        "Onyx Facility S2B4": [
+          22.65,
+          -1.18
+        ],
+        "Onyx Facility S2B5": [
+          64.11,
+          17.98
+        ],
+        "Onyx Facility S2B6": [
+          64.63,
+          166.64
+        ],
+        "Onyx Facility S2B7": [
+          23.81,
+          116.17
+        ],
+        "Onyx Facility S2B8": [
+          -7.49,
+          133.39
+        ],
+        "Onyx Facility S2B9": [
+          -28.76,
+          -153.26
+        ],
+        "Security Post Dawu": [
+          3.57,
+          -61.89
+        ],
+        "Security Post Erden": [
+          6.25,
+          -67.0
+        ],
+        "Security Post Menian": [
+          -12.23,
+          -65.61
+        ],
+        "Security Post Reawick": [
+          -17.28,
+          -68.11
+        ],
+        "Security Post Tavan": [
+          -16.13,
+          -57.01
+        ],
+        "Security Post Ulaga": [
+          -13.69,
+          -58.32
+        ],
+        "Security Post Yafa": [
+          -9.43,
+          -59.04
+        ],
+        "Wailing Rock": [
+          8.66,
+          2.82
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S2B1",
+        "Onyx Facility S2B10",
+        "Onyx Facility S2B2",
+        "Onyx Facility S2B3",
+        "Onyx Facility S2B4",
+        "Onyx Facility S2B5",
+        "Onyx Facility S2B6",
+        "Onyx Facility S2B7",
+        "Onyx Facility S2B8",
+        "Onyx Facility S2B9"
+      ]
+    },
+    "Euterpe": {
+      "radiusKm": 212.833,
+      "positions": {
+        "Adair's Retreat": [
+          -1.13,
+          140.83
+        ],
+        "Onyx Facility S4C1": [
+          29.95,
+          29.65
+        ],
+        "Onyx Facility S4C10": [
+          -9.1,
+          -87.59
+        ],
+        "Onyx Facility S4C2": [
+          12.06,
+          -33.77
+        ],
+        "Onyx Facility S4C3": [
+          31.28,
+          -174.26
+        ],
+        "Onyx Facility S4C4": [
+          -18.95,
+          121.43
+        ],
+        "Onyx Facility S4C5": [
+          -33.27,
+          -94.77
+        ],
+        "Onyx Facility S4C6": [
+          4.56,
+          28.13
+        ],
+        "Onyx Facility S4C7": [
+          -44.82,
+          80.2
+        ],
+        "Onyx Facility S4C8": [
+          -33.76,
+          136.25
+        ],
+        "Onyx Facility S4C9": [
+          73.32,
+          157.96
+        ],
+        "Shanks": [
+          4.9,
+          -1.23
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S4C1",
+        "Onyx Facility S4C10",
+        "Onyx Facility S4C2",
+        "Onyx Facility S4C3",
+        "Onyx Facility S4C4",
+        "Onyx Facility S4C5",
+        "Onyx Facility S4C6",
+        "Onyx Facility S4C7",
+        "Onyx Facility S4C8",
+        "Onyx Facility S4C9"
+      ]
+    },
+    "Fairo": {
+      "radiusKm": 392.24,
+      "positions": {
+        "Feo Canyon Depot": [
+          12.01,
+          -148.92
+        ]
+      },
+      "hidden": []
+    },
+    "Hurston": {
+      "radiusKm": 1000.0,
+      "positions": {
+        "Broken Patch": [
+          -32.86,
+          -151.52
+        ],
+        "Covalex Distribution Centre S1DC06": [
+          42.09,
+          1.19
+        ],
+        "Cutter's Rig": [
+          60.18,
+          -156.22
+        ],
+        "Dupree Industrial Manufacturing Facility": [
+          3.93,
+          -76.13
+        ],
+        "Finn's Folly": [
+          73.83,
+          -134.81
+        ],
+        "Greycat Stanton I Production Complex-B": [
+          39.48,
+          -121.83
+        ],
+        "HDPC-Cassillo": [
+          -0.13,
+          142.07
+        ],
+        "HDPC-Farnesway": [
+          81.71,
+          26.31
+        ],
+        "HDRSO-Baier": [
+          58.16,
+          145.19
+        ],
+        "HDRSO-Bardie": [
+          52.57,
+          133.63
+        ],
+        "HDRSO-Bersch": [
+          52.74,
+          136.09
+        ],
+        "HDRSO-Bowes": [
+          52.2,
+          135.32
+        ],
+        "HDRSO-Brel": [
+          54.32,
+          135.98
+        ],
+        "HDRSO-Cronshaw": [
+          55.36,
+          137.82
+        ],
+        "HDRSO-Foster": [
+          56.56,
+          137.51
+        ],
+        "HDRSO-Franz": [
+          54.16,
+          140.65
+        ],
+        "HDRSO-Giblin": [
+          53.12,
+          155.86
+        ],
+        "HDRSO-Hosley": [
+          -0.05,
+          -170.04
+        ],
+        "HDRSO-Malloy": [
+          2.28,
+          -169.11
+        ],
+        "HDRSO-Marling": [
+          -9.85,
+          -151.21
+        ],
+        "HDRSO-McKuen": [
+          -11.43,
+          -148.34
+        ],
+        "HDRSO-Newman": [
+          -10.23,
+          -145.14
+        ],
+        "HDRSO-Olliff": [
+          -11.76,
+          -143.39
+        ],
+        "HDRSO-Pearce": [
+          -10.89,
+          -143.1
+        ],
+        "HDRSO-Sheppard": [
+          -8.68,
+          -142.67
+        ],
+        "HDRSO-Sims": [
+          -11.16,
+          -139.99
+        ],
+        "HDRSO-Stott": [
+          -11.46,
+          -133.66
+        ],
+        "HDRSO-Tillman": [
+          0.58,
+          -136.72
+        ],
+        "HDRSO-Walker": [
+          -0.92,
+          -127.53
+        ],
+        "HDRSO-Wyatt": [
+          -7.37,
+          -124.84
+        ],
+        "Lowdown": [
+          -26.62,
+          95.99
+        ],
+        "Ludlow": [
+          6.37,
+          -151.97
+        ],
+        "Maker's Point": [
+          78.44,
+          140.2
+        ],
+        "Picker's Field": [
+          -43.28,
+          158.9
+        ],
+        "Rappel": [
+          41.51,
+          -61.93
+        ],
+        "Rico's Remains": [
+          83.05,
+          -168.69
+        ],
+        "Sakura Sun Magnolia Workcenter": [
+          -26.55,
+          -104.85
+        ],
+        "Trilo": [
+          6.6,
+          -64.97
+        ],
+        "Weeping Cove": [
+          60.1,
+          -155.99
+        ],
+        "Zephyr": [
+          80.11,
+          -51.02
+        ]
+      },
+      "hidden": []
+    },
+    "Ignis": {
+      "radiusKm": 393.17,
+      "positions": {
+        "Kabir's Post": [
+          15.93,
+          114.12
+        ]
+      },
+      "hidden": []
+    },
+    "Ita": {
+      "radiusKm": 325.0,
+      "positions": {
+        "Onyx Facility S1D1": [
+          50.76,
+          -65.1
+        ],
+        "Onyx Facility S1D10": [
+          54.1,
+          -154.6
+        ],
+        "Onyx Facility S1D2": [
+          11.95,
+          -25.64
+        ],
+        "Onyx Facility S1D3": [
+          -21.42,
+          22.05
+        ],
+        "Onyx Facility S1D4": [
+          12.2,
+          165.31
+        ],
+        "Onyx Facility S1D5": [
+          -24.65,
+          -121.76
+        ],
+        "Onyx Facility S1D6": [
+          33.48,
+          -121.86
+        ],
+        "Onyx Facility S1D7": [
+          -0.74,
+          89.37
+        ],
+        "Onyx Facility S1D8": [
+          69.4,
+          118.69
+        ],
+        "Onyx Facility S1D9": [
+          31.32,
+          -96.3
+        ],
+        "The Shades": [
+          -28.54,
+          54.05
+        ],
+        "Thimblerig": [
+          -36.58,
+          -145.66
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S1D1",
+        "Onyx Facility S1D10",
+        "Onyx Facility S1D2",
+        "Onyx Facility S1D3",
+        "Onyx Facility S1D4",
+        "Onyx Facility S1D5",
+        "Onyx Facility S1D6",
+        "Onyx Facility S1D7",
+        "Onyx Facility S1D8",
+        "Onyx Facility S1D9"
+      ]
+    },
+    "Lyria": {
+      "radiusKm": 223.0,
+      "positions": {
+        "ArcCorp Security Post 011": [
+          0.06,
+          158.51
+        ],
+        "ArcCorp Security Post 024": [
+          26.9,
+          177.79
+        ],
+        "ArcCorp Security Post 029": [
+          34.57,
+          171.47
+        ],
+        "ArcCorp Security Post 033": [
+          40.1,
+          169.9
+        ],
+        "ArcCorp Security Post 038": [
+          38.81,
+          172.19
+        ],
+        "ArcCorp Security Post 042": [
+          37.91,
+          -171.52
+        ],
+        "ArcCorp Security Post 045": [
+          35.01,
+          -170.19
+        ],
+        "ArcCorp Security Post 052": [
+          38.33,
+          -157.11
+        ],
+        "ArcCorp Security Post 059": [
+          49.99,
+          98.47
+        ],
+        "ArcCorp Security Post 060": [
+          50.14,
+          96.83
+        ],
+        "Balto's Blind": [
+          0.15,
+          -111.2
+        ],
+        "Burnout": [
+          17.69,
+          179.7
+        ],
+        "Downlow": [
+          -7.39,
+          -13.25
+        ],
+        "Last Day": [
+          -53.26,
+          135.25
+        ],
+        "Onyx Facility S3A1": [
+          -24.64,
+          118.52
+        ],
+        "Onyx Facility S3A10": [
+          67.57,
+          -38.84
+        ],
+        "Onyx Facility S3A2": [
+          17.13,
+          76.12
+        ],
+        "Onyx Facility S3A3": [
+          -19.62,
+          -132.61
+        ],
+        "Onyx Facility S3A4": [
+          -48.54,
+          4.49
+        ],
+        "Onyx Facility S3A5": [
+          14.15,
+          -72.06
+        ],
+        "Onyx Facility S3A6": [
+          17.11,
+          -140.63
+        ],
+        "Onyx Facility S3A7": [
+          32.3,
+          140.81
+        ],
+        "Onyx Facility S3A8": [
+          -13.35,
+          42.55
+        ],
+        "Onyx Facility S3A9": [
+          22.03,
+          1.22
+        ],
+        "Rock Bottom": [
+          43.69,
+          59.71
+        ],
+        "World's End": [
+          38.18,
+          -62.15
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S3A1",
+        "Onyx Facility S3A10",
+        "Onyx Facility S3A2",
+        "Onyx Facility S3A3",
+        "Onyx Facility S3A4",
+        "Onyx Facility S3A5",
+        "Onyx Facility S3A6",
+        "Onyx Facility S3A7",
+        "Onyx Facility S3A8",
+        "Onyx Facility S3A9"
+      ]
+    },
+    "Magda": {
+      "radiusKm": 340.833,
+      "positions": {
+        "Gonzo": [
+          -16.52,
+          -15.4
+        ],
+        "Nevermind": [
+          34.79,
+          -139.89
+        ],
+        "Onyx Facility S1C1": [
+          56.24,
+          -3.51
+        ],
+        "Onyx Facility S1C10": [
+          30.8,
+          -69.66
+        ],
+        "Onyx Facility S1C2": [
+          -3.78,
+          53.88
+        ],
+        "Onyx Facility S1C3": [
+          26.5,
+          153.61
+        ],
+        "Onyx Facility S1C4": [
+          -20.41,
+          -127.82
+        ],
+        "Onyx Facility S1C5": [
+          -43.19,
+          -82.1
+        ],
+        "Onyx Facility S1C6": [
+          -5.01,
+          -115.04
+        ],
+        "Onyx Facility S1C7": [
+          62.66,
+          -92.94
+        ],
+        "Onyx Facility S1C8": [
+          -50.17,
+          98.46
+        ],
+        "Onyx Facility S1C9": [
+          1.97,
+          -31.46
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S1C1",
+        "Onyx Facility S1C10",
+        "Onyx Facility S1C2",
+        "Onyx Facility S1C3",
+        "Onyx Facility S1C4",
+        "Onyx Facility S1C5",
+        "Onyx Facility S1C6",
+        "Onyx Facility S1C7",
+        "Onyx Facility S1C8",
+        "Onyx Facility S1C9"
+      ]
+    },
+    "Monox": {
+      "radiusKm": 529.5,
+      "positions": {
+        "Arid Reach": [
+          -10.09,
+          90.69
+        ],
+        "Jackson's Swap": [
+          -30.9,
+          -32.69
+        ],
+        "Ostler's Claim": [
+          -14.88,
+          -6.1
+        ],
+        "Slowburn Depot": [
+          74.2,
+          -164.57
+        ],
+        "Sunset Mesa": [
+          -30.55,
+          -35.12
+        ],
+        "Yang's Place": [
+          -25.68,
+          -15.11
+        ]
+      },
+      "hidden": []
+    },
+    "Pyro I": {
+      "radiusKm": 411.7,
+      "positions": {
+        "Lazarus Transport Hub Phoenix-I": [
+          33.83,
+          114.34
+        ],
+        "Lazarus Transport Hub Phoenix-II": [
+          17.03,
+          110.76
+        ],
+        "Lazarus Transport Hub Phoenix-III": [
+          21.61,
+          134.49
+        ],
+        "Lazarus Transport Hub Tithonus-I": [
+          -30.97,
+          -73.81
+        ],
+        "Lazarus Transport Hub Tithonus-II": [
+          -31.72,
+          -49.15
+        ],
+        "Lazarus Transport Hub Tithonus-III": [
+          -20.44,
+          -58.95
+        ],
+        "Rustville": [
+          24.53,
+          -121.54
+        ],
+        "Stag's Rut": [
+          -14.59,
+          164.44
+        ]
+      },
+      "hidden": []
+    },
+    "Pyro IV": {
+      "radiusKm": 321.4,
+      "positions": {
+        "Fallow Field": [
+          54.18,
+          -68.84
+        ],
+        "Farro Data Center I": [
+          3.18,
+          -32.49
+        ],
+        "Farro Data Center II": [
+          -13.46,
+          2.76
+        ],
+        "Farro Data Center III": [
+          -30.14,
+          45.12
+        ],
+        "Farro Data Center IV": [
+          -45.76,
+          90.66
+        ],
+        "Farro Data Center IX": [
+          -43.55,
+          -61.98
+        ],
+        "Farro Data Center V": [
+          -9.66,
+          104.27
+        ],
+        "Farro Data Center VI": [
+          -8.55,
+          74.28
+        ],
+        "Farro Data Center VII": [
+          72.42,
+          141.25
+        ],
+        "Farro Data Center VIII": [
+          57.68,
+          36.9
+        ],
+        "Farro Data Center X": [
+          -69.36,
+          -111.02
+        ],
+        "Goner's Deal": [
+          55.17,
+          -55.42
+        ],
+        "Sacren's Plot": [
+          37.26,
+          -157.54
+        ]
+      },
+      "hidden": []
+    },
+    "Terminus": {
+      "radiusKm": 285.0,
+      "positions": {
+        "Bullock's Reach": [
+          -19.02,
+          2.0
+        ],
+        "Canard View": [
+          -20.81,
+          138.15
+        ],
+        "Kinder Plots": [
+          -23.8,
+          168.58
+        ],
+        "Last Landings": [
+          -1.58,
+          -177.44
+        ],
+        "Rough Landing": [
+          15.88,
+          -136.48
+        ],
+        "Scarper's Turn": [
+          0.05,
+          172.07
+        ],
+        "Stonetree": [
+          -23.86,
+          171.63
+        ],
+        "Watcher's Depot": [
+          21.12,
+          -131.82
+        ]
+      },
+      "hidden": []
+    },
+    "Vatra": {
+      "radiusKm": 365.81,
+      "positions": {},
+      "hidden": []
+    },
+    "Wala": {
+      "radiusKm": 283.8333,
+      "positions": {
+        "Ako's Return": [
+          31.39,
+          19.1
+        ],
+        "ArcCorp Security Post 066": [
+          0.29,
+          -163.82
+        ],
+        "ArcCorp Security Post 074": [
+          5.41,
+          -147.26
+        ],
+        "ArcCorp Security Post 078": [
+          -5.58,
+          51.14
+        ],
+        "ArcCorp Security Post 087": [
+          -3.42,
+          43.1
+        ],
+        "ArcCorp Security Post 089": [
+          9.52,
+          73.96
+        ],
+        "ArcCorp Security Post 092": [
+          1.46,
+          68.34
+        ],
+        "ArcCorp Security Post 094": [
+          2.82,
+          76.02
+        ],
+        "ArcCorp Security Post 101": [
+          -7.79,
+          47.93
+        ],
+        "ArcCorp Security Post 108": [
+          24.52,
+          75.27
+        ],
+        "ArcCorp Security Post 111": [
+          -18.58,
+          47.08
+        ],
+        "Onyx Facility S3B1": [
+          -17.59,
+          18.02
+        ],
+        "Onyx Facility S3B10": [
+          16.8,
+          -23.55
+        ],
+        "Onyx Facility S3B2": [
+          20.24,
+          6.63
+        ],
+        "Onyx Facility S3B3": [
+          -15.42,
+          -139.83
+        ],
+        "Onyx Facility S3B4": [
+          -17.58,
+          85.05
+        ],
+        "Onyx Facility S3B5": [
+          27.16,
+          -152.21
+        ],
+        "Onyx Facility S3B6": [
+          11.22,
+          106.98
+        ],
+        "Onyx Facility S3B7": [
+          0.77,
+          129.79
+        ],
+        "Onyx Facility S3B8": [
+          22.46,
+          40.81
+        ],
+        "Onyx Facility S3B9": [
+          -9.45,
+          -68.53
+        ],
+        "Paradise Cove": [
+          34.97,
+          -69.85
+        ],
+        "Samson & Son's Salvage Center": [
+          3.9,
+          98.68
+        ],
+        "Scuttle": [
+          -5.41,
+          -87.95
+        ],
+        "Washout": [
+          18.59,
+          138.22
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S3B1",
+        "Onyx Facility S3B10",
+        "Onyx Facility S3B2",
+        "Onyx Facility S3B3",
+        "Onyx Facility S3B4",
+        "Onyx Facility S3B5",
+        "Onyx Facility S3B6",
+        "Onyx Facility S3B7",
+        "Onyx Facility S3B8",
+        "Onyx Facility S3B9"
+      ]
+    },
+    "Yela": {
+      "radiusKm": 313.0,
+      "positions": {
+        "Half Stack": [
+          -39.5,
+          -2.42
+        ],
+        "Mainline": [
+          -8.46,
+          102.79
+        ],
+        "NT-999-XX": [
+          45.75,
+          -160.21
+        ],
+        "Onyx Facility S2C1": [
+          -7.05,
+          -14.18
+        ],
+        "Onyx Facility S2C10": [
+          25.44,
+          -44.8
+        ],
+        "Onyx Facility S2C2": [
+          -54.31,
+          60.4
+        ],
+        "Onyx Facility S2C3": [
+          -12.03,
+          -10.94
+        ],
+        "Onyx Facility S2C4": [
+          0.14,
+          33.87
+        ],
+        "Onyx Facility S2C5": [
+          17.88,
+          10.58
+        ],
+        "Onyx Facility S2C6": [
+          13.78,
+          -66.64
+        ],
+        "Onyx Facility S2C7": [
+          53.73,
+          -71.11
+        ],
+        "Onyx Facility S2C8": [
+          6.1,
+          -138.61
+        ],
+        "Onyx Facility S2C9": [
+          -18.91,
+          -97.68
+        ],
+        "Rolo's Crater": [
+          -43.28,
+          -123.05
+        ],
+        "Security Post Hasik": [
+          42.92,
+          24.6
+        ],
+        "Security Post Iteke": [
+          45.03,
+          28.87
+        ],
+        "Security Post Klipra": [
+          45.67,
+          33.51
+        ],
+        "Security Post Moka": [
+          42.15,
+          36.06
+        ],
+        "Security Post Peska": [
+          45.79,
+          50.36
+        ],
+        "Security Post Triolet": [
+          51.7,
+          51.26
+        ],
+        "Security Post Walvis": [
+          52.1,
+          57.8
+        ]
+      },
+      "hidden": [
+        "Onyx Facility S2C1",
+        "Onyx Facility S2C10",
+        "Onyx Facility S2C2",
+        "Onyx Facility S2C3",
+        "Onyx Facility S2C4",
+        "Onyx Facility S2C5",
+        "Onyx Facility S2C6",
+        "Onyx Facility S2C7",
+        "Onyx Facility S2C8",
+        "Onyx Facility S2C9"
+      ]
+    },
+    "microTech": {
+      "radiusKm": 1000.0,
+      "positions": {
+        "Astor's Clearing": [
+          -5.82,
+          144.5
+        ],
+        "Covalex Distribution Centre S4DC05": [
+          -16.86,
+          110.32
+        ],
+        "Cry-Astro Processing Plant 19-02": [
+          54.28,
+          -0.08
+        ],
+        "Cry-Astro Processing Plant 34-12": [
+          -20.52,
+          -109.73
+        ],
+        "Drifters": [
+          -39.77,
+          115.55
+        ],
+        "Dunboro": [
+          0.64,
+          137.33
+        ],
+        "Frostbite": [
+          -21.16,
+          54.71
+        ],
+        "Greycat Stanton IV Production Complex-A": [
+          -63.5,
+          -161.56
+        ],
+        "Harper's Point": [
+          7.36,
+          133.81
+        ],
+        "Hela's Regret": [
+          -29.36,
+          -139.91
+        ],
+        "Kelo Bottom": [
+          -6.68,
+          25.67
+        ],
+        "MT DataCenter L8P-JUC-8 (Offline)": [
+          -76.41,
+          111.61
+        ],
+        "MT OpCenter TLI-4": [
+          -84.62,
+          43.23
+        ],
+        "MT SecurityCenter 4HJ-LVE-A": [
+          -68.4,
+          86.46
+        ],
+        "MT SecurityCenter 9PL-Q42-K": [
+          -70.61,
+          96.79
+        ],
+        "MT SecurityCenter 9WB-HV7-P": [
+          -69.58,
+          120.43
+        ],
+        "MT SecurityCenter BH5-KEH-6": [
+          -67.4,
+          131.1
+        ],
+        "MT SecurityCenter D66-CRW-F": [
+          -49.01,
+          90.4
+        ],
+        "MT SecurityCenter DRC-F2S-6": [
+          -40.99,
+          95.68
+        ],
+        "MT SecurityCenter E6C-BRT-M": [
+          -26.3,
+          85.95
+        ],
+        "MT SecurityCenter GSW-NM3-E": [
+          -5.22,
+          72.77
+        ],
+        "MT SecurityCenter OEE-5RG-5": [
+          -21.94,
+          79.18
+        ],
+        "MT SecurityCenter SLP-VC3-W": [
+          -16.7,
+          80.49
+        ],
+        "MT SecurityCenter UDB-Z4W-2": [
+          -12.18,
+          83.76
+        ],
+        "MT SecurityCenter XGT-33W-7": [
+          26.71,
+          89.38
+        ],
+        "Outpost 54": [
+          -83.43,
+          7.27
+        ],
+        "Raven's Roost": [
+          68.69,
+          -11.99
+        ],
+        "Sakura Sun Goldenrod Workcenter": [
+          -20.07,
+          -100.63
+        ],
+        "The Barrens": [
+          -0.1,
+          -76.6
+        ],
+        "The Necropolis": [
+          79.98,
+          -68.56
+        ],
+        "microTech Logistics Depot S4LD01": [
+          -1.1,
+          27.87
+        ],
+        "microTech Logistics Depot S4LD13": [
+          30.38,
+          -12.01
+        ]
+      },
+      "hidden": []
+    }
+  }
+}

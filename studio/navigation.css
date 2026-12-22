@@ -93,6 +93,29 @@
 .mapHint{left:var(--edge)}
 .mapHint i{display:inline-block;height:3px;width:3px;border-radius:50%;background:#6ab7ce;vertical-align:middle;margin:0 .6em}
 #mapNotice{bottom:auto;top:12px;left:var(--edge);font:13px var(--mono);color:#7ce7fb}
+#mapPois{position:absolute;right:var(--edge);top:14px;display:flex;align-items:center;gap:12px;padding:9px 13px;border:1px solid #38627f;background:#06182ced;color:#cbe1ef;font-weight:600;font-size:clamp(14px,.95vw,19px);text-align:left;line-height:1.25}
+#mapPois svg{width:20px;height:20px}
+#mapCoverage{display:block;font:500 clamp(11px,.74vw,14px)/1.25 var(--mono);color:#a2c2dc;margin-top:3px}
+#mapPois i{position:relative;display:block;width:32px;height:18px;border-radius:12px;background:#3a5368}
+#mapPois i:after{content:'';position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:currentColor}
+@media(prefers-reduced-motion:no-preference){
+ #mapPois i:after{transition:transform .15s ease-out}
+}
+#mapPois[aria-checked=true]{color:var(--cyan);border-color:#26849f}
+#mapPois[aria-checked=true] i{background:#135a70}
+#mapPois[aria-checked=true] i:after{transform:translateX(14px);box-shadow:0 0 8px #27d4fa80}
+#mapPois:enabled:hover{border-color:var(--cyan)}
+#mapPois:disabled{opacity:.75}
+#mapInfo{font-size:clamp(14px,1vw,20px);color:#bed7e9;line-height:1.4;margin:5px 0 0;max-width:88ch}
+@media(max-width:800px),(max-height:670px){
+  #mapPois{right:8px;top:7px;gap:7px;padding:6px 9px;font-size:13px}
+  #mapPois svg{display:none}
+  #mapCoverage{font-size:10px}
+  #mapInfo{font-size:12px;margin-top:3px;max-height:4.2em;overflow-y:auto}
+  #mapNotice{max-width:45%;font-size:11px}
+  .mapSelection:has(#mapInfo:not([hidden])){flex-wrap:wrap}
+  .mapSelection:has(#mapInfo:not([hidden]))>div{flex:1 1 55%}
+}
 .mapSelection{gap:12px;justify-content:space-between;min-height:clamp(90px,12vh,156px);background:linear-gradient(90deg,#08192b,#06142288);border-block:1px solid var(--line);padding-block:12px}
 #mapKind{color:var(--cyan)}
 #mapTitle{margin:3px 0 0;font-size:clamp(24px,2.15vw,47px);letter-spacing:-.04em;font-weight:550;line-height:1.16;overflow-wrap:anywhere}

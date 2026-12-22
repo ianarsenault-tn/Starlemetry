@@ -82,7 +82,7 @@ While flying, select **Ship systems** or **Landing instruments** to keep that pa
 
 ### Game actions
 
-Press **A** for Practice. **Unlock live** calls `ListTriggerableActions` through the authenticated local receiver. The resulting control session belongs to the current player context. The bridge checks the exact action ID, hold flag and duration, confirmation for high-impact operations and the current session before calling `TriggerGameAction`. The game applies its own filters and rate limits. A successful response acknowledges the request. State indicators continue to come from the telemetry stream.
+Press **A** to open the locked Action Deck. With fresh in-game telemetry, the authenticated receiver calls `ListTriggerableActions` for a read-only catalog. Choose **Practice** for offline examples. **Unlock live** refreshes the list and issues a control ticket for the current player context. The bridge checks the exact action ID, hold flag and duration, confirmation for high-impact operations and the current session before calling `TriggerGameAction`. The game applies its own filters and rate limits. A successful response acknowledges the request. State indicators continue to come from the telemetry stream.
 
 The bridge enforces a minimum of 250 ms between requests and rejects overlapping holds of the same action. A zero duration omits `hold_ms`. The game handles the release of a timed press. The dashboard never queues or repeats a command. Stream interruption, stale frames, a game menu, a seat change or a new connection invalidate the control session. Locking cannot recall an already accepted command.
 
