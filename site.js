@@ -1,6 +1,31 @@
 'use strict';
 const shots=[
   [
+    "combat-power",
+    "Combat & power",
+    "RSI Perseus showing a weakened left shield, power switches, weapon readiness and an incoming missile alert."
+  ],
+  [
+    "compact-power",
+    "In-flight power",
+    "Compact power switches and weapon readiness in free flight above ArcCorp."
+  ],
+  [
+    "cockpit-mode",
+    "Cockpit mode",
+    "Large touchscreen controls in a landscape phone layout with simulated Anvil Carrack readings."
+  ],
+  [
+    "combat-power-phone",
+    "Mobile shields",
+    "Shield faces and power switches on a paired phone with Anvil Carrack readings."
+  ],
+  [
+    "display-settings",
+    "Display settings",
+    "Separate day and night brightness levels alongside animation and rendering quality."
+  ],
+  [
     "touch-mfd",
     "Vehicle MFD",
     "Anvil Carrack telemetry and twelve touchscreen buttons in Practice mode."
@@ -8,7 +33,7 @@ const shots=[
   [
     "surface-map",
     "Surface locations",
-    "Wiley Flats, one of 35 mapped sites on Wala, with a surface distance to a nearby security post."
+    "Wiley Flats highlighted on Wala with location icons and nearby sites."
   ],
   [
     "lagrange",
@@ -83,7 +108,7 @@ const shots=[
   [
     "settings",
     "Flight settings",
-    "Hover help explains how rendering quality affects graphics and telemetry."
+    "Flight settings with five sections, instrument layouts, descent alerts and altitude callouts."
   ],
   [
     "share",
@@ -120,8 +145,8 @@ const one=q=>document.querySelector(q);
 const all=q=>document.querySelectorAll(q);
 const viewer=one('#viewer');
 const count=i=>String(i).padStart(2,'0');
-const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.8';
-let current=0,feature=21;
+const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.9';
+let current=0,feature=1;
 
 function select(index) {
   current=(index+shots.length)%shots.length;
