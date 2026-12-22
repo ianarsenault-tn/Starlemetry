@@ -1,6 +1,7 @@
 """Check every asset, then run a sample extraction with no game or shared runtime."""
 import hashlib, json, os, subprocess, tempfile, zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 from playwright.sync_api import sync_playwright, expect
 from integration import ROOT, PROOF, CHROME, bridge_url
 
@@ -65,6 +66,9 @@ def run():
                 expect(p.locator('#rehearse,#advance,#stop,#tryShip,#compare')).to_have_count(0)
                 expect(p.locator('#space')).to_have_attribute('data-loaded','Models/microTech.glb')
                 p.locator('#flightSettings').click()
+                version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
+                expect(p.locator('#appVersion')).to_have_text('Starlemetry '+version)
+                assert p.title().startswith('Starlemetry '+version+' · ')
                 with p.expect_popup() as popup:p.locator('#playerGuide').click()
                 help=popup.value
                 help.wait_for_load_state()

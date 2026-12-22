@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Net;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -121,7 +122,8 @@ app.Lifetime.ApplicationStopping.Register(()=>live.Stop("exit"));
 using var recorderTimer=new Timer(_=>live.Tick(),null,100,100);
 await app.StartAsync();
 var url=app.Urls.Single()+"/";
-Console.WriteLine($"Starlemetry {(test?"test simulator":"for Star Citizen")}  |  Actions locked at startup  |  SDK sc-5.0.4");
+var version = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
+Console.WriteLine($"Starlemetry {version} {(test?"test simulator":"for Star Citizen")}  |  Actions locked at startup  |  SDK sc-5.0.4");
 Console.WriteLine(url);
 Console.WriteLine(tabSession ? "Closes after 60 seconds without a viewer." :
     "Leave this window open while flying. Use Exit in the dashboard or press Ctrl+C here to quit.");
