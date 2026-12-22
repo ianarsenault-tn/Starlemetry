@@ -75,7 +75,7 @@ const one=q=>document.querySelector(q);
 const all=q=>document.querySelectorAll(q);
 const viewer=one('#viewer');
 const count=i=>String(i).padStart(2,'0');
-const url=i=>'media/'+shots[i][0]+'.jpg?v=beta3p5';
+const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.5';
 let current=0,feature=1;
 
 function select(index) {
@@ -149,36 +149,27 @@ stars();
 let resizing;
 window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(stars,160);});
 
-// GitHub's /latest endpoint excludes prereleases. Pick the newest published
-// release that has the Windows binary. The HTML fallback works without JS.
+// Prefer GitHub's latest numbered release. The bundled links still work
+// offline or while GitHub is serving a cached response for an older version.
 async function latest(){
   const repo='ianarsenault-tn/Starlemetry';
   const root='https://github.com/'+repo+'/releases/';
   const filename='Starlemetry-Windows-x64.zip';
-  const r=await fetch('https://api.github.com/repos/'+repo+'/releases?per_page=30',
+  const r=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',
     {credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5500)});
   if(!r.ok)return;
-  const list=await r.json();
-  // Keep the bundled release links if the public API still has an older cached list.
+  const entry=await r.json(),tag=entry.tag_name;
+  if(entry.draft||entry.prerelease||!entry.published_at||!/^v[0-9]+[.][0-9]+([.][0-9]+)?$/.test(tag))return;
   const bundled=one('[data-release]').href.split('/').pop();
-  const minimum=list.find(x=>x.tag_name===bundled)?.published_at;
-  if(!minimum)return;
-  for(const entry of list.filter(x=>x.published_at&&!x.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))){
-    if(Date.parse(entry.published_at)<Date.parse(minimum))return;
-    const tag=entry.tag_name;
-    if(!/^[a-zA-Z0-9._-]+$/.test(tag))continue;
-    const asset=name=>entry.assets.find(x=>x.name===name&&x.state==='uploaded'&&x.size>0);
-    const win=asset(filename);
-    if(!win)continue;
-    const path=root+'download/'+tag+'/'+filename;
-    if(win.browser_download_url!==path)continue;
-    all('[data-zip]').forEach(a=>a.href=path);
-    all('[data-release]').forEach(a=>a.href=root+'tag/'+tag);
-    all('[data-version]').forEach(x=>x.textContent=tag.replace(/^v0[.]1[.]0-beta[.](\d+)[.]preview[.](\d+)$/, 'Beta $1 Preview $2'));
-    all('[data-size]').forEach(x=>x.textContent=Math.round(win.size/1048576)+' MiB');
-    one('[data-checksum]').href=asset(filename+'.sha256')?path+'.sha256':root+'tag/'+tag;
-    if(!asset(filename+'.sha256'))one('[data-checksum]').textContent='Release details';
-    return;
-  }
+  if(tag.localeCompare(bundled,'en',{numeric:true})<0)return;
+  const asset=name=>entry.assets.find(x=>x.name===name&&x.state==='uploaded'&&x.size>0);
+  const win=asset(filename),checksum=asset(filename+'.sha256');
+  const path=root+'download/'+tag+'/'+filename;
+  if(win?.browser_download_url!==path || checksum?.browser_download_url!==path+'.sha256')return;
+  all('[data-zip]').forEach(a=>a.href=path);
+  all('[data-release]').forEach(a=>a.href=root+'tag/'+tag);
+  all('[data-version]').forEach(x=>x.textContent='Version '+tag.slice(1));
+  all('[data-size]').forEach(x=>x.textContent=Math.round(win.size/1048576)+' MiB');
+  one('[data-checksum]').href=path+'.sha256';
 }
 if(location.protocol==='https:')latest().catch(()=>{});
