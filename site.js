@@ -98,7 +98,7 @@ one('.sample').onclick=()=>enlarge(feature);
 one('#close').onclick=()=>viewer.close();
 all('[data-move]').forEach(el=>el.onclick=()=>select(current+Number(el.dataset.move)));
 all('[data-enlarge]').forEach(el=>el.onclick=()=>enlarge(Number(el.dataset.enlarge)));
-all('details').forEach(el=>el.addEventListener('toggle',()=>{
+all('details[data-slide]').forEach(el=>el.addEventListener('toggle',()=>{
   if(!el.open)return;
   feature=Number(el.dataset.slide);
   one('#featureImage').src=url(feature);
@@ -160,14 +160,16 @@ async function latest(){
   if(!r.ok)return;
   const entry=await r.json(),tag=entry.tag_name;
   if(entry.draft||entry.prerelease||!entry.published_at||!/^v[0-9]+[.][0-9]+([.][0-9]+)?$/.test(tag))return;
-  const bundled=one('[data-release]').href.split('/').pop();
+  const bundled=one('#patch-notes article').dataset.tag;
   if(tag.localeCompare(bundled,'en',{numeric:true})<0)return;
   const asset=name=>entry.assets.find(x=>x.name===name&&x.state==='uploaded'&&x.size>0);
   const win=asset(filename),checksum=asset(filename+'.sha256');
   const path=root+'download/'+tag+'/'+filename;
   if(win?.browser_download_url!==path || checksum?.browser_download_url!==path+'.sha256')return;
   all('[data-zip]').forEach(a=>a.href=path);
-  all('[data-release]').forEach(a=>a.href=root+'tag/'+tag);
+  // Keep the current notes on this page. A newer build can link straight
+  // to its own changelog until the matching article is published here.
+  all('[data-release]').forEach(a=>a.href=tag===bundled?'#patch-notes':root+'tag/'+tag);
   all('[data-version]').forEach(x=>x.textContent='Version '+tag.slice(1));
   all('[data-size]').forEach(x=>x.textContent=Math.round(win.size/1048576)+' MiB');
   one('[data-checksum]').href=path+'.sha256';

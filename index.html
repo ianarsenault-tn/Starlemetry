@@ -17,8 +17,8 @@
 <link rel="icon" href="./favicon-32.png?v=v0.5" type="image/png" sizes="32x32">
 <link rel="icon" href="./favicon.svg?v=v0.5" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=v0.5" sizes="256x256">
-<link rel="stylesheet" href="style.css?v=v0.5">
-<script src="site.js?v=v0.5" defer></script>
+<link rel="stylesheet" href="style.css?v=v0.5-notes">
+<script src="site.js?v=v0.5-notes" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +28,7 @@
   <nav aria-label="Main">
     <a href="#screenshots">Screenshots</a>
     <a href="#features">Features</a>
+    <a href="#patch-notes">Patch notes</a>
     <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki">Guide</a>
     <a class="git" href="https://github.com/ianarsenault-tn/Starlemetry"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7C5.55.7.3 5.95.3 12.4c0 5.16 3.36 9.54 8 11.09.59.1.8-.26.8-.56v-2.16c-3.25.71-3.94-1.38-3.94-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.21 1.79 1.21 1.04 1.79 2.74 1.27 3.41.97.11-.76.41-1.28.74-1.57-2.59-.3-5.32-1.3-5.32-5.79 0-1.28.46-2.32 1.21-3.14-.12-.3-.52-1.49.12-3.1 0 0 .99-.31 3.23 1.2a11.17 11.17 0 0 1 5.87 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.76.82 1.21 1.86 1.21 3.14 0 4.5-2.73 5.49-5.34 5.78.42.36.8 1.08.8 2.18v3.19c0 .31.21.67.8.56a11.7 11.7 0 0 0 8-11.09C23.7 5.95 18.45.7 12 .7Z"/></svg>GitHub</a>
   </nav>
@@ -39,7 +40,7 @@
     <h1 id="headline">Your second<br>screen in<br><em>the 'verse.</em></h1>
     <p class="sub">Track shields, jump times and landing data with the official Star Citizen telemetry SDK. Version 0.5 uses less texture memory while keeping full-resolution worlds.</p>
     <div class="cta"><a class="download" data-zip href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.5/Starlemetry-Windows-x64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download for Windows</a><a class="guide" href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Installation-and-updates">Install guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
-<div class="version"><span><span data-version>Version 0.5</span> for Windows x64 (<span data-size>622 MiB</span> ZIP) | <a data-release href="https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.5">Release notes</a></span></div>
+<div class="version"><span><span data-version>Version 0.5</span> for Windows x64 (<span data-size>622 MiB</span> ZIP) | <a data-release href="#patch-notes">Patch notes</a></span></div>
   </div>
   <figure id="screenshots" aria-label="Version 0.5 screenshots" aria-roledescription="carousel">
     <button id="screen" type="button" aria-label="Enlarge screenshot" aria-haspopup="dialog">
@@ -114,13 +115,53 @@
   </div>
   <p class="note">Readings depend on your seat, game version and telemetry settings. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Action-Deck-and-sharing">Read the Action Deck guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>
 </section>
+<section id="patch-notes" aria-labelledby="patch-heading">
+  <h2 id="patch-heading">Patch notes</h2>
+  <article data-tag="v0.5" aria-labelledby="patch-title">
+    <div class="patch-meta">
+      <h3 id="patch-title">Version 0.5</h3>
+      <time datetime="2026-12-22">22 Dec 2026</time>
+      <a href="https://github.com/ianarsenault-tn/Starlemetry/releases">All releases <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+    </div>
+    <div class="patch-body">
+      <div class="changes">
+        <h4>Lower memory use in flight</h4>
+        <p>Keep your preferred graphics and motion settings. Version 0.5 preserves texture resolution, animation rates and telemetry sampling.</p>
+        <p><strong>Planets and moons.</strong> Cloud and surface textures use less memory. A trip from microTech to Port Tressler and back loads the planet once. Changing destinations releases unfinished models.</p>
+        <p><strong>Landing instruments.</strong> The altitude scale moves as one piece. Starlemetry keeps 20 seconds of vertical speed history during cruise and draws the graph when you open the landing view.</p>
+        <p><strong>Version numbers.</strong> Check the top of Flight settings, the browser tab or the launcher window to see which build you have.</p>
+      </div>
+      <div class="benchmarks">
+        <h4>Performance comparison</h4>
+        <div class="legend" aria-hidden="true"><span>Preview 4</span><span>Version 0.5</span></div>
+        <dl>
+          <dt>microTech texture memory</dt>
+          <dd><span>Preview 4</span>213 MiB</dd>
+          <dd style="--ratio:149/213"><span>Version 0.5</span>149 MiB</dd>
+          <dt>Wala texture memory</dt>
+          <dd><span>Preview 4</span>120 MiB</dd>
+          <dd style="--ratio:54/120"><span>Version 0.5</span>54 MiB</dd>
+          <dt>Dashboard time for 400 descent samples</dt>
+          <dd><span>Preview 4</span>74.4 ms</dd>
+          <dd style="--ratio:21.1/74.4"><span>Version 0.5</span>21.1 ms</dd>
+        </dl>
+        <p>Texture memory is estimated. Dashboard times are the median of 11 simulated descents. Each pair of bars uses its own scale. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Release-notes#how-we-measured-performance">How we measured</a></p>
+      </div>
+    </div>
+    <details class="upgrade">
+      <summary>How to update to 0.5</summary>
+      <p>Choose <strong>Exit</strong> or <strong>Save &amp; exit</strong> in your old dashboard. <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.5/Starlemetry-Windows-x64.zip">Download the 0.5 ZIP</a> and extract it into a fresh folder. Keep <strong>Resources</strong> beside <strong>Starlemetry.exe</strong>.</p>
+      <p>Run <strong>Starlemetry.exe</strong>, open <strong>Connect</strong> and enter your game telemetry passphrase locally. Your saved layouts, portrait and recordings stay on this PC. <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.5">Full release and checksum</a></p>
+    </details>
+  </article>
+</section>
 <section class="start" id="download" aria-labelledby="start">
   <h2 id="start">Your first flight</h2>
   <div class="setup">
     <div>
       <p>Free for Windows x64. Game controls start locked. You can use all instruments with Game Telemetry Actions off. Run it on your gaming PC with Edge or Chrome and WebGL 2. The runtime, models and offline guide are included.</p>
       <div class="cta"><a class="download" data-zip href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.5/Starlemetry-Windows-x64.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download for Windows</a><a class="guide" href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Installation-and-updates">Install guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a></div>
-<div class="version"><span><span data-version>Version 0.5</span> for Windows x64 (<span data-size>622 MiB</span> ZIP) | <a data-release href="https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.5">Release notes</a></span></div>
+<div class="version"><span><span data-version>Version 0.5</span> for Windows x64 (<span data-size>622 MiB</span> ZIP) | <a data-release href="#patch-notes">Patch notes</a></span></div>
       <p class="checksum"><a data-checksum href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.5/Starlemetry-Windows-x64.zip.sha256">SHA-256 checksum</a> | <a href="https://github.com/ianarsenault-tn/Starlemetry/releases">All releases</a></p>
     </div>
     <ol>

@@ -79,6 +79,28 @@ details button{display:none;color:var(--cyan);margin-bottom:24px}
 .note{margin-top:34px;font-size:15px}
 .note a,ol a{white-space:nowrap;margin-left:.3em;text-decoration:none}
 .note a:hover,ol a:hover{text-decoration:underline}
+#patch-notes{margin-top:clamp(70px,7.6vw,130px)}
+.patch-meta,.legend{display:flex;align-items:center;gap:1.6em;color:var(--dim);font:600 clamp(12px,1vw,16px)/1.4 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.patch-meta{margin:clamp(28px,3vw,48px) 0 22px;flex-wrap:wrap;row-gap:12px}
+.patch-meta h3{margin:0;color:var(--cyan);font:inherit;font-size:1.17em}
+.patch-meta time{border-left:1px solid var(--border);padding-left:1.6em}
+.patch-meta a{margin-left:auto;text-decoration:none}
+.patch-body{display:grid;grid-template-columns:1.16fr 1fr;align-items:start;gap:6%;color:#c3d5e4;font-size:clamp(15px,1.16vw,20px);line-height:1.62}
+.patch-body h4{margin:0 0 .65em;color:var(--ink);font-size:clamp(23px,2.05vw,36px);line-height:1.16;letter-spacing:-.035em;font-weight:630}
+.changes p+p{margin-top:.95em}
+.benchmarks{padding:clamp(20px,2.2vw,38px);background:linear-gradient(125deg,#0a2335,#061423 85%);border:1px solid var(--border);border-top-color:#397b93}
+.benchmarks h4{font-size:1.26em}
+.legend span:before{content:"";display:inline-block;width:1.55em;height:5px;background:currentColor;margin-right:.65em;vertical-align:.21em}
+.legend span+span,.benchmarks dd+dd,.benchmarks a,.upgrade a{color:var(--cyan)}
+.benchmarks dl{margin:1.35em 0}
+.benchmarks dt{margin:.95em 0 .4em;color:var(--ink);font-weight:550}
+.benchmarks dd{margin:0;display:grid;grid-template-columns:1fr 8ch;gap:1em;text-align:right;align-items:center;color:var(--dim);font:600 .94em/1.45 var(--mono)}
+.benchmarks dd:before{content:"";width:calc(100% * var(--ratio,1));height:5px;background:currentColor}
+.benchmarks dd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.benchmarks p{font-size:max(13px,.84em);color:var(--dim)}
+.upgrade{margin-top:clamp(28px,3vw,48px);border-top:1px solid var(--border)}
+.upgrade p{max-width:80ch}
+.upgrade a:hover,.benchmarks a:hover{color:var(--ink)}
 .start{padding-block:clamp(70px,7.6vw,130px)}
 .setup{grid-template-columns:1fr 1.1fr}
 .checksum{margin-top:10px}
@@ -114,7 +136,7 @@ body:has(dialog[open]){overflow:hidden}
  nav{gap:16px;font-size:12px}
  .git{padding-left:14px;gap:6px}
  .inspect{display:none}
- .explorer,.setup{grid-template-columns:1fr;gap:38px}
+ .explorer,.setup,.patch-body{grid-template-columns:1fr;gap:38px}
  details button{display:inline-flex;gap:12px;align-items:center}
  .setup p:first-child{max-width:52ch}
  footer>div{flex-wrap:wrap;gap:24px}
@@ -143,9 +165,17 @@ body:has(dialog[open]){overflow:hidden}
  footer nav{font-size:11px;flex-wrap:wrap}
 }
 @media(max-width:490px){
+ header{flex-direction:column;gap:20px}
+ header nav{width:100%;justify-content:space-between}
+ .patch-meta{gap:10px;font-size:11px}
+ .patch-meta time{padding-left:10px}
+ .patch-meta h3{font-size:1em}
+ .patch-body{gap:24px}
+ .legend{gap:1.1em;font-size:11px}
+ .benchmarks{padding:18px}
  header .git{font-size:0;gap:0}
  header .git svg{display:block;width:21px;height:21px}
- header .brand img{width:39vw}
+ header .brand img{width:176px}
  header nav{font-size:11px;gap:3.4vw}
  .cta .guide svg{display:none}
 }
