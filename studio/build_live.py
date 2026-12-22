@@ -2,6 +2,8 @@
 The live bridge streams the originals instead. No network builds or external CDNs.
 """
 from branding import branded
+from xml.etree import ElementTree
+from html import escape
 import gzip, json, base64, os, sys, subprocess
 from catalog import HERE,ROOT,entries
 
@@ -81,6 +83,8 @@ def build():
     parts['DECK']+=read('actions.js')+read('share.js')
     for section in ('diagnostics','deck','preferences','hangar','instruments','actions'):
         html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))
+    version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
+    html=html.replace('<!--APP_VERSION-->',escape(version))
     for key,value in parts.items():html=html.replace('/*'+key+'*/',value)
     assert '<!--BRIDGE-->' in html and len(entries)==len(thumbs)
     (ROOT/'Starlemetry.html').write_text(html,encoding='utf8')

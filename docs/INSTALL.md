@@ -7,7 +7,7 @@ Already extracted the ZIP? Start with [First launch](#first-launch). To finish a
 ## Download and extract
 
 1. On your gaming PC, make sure you have **64-bit Windows (x64)**, about **2 GB of free space** and a current version of **Edge or Chrome** with WebGL 2. The Windows package includes the runtime and 3D models.
-2. Open [Starlemetry Releases](https://github.com/ianarsenault-tn/Starlemetry/releases) and expand **Assets** under the newest Windows beta.
+2. Open the [latest Starlemetry release](https://github.com/ianarsenault-tn/Starlemetry/releases/latest) and expand **Assets**.
 3. Download **Starlemetry-Windows-x64.zip**. The **Source code** archives are for developers. The small **.sha256** file is an optional checksum. See [Check the download](#check-the-download) if you want to verify the ZIP before opening it.
 4. Open **File Explorer → Downloads**, right-click the ZIP and select **Extract All**. Choose a folder you can write to, such as **Documents**, then select **Extract**. Wait for extraction to finish.
 5. Open the extracted **Starlemetry** folder. You should see **Starlemetry.exe**, **START HERE.html**, **Resources** and **Notices** together. Windows may hide file extensions. Look for **Starlemetry** with the type **Application**.
@@ -15,6 +15,8 @@ Already extracted the ZIP? Start with [First launch](#first-launch). To finish a
 Keep these files together. To move Starlemetry, move the whole extracted folder. You can keep it outside the Star Citizen installation folder.
 
 ## First launch
+
+You can check your installed version in the launcher window, the browser tab or at the top of **Flight settings**.
 
 1. Double-click **Starlemetry.exe** in the extracted folder. You can do this before starting the game. **START HERE.html** opens this guide.
 2. Leave the small **launcher window** open. It shows a local address beginning with `http://127.0.0.1:` and a port number. You can minimize this window while playing.
@@ -56,7 +58,7 @@ The [official telemetry guide](https://developers.robertsspaceindustries.com/sc/
 
 **To stay in the atlas**, select **Live → Disconnect and return to atlas** instead. This ends the game connection and keeps Starlemetry open.
 
-**If you already closed the browser tab**, the launcher can still be running. Reopen the address shown in its window and use **Exit**. If the dashboard is unavailable, focus the launcher window and press **Ctrl+C**. For Beta 1, use **Diagnostics → Stop & save** if recording, disconnect, then press **Ctrl+C** in the launcher window.
+**If you already closed the browser tab**, the launcher can still be running. Reopen the address shown in its window and use **Exit**. If the dashboard is unavailable, focus the launcher window and press **Ctrl+C**. If an older version lacks an Exit button, use **Diagnostics → Stop & save** if recording, disconnect, then press **Ctrl+C** in the launcher window.
 
 ## Next time you fly
 
@@ -73,7 +75,7 @@ Open **Starlemetry.exe** once, use the new browser tab and reconnect with the cu
 
 ## Check the download
 
-The beta launcher is unsigned. Download it from the project release page and follow your Windows security policy if it is blocked. To check the ZIP, open PowerShell in the download folder and run `(Get-FileHash .\Starlemetry-Windows-x64.zip -Algorithm SHA256).Hash`. Compare all 64 characters with the checksum on the same release. If they differ, discard the download and get a fresh copy.
+The Windows launcher is unsigned. Download it from the project release page and follow your Windows security policy if it is blocked. To check the ZIP, open PowerShell in the download folder and run `(Get-FileHash .\Starlemetry-Windows-x64.zip -Algorithm SHA256).Hash`. Compare all 64 characters with the checksum on the same release. If they differ, discard the download and get a fresh copy.
 
 ## Update or remove
 
