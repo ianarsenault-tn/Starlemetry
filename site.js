@@ -1,9 +1,9 @@
 'use strict';
 const shots=[
   [
-    "area18",
-    "Area18 on ArcCorp",
-    "Area18 on ArcCorp with the All POIs switch, mapped districts and a distance estimate to Area06."
+    "touch-mfd",
+    "Vehicle MFD",
+    "Anvil Carrack telemetry and twelve touchscreen buttons in Practice mode."
   ],
   [
     "surface-map",
@@ -99,14 +99,29 @@ const shots=[
     "action-setup",
     "Connect the Action Deck",
     "The locked Action Deck explains which Star Citizen settings enable live controls."
+  ],
+  [
+    "area18",
+    "Area18 on ArcCorp",
+    "Area18 on ArcCorp with the All POIs switch, mapped districts and a distance estimate to Area06."
+  ],
+  [
+    "mfd-layout",
+    "Customize the MFD",
+    "Editing the sensor ping label, accent color and 2.5-second hold for the Anvil Carrack."
+  ],
+  [
+    "mfd-phone",
+    "Phone layout",
+    "Portrait phone display with Carrack readings and three columns of controls in Practice mode."
   ]
 ];
 const one=q=>document.querySelector(q);
 const all=q=>document.querySelectorAll(q);
 const viewer=one('#viewer');
 const count=i=>String(i).padStart(2,'0');
-const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.7';
-let current=0,feature=1;
+const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.8';
+let current=0,feature=21;
 
 function select(index) {
   current=(index+shots.length)%shots.length;

@@ -192,5 +192,7 @@ body:has(dialog[open]){overflow:hidden}
 .map-preview img{display:block;width:100%;height:auto}
 .map-preview p{margin:1em 0;color:var(--dim);font-size:max(14px,.9em)}
 .map-preview a{color:var(--cyan)}
+.phone-preview button{display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse,#0c3552,#061320 78%)}
+.phone-preview img{width:clamp(150px,12vw,198px);max-width:100%;border:1px solid #35647d;border-radius:12px;box-shadow:0 8px 28px #010a13}
 .previous-patch>summary{font-size:clamp(17px,1.35vw,22px)}
 .previous-patch article{padding:0 0 1.7em}
