@@ -176,9 +176,19 @@ def remove_overlaps(samples,sky,n):
         keep[i]=True
     return keep
 
-def survey(points,faces,n):
+def survey(points,faces,n,reflectance=None):
     center=(n-1)*.5
-    samples=measure(points*(n-4)+center,faces,n)
+    lattice=points*(n-4)+center
+    if reflectance is None:
+        samples=measure(lattice,faces,n)
+    else:
+        # Bake glass, tread and panel contrast into the existing intensity byte.
+        # Visibility and normals still use the complete, unpartitioned model.
+        levels=np.unique(reflectance)
+        groups=[measure(lattice,faces[reflectance==k],n) for k in levels]
+        gain=np.repeat(levels,[len(g) for g in groups])
+        samples=np.concatenate(groups)
+        del groups
     vis=np.zeros((len(samples),2),np.float32)
     d=int(np.ceil(n*np.linalg.norm(points,axis=1).max()))+2
     # Visibility over 26 directions keeps recessed engine bells and the undersides of wings.
@@ -191,6 +201,7 @@ def survey(points,faces,n):
     samples=samples[keep]
     samples[:,:3]=(samples[:,:3]-center)/(n-4)
     light=np.clip(sky[keep]/9.1,0,1)
+    if reflectance is not None:light=np.clip(light*gain[keep],0,1)
     return samples,light
 
 def glb(samples,light,n):
@@ -217,9 +228,9 @@ def glb(samples,light,n):
     header+=b' '*(-len(header)%4)
     return struct.pack('<4sIII4s',b'glTF',2,28+len(header)+len(payload),len(header),b'JSON')+header+struct.pack('<I4s',len(payload),b'BIN\0')+payload
 
-def save(key,v,f,n):
+def save(key,v,f,n,reflectance=None):
     import base64,gzip
-    samples,sky=survey(v,f,n)
+    samples,sky=survey(v,f,n,reflectance)
     # Group adjacent scanlines before compression.
     order=np.lexsort(np.rint(samples[:,:3].T*n))
     raw=glb(samples[order],sky[order],n)
@@ -253,8 +264,9 @@ def make(key,n=412):
 if __name__=='__main__':
     import time
     keys=sys.argv[1:]
-    if keys==['--all']:
-        keys=json.loads((ROOT/'studio/ship-references.json').read_bytes())['models']
+    refs=json.loads((ROOT/'studio/ship-references.json').read_bytes())
+    if keys==['--all']:keys=refs['models']
+    keys=dict.fromkeys(refs['sharedScans'].get(k,k) for k in keys)
     for key in keys:
         start=time.time()
         print(key,make(key),f'{time.time()-start:.2f}s',flush=True)

@@ -118,8 +118,6 @@ function pickShip(row,focus=false){
   const canvas=$('shipViewer');
   canvas.dataset.ship='';canvas.style.visibility='hidden';
   visible('hullError',false);visible('modelLoading',true);
-  $('reviewShip').href='Ship-review.html#'+row.scan;
-  visible('reviewShip',!row.vehicle);
   write('testLabel',row.vehicle?'Test vehicle':'Test this ship');
   write('holoNote',['85x','mauler','command'].includes(row.scan)?'Hologram · Estimated shape':'Hologram · Approx. dimensions');
   getScan(row).then(bytes=>{

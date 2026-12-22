@@ -23,7 +23,7 @@ def runtime_notices():
 def sources():
     yield PUBLISH/'Starlemetry.exe','Starlemetry.exe'
     yield ROOT/'START HERE.html','START HERE.html'
-    for name in ('Starlemetry.html','Station-review.html','Ship-review.html'):
+    for name in ('Starlemetry.html','Station-review.html'):
         yield ROOT/name,'Resources/'+name
     for name in ('LICENSE','NOTICE','TRADEMARKS.md','SDK_VERSION.md','sources.json'):
         yield ROOT/'sdk'/name,'Notices/Star-Citizen-SDK/'+name

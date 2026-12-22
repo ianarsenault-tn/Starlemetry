@@ -4,19 +4,25 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Beta 3 Preview 1 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.1.0-beta.3.preview.1/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.1.0-beta.3.preview.1)
+**[Download Beta 3 Preview 2 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.1.0-beta.3.preview.2/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.1.0-beta.3.preview.2)
 
 [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
+**New in Preview 2**
+
+Explore 40 rebuilt ground, suit and gravlev holograms. Hover or press **Tab** for help in Flight settings and on approach or touchdown. If Server FPS and Ping stay blank, the dashboard explains how to enable performance telemetry.
+
 ![Origin M60 in quantum travel to Port Tressler above microTech](docs/screenshots/quantum.jpg)
 
-*These screenshots come from Beta 3 Preview 1 with simulated telemetry. During a flight, move the pointer to the top edge for secondary controls or press **D** for Diagnostics.*
+*These screenshots come from Beta 3 Preview 2 with simulated telemetry. During a flight, move the pointer to the top edge for secondary controls or press **D** for Diagnostics.*
 
 | Combat damage on an RSI Perseus | Final approach to Wiley Flats |
 | --- | --- |
 | ![Shield and health changes over two seconds](docs/screenshots/combat.jpg) | ![Descent alert and radar height at 86 metres](docs/screenshots/approach.jpg) |
 | **Origin M60 in the fleet browser** | **Mining in a MISC Prospector** |
 | ![Origin M60 hologram](docs/screenshots/fleet.jpg) | ![Vehicle systems and time in mining mode](docs/screenshots/mining.jpg) |
+| **Anvil HM6 Centurion** | **Touchdown help** |
+| ![Rebuilt Centurion ground vehicle hologram](docs/screenshots/ground.jpg) | ![Last airborne vertical speed explained on the dial](docs/screenshots/touchdown.jpg) |
 
 Browse **Fleet** to try a spacecraft, ground vehicle or gravlev. The [user guide](docs/USER-GUIDE.md) covers combat, mining and salvage, your optional local character portrait and the flight debrief.
 

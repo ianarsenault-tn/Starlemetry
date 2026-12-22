@@ -343,7 +343,7 @@ function createInstruments(){
       const tone=data.tone[id]||(val==='—'?'muted':'');
       if(row.dataset.tone!==tone)row.dataset.tone=tone;
     }
-    const note=group==='Performance'&&!data.debug?'Performance data unavailable. In Star Citizen, turn on Game Telemetry Debug Info under Comms, FOIP, VR & Head Tracking.':
+    const note=group==='Performance'&&!data.debug?(playback?'Performance readings were not recorded for this part of the flight.':debugHint):
       group==='Mission'&&data.active&&!data.mission?'No contract details reported. Track a contract in the game to see it here.':readingNotes[group];
     write('readingHint',note);
     write('readingSource',playback?'Flight replay':demo?'Test flight · Simulated':fixture?'Simulator':data.active?'Live telemetry':'Flight deck · Preview');
@@ -383,14 +383,24 @@ function createInstruments(){
     const warning=[tone.decoys,tone.noise,tone.boost].includes('danger')?'danger':'warn';
     if($('resourceAlert').dataset.tone!==warning)$('resourceAlert').dataset.tone=warning;
     if(show){
-      const signature=layout.join('/');
+      const debugMissing=!data.debug&&!demo&&!playback&&!fixture;
+      const signature=layout.join('/')+'|'+debugMissing+'|'+(phase==='touchdown');
       if(signature!==deckKey){
+        if(deckKey)hideFlightHelp();
         deckKey=signature;
         layout.forEach((id,i)=>{
           const {wrap,label,cell}=fields[i];
           wrap.dataset.metric=id;wrap.classList.toggle('pinned',i<pins.length);
           label.textContent=name(id);
-          cell.title=(i<pins.length?'Pinned · ':'')+name(id)+' · '+(profiles.has(current)?shipName(current):'Shared layout')+' · Customize instruments';
+          const help=debugMissing&&Object.hasOwn(readingGroups.Performance,id)?debugHint:
+            phase==='touchdown'&&touchdownHelp[id];
+          if(help){
+            cell.removeAttribute('title');
+            cell.dataset.help=help;
+          }else{
+            delete cell.dataset.help;
+            cell.title=(i<pins.length?'Pinned · ':'')+name(id)+' · '+(profiles.has(current)?shipName(current):'Shared layout')+' · Customize instruments';
+          }
         });
         $('instrumentGlyph').setAttribute('d',glyphs[category(layout[0])]);
       }

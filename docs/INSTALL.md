@@ -28,7 +28,7 @@ Keep these files together. To move Starlemetry, move the whole extracted folder.
 ## Connect to Star Citizen
 
 1. Start Star Citizen on the same PC. In the game, open **Options → Comms, FOIP, VR & Head Tracking**.
-2. Set **Local Services Access** to **Local Only** and **Game Telemetry** to **Yes**. Leave **Game Telemetry Actions** off. **Game Telemetry Debug Info** is optional and adds performance readings.
+2. Set **Local Services Access** to **Local Only** and **Game Telemetry** to **Yes**. Leave **Game Telemetry Actions** off. For **Server FPS**, **Ping** and other performance readings, set **Game Telemetry Debug Info** to **Yes**.
 3. Copy the **Game Telemetry Passphrase** shown in the game. Keep it private. Never enter your RSI account password in Starlemetry.
 4. In the Starlemetry tab, select **Connect** near the upper right. Paste the passphrase into **Game telemetry passphrase** and select **Connect locally**.
 

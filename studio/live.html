@@ -37,6 +37,16 @@
   </div>
 </header>
 
+<aside id="debugNotice" aria-label="Telemetry setup" hidden>
+  <div role="status">
+    <div class="label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Telemetry setup</div>
+    <strong>Missing Server FPS and Ping?</strong>
+    <p>In Star Citizen, set <b>Game Telemetry Debug Info</b> to <b>Yes</b> to see performance readings.</p>
+    <small>Options → Comms, FOIP, VR &amp; Head Tracking</small>
+  </div>
+  <button class="icon close" id="dismissDebug" aria-label="Dismiss telemetry setup"></button>
+</aside>
+
 <main>
 <section class="copy" id="view">
   <div class="pilotRow"><img class="pilotPortrait" id="portraitSurface" alt="Character portrait" hidden><div class="eyebrow" id="type"></div></div>

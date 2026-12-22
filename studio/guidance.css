@@ -1,0 +1,31 @@
+/* Keep the nonessential setup card clear of the main flight controls. */
+#debugNotice{
+  position:fixed;z-index:5;top:clamp(70px,10vh,116px);right:var(--space);
+  width:min(380px,100vw - 2 * var(--space));padding:17px 20px 15px;
+  color:var(--paper);background:linear-gradient(115deg,#0d2a42fa,#061526fa);
+  border:1px solid #5cbdee63;border-left:3px solid var(--cyan);border-radius:10px;
+  box-shadow:0 12px 38px #0008;line-height:1.45
+}
+#debugNotice .label{display:flex;gap:8px;align-items:center;font-size:11px;letter-spacing:.12em;color:var(--cyan)}
+#debugNotice .label svg{width:18px;height:18px}
+#debugNotice strong{display:block;margin:9px 0 5px;font-weight:600;font-size:18px;letter-spacing:-.02em}
+#debugNotice p{margin:0 0 11px;font-size:14px;color:#c6ddec}
+#debugNotice b{color:var(--paper);font-weight:600}
+#debugNotice small{display:block;border-top:1px solid var(--wire);padding-top:10px;color:var(--soft);font-size:13px}
+#dismissDebug{position:absolute;top:8px;right:9px;width:32px;height:32px;border:0;background:none;color:var(--soft)}
+#dismissDebug:hover{color:var(--cyan);background:var(--active)}
+@media(max-height:480px),(max-width:450px){
+  #debugNotice{padding:12px 14px;font-size:13px}
+  #debugNotice strong{font-size:16px;margin-top:7px}
+  #debugNotice p{font-size:13px;margin-bottom:7px}
+  #debugNotice small{font-size:12px;padding-top:6px}
+}
+#flightTip{
+  position:fixed;inset:auto;z-index:50;margin:0;pointer-events:none;
+  width:max-content;max-width:min(320px,100vw - 20px);overflow-wrap:anywhere;
+  padding:11px 15px;border-radius:7px;border:1px solid #66c6ff7d;border-left:3px solid var(--cyan);
+  background:#071b2dfc;box-shadow:0 7px 28px #000a;
+  color:var(--paper);font:normal 14px/1.45 'Segoe UI',Arial,sans-serif;letter-spacing:normal;text-align:left;text-transform:none
+}
+[data-help][tabindex="0"]{cursor:help}
+[data-help][tabindex="0"]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}

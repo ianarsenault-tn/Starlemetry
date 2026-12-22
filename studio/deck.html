@@ -1,28 +1,28 @@
 <section id="instruments" hidden>
   <div id="landHead">
-    <div>
+    <div tabindex="0" data-help="The current location reported by the game. The approach view follows your ship as you descend." data-touchdown-help="The game confirmed ground contact here. The touchdown summary stays on screen for up to 12 seconds.">
       <div class="eyebrow" id="approachTag">Approach</div>
       <h2 id="local"></h2>
     </div>
-    <div class="advisory">
+    <div class="advisory" tabindex="0" data-help="Shows gear, descent or ship warnings. The descent alert compares your vertical speed with the limit in Flight settings." data-touchdown-help="Compares your last airborne descent rate with your chosen limit. This is guidance only and cannot predict damage.">
       <div class="label" id="trigger"></div>
       <strong id="cue" role="status"></strong>
       <div id="gearReady" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5 6.5-7"/></svg>Gear down</div>
     </div>
   </div>
   <div class="cluster">
-    <div class="altimeter">
+    <div class="altimeter" tabindex="0" data-help="Radar height is your clearance above the surface below the ship. It changes with the terrain. A dash means no radar return.">
       <svg id="altTape" viewBox="0 0 100 280" aria-label="Radar altitude scale"></svg>
       <div>
         <div class="label">Radar altitude <span>m</span></div>
         <div class="readout" id="height">—</div>
-        <div id="msl"></div>
-        <div class="projection">
+        <div id="msl" tabindex="0" data-help="MSL is altitude above mean sea level. Use radar height for clearance above local terrain."></div>
+        <div class="projection" tabindex="0" data-help="Estimated time to the surface if your current descent continues. It appears only during a steady descent." data-touchdown-help="Time between the last airborne reading and confirmed ground contact. A shorter interval means a fresher sample.">
           <div class="label" id="projectionLabel">Est. to surface</div><b id="projection"></b>
         </div>
       </div>
     </div>
-    <div class="dial">
+    <div class="dial" tabindex="0" data-help="Vertical speed in metres per second. Negative means descending, positive means climbing. The amber arc marks your descent alert range." data-touchdown-help="The last airborne vertical speed, held for review. Negative means descending. The actual speed at impact may differ.">
       <canvas id="approachFX" hidden aria-hidden="true" width="540" height="540"></canvas>
       <svg id="variometer" viewBox="0 0 360 360" aria-label="Vertical speed, minus 20 to plus 20 meters per second"></svg>
       <div class="dialType label" id="dialType">Vertical speed</div>
@@ -30,7 +30,7 @@
       <div class="dialUnits">m/s</div>
       <div class="label" id="sense"></div>
     </div>
-    <div class="trend">
+    <div class="trend" tabindex="0" data-help="The last 20 seconds of vertical speed. The centre line is level flight and the dashed line marks your descent alert." data-touchdown-help="The graph stops at the last airborne sample. Below the centre line you were descending. The dashed line marks your alert threshold.">
       <div class="label">Vertical speed <span>Last 20 s</span></div>
       <svg id="plot" viewBox="0 0 400 130" preserveAspectRatio="none" role="img" aria-label="Recent climb and descent">
         <defs><linearGradient id="soft" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--cyan)" stop-opacity=".21"/><stop offset="1" stop-color="var(--cyan)" stop-opacity="0"/></linearGradient></defs>
@@ -42,22 +42,22 @@
         <circle id="point" r="4" fill="#cbf3ff" stroke="none"/>
       </svg>
       <div class="scale"><span id="plotLimit"></span><span id="plotEnd">Now</span></div>
-      <button id="adjustLimit" title="Change descent warning" aria-label="Change descent warning"><span></span> Descent alert <b id="limitValue"></b></button>
+      <button id="adjustLimit" data-help="Open Flight settings to adjust the descent rate that triggers a warning below 200 m." aria-label="Change descent warning"><span></span> Descent alert <b id="limitValue"></b></button>
     </div>
-    <div id="sinkAdvice" hidden>
+    <div id="sinkAdvice" tabindex="0" data-help="Above the limit, this shows how much faster you are descending than your alert setting. Otherwise it shows the chosen limit." hidden>
         <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2.3 2.3 0 0 1 4 0l8 14a2 2 0 0 1-2 3H4a2 2 0 0 1-2-3zM12 9v5m0 3v.1"/></svg><span id="sinkLabel"></span></div>
       <strong id="sinkDelta"></strong>
-      <button class="plain" id="adjustFinal" title="Change descent alert"></button>
+      <button class="plain" id="adjustFinal" data-help="Open Flight settings to change the descent alert in metres per second."></button>
     </div>
   </div>
   <div class="strip" id="landStrip">
-    <div><div class="label">Gear</div><b id="landGear"></b></div>
-    <div><div class="label">VTOL</div><b id="vtol"></b></div>
-    <div><div class="label" id="speedLabel">Speed</div><b id="speed"></b></div>
-    <div><div class="label">Heading</div><b id="heading"></b></div>
-    <div><div class="label">Flight</div><b id="coupled"></b></div>
-    <div><div class="label">Boost</div><b id="boost"></b></div>
-    <div id="fieldAltitude" hidden><div class="label">Sea level altitude</div><b id="fieldMsl"></b></div>
+    <div tabindex="0" data-help="Landing gear position. Wait for Down to confirm the gear has finished deploying."><div class="label">Gear</div><b id="landGear"></b></div>
+    <div tabindex="0" data-help="Vertical takeoff and landing mode. Shows whether the ship is configured for vertical thrust, when reported."><div class="label">VTOL</div><b id="vtol"></b></div>
+    <div tabindex="0" data-help="Overall speed in metres per second, including sideways motion. The dial shows only vertical speed." data-touchdown-help="Overall ship speed in the last airborne sample. It can be higher than the vertical speed on the dial."><div class="label" id="speedLabel">Speed</div><b id="speed"></b></div>
+    <div tabindex="0" data-help="The direction the nose points in degrees. The ship may be drifting in a different direction."><div class="label">Heading</div><b id="heading"></b></div>
+    <div tabindex="0" data-help="In coupled flight the ship compensates for drift. In decoupled flight you can coast after releasing thrust."><div class="label">Flight</div><b id="coupled"></b></div>
+    <div tabindex="0" data-help="Boost reserve remaining. A full reserve does not guarantee boost is available."><div class="label">Boost</div><b id="boost"></b></div>
+    <div id="fieldAltitude" tabindex="0" data-help="Altitude above mean sea level. Local terrain can be much higher or lower." hidden><div class="label">Sea level altitude</div><b id="fieldMsl"></b></div>
   </div>
 </section>
 <section id="systemsView" hidden>

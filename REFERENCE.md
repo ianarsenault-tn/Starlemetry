@@ -20,8 +20,6 @@ Select **Fleet** beside **Flyby**. Search for a name such as **Cutlass Black** o
 
 The fleet browser includes 262 spacecraft labels across 107 base hull designs plus 53 ground, suit and gravlev entries on 40 original designs. Filter by **Ships**, **Ground** or **Gravlev**. Choose **Test vehicle** to practice driving. The hologram points nose-up inside the shield ring. Select **Inspect** to rotate it. Editions with the same exterior can share a model. The [coverage notes](SOURCES.md#ship-models) distinguish the flyable roster from special editions, bundles and aliases.
 
-Select **Compare models** or open the [ship review](https://github.com/ianarsenault-tn/Starlemetry/releases) to compare earlier and revised models in 3D and from above. The 178 comparisons include two encounter-only ships. Filter by reference type to distinguish 148 in-space overhead views, 8 other overhead references, 2 related variants and 20 other angles. Each entry links to its sources. The comparison renders and viewer work offline. Only the source links require internet access.
-
 ## Connect to the game
 
 1. Run `Starlemetry.exe` on the gaming PC. It opens a browser tab on a temporary local port. Keep the console window open. The Windows release includes its own x64 runtime.
@@ -173,20 +171,20 @@ The [shared palette](studio/palette.css) uses cyan for health, blue for shields,
 
 See [the build guide](docs/BUILD.md) for source setup, the Windows package and the test commands.
 
-If the logo or palette changes, rebuild the main viewer, then run `python -B studio/package.py`, `python -B studio/comparison.py` and `python -B studio/ship_comparison.py --after --build`. Run `python -B studio/build_live.py` again to refresh the embedded hologram thumbnails before testing.
+If the logo or palette changes, rebuild the main viewer, then run `python -B studio/package.py`, `python -B studio/comparison.py` and `python -B studio/ship_previews.py`. Run `python -B studio/build_live.py` again to refresh the embedded hologram thumbnails before testing.
 
 To update a ship, find its model key in [ship-references.json](studio/ship-references.json). The build reads public HoloViewer CTM references from `.build/ref/<key>.ctm`. For a fresh build, cache the corresponding `survey.url` there first. A `fitFrom` entry uses the referenced key instead. The 85X, command module and Mauler use hand-built geometry. The packaged viewer requires none of these inputs.
 
 ```powershell
 python -B studio/scan.py 85x
-python -B studio/build_live.py
-python -B studio/ship_comparison.py --after --build
+python -B studio/build_live.py --assets
+python -B studio/ship_previews.py
 python -B studio/build_live.py
 python -B checks/ship_models.py
-python -B checks/ship_review.py
+python -B checks/fleet_viewer.py
 ```
 
-Use one or more model keys in place of `85x`, or `--all` for a full rebuild. The second viewer build incorporates the refreshed ship thumbnails. Keep [the original views](studio/ship-originals.json) fixed for comparison. The optional `python -B studio/ship_catalog.py --fetch` refreshes public vehicle metadata and regenerates the class index. Check the coverage report and map any new classes before rebuilding.
+Use one or more model keys in place of `85x`, or `--all` for a full rebuild. The second viewer build incorporates the refreshed ship thumbnails. The optional `python -B studio/ship_catalog.py --fetch` refreshes public vehicle metadata and regenerates the class index. Check the coverage report and map any new classes before rebuilding.
 
 For destination model changes, run `python -B studio/planets.py --all` for all bodies or supply model stems such as `Bloom`. Use `python -B studio/orbitals.py` for all structures or pass a quoted catalog name. Then run `python -B studio/build_live.py --assets --thumbs` to refresh the offline cache, atlas and previews. The bundled three.js version is pinned in [studio/package-lock.json](studio/package-lock.json). The GLBs can be opened in Blender. The browser adds custom surface shading, light bloom, shadows and atmospheric effects at runtime.
 

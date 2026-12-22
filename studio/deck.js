@@ -237,20 +237,28 @@ function checkCallouts(approach,r,now,f){
   }
   previousHeight=r;lastCueTime=now;
 }
-function openFlightSettings(){
+function renderTouchdowns(){
   const rows=playback?playback.events.touchdowns.filter(e=>e.t<=playback.position):
     demo?(lastDecision?.contact?[{loc:placeName(lastDecision.at.place),contact:lastDecision.contact}]:[]):liveLog.touchdowns;
   write('historyTitle',(playback?'Replay':demo?'Test flight':'Session')+' · Recent touchdowns');
   const list=$('touchHistory');
   list.replaceChildren();
-  if(!rows.length)list.textContent='The last airborne vertical speed will appear here after landing.';
+  if(!rows.length){
+    list.textContent='The last airborne vertical speed will appear here after landing.';
+    list.dataset.help='A landing needs an airborne reading followed by ground contact. Starting on the pad does not count.';
+  }else delete list.dataset.help;
   for(const row of rows.slice(-5).reverse()){
     const item=document.createElement('div'),rate=document.createElement('b'),site=document.createElement('span');
+    item.tabIndex=0;
+    item.dataset.help=valid(row.contact.vsi)?touchdownRateHelp:'The game confirmed a landing but did not report vertical speed before contact.';
     site.textContent=row.loc||'Local space';
     rate.textContent=signedRate(row.contact.vsi)+' m/s';
     rate.className=!valid(row.contact.vsi)?'':row.contact.vsi < -descentLimit?'warn':'ok';
     item.append(site,rate);list.append(item);
   }
+}
+function openFlightSettings(){
+  renderTouchdowns();
   $('preferences').showModal();
 }
 function setLimit(){
@@ -260,6 +268,7 @@ function setLimit(){
   const y=65+61*descentLimit/scaleCeiling;
   $('limitLine').setAttribute('d','M0 '+y+'H400');
   if(lastDecision&&recent&&body.classList.contains('landing'))landingDisplay(recent,lastDecision);
+  if($('preferences').open)renderTouchdowns();
 }
 function setupDeck(){
   buildFlightDial();buildPower();setLimit();setupHangar();
