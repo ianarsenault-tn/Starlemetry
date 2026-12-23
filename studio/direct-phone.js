@@ -65,7 +65,7 @@
   async function poll(epoch){
     if(epoch!==turn)return;
     try{
-      const result=await request('vehicle',null,session.token);
+      const result=await request(display.mapOpen?'navigation':'vehicle',null,session.token);
       if(epoch!==turn)return;
       if(result.status!==200){offline();return}
       display.observe(result.value);

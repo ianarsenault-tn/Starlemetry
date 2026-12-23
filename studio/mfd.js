@@ -1,6 +1,6 @@
 // Shared by the dashboard and the small paired-device page. No bridge or
 // permission is inferred from a saved keycap, even if the action ID matches.
-function setupMfd({token,controls=true,remote=false,simulator=false,connect,replaying=()=>false,drawHull,transport}){
+function setupMfd({token,controls=true,remote=false,navigation=false,simulator=false,connect,replaying=()=>false,drawHull,transport}){
   const el=id=>document.getElementById('mf'+id),panel=document.getElementById('mfd');
   const set=(node,value)=>{if(node.textContent!==value)node.textContent=value};
   const show=(id,value)=>{el(id).hidden=!value};
@@ -37,6 +37,67 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   let ticket=null,serial=0,rows=[],loading=false,pending=false,context='',guarded,timeout,feedback;
   let layouts={},ready=false,edit=null,index=0,moving=false,saving=false;
   let combat=false,savedMessage='';
+  let flight=false,accessVersion,atlas,opening=false,mapNotice;
+  const map=document.getElementById('starMap'),bars=instrumentBars(remote);
+  const api={observe,open,reconnect,bars,leave,get mapOpen(){return !!(remote&&navigation&&map?.open)}};
+  const bar=bars.mount(panel.querySelector('.mfTop'),'vehicle',navigate,{map:!remote||navigation});
+  if(remote&&navigation)bars.mount(map.querySelector('.mapBar'),'map',key=>{
+    combat=key==='combat';flight=key==='flight';
+    map.close();
+  });
+  if(remote&&!navigation){
+    set(el('AccessPc'),'This PC is using an older version. Update Starlemetry on the PC to change permissions without pairing again.');
+    set(el('Access').querySelector('p'),'The PC controls which devices can send commands.');
+  }
+  el('Help').onclick=()=>el('Access').showModal();
+  function leave(){
+    if(edit||pending||guarded||opening)return false;
+    lock();return true;
+  }
+  async function navigate(view){
+    if(edit||pending||guarded||opening)return;
+    if(view==='map'&&remote&&navigation){
+      const status=el('MapStatus');
+      clearTimeout(mapNotice);
+      status.dataset.tone='';
+      set(status,'Opening star map…');status.hidden=false;
+      lock();opening=true;paint();
+      try{
+        if(!atlas){
+          if(!window.createTouchMap)await new Promise((resolve,reject)=>{
+            const script=document.createElement('script');
+            const timer=setTimeout(()=>finish(false),9000);
+            function finish(ok){
+              clearTimeout(timer);
+              script.onload=script.onerror=null;
+              script.remove();
+              if(ok)resolve();else reject(Error('Map script unavailable'));
+            }
+            script.src='/atlas.js';script.onload=()=>finish(true);script.onerror=()=>finish(false);
+            document.head.append(script);
+          });
+          atlas=createTouchMap(request,simulator,()=>{panel.scrollTop=0;sync(true)});
+        }
+        const location=await request('navigation').catch(()=>frame||{});
+        atlas.open(location);
+        status.hidden=true;
+      }catch{
+        status.dataset.tone='error';
+        set(status,'Map unavailable. Check your connection and try again.');
+        mapNotice=setTimeout(()=>status.hidden=true,5000);
+      }finally{
+        opening=false;
+        if(api.mapOpen)toolbar();else sync(true);
+      }
+      return;
+    }
+    if(view==='vehicle'||view==='combat'||remote&&view==='flight'){
+      const changed=flight!==(view==='flight');
+      flight=view==='flight';combat=view==='combat';
+      if(changed)sync(true);else paint();
+      panel.scrollTop=0;
+    }else api.onNavigate?.(view);
+  }
   const expand=el('Expand');
   let ownsScreen=false;
   function cockpit(on){
@@ -81,7 +142,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   const idOf=s=>/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s?.shipClass||'')?s.shipClass:shared;
   const freshFrame=()=>frame?.status==='online'&&(replaying()||performance.now()-fresh<=2000);
   function state(){
-    if(document.hidden||replaying()||!controls||!token)return 'locked';
+    if(document.hidden||replaying()||!controls||!token||flight||api.mapOpen||opening)return 'locked';
     if(!freshFrame())return 'offline';
     if(frame.game!==3||frame.menuOpen||frame.role==null)return 'menu';
     return JSON.stringify([frame.shipClass,frame.role,frame.locomotion]);
@@ -121,7 +182,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     if(ticket)return simulator?'Simulator linked. Tap once to send.':'Live controls. One tap sends one command.';
     if(remote&&frame?.status==='lost')return frame.issue||'Link lost. Reconnecting to your PC…';
     if(remote&&!freshFrame())return 'Waiting for game telemetry on the PC.';
-    if(!controls)return 'View only. Enable controls on the PC to use buttons.';
+    if(!controls)return 'Tap View only for setup instructions.';
     if(replaying())return 'Replay is read-only. Exit replay to use live controls.';
     if(!token)return 'Run Starlemetry.exe to connect to the game.';
     if(loading)return 'Checking available controls…';
@@ -133,27 +194,33 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     panel.classList.toggle('mfEditing',!!edit);
     panel.classList.toggle('mfHot',!!ticket);
     const lost=remote&&frame?.status==='lost';
+    panel.classList.toggle('flightOnly',flight);
+    bar.nav.hidden=!!edit;
+    bar.update(flight?'flight':combat?'combat':'vehicle',pending||opening);
+    // Keep the alternate panel shortcut reachable in either direction.
+    const alternate=combat?bar.items.vehicle:bar.items.combat;
+    if(alternate.id!=='mfSwitch'){
+      (combat?bar.items.combat:bar.items.vehicle).removeAttribute('id');
+      alternate.id='mfSwitch';
+    }
+    const help=remote&&!controls&&!lost&&!edit;
+    el('Help').disabled=!help;
+    el('Help').title=help?'How to enable game controls':'';
+    if(!help&&el('Access').open)el('Access').close();
     set(el('Badge'),lost?'Offline':edit?'Editing':replaying()?'Replay':ticket?(simulator?'Simulator':'Live'):controls?'Locked':'View only');
     el('Badge').classList.toggle('mfLocked',!edit&&!ticket);
-    show('Link',!edit&&controls&&!replaying()&&!!token);
-    show('Edit',!edit&&!combat&&!replaying());
+    show('Link',!edit&&!flight&&controls&&!replaying()&&!!token);
+    show('Edit',!edit&&!flight&&!replaying());
     show('Expand',!edit);
     expand.disabled=pending;
-    show('Switch',!edit);
-    el('Switch').disabled=pending;
     show('Vehicle',!combat);show('Combat',combat);
-    set(el('Title'),combat?'Combat & power':'Vehicle MFD');
-    set(el('SwitchText'),combat?'Vehicle MFD':'Combat & power');
-    el('Switch').title=el('SwitchText').textContent;
-    el('Switch').setAttribute('aria-label',el('Switch').title);
-    el('SwitchIcon').setAttribute('d',combat?'M3 4h18v13H3zM7 21h10M12 17v4M6 11h3l2-4 3 7 2-3h2':
-      'm12 2 9 4v6q0 5-9 10-9-5-9-10V6zM7 12h3l2-4 2 8 1-4h2');
-    const bar=combat?document.getElementById('cpBar'):el('Save').parentNode;
-    if(el('Message').parentNode!==bar)bar.prepend(el('Message'));
+    set(el('Title'),flight?'Flight instruments':combat?'Combat & power':'Vehicle MFD');
+    const messages=combat?document.getElementById('cpBar'):el('Save').parentNode;
+    if(el('Message').parentNode!==messages)messages.prepend(el('Message'));
     if(combat)combatPanel.actions(rows,!!ticket&&!pending);
     show('Cancel',!!edit);show('Save',!!edit);show('Flight',!edit);show('Editor',!!edit);
     el('Link').disabled=loading||(remote&&!linked());
-    el('Edit').disabled=lost||!ready||pending||loading;
+    el('Edit').disabled=lost||!ready||pending||loading||opening;
     set(el('Link'),ticket?'Lock':!linked()&&!remote&&!freshFrame()?'Connect':
       !rows.length?'Refresh':simulator?'Link simulator':'Unlock live');
     set(el('Board'),edit?'Edit controls':'Vehicle controls');
@@ -173,10 +240,6 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   const combatPanel=setupCombat({request,drawHull,invoke:(action,button)=>{
     if(combat&&names.get(action.name)===action)activate(slot(action.name),button,true);
   }});
-  el('Switch').onclick=()=>{
-    if(edit||pending||guarded)return;
-    combat=!combat;paint();panel.scrollTop=0;
-  };
   const buttons=Array.from({length:12},(_,i)=>{
     const b=document.createElement('button');
     b.className='mfKey';b.dataset.slot=i;
@@ -321,7 +384,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   };
   el('Reject').onclick=dismiss;el('Guard').oncancel=dismiss;
   function sync(force=false){
-    if(!panel.open)return;
+    if(!panel.open||api.mapOpen||opening)return;
     const next=state(),ship=freshFrame()?idOf(frame):shared;
     if(!force&&next===context&&ship===model)return;
     context=next;model=ship;lock();
@@ -330,12 +393,20 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     if(linked())discover(false);
   }
   function observe(s){
+    const changedAccess=remote&&typeof s.controls==='boolean'&&
+      (s.controls!==controls||accessVersion!==undefined&&accessVersion!==s.accessVersion);
+    if(remote&&typeof s.controls==='boolean'){
+      controls=s.controls;accessVersion=s.accessVersion;
+      if(changedAccess){lock();catalog([])}
+    }
+    if(api.mapOpen)atlas.observe(s);
     const restart=s.status==='online'&&frame?.status==='online'&&Number(s.seq)<Number(frame.seq);
     const changed=s.status!==frame?.status||s.issue!==frame?.issue;
     if(s.seq!==frame?.seq||s.status!=='online')fresh=performance.now();
     frame=s;
     if(!panel.open)return;
-    sync(restart||changed);
+    if(api.mapOpen||opening)return;
+    sync(restart||changed||changedAccess);
     if(performance.now()-lastRender>=80){lastRender=performance.now();readings()}
   }
   el('Link').onclick=e=>{
@@ -393,7 +464,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   };
   el('Edit').onclick=()=>{
     if(!ready||pending||loading)return;
-    lock();
+    lock();combat=false;panel.scrollTop=0;
     const options=[new Option('All vehicles',shared)];
     if(model!==shared)options.push(new Option('Only '+model.replaceAll('_',' '),model));
     el('Scope').replaceChildren(...options);
@@ -440,7 +511,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   panel.addEventListener('keydown',e=>{
     if(e.repeat&&['Enter',' '].includes(e.key)&&e.target.tagName==='BUTTON')e.preventDefault();
   });
-  panel.addEventListener('close',()=>{clearInterval(monitor);lock();cockpit(false);edit=null;ready=false});
+  panel.addEventListener('close',()=>{if(panel.open)return;clearInterval(monitor);lock();cockpit(false);edit=null;ready=false});
   document.addEventListener('visibilitychange',()=>{if(panel.open)sync(true)});
   window.addEventListener('pagehide',lock);
   if(remote)show('Close',false);
@@ -450,7 +521,8 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     panel.showModal();ready=false;layouts={};context='';
     sync(true);
     panel.scrollTop=0;
-    monitor=setInterval(()=>{sync();if(!freshFrame())readings()},400);
+    clearInterval(monitor);
+    monitor=setInterval(()=>{if(!api.mapOpen){sync();if(!freshFrame())readings()}},400);
     await loadLayouts();
   }
   async function loadLayouts(){
@@ -463,9 +535,9 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   async function reconnect(session){
     if(!remote)return;
     lock();
-    token=session.token;controls=session.controls;
+    token=session.token;controls=session.controls;accessVersion=undefined;
     if(!edit)await loadLayouts();
     sync(true);
   }
-  return {observe,open,reconnect};
+  return api;
 }

@@ -2,30 +2,6 @@ const $=id=>document.getElementById(id);
 const body=document.body,canvas=$('space'),index=directory(catalog),director=flightDirector(index);
 const key=document.querySelector('meta[name=starlemetry-key]')?.content;
 const fixture=document.querySelector('meta[name=starlemetry-mode]')?.content==='simulator';
-const bounded=(x,a,b)=>Math.max(a,Math.min(b,x));
-const valid=Number.isFinite;
-function write(id,text){
-  const node=$(id),value=String(text??'—');
-  if(node.textContent!==value)node.textContent=value;
-}
-function writeAttr(node,key,value){
-  const text=String(value);
-  if(node.getAttribute(key)!==text)node.setAttribute(key,text);
-}
-const visible=(id,on)=>{if($(id).hidden===!!on)$(id).hidden=!on;};
-const percent=v=>valid(v)?Math.round(bounded(v,0,1)*100)+'%':'—';
-const numberFormats=[];
-function num(v,digits=0){
-  if(!valid(v))return '—';
-  const format=numberFormats[digits]??=new Intl.NumberFormat('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
-  return format.format(Number(v.toFixed(digits)));
-}
-const measure=(v,unit,d=0)=>valid(v)?num(v,d)+' '+unit:'—';
-function eta(v){
-  if(!valid(v))return '—';
-  const t=Math.ceil(v),mins=Math.floor(t/60),pad=n=>String(n).padStart(2,'0');
-  return (mins>=60?Math.floor(mins/60)+':':'')+pad(mins%60)+':'+pad(t%60);
-}
 let online='off',manual=false,recent=null,lastFlight=null,selected=catalog[3],mode='atlas',playback=null;
 let engine,model=null,orbit=null,wanted,version=0,activeRequest,dirty=true,dragging=false,previous=0,angle=.1,pitch=0,
     zoom=1,light=.32,shift=.05,clock=0,flytime=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,clouds=true;
@@ -36,12 +12,7 @@ const refs={
   'Port Tressler':'0qaarZkZvq-port-tressler','Port Olisar':'RvlgwMlEpr-port-olisar',
   'Ruin Station':'RX3AzPdnw8-ruin-station',Levski:'0dXQqBMAOp-levski'
 };
-catalog.forEach((e,i)=>{
-  e.number=i;
-  e.art=e.view||worlds[i]||{};
-  e.haze=e.art.haze||(e.color||(e.system==='Pyro'?'eb7749':e.system==='Nyx'?'50a5ab':'69a3cf')).match(/../g).map(x=>parseInt(x,16)/255);
-  e.search=[e.name,...e.alias,e.system,e.kind,e.parent,e.status].map(normalize);
-});
+prepareMapCatalog(catalog);
 function fit(){
   if($('starMap').open)return;
   const factor=Math.min(devicePixelRatio||1,quality.scale,Math.sqrt(quality.pixels/(innerWidth*innerHeight)));
@@ -736,7 +707,8 @@ const mfdDisplay=setupMfd({token:key,simulator:fixture,connect:()=>$('signal').c
 const flightPower=combatStrip($('combatStrip'),()=>mfdDisplay.open('combat'));
 const systemsPower=combatStrip($('combatAccess'),()=>mfdDisplay.open('combat'));
 setupCockpit();setupSettings();
-const starMap=setupNavigation();
+const starMap=setupNavigation({onClose(){fit();previous=performance.now();dirty=true;}});
+setupInstrumentNavigation({mfd:mfdDisplay,map:starMap,deck:actionDeck});
 setupShare();
 const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instruments=createInstruments();
 body.addEventListener('animationend',event=>{

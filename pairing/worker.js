@@ -51,7 +51,7 @@ export default {
         return new Response(null,{status:429});
       return env.ROOMS.getByName(room).fetch(req);
     }
-    if(!['GET','HEAD'].includes(req.method)||!['/','/app.js','/mark.svg'].includes(url.pathname))
+    if(!['GET','HEAD'].includes(req.method)||!['/','/app.js','/atlas.js','/mark.svg'].includes(url.pathname))
       return new Response(null,{status:404});
     const result=await env.ASSETS.fetch(new URL(url.pathname==='/'?'/index.html':url.pathname,url.origin));
     const headers=new Headers(result.headers);

@@ -8,6 +8,9 @@
 
 ## Touch controls and identity
 
+- **Instrument bar** switches between Flight, MFD, Combat, Star map and the PC Action Deck. Collapse it with the chevron. The phone's Flight view enlarges speed, heading, altitude and vehicle gauges.
+- **Device permissions** can change without unpairing. Tap **View only** for help or open **Flight settings → Sharing on** on the PC to manage controls. Turning access off immediately locks the paired device.
+
 - **Cockpit mode** gives touch controls more space and opens full screen in supported browsers. Choose the corners icon to enter or exit.
 
 - **Combat & power** opens with **C** or from the Vehicle MFD. Check nine system switches, directional shields, weapon readiness, countermeasures and alerts. Select the compact flight strip for details. Supported power commands require confirmation.
@@ -16,6 +19,8 @@
 - **RSI profile** loads public citizen details on request. Use your current telemetry handle or enter a handle manually. Refresh or remove it from Flight settings.
 
 ## Personal navigation
+
+- **Mobile Star map** uses the same searchable directory and POI notes. Explore 3D worlds and stations, browse the location list, follow a recognized quantum target or set a waypoint on this device. The PC sends compressed models on demand.
 
 - **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls. Matching category icons and highlighted selections connect the directory to the map. Zoom in for more labels.
 - **Orbital views** show moons, stations, six orbital markers and L1–L5 reference diagrams. Select a point to see its indexed station where available.

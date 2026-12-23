@@ -97,7 +97,22 @@ def run(browser):
         desktop.click('#mfClose')
         desktop.keyboard.press('c')
         expect(desktop.locator('#mfCombat')).to_be_visible()
+        desktop.click('#mfd [data-screen=map]')
+        expect(desktop.locator('#starMap')).to_be_visible()
+        desktop.click('#starMap [data-screen=deck]')
+        expect(desktop.locator('#actionDeck')).to_be_visible()
+        desktop.click('#actionDeck [data-screen=vehicle]')
+        expect(desktop.locator('#mfVehicle')).to_be_visible()
+        desktop.keyboard.press('m')
+        expect(desktop.locator('#starMap')).to_be_visible()
+        desktop.keyboard.press('c')
+        expect(desktop.locator('#mfCombat')).to_be_visible()
+        desktop.click('#mfd .viewFold')
+        expect(desktop.locator('#mfd [data-screen=map]')).to_be_hidden()
         desktop.click('#mfClose')
+        expect(desktop.locator('.top .viewFold')).to_have_attribute('aria-expanded','false')
+        desktop.click('.top .viewFold')
+        desktop.screenshot(path=PROOF/'nav-flight.jpg')
         phase('parked')
         assert sent.empty()
         print('PASS compact flight and combat views, power faults, weapons, shields and missile warning',flush=True)
@@ -143,6 +158,47 @@ def run(browser):
         page,url,auth=pair()
         expect(page.locator('#mfLink')).to_be_hidden()
         expect(page.locator('#mfBadge')).to_have_text('View only')
+        assert page.request.post(url+'api/touch/controls',headers=auth,data={'controls':True}).status==404
+        assert page.request.post(url+'api/map/model',headers=auth,data={'id':-1}).status==400
+        assert page.request.get(url+'api/navigation').status==403
+        assert page.request.post(url+'api/map/model',data={'id':0}).status==403
+        page.tap('#mfHelp')
+        expect(page.locator('#mfAccess')).to_be_visible()
+        old_revision=pc('touch')['revision']
+        desktop.check('#touchAllow')
+        expect(page.locator('#mfAccess')).to_be_hidden()
+        expect(page.locator('#mfLink')).to_have_text('Link simulator')
+        assert desktop.request.post(base+'api/touch/controls',headers={'X-Starlemetry':desktop.locator('meta[name=starlemetry-key]').get_attribute('content')},
+            data={'revision':old_revision,'controls':False}).status==409
+        with page.expect_response(url+'api/actions/list') as unlock:
+            page.tap('#mfLink')
+        stale=unlock.value.json()['ticket']
+        expect(page.locator('#mfBadge')).to_have_text('Simulator')
+        desktop.uncheck('#touchAllow')
+        expect(page.locator('#mfBadge')).to_have_text('View only')
+        desktop.check('#touchAllow')
+        expect(page.locator('#mfBadge')).to_have_text('Locked')
+        assert page.request.post(url+'api/actions/trigger',headers=auth,data={
+            'ticket':stale,'name':'v_invoke_ping','holdMs':0,'confirmed':True}).json()['status']=='locked'
+        desktop.uncheck('#touchAllow')
+        expect(page.locator('#mfBadge')).to_have_text('View only')
+        expect(page.locator('#mfLink')).to_be_hidden()
+        page.route('**/atlas.js',lambda route:route.abort(),times=1)
+        page.tap('#mfd [data-screen=map]')
+        expect(page.locator('#mfMapStatus')).to_contain_text('Map unavailable')
+        expect(page.locator('#mfd [data-screen=map]')).to_be_enabled()
+        page.tap('#mfd [data-screen=map]')
+        expect(page.locator('#mapLocation')).to_have_text('microTech')
+        expect(page.locator('#mfMapStatus')).to_be_hidden()
+        expect(page.locator('#mapOverlay')).to_have_attribute('data-loaded','Stanton',timeout=20000)
+        expect(page.locator('#mapNotice')).to_be_empty()
+        phase('unknown')
+        assert 'Prospect' not in str(page.request.get(url+'api/navigation',headers=auth).json())
+        phase('parked')
+        page.tap('#starMap [data-screen=vehicle]')
+        expect(page.locator('#mfBadge')).to_have_text('View only')
+        assert sent.empty()
+        print('PASS offline map, view only help, grant, revoke, stale dashboard and expired ticket')
         assert page.request.post(url+'api/actions/list',headers=auth,data={}).status==404
         assert page.request.post(url+'api/actions/trigger',headers=auth,data={}).status==404
         expect(page.locator('#mfPractice')).to_have_count(0)
@@ -338,11 +394,18 @@ def run(browser):
         expect(page.locator('#mfMessage')).to_contain_text('Link lost')
         expect(page.locator('#mfLink')).to_be_disabled()
         expect(page.locator('#mfBadge')).to_have_text('Offline')
+        desktop.uncheck('#touchAllow')
+        expect(desktop.locator('#touchAllow')).to_be_enabled()
+        assert pc('touch')['allowed'] is False
     with child(launcher,'--no-browser','--simulator') as again:
         base=bridge_url(again);desktop.goto(base)
         assert pc('mfd')['Fixture_Light'][3]['label']=='Pulse'
         assert pc('touch')['session'] is None and pc('touch')['remembered']
         desktop.click('#flightSettings');desktop.click('#quickPair')
+        expect(desktop.locator('#touchAllow')).not_to_be_checked()
+        desktop.check('#touchAllow')
+        expect(desktop.locator('#touchAllow')).to_be_enabled()
+        assert pc('touch')['allowed'] is True
         desktop.click('#touchResume')
         expect(desktop.locator('#touchUrl')).to_have_text(url)
         expect(page.locator('#mfBadge')).to_have_text('Locked',timeout=12000)

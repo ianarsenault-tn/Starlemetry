@@ -13,7 +13,7 @@
 <dialog class="cpDialog" id="touchDialog" aria-labelledby="touchTitle">
   <header><div><div class="label">Vehicle MFD</div><h2 id="touchTitle">Pair a device</h2></div><button class="icon close" aria-label="Close device settings"></button></header>
   <div id="touchSetup">
-    <p>Connect your phone or tablet to your home Wi-Fi. Keep Star Citizen on Local Only. Your device can see vehicle data and edit layouts.</p>
+    <p>Use your home Wi-Fi and keep Star Citizen on Local Only. Your device can view instruments, your location and quantum target on the map, and edit layouts.</p>
     <label for="touchTransport">Connection</label>
     <select id="touchTransport">
       <option value="web">Starlemetry.com · Recommended</option>
@@ -24,12 +24,16 @@
     <label class="cpCheck"><input id="touchRemember" type="checkbox" checked>Remember this device</label>
     <p id="touchDuration">Sharing resumes when Starlemetry starts on this network.</p>
     <label class="cpCheck"><input id="touchCommands" type="checkbox">Allow game controls</label>
-    <p>Controls start locked. Unlocking here locks the previous display.</p>
+    <p>Optional. You can change this later without pairing again.</p>
     <button id="touchStart" class="cpGo" disabled>Start pairing</button>
   </div>
   <div id="touchSession" hidden>
     <h3 id="touchMode"></h3>
     <p id="touchPeer"></p>
+    <div id="touchAccess" hidden>
+      <label class="cpCheck"><input id="touchAllow" type="checkbox" role="switch" aria-describedby="touchAdvice">Allow game controls</label>
+      <p id="touchAdvice"></p>
+    </div>
     <div id="touchInvite">
       <div id="touchQr" aria-label="QR code for the MFD address"></div>
       <p><span id="touchScan">Scan with your camera or open</span> <strong id="touchUrl"></strong></p>

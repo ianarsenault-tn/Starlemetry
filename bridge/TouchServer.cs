@@ -9,10 +9,12 @@ using System.Text.Json;
 
 // Deliberately separate from the loopback dashboard. No proxy to arbitrary
 // endpoints. Only one explicitly chosen IPv4 interface and one peer per session.
-sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : IAsyncDisposable
+sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, TouchAtlas atlas) : IAsyncDisposable
 {
     public record StartRequest(string Address,bool Controls,bool Remember=false,bool Web=false);
     public record PairRequest(string Code);
+    public record ControlsRequest(string Revision,bool Controls);
+    private string revision=Guid.NewGuid().ToString("N");
     private readonly SemaphoreSlim gate=new(1);
     private volatile Session? active;
     private string? error;
@@ -30,10 +32,36 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
                     && (!OperatingSystem.IsWindows() || u.DuplicateAddressDetectionState==DuplicateAddressDetectionState.Preferred))
                 .Select(u=>new Host(u.Address,u.IPv4Mask,n.Name,n.Id)));
     }
-    public IResult Status() => Results.Json(new {
-        hosts=Hosts().Select(h=>new {address=h.Address.ToString(),h.Name}),
-        session=active?.Info(),remembered=display.HasDevice,error
-    });
+    private IResult Snapshot() {
+        bool? allowed=active?.Controls;
+        if(active==null && display.HasDevice){
+            try {allowed=display.ReadDevice()?.Controls;}
+            catch(Exception e) when(DisplayStore.PairingError(e)){ /* Keep Unpair available. */ }
+        }
+        return Results.Json(new {
+            hosts=Hosts().Select(h=>new {address=h.Address.ToString(),h.Name}),
+            session=active?.Info(),remembered=display.HasDevice,allowed,revision,error
+        });
+    }
+    public async Task<IResult> Status(){
+        await gate.WaitAsync();
+        try {return Snapshot();} finally {gate.Release();}
+    }
+    // Loopback only. A stale dashboard must not grant access to a replacement device.
+    public async Task<IResult> SetControls(ControlsRequest input){
+        await gate.WaitAsync();
+        try {
+            if(input.Revision!=revision)return Results.Conflict();
+            if(active!=null){
+                if(!active.SetControls(input.Controls))return Results.Conflict();
+            }else if(display.ReadDevice() is {} device){
+                display.SaveDevice(device with {Controls=input.Controls});
+            }else return Results.Conflict();
+            revision=Guid.NewGuid().ToString("N");
+            return Snapshot();
+        }catch(Exception e) when(DisplayStore.PairingError(e)){return Results.StatusCode(503);}
+        finally {gate.Release();}
+    }
     public async Task<IResult> Start(StartRequest input) {
         await gate.WaitAsync();
         try {
@@ -41,7 +69,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             var host=Hosts().FirstOrDefault(h=>h.Address.ToString()==input.Address);
             if(host==null)return Results.BadRequest();
             await Open(host,input.Controls,input.Remember,input.Web);
-            return Status();
+            return Snapshot();
         } finally {gate.Release();}
     }
     public async Task Restore(bool resume=false){
@@ -60,7 +88,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
         } finally {gate.Release();}
     }
     private async Task Open(Host host,bool controls,bool remember,bool web,TouchPairing? device=null){
-        var session=new Session(host,controls,live,display,simulator,remember,web,device);
+        var session=new Session(host,controls,live,display,atlas,simulator,remember,web,device);
         try {await session.Listen();}
         catch(Exception e) when(DisplayStore.PairingError(e) || e is SocketException){
             await session.DisposeAsync();
@@ -68,6 +96,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             return;
         }
         active=session;
+        revision=Guid.NewGuid().ToString("N");
         error=null;
         _=Expire(session);
     }
@@ -79,6 +108,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
         await gate.WaitAsync();
         try {
             if(active!=null && (target==null || active==target)){
+                revision=Guid.NewGuid().ToString("N");
                 var session=active;active=null;
                 await session.DisposeAsync();
             }
@@ -87,14 +117,14 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             if(forget||pause)error=null;
         } finally {gate.Release();}
     }
-    public async Task<IResult> Resume(){await Restore(true);return Status();}
+    public async Task<IResult> Resume(){await Restore(true);return await Status();}
     public async Task<IResult> Stop(){await Close(pause:true);return Results.NoContent();}
     public async Task<IResult> Unpair(){await Close(forget:true);return Results.NoContent();}
     public Task<IResult> Link(HttpContext ctx)=>active?.Link(ctx) ??
         Task.FromResult(Results.StatusCode(403));
     public async ValueTask DisposeAsync(){await Close();}
 
-    private sealed class Session(Host host,bool controls,Receiver live,DisplayStore display,bool simulator,
+    private sealed class Session(Host host,bool controls,Receiver live,DisplayStore display,TouchAtlas atlas,bool simulator,
         bool remember,bool web,TouchPairing? saved) : IAsyncDisposable
     {
         private readonly string linkId=Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
@@ -102,6 +132,28 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
         private readonly string code=RandomNumberGenerator.GetInt32(10000000,100000000).ToString();
         private string? token;
         private readonly object sync=new();
+        private Receiver.TouchAccess access=new();
+        private int accessVersion;
+        public bool Controls { get { lock(sync)return controls; } }
+        private void Revoke(){
+            live.RevokeTouch(access);
+            access=new();
+            accessVersion++;
+        }
+        public bool SetControls(bool allow){
+            lock(sync){
+                if(!Valid || (peer==null && saved==null))return false;
+                if(allow==controls)return true;
+                if(saved!=null){
+                    var next=saved with {Controls=allow};
+                    display.SaveDevice(next);
+                    saved=next;
+                }
+                Revoke();
+                controls=allow;
+                return true;
+            }
+        }
         private IPAddress? peer;
         private int attempts;
         private long expires=Environment.TickCount64+300_000;
@@ -125,7 +177,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
         }
         private void Disconnect(){
             peer=null;token=null;
-            live.RevokeTouch(this);
+            Revoke();
         }
         public object Info(){
             lock(sync)return new {url,controls,remember,code=peer==null&&saved==null?code:null,
@@ -188,12 +240,12 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             token=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
             lastContact=Environment.TickCount64;
             expires=lastContact+120_000;
-            if(web)return Results.Json(new {token,controls,simulator,remember,credential,
+            if(web)return Results.Json(new {token,controls,simulator,remember,credential,navigation=true,
                 seed=saved==null?null:Convert.ToHexString(saved.Identity)});
             if(credential!=null)ctx.Response.Cookies.Append(Cookie(ctx),credential,new CookieOptions{
                 Path="/",HttpOnly=true,Secure=true,SameSite=SameSiteMode.Strict,MaxAge=TimeSpan.FromDays(365)
             });
-            return Results.Json(new {token,controls,simulator,remember});
+            return Results.Json(new {token,controls,simulator,remember,navigation=true});
         }
         private IResult Pair(PairRequest input,HttpContext ctx) {
             lock(sync) {
@@ -241,11 +293,12 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             }
         }
         // Send only the vehicle projection. Never expose the raw frame.
-        private IResult Vehicle(){
+        private IResult Vehicle(bool navigating=false){
             using var doc=JsonDocument.Parse(live.Current);
             var root=doc.RootElement;
             object? Get(string name)=>root.TryGetProperty(name,out var node)?node.Clone():null;
-            return Results.Json(new {status=Get("status"),seq=Get("seq"),game=Get("game"),menuOpen=Get("menuOpen"),
+            lock(sync)return Results.Json(new {controls,accessVersion,status=Get("status"),seq=Get("seq"),game=Get("game"),menuOpen=Get("menuOpen"),
+                route=navigating?atlas.Route(root):null,
                 role=Get("role"),locomotion=Get("locomotion"),seated=Get("seated"),shipClass=Get("shipClass"),
                 ship=Get("ship"),vehicleType=Get("vehicleType"),flight=Get("flight"),systems=Get("systems")});
         }
@@ -261,6 +314,8 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             if(!Authorized(ctx))return Results.StatusCode(403);
             switch(operation){
                 case "vehicle":return Vehicle();
+                case "navigation":return Vehicle(true);
+                case "map/model":return await atlas.Model(ctx);
                 case "hull":return Hull();
                 case "mfd":return display.ReadMfd();
                 case "save":return await display.SaveMfd(ctx);
@@ -273,18 +328,23 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
                     }
                     return Results.NoContent();
             }
-            if(!controls)return Results.StatusCode(403);
+            return await Actions(operation,ctx);
+        }
+        private async Task<IResult> Actions(string operation,HttpContext ctx){
+            Receiver.TouchAccess owner;
+            lock(sync){
+                if(!Authorized(ctx))return Results.StatusCode(403);
+                if(!controls)return web?Results.StatusCode(403):Results.NotFound();
+                owner=access;
+            }
             var ct=ctx.RequestAborted;
             switch(operation){
-                case "actions/catalog":return await live.ActionCatalog(ct);
-                case "actions/list":
-                    var result=await live.DiscoverActions(true,ct,this);
-                    if(!Authorized(ctx)){ live.RevokeTouch(this);return Results.StatusCode(403); }
-                    return result;
+                case "actions/catalog":return await live.DiscoverActions(false,ct,owner);
+                case "actions/list":return await live.DiscoverActions(true,ct,owner);
                 case "actions/lock" when await ctx.Request.ReadFromJsonAsync<ActionLock>(ct) is {} data:
-                    return live.LockActions(data);
+                    return live.LockActions(data,owner);
                 case "actions/trigger" when await ctx.Request.ReadFromJsonAsync<ActionInput>(ct) is {} input:
-                    return await live.TriggerAction(input,ct);
+                    return await live.TriggerAction(input,ct,owner);
                 default:return Results.StatusCode(403);
             }
         }
@@ -316,20 +376,20 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
                 k.Listen(host.Address,saved?.Port??0,o=>o.UseHttps(certificate));
             });
             server=builder.Build();
-            var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html"))
-                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.icons.css")+Resource("mfd.display.css"))
-                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.icons.js")+Resource("mfd.combat.js")+Resource("mfd.js")+Resource("touch.js"));
+            var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html")+Resource("navigation.html"))
+                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.icons.css")+Resource("mfd.display.css")+Resource("navigation.css")+Resource("switcher.css"))
+                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.icons.js")+Resource("mfd.combat.js")+Resource("switcher.js")+Resource("mfd.js")+Resource("touch.js"));
             server.Use(async(ctx,next)=>{
                 var req=ctx.Request;
                 ctx.Response.Headers["Cache-Control"]="no-store";
-                ctx.Response.Headers["Content-Security-Policy"]="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+                ctx.Response.Headers["Content-Security-Policy"]="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
                 ctx.Response.Headers["Referrer-Policy"]="no-referrer";
                 ctx.Response.Headers["X-Content-Type-Options"]="nosniff";
                 if(!Valid || !SameNetwork(ctx.Connection.RemoteIpAddress) ||
                    req.Host.Value!=$"{host.Address}:{ctx.Connection.LocalPort}" ||
                    (req.Headers.TryGetValue("Origin",out var origin) && origin!="https://"+req.Host.Value) ||
                    (req.Path!="/" && (req.Headers["Sec-Fetch-Site"].ToString() is "cross-site" or "same-site" ||
-                     (req.Path!="/pair" && req.Path!="/resume" && !Authorized(ctx))))) {
+                     (req.Path!="/pair" && req.Path!="/resume" && req.Path!="/atlas.js" && !Authorized(ctx))))) {
                     ctx.Response.StatusCode=403;return;
                 }
                 await next();
@@ -337,15 +397,15 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             server.MapGet("/",()=>Results.Content(html,"text/html"));
             server.MapPost("/pair",Pair);
             server.MapPost("/resume",(HttpContext ctx)=>Reconnect(ctx));
-            server.MapGet("/api/vehicle",Vehicle);
+            server.MapGet("/atlas.js",()=>Results.Stream(Assembly.GetExecutingAssembly().GetManifestResourceStream("atlas.js")!,"text/javascript"));
+            server.MapGet("/api/vehicle",()=>Vehicle());
+            server.MapGet("/api/navigation",()=>Vehicle(true));
+            server.MapPost("/api/map/model",(Func<HttpContext,Task<IResult>>)atlas.Model);
             server.MapGet("/api/hull",Hull);
             server.MapGet("/api/mfd",display.ReadMfd);
             server.MapPost("/api/mfd",(Func<HttpContext,Task<IResult>>)display.SaveMfd);
-            if(controls){
-                server.MapPost("/api/actions/catalog",live.ActionCatalog);
-                server.MapPost("/api/actions/list",(CancellationToken ct)=>live.DiscoverActions(true,ct,this));
-                server.MapPost("/api/actions/lock",live.LockActions);
-                server.MapPost("/api/actions/trigger",(ActionInput input,HttpContext c)=>live.TriggerAction(input,c.RequestAborted));
+            foreach(var op in new[]{"actions/catalog","actions/list","actions/lock","actions/trigger"}){
+                server.MapPost("/api/"+op,(Func<HttpContext,Task<IResult>>)(ctx=>Actions(op,ctx)));
             }
             await server.StartAsync();
             url=server.Urls.Single()+"/";
@@ -357,13 +417,11 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             }
         }
         public async ValueTask DisposeAsync(){
-            lock(sync)expires=0;
-            live.RevokeTouch(this);
+            lock(sync){expires=0;Disconnect();}
             if(server!=null){
                 await server.StopAsync(TimeSpan.FromSeconds(2));
                 await server.DisposeAsync();
             }
-            live.RevokeTouch(this);
             certificate?.Dispose();
         }
     }

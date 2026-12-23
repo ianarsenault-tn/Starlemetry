@@ -39,7 +39,7 @@ var recorder = new FlightRecorder(test);
 var pins = new InstrumentPins(test);
 var display = new DisplayStore(test);
 var live = new Receiver(test,recorder);
-await using var touch = new TouchServer(test,live,display);
+await using var touch = new TouchServer(test,live,display,new TouchAtlas(files));
 app.Use(async (ctx, next) => {
     var req = ctx.Request;
     var origin = $"http://127.0.0.1:{ctx.Connection.LocalPort}";
@@ -103,6 +103,7 @@ app.MapPost("/api/touch", touch.Start);
 app.MapDelete("/api/touch", touch.Stop);
 app.MapDelete("/api/touch/pairing", touch.Unpair);
 app.MapPost("/api/touch/resume", touch.Resume);
+app.MapPost("/api/touch/controls", touch.SetControls);
 app.MapPost("/api/touch/link", (Func<HttpContext,Task<IResult>>)touch.Link);
 app.MapPost("/api/actions/trigger", (ActionInput input, HttpContext c) => live.TriggerAction(input,c.RequestAborted));
 app.MapPost("/api/actions/lock", (ActionLock input) => live.LockActions(input));

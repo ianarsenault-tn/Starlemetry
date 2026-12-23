@@ -54,7 +54,22 @@ def thumbnails():
         browser.close()
     (HERE/'thumbs.json').write_text(json.dumps(dict(zip([e['file'] for e in entries],thumbs))),encoding='ascii')
     print('All models rendered',flush=True)
+def atlas_script(three):
+    # Same directory, pilot notes, model renderer and projection on both transports.
+    thumbs=json.loads(read('thumbs.json'))
+    data=[dict(e,thumb=thumbs[e['file']]) for e in entries]
+    wiki=json.loads(read('wiki-positions.json'))
+    credits='\n'.join([wiki['source'],wiki['attribution'],wiki['version'],json.loads(read('map-coordinates.json'))['license']])
+    return '/*\n'+credits+'\n*/\n'+three+'\nfunction createTouchMap(request,fixture,onClose){\n'+'\n'.join([
+        'const catalog='+json.dumps(data,separators=(',',':'))+';',
+        read('viewer.js').split('const $=')[0],read('renderer.js'),read('flight.js'),read('map-shared.js'),
+        read('navigation.js'),read('map-scene.js'),read('touch-map.js')])+'\n}\n'
+
 def build():
+    from touch_atlas import build_index,build_models
+    build_index()
+    build_models()
+    (ROOT/'.build/atlas.js').write_text(atlas_script(three),encoding='utf8')
     thumbs=json.loads(read('thumbs.json'))
     for e in entries:
         assert (ROOT/e['file']).is_file()
@@ -86,8 +101,9 @@ def build():
     parts['DECK']+=read('action-info.js')+read('actions.js')+read('share.js')
     parts['DECK']+=read('node_modules/qrcode-generator/dist/qrcode.js')+read('mfd.icons.js')+read('mfd.combat.js')+read('mfd.js')+read('direct.js')+read('direct-host.js')+read('cockpit.js')
     parts['STYLE']+=read('mfd.css')+read('mfd.combat.css')+read('mfd.icons.css')+read('cockpit.css')
-    parts['DECK']+=read('navigation.js')+read('map-scene.js')
+    parts['DECK']+=read('map-shared.js')+read('navigation.js')+read('map-scene.js')+read('switcher.js')
     parts['STYLE']+=read('navigation.css')+read('preferences.css')+read('mfd.display.css')
+    parts['STYLE']+=read('switcher.css')
     parts['DECK']+=read('preferences.js')
     for section in ('diagnostics','deck','preferences','hangar','instruments','actions','navigation','mfd','cockpit'):
         html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))

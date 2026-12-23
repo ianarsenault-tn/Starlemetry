@@ -1,7 +1,4 @@
 /* The MFD and the paired page share the entire combat board. */
-#mfd #mfSwitch{color:var(--ice);border-color:#265673;background:#0b263b;margin-right:clamp(4px,1vw,20px)}
-#mfd #mfSwitch:hover{border-color:var(--ice)}
-#mfd #mfSwitch svg{width:19px;height:19px}
 #mfCombat{
   --line:#21435c;--blue:#95b6d0;--mint:#7ce2c6;--red:#ff827d;
   --pad:clamp(14px,1.5vw,34px);--unit:clamp(14px,min(1.2vw,2.05vh),24px);
@@ -117,7 +114,6 @@
  .cpMiniStates{gap:.8em}
  #mfCombat{--pad:12px}
  #mfd:not(.mfEditing) .mfBrand{display:none}
- #mfd #mfSwitch{margin-right:auto}
  #mfCombat #cpActions button{min-width:135px}
 }
 @media(max-width:1150px){
@@ -147,8 +143,6 @@
  .cpMiniRead{display:none}
 }
 @media(max-width:600px){
- #mfd #mfSwitch{margin-right:0;min-width:0}
- #mfd .mfTop #mfSwitch svg{display:none}
  #mfCombat{padding:10px 12px;gap:7px}
  #mfCombat #cpShip{font-size:18px}
  #cpAlerts{font-size:13px;padding:.45em .65em}

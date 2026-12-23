@@ -39,6 +39,9 @@ def check_denied(url,path,headers):
     else:raise AssertionError('Missing access check')
 def run(browser):
     pg=browser.new_page(viewport={'width':1536,'height':864})
+    # Avoid starting an introduction for the developer's remembered phone.
+    # Real pairing is covered in mfd.py and direct_mfd.py with isolated profiles.
+    pg.route('**/api/touch',lambda r:r.fulfill(json={'hosts':[],'session':None,'remembered':False}))
     pg.set_default_timeout(6500)
     errors=[]
     pg.on('response',lambda r:errors.append((r.status,r.url.split('/')[-1])) if r.status>=400 else None)

@@ -1,0 +1,225 @@
+/* The same instrument rail lives in the active dialog and on the flight bar. */
+.viewBar{
+ display:flex;align-items:center;flex:none;gap:2px;padding:3px;
+ background:#061422ed;border:1px solid #29465c;border-radius:11px;isolation:isolate
+}
+:is(.top,#mfd,#actionDeck,#starMap) .viewBar button[data-screen],
+:is(.top,#mfd,#actionDeck,#starMap) .viewBar button.viewFold{
+ color:#b0cbde;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-width:40px;min-height:40px;height:40px;width:auto;margin:0;padding:0 10px;white-space:nowrap;
+ border-radius:7px;border:1px solid transparent;background:none;
+ font:600 14px/1 'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-transform:none;touch-action:manipulation
+}
+:is(.top,#mfd,#actionDeck,#starMap) .viewBar button svg{display:block;width:20px;height:20px;stroke-width:1.65;flex:none}
+:is(.top,#mfd,#actionDeck,#starMap) .viewBar button span{font:inherit;letter-spacing:0;text-transform:none}
+:is(.top,#mfd,#actionDeck,#starMap) .viewBar button.viewFold{color:#83a7c3;min-width:32px;padding:0;border-left-color:#203e54;border-radius:0 6px 6px 0}
+:is(.top,#mfd,#actionDeck,#starMap) .viewBar .viewFold svg{width:16px}
+.viewFold[aria-expanded=false] svg{transform:rotate(180deg)}
+@media(hover:hover){
+ :is(.top,#mfd,#actionDeck,#starMap) .viewBar button:is([data-screen],.viewFold):hover{background:#112c42;color:#edfaff}
+}
+:is(.top,#mfd,#actionDeck,#starMap) .viewBar button[data-screen][aria-current]{
+ color:#48e5ff;background:linear-gradient(150deg,#10384d,#0a2739);border-color:#1c546f;cursor:default
+}
+:is(.top,#mfd,#actionDeck,#starMap) .viewBar.folded button[data-screen]:not([aria-current]){display:none}
+:is(.top,#mfd,#actionDeck,#starMap) .viewBar button:focus-visible{outline:2px solid #5be6ff;outline-offset:-1px}
+@media(prefers-reduced-motion:no-preference){
+ .viewBar button,.viewFold svg{transition:color .16s,background-color .16s,transform .18s}
+}
+#starMap .mapBar .viewBar{order:1;margin-left:auto}
+#starMap .mapBar .close{order:2;margin-left:0}
+#starMap .mapBar #mapFollow:not([hidden]){margin-left:0}
+#actionDeck header .viewBar{order:-1}
+#actionDeck header .adHeading{order:-2}
+#actionDeck .viewBar #deckMfd{font:inherit;letter-spacing:0;text-transform:none}
+.top .viewBar #openMap span{display:inline}
+.top .viewBar #openMap.hasPlan::after{top:4px;right:4px}
+#mfd .mfTop{position:sticky;top:0;z-index:5;background:#061423f7}
+#mfd .mfTop .mfBrand{order:-3}
+#mfd .mfTop .viewBar{margin-right:auto;order:-2}
+#mfd .mfTop .mfTools{order:2}
+#mfd .mfTop #mfHelp{
+ color:var(--amber);font-size:12px;background:none;border:none;padding:0;min-height:44px;gap:6px;opacity:1
+}
+#mfd #mfHelp:enabled{padding-inline:9px;border:1px solid #765438;background:#38261377}
+#mfd #mfHelp:enabled::after{content:'?';display:grid;place-items:center;font:700 11px system-ui;border:1px solid currentColor;width:15px;height:15px;border-radius:50%}
+#mfd #mfBadge{color:inherit}
+#mfd.mfHot #mfHelp{color:var(--ice)}
+#mfMapStatus:not([hidden]){
+ position:fixed;z-index:6;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:max-content;max-width:90%;padding:10px 16px;background:#082439;color:var(--ice);font:600 14px/1.4 system-ui;
+ text-align:center;border-radius:10px;border:1px solid #245972;box-shadow:0 6px 24px #0008;pointer-events:none
+}
+#mfMapStatus[data-tone=error]{color:var(--amber);border-color:#865534}
+#mfAccess{
+ width:min(420px,92vw);max-height:88dvh;margin:auto;padding:clamp(18px,5vw,28px);border:1px solid #345a72;
+ border-radius:16px;background:linear-gradient(135deg,#0d273d,#061423);color:#e9f7ff;
+ font:15px/1.45 'Segoe UI',system-ui,sans-serif;box-shadow:0 22px 60px #000a;overscroll-behavior:contain
+}
+#mfAccess::backdrop{background:#020913c9;backdrop-filter:blur(4px)}
+#mfAccess small{color:#48def8;font:600 12px monospace;letter-spacing:.12em;text-transform:uppercase}
+#mfAccess h2{margin:6px 0;font-size:24px;letter-spacing:-.03em;font-weight:600}
+#mfAccess p,#mfAccess ol{color:#b6cfe3;margin:10px 0 18px}
+#mfAccess ol{list-style:none;counter-reset:step;padding:0}
+#mfAccess li{counter-increment:step;position:relative;padding:12px 0 12px 36px;border-top:1px solid #23445a}
+#mfAccess li:before{content:counter(step);position:absolute;left:0;top:13px;color:#48def8;font:600 13px monospace;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;background:#123e54}
+#mfAccess b{font-weight:600;color:#edf9ff}
+#mfAccess button{border:none;border-radius:8px;color:#042239;background:#46e2ff;min-height:48px;width:100%;font:600 16px system-ui}
+@media(max-width:1850px){
+ .top .viewBar button[data-screen] span,.top .viewBar #openMap span{display:none}
+}
+@media(max-width:1470px){
+ #mfd .mfTop .mfBrand{display:none}
+}
+@media(max-width:1290px){
+ #starMap .mapBar .viewBar button span,#actionDeck header .viewBar button span{display:none}
+}
+@media(max-width:1090px){
+ #mfd .viewBar button[data-screen] span{display:none}
+ :is(.top,#mfd,#starMap,#actionDeck) .viewBar button[data-screen]{padding-inline:5px}
+ .top .viewBar button[data-screen]{min-width:32px}
+}
+@media(max-width:1020px){.top .brand .wordmark{display:none}}
+@media(max-width:760px){
+ .top .viewBar{position:absolute;right:var(--space);top:calc(100% - 3px)}
+ .top .viewBar.folded{position:static}
+}
+@media(max-width:920px){
+ #actionDeck header .viewBar{order:-3;grid-column:1/-1;flex-basis:100%;justify-content:space-between}
+ #actionDeck header{flex-wrap:wrap}
+ #actionDeck header .viewBar.folded{flex-basis:auto}
+ #starMap .mapBar #mapTrail button:not(:last-child){display:none}
+ #starMap .mapBar #mapTrail button+button::before{display:none}
+}
+@media(max-width:800px){
+ #mfd .mfTop .viewBar:not(.folded){flex:1 0 100%}
+ #mfd .mfTop .viewBar button[data-screen]{flex:1}
+ #mfd .mfTop .mfTools{margin-left:auto}
+ #mfd .mfTop #mfEdit{flex:0 1 auto}
+ #mfd .mfTop #mfHelp{margin-right:auto}
+ #mfd .mfTop .viewBar button span{display:inline}
+ #mfd .mfTop .viewBar.folded button span{display:none}
+}
+@media(max-width:620px){
+ .top .viewBar:not(.folded){right:50%;transform:translateX(50%)}
+ .top .viewBar.folded [aria-current][data-screen]{display:none}
+ #mfd .mfTop .viewBar button span{display:none}
+ #mfd .mfTop #mfEdit{font-size:13px;padding:0 7px}
+ #mfd .mfTop #mfLink{min-height:44px;font-size:13px}
+ #mfd .mfTop .mfTools{gap:4px}
+ #mfd .mfTop .mfTools button{height:44px;min-height:44px}
+}
+@media(pointer:coarse){
+ :is(.top,#mfd,#actionDeck,#starMap) .viewBar button[data-screen],:is(.top,#mfd,#actionDeck,#starMap) .viewBar button.viewFold{min-width:44px;min-height:44px}
+}
+/* Paired pages have no dependency on the PC dashboard's global styles. */
+.touchMfd #starMap{
+ --mono:'Cascadia Mono',Consolas,monospace;--cyan:#46e2ff;--paper:#e7f6ff;--gold:#ffbb61;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ font:15px/1.4 'Segoe UI',system-ui,sans-serif;overscroll-behavior:none
+}
+:where(.touchMfd #starMap) button{display:inline-flex;align-items:center;justify-content:center;gap:.6em;border:none;padding:0;background:none;cursor:pointer;color:inherit;font:inherit;touch-action:manipulation}
+:where(.touchMfd #starMap) svg{width:21px;height:21px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;fill:none;flex-shrink:0}
+.touchMfd #starMap button:focus-visible{outline:2px solid var(--cyan)}
+.touchMfd #starMap .mapKey{display:none}
+.touchMfd #starMap .close{border:1px solid #315a72}
+.touchMfd #starMap #mapSearch{font-size:16px;min-height:40px}
+.touchMfd #mapBrowse{display:none}
+.touchMfd #starMap .mapFind{min-width:0}
+.touchMfd #starMap #mapSearch{min-width:0}
+.touchMfd #mapPin{min-height:40px}
+.touchMfd #starMap #mapTrail{flex:1}
+.touchMfd #starMap :is(#mapBack,#mapFollow,.close,#mapClear){min-width:40px;min-height:40px}
+.touchMfd #starMap .mapTools button{width:40px;height:40px}
+.touchMfd #starMap #mapResults{scroll-padding-block:4px}
+.touchMfd #starMap .mapIndex{--edge:14px}
+.touchMfd #starMap .mapBar{min-height:48px}
+.touchMfd #starMap #mapStage[data-view=local]:has(#mapPois:not([hidden])) .mapTools{top:calc(50% + 25px)}
+.touchMfd #starMap #mapStage{container-type:size}
+@container (height < 192px){
+ .touchMfd #starMap .mapTools{display:flex;right:8px;bottom:5px;top:auto!important;transform:none}
+ .touchMfd #starMap .mapTools button+button{border-top:none;border-left:1px solid var(--line)}
+ .touchMfd #starMap .mapScale{display:none}
+}
+@container (height < 145px){
+ .touchMfd #starMap .mapTools{display:none}
+}
+.touchMfd #starMap #mapResults{overscroll-behavior:contain}
+.touchMfd #mfd .viewBar button[data-screen],.touchMfd #starMap .viewBar button[data-screen]{min-height:46px}
+.touchMfd #mfd .viewBar button.viewFold,.touchMfd #starMap .viewBar button.viewFold{min-width:44px;min-height:46px}
+.touchMfd #mfd .mfTop .viewBar:not(.folded) button span,.touchMfd #starMap .mapBar .viewBar:not(.folded) button span{display:inline}
+.touchMfd #mfd.flightOnly .mfConsole{display:none}
+.touchMfd #mfd.flightOnly #mfVehicle{display:flex;width:min(100%,1024px);padding:clamp(14px,4vmin,38px);min-height:0;flex:1 0 auto}
+.touchMfd #mfd.flightOnly #mfFlight{display:flex;align-items:stretch;flex:1;flex-direction:column;border:0;padding:0;min-height:420px;gap:clamp(12px,3vh,26px)}
+.touchMfd #mfd.flightOnly .mfShip,.touchMfd #mfd.flightOnly .mfPair div{display:block}
+.touchMfd #mfd.flightOnly .mfShip h3{font-size:clamp(20px,5vw,30px);margin-top:4px}
+.touchMfd #mfd.flightOnly .mfPair{padding:14px 0}
+.touchMfd #mfd.flightOnly #mfGauges div{display:grid;gap:6px}
+.touchMfd #mfd.flightOnly #mfGauges :is(small,b){width:auto;order:0}
+.touchMfd #mfd.flightOnly .mfShip,.touchMfd #mfd.flightOnly #mfGauges,.touchMfd #mfd.flightOnly .mfPair{grid-area:auto}
+.touchMfd #mfd.flightOnly .mfDial{flex:1;min-height:130px;height:auto}
+.touchMfd #mfd.flightOnly .mfPair{display:grid;grid-template-columns:1fr 1fr}
+.touchMfd #mfd.flightOnly .mfPair b{font-size:clamp(20px,4vmin,30px)}
+.touchMfd #mfd.flightOnly #mfGauges{grid-template-columns:1fr 1fr;gap:18px}
+.touchMfd #mfd.flightOnly #mfGauges b{font-size:18px}
+.touchMfd #mfd.flightOnly #mfGauges i{display:block;height:8px}
+@media(max-width:1260px){
+ .touchMfd #starMap .mapBar .viewBar button[data-screen] span{display:none}
+}
+@media(max-width:800px) and (min-height:541px){
+ #starMap[open]{padding-top:calc(59px + env(safe-area-inset-top))}
+ .touchMfd #starMap[open]{grid-template-rows:minmax(0,1fr) auto}
+ .touchMfd #starMap:not(.showDirectory) :is(#mapResults,#mapFilters){display:none}
+ .touchMfd #starMap.showDirectory .mapIndex{height:min(40dvh,430px)}
+ .touchMfd #starMap .mapSearchRow{display:flex;align-items:center;gap:8px;margin:8px 0}
+ .touchMfd #starMap .mapFind{flex:1;margin:0}
+ .touchMfd #starMap #mapBrowse{display:inline-flex;color:var(--cyan);border:1px solid #2c5166;background:#0c293e;height:42px;width:82px;font-size:14px;font-weight:600}
+ #starMap .mapBar .viewBar{position:absolute;top:calc(3px + env(safe-area-inset-top));left:10px;right:10px}
+ #starMap .mapBar .viewBar button[data-screen]{flex:1}
+ .touchMfd #starMap:has(.viewBar.folded){padding-top:env(safe-area-inset-top)}
+ .touchMfd #starMap .mapBar .viewBar.folded{position:static;flex:none}
+ .touchMfd #starMap .mapBar .viewBar.folded button[aria-current]{display:none}
+ .touchMfd #mfd .mfTop .viewBar.folded button[aria-current]{display:none}
+ .touchMfd #mfd .mfTop .viewBar:not(.folded) button[data-screen],
+ .touchMfd #starMap .mapBar .viewBar:not(.folded) button[data-screen]{gap:3px;min-width:0;flex-direction:column;padding:0 3px;font-size:11px}
+ .touchMfd #starMap .mapBar .viewBar:not(.folded) button[data-screen] span{display:inline}
+ .touchMfd #starMap #mapSystems button,.touchMfd #starMap #mapFilters button{min-height:36px}
+ .touchMfd #starMap #mapResults{padding-bottom:env(safe-area-inset-bottom)}
+ #starMap .mapBar #mapTrail{flex:1}
+ .touchMfd #starMap .mapSelection{gap:6px}
+ .touchMfd #starMap .mapSelection:has(#mapInfo:not([hidden]))>div{flex:1 1 0}
+ .touchMfd #starMap #mapPin{font-size:12px;max-width:122px}
+ .touchMfd #starMap #mapPin svg{display:none}
+ .touchMfd #starMap #mapKind{display:block;line-height:1.4;text-wrap:balance}
+}
+@media(max-width:800px) and (min-height:541px) and (max-height:740px){
+ .touchMfd #starMap .mapRoute{padding-block:4px;gap:3px}
+ .touchMfd #starMap #mapInfo{max-height:2.8em}
+ .touchMfd #starMap .mapSelection{min-height:48px;padding-block:5px}
+ .touchMfd #starMap #mapTitle{font-size:17px;max-height:2.35em;overflow-y:auto}
+ .touchMfd #starMap #mapKind{font-size:10px;line-height:1.2}
+ .touchMfd #starMap #mapSystems button,.touchMfd #starMap #mapFilters button{min-height:32px}
+ .touchMfd #starMap #mapTravel{font-size:9px}
+ .touchMfd #starMap .mapRoute #mapWaypoint b{margin-top:0}
+ .touchMfd #starMap .mapRoute :is(#mapJump,.mapPlan){padding-left:5px}
+}
+@media(max-width:800px) and (max-height:540px){
+ #starMap .mapBar .viewBar button[data-screen]{min-width:32px;padding:0}
+ #starMap .mapBar .viewBar .viewFold{min-width:32px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .touchMfd #starMap .mapBar{min-height:60px}
+ .touchMfd #starMap #mapFollow span{display:none}
+ .touchMfd #mfd .mfTop .viewBar:not(.folded) button[data-screen] span{display:none}
+ .touchMfd #mfd.flightOnly #mfFlight{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;min-height:220px}
+ .touchMfd #mfd.flightOnly .mfDial{grid-column:1;grid-row:1/4}
+ .touchMfd #mfd.flightOnly #mfGauges{align-self:center}
+ .touchMfd #mfd.flightOnly #mfFlight{gap:10px}
+ .touchMfd #mfd.flightOnly .mfPair{padding-block:6px}
+ .touchMfd #mfd.flightOnly #mfGauges{gap:10px}
+ .touchMfd #mfd .mfTop .viewBar:not(.folded){flex:0 0 auto}
+}
+@media(max-width:375px){
+ #mfd:not(.mfEditing) .mfTop #mfEdit{font-size:0;gap:0;min-width:44px}
+ #mfd:not(.mfEditing) .mfTop #mfEdit svg{display:block}
+}

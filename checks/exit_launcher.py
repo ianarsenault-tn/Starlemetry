@@ -5,13 +5,15 @@ from playwright.sync_api import expect, sync_playwright
 from integration import ROOT, PROOF, CHROME, child, bridge_url
 
 def header(page):
-    for width in [1920,1380,1180,1131,981,900,821,820,661,650,550,455,390,360,320]:
+    for width in [2560,2201,1920,1851,1801,1651,1491,1380,1281,1180,1131,1101,1021,981,921,900,821,820,761,661,650,550,455,390,360,320]:
         page.set_viewport_size(dict(width=width,height=776))
         layout=page.locator('.top').evaluate("""el=>{
             const controls=[...el.querySelectorAll('.brand,button')].map(x=>x.getBoundingClientRect())
                 .filter(r=>r.width>0&&r.height>0);
-            return controls.every((r,i)=>r.left>=0&&r.right<=innerWidth+1&&
-                (!i||r.left>=controls[i-1].right-1));
+              // The compact view bar uses its own row. Check every pair of controls.
+              return controls.every((r,i)=>r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight&&
+                  controls.slice(0,i).every(a=>Math.min(a.right,r.right)-Math.max(a.left,r.left)<=1||
+                      Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top)<=1));
         }""")
         assert layout,width
     page.set_viewport_size(dict(width=1380,height=776))
