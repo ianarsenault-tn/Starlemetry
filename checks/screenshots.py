@@ -34,7 +34,7 @@ def capture(browser, url):
     page.keyboard.press('Escape')
     el('flightSettings').click()
     el('shareStarlemetry').click()
-    expect(el('shareUrl')).to_have_value('https://ianarsenault-tn.github.io/Starlemetry/')
+    expect(el('shareUrl')).to_have_value('https://starlemetry.com/')
     shoot('share')
     page.keyboard.press('Escape')
     page.locator('#browseShips').click()

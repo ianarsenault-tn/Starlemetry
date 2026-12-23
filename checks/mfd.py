@@ -104,6 +104,8 @@ def run(browser):
         desktop.click('#flightSettings')
         desktop.click('#quickPair')
         expect(desktop.locator('#touchRemember')).to_be_checked()
+        expect(desktop.locator('#touchTransport')).to_have_value('web')
+        desktop.select_option('#touchTransport','local')
         desktop.uncheck('#touchRemember')
         desktop.click('#touchStart')
         expect(desktop.locator('#touchQr svg')).to_be_visible()

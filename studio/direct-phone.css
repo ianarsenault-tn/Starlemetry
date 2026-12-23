@@ -1,0 +1,9 @@
+body.touchMfd{min-height:100dvh;background:radial-gradient(ellipse at 80% 0%,#10324d,transparent 66%),#030d18}
+#mfPairing{margin:clamp(22px,12vh,110px) auto 0;background:linear-gradient(145deg,#0b2136,#071727);box-shadow:0 20px 70px #0005;padding:clamp(20px,6vw,32px)}
+#mfPairing header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #24506b;padding-bottom:20px;margin-bottom:20px}
+#mfPairing h1{font-size:clamp(24px,7vw,32px);letter-spacing:-.03em;line-height:1.2}
+#mfPairing #mfCode{height:58px;letter-spacing:.2em;font:600 25px ui-monospace,monospace;text-align:center}
+#mfCode::placeholder{letter-spacing:.05em;font-size:18px}
+#mfPairNote:empty{display:none}
+#mfPairing #mfPairNote{margin-bottom:0}
+#mfInvite:not([hidden])+#mfPairNote{color:var(--amber)}

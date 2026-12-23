@@ -1,0 +1,13 @@
+{
+  "name": "starlemetry-mfd",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "mfd.starlemetry.com", "custom_domain": true }],
+  "assets": { "directory": "./public", "html_handling": "none", "binding": "ASSETS", "run_worker_first": true },
+  "observability": { "enabled": false },
+  "ratelimits": [{ "name": "ATTEMPTS", "namespace_id": "6101172", "simple": { "limit": 60, "period": 60 } }],
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Introduction" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Introduction"] }]
+}

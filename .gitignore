@@ -8,6 +8,10 @@ __pycache__/
 *.log
 output/playwright/
 studio/node_modules/
+pairing/.wrangler/
+/.wrangler/
+pairing/.dev.vars*
+pairing/public/
 flight-*.ndjson
 *.ndjson
 instruments.json

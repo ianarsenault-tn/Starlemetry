@@ -1,0 +1,27 @@
+# Starlemetry MFD hosting
+
+Players only need Starlemetry and a browser. For setup, see [Pair a phone or tablet](../docs/USER-GUIDE.md#pair-a-phone-or-tablet).
+
+## Maintainer workflow
+
+The main website stays on GitHub Pages. A Cloudflare Worker on `mfd.starlemetry.com` serves a dedicated MFD client and introduces two WebRTC peers. Build the three static files from the same sources as the desktop MFD. Do not publish the desktop dashboard, launcher, telemetry samples or user data to the Worker.
+
+Run from the repository root with Python and Wrangler 4 installed on the maintainer PC.
+
+```powershell
+python -B pairing/build.py
+wrangler deploy --config pairing/wrangler.jsonc --dry-run
+wrangler dev --local --var EMULATOR:1 --ip 127.0.0.1 --port 52789 --inspector-port 52890 --config pairing/wrangler.jsonc
+```
+
+With the launcher and simulator built, run `python -B checks/direct_mfd.py` in a second terminal. The test uses temporary device settings. Set `STARLEMETRY_EXE` to a different launcher filename when testing a development build. Set `SL_MFD_TEST_ADDRESS` to the PC's own private IPv4 address to exercise the selected adapter.
+
+After review, deploy with `wrangler deploy --config pairing/wrangler.jsonc`. Keep the emulator flag local. Set `SL_MFD_LIVE=1` for the same test against the published service with normal certificate validation. Also check a physical iPhone on Wi-Fi. Scan the invitation in the Camera app, open Safari, allow local network access if prompted, enter the eight digits, and confirm that the MFD reconnects after a reload. Try a view-only pairing before enabling controls.
+
+## Connection boundaries
+
+- Keep the PC dashboard tab open. New and restored web pairings use a private IPv4 adapter, no STUN or TURN service, and no additional HTTP listener on the LAN.
+- The QR fragment contains a random invitation secret. The phone removes it before displaying the PIN form. The browsers address a room by a digest and exchange one AES-GCM protected WebRTC offer and answer. The Worker accepts only a loopback dashboard origin and the MFD origin for their respective roles. Connection metadata such as IPs, timestamps and the room digest can be visible to Cloudflare. The Worker keeps no message history.
+- The browsers close their signaling sockets when the encrypted data channel opens. The desktop tab dispatches only MFD requests to a dedicated loopback endpoint. The PC still decides pairing, expiry, view-only access and game permissions. Never expose the dashboard token over the data channel.
+- Remembering rotates the invitation secret and issues a separate browser credential. PC state is protected under the Windows user account. Protect the hosting account and review client updates as trusted application code. A browser trusts the JavaScript served by this origin.
+- Leave the legacy offline listener available for existing bookmarks. Changing the hosting protocol for future versions requires compatibility with installed desktops or a new protocol path.

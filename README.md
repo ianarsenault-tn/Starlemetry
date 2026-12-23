@@ -4,11 +4,21 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.11 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.11/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.11)
+**[Download Starlemetry 0.12 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.12/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.12)
 
-[Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/#screenshots) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
+[Screenshot gallery](https://starlemetry.com/#screenshots) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in version 0.11
+## New in version 0.12
+
+**Pair your iPhone without installing a certificate.** On the PC, open **Flight settings → Pair device**, choose **Starlemetry.com** and scan the private QR code. In Safari, confirm the address is [mfd.starlemetry.com](https://mfd.starlemetry.com/), allow local network access if prompted and enter the eight digits shown on the PC.
+
+Keep the PC dashboard tab open. Internet access introduces the two browsers. Vehicle data and commands then travel directly over your home network. Controls start locked. The original offline option is still available.
+
+**Upgrading from 0.11 or earlier?** An existing local bookmark still uses the PC certificate. To switch, choose **Unpair** on the PC and scan a new invitation once. Leave **Remember this device** checked and bookmark the new page in the same browser. Your button layouts stay saved. [Full pairing instructions](docs/USER-GUIDE.md#pair-a-phone-or-tablet)
+
+![Starlemetry.com selected in Pair a device with Remember this device on and game controls off](docs/screenshots/mfd-pairing.jpg)
+
+## Animated MFD controls
 
 Press **V** to open the Vehicle MFD. These controls work on your PC and on a paired phone or tablet.
 
@@ -18,8 +28,6 @@ Press **V** to open the Vehicle MFD. These controls work on your PC and on a pai
 - **Check the lights at a glance.** The icon glows when the exterior lights are on. The door panels, lock and speed limiter also follow telemetry, including changes made from the cockpit.
 - **See when a command is accepted.** A radar sweep, docking clamps or a radio pulse acknowledge the request. Check the game for the outcome.
 - **Keep your layout.** The 26 built-in actions have distinct icons that follow your button assignments on the PC and paired displays. For static indicators, choose **Minimal** on the PC or turn on reduced motion on your phone.
-
-**Upgrading from 0.10?** Open your saved MFD bookmark in the same browser and reload the page to pick up the new controls. See the [pairing guide](https://github.com/ianarsenault-tn/Starlemetry/wiki/Vehicle-MFD-and-device-pairing) if you need to reconnect.
 
 ## Combat, power and flight instruments
 
@@ -38,7 +46,7 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 | **Flight settings** | **Day and night brightness** |
 | ![Landing and instrument preferences](docs/screenshots/settings.jpg) | ![Brightness, motion and rendering options](docs/screenshots/display-settings.jpg) |
 
-[Read the 0.11 patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
+[Read the 0.12 patch notes](https://starlemetry.com/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
 
 ## Record and replay a flight
 
@@ -51,7 +59,7 @@ Press **V** to open the [Vehicle MFD](docs/USER-GUIDE.md#use-the-vehicle-mfd). C
 ![Anvil Carrack vehicle MFD with simulated readings and 12 touch buttons](docs/screenshots/touch-mfd.jpg)
 
 - **Pair a phone or tablet.** Choose **Flight settings → Pair device** on your PC. Keep Star Citizen on **Local Only**. On a trusted private network, [follow the pairing guide](docs/USER-GUIDE.md#pair-a-phone-or-tablet) to scan the QR code and enter the eight-digit code. The game passphrase stays on the PC.
-- **Safari on iPhone.** Your gaming PC hosts the MFD and creates its own HTTPS certificate. Safari may warn that the connection is not private. On trusted home Wi-Fi, compare the full address and SHA-256 fingerprint with **Local HTTPS certificate** on the PC. Continue only if both match and the only warning is about trust. If you cannot check both, use the PC MFD instead. Enter only the pairing code on your phone.
+- **Safari on iPhone.** Choose **Starlemetry.com** and scan the private QR code. Safari opens [mfd.starlemetry.com](https://mfd.starlemetry.com/) with a trusted certificate. Keep the dashboard tab open and allow local network access if prompted. No extra app, account or certificate profile is needed. If you see a certificate warning on this domain, stop. For an older IP address bookmark, choose **Unpair** on the PC and pair once with the new option. Your layouts stay saved.
 - **Customize the buttons.** Choose **Edit layout** to assign actions, change labels, colors and hold times, or swap positions. Save one default or a layout for each vehicle class. Editing locks live controls.
 - **Reconnect automatically.** Leave **Remember this device** checked and bookmark the MFD in the same browser. Use **Pause sharing** to temporarily stop access or **Unpair** to forget the device. Device sharing and game control permission are optional. After you enable controls and choose **Unlock live**, one tap can send a command immediately.
 - **Load a public RSI profile.** [Look up a handle](docs/USER-GUIDE.md#load-an-rsi-profile) to show the pilot on the PC MFD. The paired display and flight recorder receive no profile fields.
@@ -77,7 +85,7 @@ Press **M** to explore Stanton, Pyro and Nyx in 3D. Search for **Wiley Flats** t
 - **Explore orbital markers and Lagrange points.** Select **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Open any of the 27 indexed Lagrange stations from its point.
 - **Find a POI.** Browse 531 surface locations and 50 facilities across 41 stations. Toggle **All POIs** to show or hide 489 approximate surface pins. Select a location for details, including nearby landmarks where available.
 
-The map uses the SDK’s named locations and schematic orbits. Reference points may be unavailable as jump targets. [Learn the map controls](docs/USER-GUIDE.md#navigate-with-the-star-map) or [read the patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes).
+The map uses the SDK’s named locations and schematic orbits. Reference points may be unavailable as jump targets. [Learn the map controls](docs/USER-GUIDE.md#navigate-with-the-star-map) or [read the patch notes](https://starlemetry.com/#patch-notes).
 
 | Wiley Flats on Wala | Lagrange points around microTech |
 | --- | --- |

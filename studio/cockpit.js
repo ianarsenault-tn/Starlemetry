@@ -54,8 +54,22 @@ function setupCockpit(){
     for(const id of ['pilotInput','pilotLoad','pilotCurrent','touchStart'])$(id).disabled=true;
     write('pilotNote','Run Starlemetry.exe to import a profile.');
   }
+  let directStatus='';
+  const host=hostMfdLink(()=>pc('touch'),stage=>{
+    directStatus=({service:'Cannot reach mfd.starlemetry.com. Check your internet connection. Retrying…',
+      link:'Could not start Wi-Fi pairing. Check your PC network. Retrying…',
+      timeout:'Check local network access on both devices. Retrying…',
+      unsupported:'Open the dashboard in a current browser with WebRTC enabled.'})[stage]||'';
+    write('touchNote',directStatus);
+  });
+  const transport=$('touchTransport');
+  transport.onchange=()=>write('touchTransportHelp',transport.value==='web'?
+    'Scan a secure link in Safari. Internet access introduces the devices. Instruments and controls travel directly over Wi-Fi. Keep the dashboard tab open.':
+    'The PC hosts this page without internet access. Safari may warn about its local certificate. Verify the fingerprint before proceeding.');
+  if(key)pc('touch').then(state=>host(state.session?.link)).catch(()=>{});
   function status({hosts,session,remembered,error}){
     clearInterval(watch);
+    host(session?.link);
     const setup=!session&&!remembered,inviting=!!session?.code;
     visible('touchSetup',setup);visible('touchSession',!setup);
     visible('touchResume',remembered&&!session);visible('touchUnpair',remembered);
@@ -66,7 +80,7 @@ function setupCockpit(){
     write('touchLabel',session?'Sharing on':remembered?'Paired device':'Pair device');
     $('quickPair').classList.toggle('sharing',!!session);
     $('quickPair').querySelector('span').textContent=$('touchLabel').textContent;
-    write('touchNote',error||'');
+    write('touchNote',error||(session?.link?directStatus:''));
     visible('touchInvite',!!session&&(inviting||remembered));
     visible('touchPin',inviting);visible('touchBookmark',!!session?.remember);
     write('touchCode',session?.code||'');
@@ -84,13 +98,19 @@ function setupCockpit(){
       return;
     }
     write('touchMode',session.controls?'Game controls allowed':'Display and layout editing');
-    if(session.url!==$('touchUrl').textContent||!$('touchQr').firstChild){
-      write('touchUrl',session.url);write('touchPrint',session.fingerprint.match(/../g).join(':'));
-      const qr=qrcode(0,'M');qr.addData(session.url);qr.make();
+    const web=!!session.link;
+    visible('touchDirect',web);visible('touchLocal',!web);
+    write('touchScan',web?(inviting?'Scan the private QR code to open':'Return in the same browser to'):'Scan with your camera or open');
+    const qrId=web?session.link.id+inviting:session.url;
+    if(qrId!==$('touchQr').dataset.id||!$('touchQr').firstChild){
+      $('touchQr').dataset.id=qrId;
+      write('touchUrl',session.url);write('touchPrint',session.fingerprint?.match(/../g).join(':')||'');
+      const qr=qrcode(0,'M');qr.addData(session.url+(web&&inviting?'#v1.'+session.link.seed:''));qr.make();
       $('touchQr').innerHTML=qr.createSvgTag(5,20);
     }
     write('touchPeer',session.device?'Connected · '+session.device:inviting?'Waiting for one device':'Waiting for your device');
-    write('touchHint',remembered?'Pause to stop sharing and keep the pairing. Unpair to remove access.':
+    write('touchHint',remembered&&!web?'To switch to Starlemetry.com, choose Unpair and scan a new QR code. Your button layouts stay saved.':
+      remembered?'Pause to stop sharing and keep the pairing. Unpair to remove access.':
       session.remember?'':'One session only. Sharing ends after two minutes away or after 12 hours.');
     if(touch.open)watch=setInterval(()=>refresh('GET'),3000);
   }
@@ -102,7 +122,7 @@ function setupCockpit(){
     try{
       if(!key){write('touchNote','Run Starlemetry.exe to pair a device.');return}
       const reply=await pc(path,method,method==='POST'&&path==='touch'?{
-        address:$('touchAddress').value,controls:$('touchCommands').checked,remember:$('touchRemember').checked
+        address:$('touchAddress').value,controls:$('touchCommands').checked,remember:$('touchRemember').checked,web:transport.value==='web'
       }:null);
       status(reply||await pc('touch'));
     }catch{

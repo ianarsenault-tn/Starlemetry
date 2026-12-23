@@ -1,6 +1,6 @@
 // Shared by the dashboard and the small paired-device page. No bridge or
 // permission is inferred from a saved keycap, even if the action ID matches.
-function setupMfd({token,controls=true,remote=false,simulator=false,connect,replaying=()=>false,drawHull}){
+function setupMfd({token,controls=true,remote=false,simulator=false,connect,replaying=()=>false,drawHull,transport}){
   const el=id=>document.getElementById('mf'+id),panel=document.getElementById('mfd');
   const set=(node,value)=>{if(node.textContent!==value)node.textContent=value};
   const show=(id,value)=>{el(id).hidden=!value};
@@ -90,6 +90,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   const names=new Map();
   const info=item=>names.get(item.name)||presets.find(a=>a.name===item.name)||describeAction({name:item.name});
   async function request(path,body,keepalive=false){
+    if(transport)return transport(path,body,token);
     const result=await fetch('/api/'+path,{method:body?'POST':'GET',keepalive,
       headers:{'Content-Type':'application/json','X-Starlemetry':token},body:body?JSON.stringify(body):undefined,
       signal:AbortSignal.timeout(path==='actions/trigger'?15000:5500)});

@@ -49,7 +49,7 @@ app.Use(async (ctx, next) => {
     response.Headers["Cross-Origin-Resource-Policy"] = "same-origin";
     response.Headers["Referrer-Policy"] = "no-referrer";
     response.Headers["Content-Security-Policy"] =
-        "default-src 'none'; img-src 'self' blob: data:; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+        "default-src 'none'; img-src 'self' blob: data:; connect-src 'self' wss://mfd.starlemetry.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
     if (req.Host.Value != origin[7..] ||
         (req.Headers.TryGetValue("Origin",out var source) && source != origin) ||
         req.Headers["Sec-Fetch-Site"].ToString() is "cross-site" or "same-site" ||
@@ -103,6 +103,7 @@ app.MapPost("/api/touch", touch.Start);
 app.MapDelete("/api/touch", touch.Stop);
 app.MapDelete("/api/touch/pairing", touch.Unpair);
 app.MapPost("/api/touch/resume", touch.Resume);
+app.MapPost("/api/touch/link", (Func<HttpContext,Task<IResult>>)touch.Link);
 app.MapPost("/api/actions/trigger", (ActionInput input, HttpContext c) => live.TriggerAction(input,c.RequestAborted));
 app.MapPost("/api/actions/lock", (ActionLock input) => live.LockActions(input));
 app.MapGet("/api/instruments", pins.Read);
