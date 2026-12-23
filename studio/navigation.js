@@ -164,7 +164,7 @@ function poiInfo(pick){
   return description+(nearest?' About '+Math.round(km).toLocaleString()+' km along the surface to '+nearest.name+'.':'');
 }
 
-function setupNavigation(){
+function setupNavigation({trigger=$('openMap'),onClose}={}){
   const dialog=$('starMap'),search=$('mapSearch'),list=$('mapResults'),scope=$('mapFilters');
   const state={system:null,focus:null,pick:null,points:false,here:null,jump:null,plan:null,filter:'',showPois:true};
   let directory,scene,decision,rows=[],limit,following=false;
@@ -229,7 +229,7 @@ function setupNavigation(){
       else kind=pick.context+'  /  '+kind+(pick.asset?.status?'  ·  '+pick.asset.status:'');
       if(pick.coords){
         const [lat,lon]=pick.coords;
-        kind+=' · ≈ '+Math.abs(lat)+'° '+(lat>=0?'N':'S')+'  '+Math.abs(lon)+'° '+(lon>=0?'E':'W');
+        kind+=' · ≈ '+Math.abs(lat)+'°\u00a0'+(lat>=0?'N':'S')+'  '+Math.abs(lon)+'°\u00a0'+(lon>=0?'E':'W');
       }else if(pick.type==='site'||pick.type==='facility')kind+=' · Area only';
     }
     write('mapKind',kind);write('mapTitle',title);
@@ -261,8 +261,10 @@ function setupNavigation(){
     write('mapPlanName',plan?qualified(plan):'None set');
     $('mapWaypoint').disabled=!plan;
     visible('mapClear',!!plan);
-    $('openMap').classList.toggle('hasPlan',!!plan);
-    $('openMap').title=plan?'Star map (M) · '+qualified(plan):'Star map (M)';
+    if(trigger){
+      trigger.classList.toggle('hasPlan',!!plan);
+      trigger.title=plan?'Star map (M) · '+qualified(plan):'Star map (M)';
+    }
     scene.refresh();
   }
   function qualified(n){
@@ -364,7 +366,7 @@ function setupNavigation(){
     if(!state.system)visit(directory.systems.get(state.here?.system||wanted?.system||'Stanton'));
     else {scene.show();scene.center();render();}
   }
-  $('openMap').onclick=open;
+  if(trigger)trigger.onclick=open;
   $('mapBack').onclick=up;
   $('mapPois').onclick=()=>{
     state.showPois=!state.showPois;
@@ -392,7 +394,7 @@ function setupNavigation(){
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
     follow(false);
-    scene.stop();fit();previous=performance.now();dirty=true;
+    scene.stop();onClose?.();
   });
   return {open,get active(){return dialog.open;},frame(now){
     if(decision!==lastDecision)sync();

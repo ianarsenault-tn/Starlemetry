@@ -32,6 +32,15 @@
 #touchInvite summary{cursor:pointer;color:var(--cyan)}
 #touchPrint{padding:10px;background:#061425;border-radius:6px;font-family:var(--mono)}
 #touchPeer{color:var(--cyan);margin-top:6px}
+#touchAccess{border:1px solid var(--wire);border-radius:10px;background:#0a2034;padding:14px 16px;margin:16px 0}
+#touchAccess:has(:checked){border-color:#247d92;background:#093041}
+#touchAccess .cpCheck{margin:0;cursor:pointer;font-weight:600;justify-content:space-between;min-height:32px}
+#touchAllow{order:1;appearance:none;position:relative;flex:none;margin:0;width:44px;border-radius:18px;background:#34516a;cursor:pointer}
+#touchAllow:checked{background:var(--cyan)}
+#touchAllow::after{content:'';position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:#ebf8ff}
+#touchAllow:checked::after{transform:translateX(20px);background:#042239}
+@media(prefers-reduced-motion:no-preference){#touchAllow::after{transition:transform .18s ease-out}}
+#touchAdvice{margin:6px 0 0;font-size:14px}
 #touchHint{font-size:14px}
 #touchNote:empty,#touchHint:empty{display:none}
 #touchNote{color:var(--gold)}

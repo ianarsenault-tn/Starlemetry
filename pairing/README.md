@@ -4,11 +4,12 @@ Players only need Starlemetry and a browser. For setup, see [Pair a phone or tab
 
 ## Maintainer workflow
 
-The main website stays on GitHub Pages. A Cloudflare Worker on `mfd.starlemetry.com` serves a dedicated MFD client and introduces two WebRTC peers. Build the three static files from the same sources as the desktop MFD. Do not publish the desktop dashboard, launcher, telemetry samples or user data to the Worker.
+The main website stays on GitHub Pages. A Cloudflare Worker on `mfd.starlemetry.com` serves a dedicated MFD client and introduces two WebRTC peers. Build the four static files from the same sources as the desktop MFD. The map viewer and public directory in `atlas.js` load on first use. Do not publish the desktop dashboard, launcher, models, telemetry samples or user data to the Worker.
 
-Run from the repository root with Python and Wrangler 4 installed on the maintainer PC.
+Run from the repository root with Python, Node.js and Wrangler 4 installed on the maintainer PC.
 
 ```powershell
+npm ci --prefix studio --ignore-scripts
 python -B pairing/build.py
 wrangler deploy --config pairing/wrangler.jsonc --dry-run
 wrangler dev --local --var EMULATOR:1 --ip 127.0.0.1 --port 52789 --inspector-port 52890 --config pairing/wrangler.jsonc
@@ -19,6 +20,9 @@ With the launcher and simulator built, run `python -B checks/direct_mfd.py` in a
 After review, deploy with `wrangler deploy --config pairing/wrangler.jsonc`. Keep the emulator flag local. Set `SL_MFD_LIVE=1` for the same test against the published service with normal certificate validation. Also check a physical iPhone on Wi-Fi. Scan the invitation in the Camera app, open Safari, allow local network access if prompted, enter the eight digits, and confirm that the MFD reconnects after a reload. Try a view-only pairing before enabling controls.
 
 ## Connection boundaries
+
+- The 0.13 desktop advertises `navigation` during pairing or resume. Older hosts never receive the new operations. The map requests an indexed model or a route projection over the paired link. Location names are matched against the public catalog on the PC. The Worker receives no target, selected model or waypoint.
+- The PC-only `/api/touch/controls` route changes the saved permission. Turning access off invalidates the device's commands, including pending unlocks. Neither remote transport exposes this route.
 
 - Keep the PC dashboard tab open. New and restored web pairings use a private IPv4 adapter, no STUN or TURN service, and no additional HTTP listener on the LAN.
 - The QR fragment contains a random invitation secret. The phone removes it before displaying the PIN form. The browsers address a room by a digest and exchange one AES-GCM protected WebRTC offer and answer. The Worker accepts only a loopback dashboard origin and the MFD origin for their respective roles. Connection metadata such as IPs, timestamps and the room digest can be visible to Cloudflare. The Worker keeps no message history.

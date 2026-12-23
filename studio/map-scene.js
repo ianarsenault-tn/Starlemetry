@@ -247,7 +247,7 @@ function createMapScene(state,visit){
     boxes.push({x:x-r,y:y-r,w:2*r,h:2*r});hit(node,x,y,r);
   }
   function systemScene(intro){
-    const bodies=worlds(state.system),radius=Math.min(W*.406,H*.54)*zoom*(.82+.18*intro);
+    const bodies=worlds(state.system),radius=Math.min(W*(W<520?.34:.406),H*.54)*zoom*(.82+.18*intro);
     const phases=[-.58,2.42,3.78,.38,-1.32];
     const objects=bodies.map((node,i)=>{
       const distance=radius*(.34+.66*i/(bodies.length-1));

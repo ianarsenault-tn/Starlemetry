@@ -69,9 +69,9 @@ sealed partial class Receiver {
         _ => "unavailable"
     };
 
-    public IResult LockActions(ActionLock input) {
+    public IResult LockActions(ActionLock input, TouchAccess? owner=null) {
         lock(sync) {
-            if(controls is {} link && link.Ticket==input.Ticket) link.Lock();
+            if(controls is {} link && link.Owner==owner && link.Ticket==input.Ticket) link.Lock();
             return Results.NoContent();
         }
     }
@@ -80,15 +80,21 @@ sealed partial class Receiver {
     public Task<IResult> ActionCatalog(CancellationToken cancel) => DiscoverActions(false,cancel);
     public Task<IResult> ListActions(CancellationToken cancel) => DiscoverActions(true,cancel);
 
-    public void RevokeTouch(object owner) {
-        lock(sync) if(controls is {} link && link.Owner==owner) link.Lock();
+    // A fresh grant for each connection / permission change. Check even after
+    // the async SDK call so a late reply cannot re-arm a revoked display.
+    public sealed class TouchAccess { internal bool Revoked; }
+    public void RevokeTouch(TouchAccess owner) {
+        lock(sync) {
+            owner.Revoked=true;
+            if(controls is {} link && link.Owner==owner) link.Lock();
+        }
     }
-    public async Task<IResult> DiscoverActions(bool unlock, CancellationToken cancel, object? owner=null) {
+    public async Task<IResult> DiscoverActions(bool unlock, CancellationToken cancel, TouchAccess? owner=null) {
         ActionLink link;
         CancellationTokenSource timeout;
         AsyncUnaryCall<ListTriggerableActionsResponse> call;
         lock(sync) {
-            if(controls is not {} current || !Fresh(current)) return ActionResult("offline");
+            if(owner?.Revoked==true || controls is not {} current || !Fresh(current)) return ActionResult("offline");
             link=current;
             var now=Environment.TickCount64;
             if(link.Busy || now<(unlock?link.NextList:link.NextCatalog)) return ActionResult("limited");
@@ -103,7 +109,7 @@ sealed partial class Receiver {
             try {
                 var reply=await call.ResponseAsync;
                 lock(sync) {
-                    if(!Fresh(link) || timeout.IsCancellationRequested) return ActionResult("offline");
+                    if(owner?.Revoked==true || !Fresh(link) || timeout.IsCancellationRequested) return ActionResult("offline");
                     var allowed=new Dictionary<string,TriggerableAction>(StringComparer.Ordinal);
                     foreach(var item in reply.Actions) {
                         if(item.ActionName.Length is <1 or >160 || item.ActionName.Any(char.IsControl)) continue;
@@ -133,13 +139,13 @@ sealed partial class Receiver {
         }
     }
 
-    public async Task<IResult> TriggerAction(ActionInput input, CancellationToken cancel) {
+    public async Task<IResult> TriggerAction(ActionInput input, CancellationToken cancel, TouchAccess? owner=null) {
         ActionLink link;
         CancellationTokenSource timeout;
         AsyncUnaryCall<TriggerGameActionResponse> call;
         lock(sync) {
             if(controls is not {} current || !Fresh(current) || current.Ticket==null ||
-                input.Ticket!=current.Ticket) return ActionResult("locked");
+                current.Owner!=owner || input.Ticket!=current.Ticket) return ActionResult("locked");
             link=current;
             if(input.Name==null || !link.Allowed.TryGetValue(input.Name,out var item))
                 return ActionResult("unknown");

@@ -4,19 +4,23 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.12 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.12/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.12)
+**[Download Starlemetry 0.13 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.13/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.13)
 
 [Screenshot gallery](https://starlemetry.com/#screenshots) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in version 0.12
+## New in version 0.13
 
-**Pair your iPhone without installing a certificate.** On the PC, open **Flight settings → Pair device**, choose **Starlemetry.com** and scan the private QR code. In Safari, confirm the address is [mfd.starlemetry.com](https://mfd.starlemetry.com/), allow local network access if prompted and enter the eight digits shown on the PC.
+**Take the Star Map into the cockpit.** Tap **Star map** on a paired phone or tablet to explore Stanton, Pyro and Nyx. Drag to orbit, pinch to zoom or search for a destination. Try **Wiley Flats** on Wala to read the site notes and set a waypoint for this session. The pin stays on that display and leaves the PC waypoint and in-game route unchanged.
 
-Keep the PC dashboard tab open. Internet access introduces the two browsers. Vehicle data and commands then travel directly over your home network. Controls start locked. The original offline option is still available.
+| Find a surface site | Inspect a station | Enable controls |
+| --- | --- | --- |
+| ![Wiley Flats selected on Wala on a phone](docs/screenshots/mobile-map.jpg) | ![Port Tressler in the mobile Star Map](docs/screenshots/mobile-station.jpg) | ![Steps to enable live controls from View only](docs/screenshots/mobile-help.jpg) |
 
-**Upgrading from 0.11 or earlier?** An existing local bookmark still uses the PC certificate. To switch, choose **Unpair** on the PC and scan a new invitation once. Leave **Remember this device** checked and bookmark the new page in the same browser. Your button layouts stay saved. [Full pairing instructions](docs/USER-GUIDE.md#pair-a-phone-or-tablet)
+- **Switch views in one tap.** Go straight from Combat to the map, the MFD or the larger Flight gauges. The PC also has a Deck shortcut. Use the chevron to collapse the bar.
+- **Change permissions without pairing again.** Tap **View only** for help. On the PC, use **Flight settings → Sharing on → Allow game controls**. To send commands, enable **Game Telemetry Actions** in Star Citizen and choose **Unlock live** on the MFD or Combat panel. Turning permission off locks the device immediately.
+- **Already paired with 0.12?** Run 0.13, keep the PC dashboard tab open and reload [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. Keep your saved site data. The map works in View only.
 
-![Starlemetry.com selected in Pair a device with Remember this device on and game controls off](docs/screenshots/mfd-pairing.jpg)
+[Mobile navigation](docs/USER-GUIDE.md#navigate-on-a-phone-or-tablet) · [Control permissions](docs/USER-GUIDE.md#enable-or-disable-phone-controls) · [Patch notes](https://starlemetry.com/#patch-notes)
 
 ## Animated MFD controls
 
@@ -36,7 +40,7 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 ![RSI Perseus with a weakened left shield, power switches and an incoming missile alert in simulated flight](docs/screenshots/combat-power.jpg)
 
 - **In flight**, select the compact strip for weapons, shield generators and engines. Switch states come from telemetry. For power allocation counts, use the in-game power panel.
-- **On a touchscreen**, use the corners icon for larger controls in cockpit mode. Tap the shield or monitor to switch displays. The sun adjusts brightness on your paired device.
+- **On a touchscreen**, use the corners icon for larger controls in cockpit mode. Use the instrument bar to switch views. The sun adjusts brightness on your paired device.
 - **In Flight settings**, use Flight, Display, Controls, Devices and Personalization to find the settings you need. Day and night remember separate brightness levels.
 - **On the star map**, match location icons to the directory, select a destination to highlight it and zoom in to reveal more names.
 
@@ -46,13 +50,17 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 | **Flight settings** | **Day and night brightness** |
 | ![Landing and instrument preferences](docs/screenshots/settings.jpg) | ![Brightness, motion and rendering options](docs/screenshots/display-settings.jpg) |
 
-[Read the 0.12 patch notes](https://starlemetry.com/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
+[Read the 0.13 patch notes](https://starlemetry.com/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
 
 ## Record and replay a flight
 
 Choose **Record** in the dashboard header or press **Shift+R** with Starlemetry focused. Choose **Stop & save** when finished. Open **Saved flights** with the play icon or **L** and select **Replay**. If still connected, **Disconnect & replay** ends live telemetry first. The player supports pause, scrubbing, speed changes and event jumps.
 
 ## Vehicle MFD and phone pairing
+
+For a first pairing, choose **Starlemetry.com** on the PC and open the invitation in Safari or Chrome. Keep the PC dashboard open. The browser loads the interface and map directory over HTTPS. Models, recognized locations and commands travel directly between the devices. The offline option remains available.
+
+![Starlemetry.com selected in Pair a device with Remember this device on and game controls off](docs/screenshots/mfd-pairing.jpg)
 
 Press **V** to open the [Vehicle MFD](docs/USER-GUIDE.md#use-the-vehicle-mfd). Check speed, heading, shields, hull and fuel while keeping 12 touch controls within reach.
 

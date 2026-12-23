@@ -31,7 +31,7 @@ function hostMfdLink(read,report){
         pending++;
         try{
           const {id,op,body,ticket,device}=JSON.parse(event.data);
-          if(!Number.isSafeInteger(id)||!['pair','resume','mfd','save','vehicle','hull','actions/catalog',
+          if(!Number.isSafeInteger(id)||!['pair','resume','mfd','save','vehicle','navigation','map/model','hull','actions/catalog',
               'actions/list','actions/lock','actions/trigger'].includes(op))throw Error();
           if(token?ticket!==token:!['pair','resume'].includes(op))throw Error();
           const reply=await request(op,body,ticket,device);

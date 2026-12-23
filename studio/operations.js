@@ -20,12 +20,6 @@ function setupOperations(){
     redrawDeck();
   };
 }
-const sceneProfiles={
-  'Port Tressler':{yaw:1.08,pitch:.60,tilt:-.9,scale:1.47,sun:.84},
-  Wala:{scale:1.09,sun:.19,terrain:1},
-  microTech:{terrain:2},ArcCorp:{terrain:3},Crusader:{terrain:4},Hurston:{terrain:5}
-};
-function sceneProfile(e){return sceneProfiles[e?.name]||{};}
 function deltaText(n){
   return valid(n)?n===0?'Steady':(n>0?'+':'−')+num(Math.abs(n),Number.isInteger(n)?0:1)+' pts':'—';
 }

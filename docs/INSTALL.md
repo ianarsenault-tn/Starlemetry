@@ -4,6 +4,8 @@ Starlemetry runs on the same Windows PC as Star Citizen. The launcher reads tele
 
 To use a phone or tablet, open **Flight settings → Pair device** on the PC after launch. The browser on the second device needs no app install. See **Pair a phone or tablet** in the User guide.
 
+**View only** lets you use the instruments and Star map. For live buttons, enable **Allow game controls** under **Flight settings → Sharing on** on the PC. Turn on **Game Telemetry Actions** in Star Citizen, return to your seat and tap **Unlock live** on the MFD. You can change this permission without pairing again.
+
 **Safari on iPhone.** Choose **Starlemetry.com** and scan the private QR code. Safari opens [mfd.starlemetry.com](https://mfd.starlemetry.com/) with a trusted certificate. Keep the dashboard tab open and allow local network access if prompted. No extra app, account or certificate profile is needed. If you see a certificate warning on this domain, stop. For an older IP address bookmark, choose **Unpair** on the PC and pair once with the new option. Your layouts stay saved.
 
 Already extracted the ZIP? Start with [First launch](#first-launch). To finish a session, see [Close Starlemetry](#close-starlemetry).

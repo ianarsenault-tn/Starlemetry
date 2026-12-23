@@ -7,9 +7,9 @@ def mount(page):
     def read(name):
         return (ROOT/'studio'/name).read_text('utf8')
     page.set_content('<body class="touchMfd">'+read('mfd.html')+'</body>')
-    for css in ['mfd.css','mfd.combat.css','mfd.icons.css','mfd.display.css']:
+    for css in ['mfd.css','mfd.combat.css','mfd.icons.css','mfd.display.css','switcher.css']:
         page.add_style_tag(content=read(css))
-    for js in ['action-info.js','mfd.icons.js','mfd.combat.js','mfd.js']:
+    for js in ['action-info.js','mfd.icons.js','mfd.combat.js','switcher.js','mfd.js']:
         page.add_script_tag(content=read(js))
     page.evaluate("""async () => {
       window.calls=[];

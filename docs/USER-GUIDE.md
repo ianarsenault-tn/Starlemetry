@@ -8,6 +8,8 @@ The dashboard opens on microTech. Select **Destinations** to find a planet, moon
 
 Select **Connect** in the top bar to link Star Citizen. Once **Live** appears, your location and flight phase control the view. During a quantum jump, the dashboard shows your destination and the available travel estimates.
 
+Use the top bar to move directly between **Flight**, **MFD**, **Combat**, **Star map** and **Deck**. The highlighted icon shows your current view. The chevron collapses or expands the bar. Starlemetry remembers this choice in the browser. Save or cancel a layout edit before switching views.
+
 Screenshots marked **Simulator** use sample readings to illustrate the instruments. In the game, the readings depend on your seat and the telemetry Star Citizen provides.
 
 ![Starlemetry displaying a simulated jump to Port Tressler above microTech](screenshots/quantum.jpg)
@@ -53,7 +55,7 @@ Press **V** or choose **Flight settings → Controls → Vehicle MFD**. The Acti
 
 The icons follow your button assignments. Choose **Minimal** on the PC or use your phone's reduced motion setting to keep the state indicators without the animation.
 
-For larger touch targets, press the four corners icon in the MFD header. **Cockpit mode** hides layout editing and uses full screen when the browser permits it. The lock indicator remains visible. Tap the inward corners to leave cockpit mode before editing. On a phone, the monitor and shield icons switch between the vehicle and combat views.
+For larger touch targets, press the four corners icon in the MFD header. **Cockpit mode** hides layout editing and uses full screen when the browser permits it. The lock indicator remains visible. Tap the inward corners to leave cockpit mode before editing. **Edit layout** is available from both the MFD and Combat views.
 
 ![Cockpit mode on a paired display with simulated readings](screenshots/cockpit-mode.jpg)
 
@@ -82,7 +84,7 @@ You can also press **C** on the PC, choose **Flight settings → Controls → Co
 - **Weapons.** Cyan slot numbers mark the active preset. The ready count applies to that group. The targeting section shows aiming preferences when available. Targeting PIPs refer to aiming indicators.
 - **Power controls.** Available commands depend on your seat and the game. Choose **Unlock live**, select a command and check the confirmation before sending. The switch indicators follow telemetry.
 
-On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness for that session. On a phone, tap **Power**, **Weapons** or **Controls** below or beside the shield ring. Turn the phone sideways to keep the shield ring beside the selected tab. Controls appear only when actions are available. To send commands from a paired device, enable **Allow game controls** on the PC before pairing.
+On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness for that session. On a phone, tap **Power**, **Weapons** or **Controls** below or beside the shield ring. Turn the phone sideways to keep the shield ring beside the selected tab. Controls appear only when actions are available. If you see **View only**, tap it for instructions. You can enable **Allow game controls** on the PC at any time.
 
 ![Paired phone in landscape with simulated Anvil Carrack shield readings](screenshots/combat-power-phone.jpg)
 
@@ -95,7 +97,22 @@ On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness f
 5. Enter the eight-digit code within five minutes. Bookmark the page in your regular browser. One browser can pair at a time. Open the bookmark to reconnect. Controls start locked. Choose **Unlock live** only when ready to send commands.
 6. On the PC, use **Flight settings → Sharing on → Pause sharing** to stop access without forgetting the device. **Resume** restores access. **Unpair** removes access and requires a new code next time.
 
-**How it connects.** Starting or reconnecting needs internet access. Cloudflare serves the MFD and passes encrypted connection details between browsers. It can see connection metadata such as IP addresses, timing and a random room identifier. The pairing code, vehicle readings, layouts and commands travel directly over the encrypted WebRTC connection. There is no cloud relay for gameplay. If the internet drops after pairing, keep both tabs open. Reloading requires internet access again.
+### Enable or disable phone controls
+
+Tap **View only** on the phone for instructions. Pairing gives you instruments, layout editing and map access. The PC decides whether the phone can send commands.
+
+1. On the PC, choose **Flight settings → Sharing on**. Turn on **Allow game controls**. If sharing is paused, open **Paired device** and choose **Resume**. No new pairing code is needed.
+2. In Star Citizen, go to **Options → Comms, FOIP, VR & Head Tracking** and set **Game Telemetry Actions** to **Yes**. Close the game menu and return to your seat.
+3. On the phone, choose **MFD** or **Combat**. Tap **Refresh** if shown, then **Unlock live**. Unlocking transfers command access from the previous display. Opening Flight or the map locks phone controls again.
+4. To stop commands, turn off **Allow game controls** on the PC. A remembered device keeps this permission setting between sessions. It always reconnects locked.
+
+### Navigate on a phone or tablet
+
+![Wiley Flats on the paired Star Map with the device waypoint highlighted](screenshots/mobile-map-wide.jpg)
+
+Choose **Flight** for larger instruments or **Star map** for the interactive map. Drag to rotate, pinch to zoom and tap a world or station to inspect it. In portrait orientation, use **Browse** or tap the search field to open the directory. Select **POIs** to read about a site. **Set waypoint** places a pin on this device until you clear it or reload. It does not change the PC waypoint or your in-game route. Use the arrow icon to follow a recognized location or quantum target.
+
+**How it connects.** Starting or reconnecting needs internet access. Cloudflare serves the interface and passes encrypted connection details between browsers. It can see connection metadata such as IP addresses, timing and a random room identifier. The pairing code, vehicle readings, layouts, models and commands travel directly over the encrypted WebRTC connection. While the map is open, the PC shares recognized map locations and quantum targets with available travel estimates. The first time you open the web map it downloads the viewer and directory. Reloading the page requires internet access again.
 
 **Reconnecting.** Open [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. The PC stores the pairing under your Windows account and the phone uses site storage. Clearing website data, using Private Browsing or changing the PC address can require pairing again. If the phone waits for the PC, check that the dashboard is open, sharing is enabled and both devices are on the same home network. Guest networks, VPNs and firewalls can block direct connections. Never forward ports.
 

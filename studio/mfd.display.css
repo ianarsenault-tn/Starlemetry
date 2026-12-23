@@ -33,7 +33,6 @@ body:not([data-motion=minimal])::after,body:not([data-motion=minimal]) dialog[op
 #mfd .mfTools button[aria-pressed=true],.night #mfd #mfDim{color:var(--ice);border-color:var(--ice);background:#0f3047}
 #mfd.mfCockpit :is(.mfBrand,#mfEdit,.mfTitle,.mfKey small,#mfPilot){display:none}
 #mfd.mfCockpit .mfTop{padding:6px 14px}
-#mfd.mfCockpit #mfSwitch{margin-right:auto}
 #mfd.mfCockpit .mfBody{max-width:none;padding:var(--gap);gap:var(--gap)}
 #mfd.mfCockpit #mfGrid{gap:clamp(6px,1vmin,14px)}
 #mfd.mfCockpit .mfKey{padding:8px 4px}
@@ -46,19 +45,14 @@ body:not([data-motion=minimal])::after,body:not([data-motion=minimal]) dialog[op
 @media(max-width:1140px){
  #mfd:not(.mfEditing) .mfBrand{display:none}
  #mfd .mfTop{gap:8px;flex-wrap:wrap}
- #mfd #mfSwitch{margin-right:auto}
 }
 @media(max-width:600px){
  #mfd .mfTop,#mfd.mfCockpit .mfTop{display:flex;flex-wrap:wrap;gap:6px;padding:7px 10px}
  #mfd .mfTools{order:-1;margin-left:auto;gap:6px}
- #mfd .mfTop #mfSwitch{order:-2;flex:1 0 calc(100% - 104px);padding:0 5px}
  #mfd .mfTop #mfBadge{margin-right:auto;letter-spacing:.035em}
  #mfd .mfTop #mfEdit{flex:auto}
  #mfd .mfTools button,#mfd .mfTools #mfClose{width:44px;min-height:44px}
  #mfd .mfTop button{min-height:46px;padding-inline:8px}
- #mfd:has(#mfCombat:not([hidden])) .mfTop #mfSwitch{flex:0 0 46px}
- #mfd:has(#mfCombat:not([hidden])) .mfTop #mfSwitchText{display:none}
- #mfd:has(#mfCombat:not([hidden])) .mfTop #mfSwitch svg{display:block}
  #mfd:has(#mfCombat:not([hidden])) .mfTools{order:2}
  #mfd.mfEditing .mfTools{order:1}
  #mfd.mfCockpit .mfBody{flex:1;gap:9px;padding:10px;min-height:max-content}
@@ -68,9 +62,6 @@ body:not([data-motion=minimal])::after,body:not([data-motion=minimal]) dialog[op
  #mfd.mfCockpit #mfGrid{flex:1;grid-template-rows:repeat(4,minmax(94px,1fr))}
  #mfd.mfCockpit .mfKey strong{font-size:clamp(13px,3.7vw,17px)}
  #mfd.mfCockpit .mfKey svg{width:31px;height:31px}
- #mfd.mfCockpit .mfTop #mfSwitchText{display:none}
- #mfd.mfCockpit .mfTop #mfSwitch svg{display:block}
- #mfd.mfCockpit .mfTop #mfSwitch{flex:0 0 44px;margin:0}
  #mfd.mfCockpit .mfTools{order:2;margin-left:0}
  #mfd.mfCockpit #mfBadge{font-size:10px}
  #mfd.mfCockpit .mfTop button{padding:0 6px}

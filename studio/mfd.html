@@ -1,11 +1,7 @@
 <dialog id="mfd" aria-labelledby="mfTitle">
   <div class="mfTop">
     <div class="mfBrand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12V5h7m12 0h7v7m0 8v7h-7m-12 0H3v-7M6 17h6l3-7 4 12 2-5h5"/></svg><div><small>Starlemetry</small><h2 id="mfTitle">Vehicle MFD</h2></div></div>
-    <button id="mfSwitch" aria-controls="mfCombat mfVehicle">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="mfSwitchIcon"/></svg>
-      <span id="mfSwitchText">Combat &amp; power</span>
-    </button>
-    <div id="mfBadge">Locked</div>
+    <button id="mfHelp" aria-haspopup="dialog" aria-controls="mfAccess" disabled><span id="mfBadge">Locked</span></button>
     <button id="mfLink" class="mfPrimary">Connect</button>
     <button id="mfEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l4 4M4 20l5-1L21 7l-4-4L5 15zM13 20h8"/></svg>Edit layout</button>
     <div class="mfTools">
@@ -14,6 +10,7 @@
       <button id="mfClose" class="icon close" aria-label="Close MFD"></button>
     </div>
   </div>
+  <div id="mfMapStatus" role="status" hidden></div>
   <div id="mfVehicle" class="mfBody">
     <section class="mfFlight" id="mfFlight" aria-label="Vehicle telemetry">
       <div class="mfShip"><small id="mfSource">Telemetry offline</small><h3 id="mfShip">No vehicle</h3><div id="mfPilot" hidden></div></div>
@@ -91,6 +88,17 @@
     <section class="cpCommands" id="cpCommands" aria-label="Power controls" hidden><div id="cpActions"></div></section>
     <div id="cpBar" class="mfBar"></div>
   </section>
+</dialog>
+<dialog id="mfAccess" aria-labelledby="mfAccessTitle">
+  <small>Paired display</small>
+  <h2 id="mfAccessTitle">Enable game controls</h2>
+  <p>Your PC decides which devices can send commands. You can still browse the map and edit your layout in View only.</p>
+  <ol>
+    <li id="mfAccessPc">On your PC, open <b>Flight settings → Sharing on</b> and turn on <b>Allow game controls</b>. No new code needed.</li>
+    <li>In Star Citizen, go to <b>Options → Comms, FOIP, VR &amp; Head Tracking</b> and set <b>Game Telemetry Actions</b> to <b>Yes</b>.</li>
+    <li>Return to your seat. On this display, tap <b>Refresh</b> if shown, then <b>Unlock live</b>.</li>
+  </ol>
+  <form method="dialog"><button autofocus>Got it</button></form>
 </dialog>
 <dialog id="mfGuard" aria-labelledby="mfQuestion">
   <small>Confirm action</small><h2 id="mfQuestion"></h2><p id="mfWarning"></p>

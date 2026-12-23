@@ -12,6 +12,7 @@ In a fresh checkout copy **Models** from the extracted **Starlemetry/Resources**
 
 ```powershell
 npm ci --prefix studio --ignore-scripts
+python -m pip install Pillow
 dotnet restore bridge/Starlemetry.csproj --locked-mode
 python -B tools/package_windows.py
 ```
@@ -30,6 +31,8 @@ Ship variants with identical holograms use the same file through `sharedScans` i
 If you restored the previous Preview 2 archive, run the ground generator after `npm ci` and before packaging to replace the earlier vehicle models. It writes the GLBs, offline files and fleet thumbnails. It accepts individual scan IDs such as `gv-roc`. Run `python -B checks/ship_models.py` after rebuilding the dashboard to check the inventory, offline files and rendered views.
 
 The phone display uses the top-down scans in `studio/touch-hulls.zip`. Run `python -B studio/touch_previews.py` after changing a hologram or its vehicle class mapping. This uses Chrome and Python Playwright to render the current models. Rebuild the launcher to include the new scans.
+
+The dashboard build also generates the mobile map script, catalog index and compressed globe models in `.build`. Run `python -B studio/build_live.py` before publishing the launcher directly. Pillow is a build dependency only. The paired client loads each station from the installed desktop model library. Rebuild the [hosted phone interface](../pairing/README.md) alongside the Windows app.
 
 ### Optional vehicle reference check
 
@@ -60,6 +63,7 @@ python -B checks/instruments.py
 python -B checks/guidance.py
 python -B checks/actions.py
 python -B checks/mfd.py
+python -B checks/mobile_catalog.py
 python -B checks/navigation.py
 python -B checks/integration.py
 python -B checks/recorder.py
@@ -81,4 +85,4 @@ The portable smoke test verifies every model digest and extracts a small working
 
 ## Artwork
 
-The [reference](../REFERENCE.md#rebuild-and-check) covers the optional artwork generators. Some require NumPy, Numba, SciPy, Pillow, Blender or local reference material. The source repository excludes raw third-party model references and build caches. A release build uses the finished visualizations and does not need these optional tools. Review the [sources](../SOURCES.md) before changing the catalog. After intentionally replacing a model, review its new hash and update the corresponding inventory entry before packaging.
+The [reference](../REFERENCE.md#rebuild-and-check) covers the optional artwork generators. Some require NumPy, Numba, SciPy, Blender or local reference material. The source repository excludes raw third-party model references and build caches. A release build uses the finished visualizations and does not need these optional tools. Review the [sources](../SOURCES.md) before changing the catalog. After intentionally replacing a model, review its new hash and update the corresponding inventory entry before packaging.

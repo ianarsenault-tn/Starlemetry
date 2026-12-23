@@ -67,10 +67,17 @@ function setupCockpit(){
     'Scan a secure link in Safari. Internet access introduces the devices. Instruments and controls travel directly over Wi-Fi. Keep the dashboard tab open.':
     'The PC hosts this page without internet access. Safari may warn about its local certificate. Verify the fingerprint before proceeding.');
   if(key)pc('touch').then(state=>host(state.session?.link)).catch(()=>{});
-  function status({hosts,session,remembered,error}){
+  const allow=$('touchAllow');
+  let revision;
+  function status({hosts,session,remembered,error,allowed,revision:version}){
     clearInterval(watch);
     host(session?.link);
     const setup=!session&&!remembered,inviting=!!session?.code;
+    revision=version;
+    visible('touchAccess',!setup&&!inviting&&typeof allowed==='boolean');
+    allow.checked=!!allowed;
+    write('touchAdvice',allowed?'Enable Game Telemetry Actions in Star Citizen, then choose Unlock live on your device. Turning this off locks the device immediately.':
+      'View only. You can still use the star map and edit layouts. Turn this on to allow commands without pairing again.');
     visible('touchSetup',setup);visible('touchSession',!setup);
     visible('touchResume',remembered&&!session);visible('touchUnpair',remembered);
     visible('touchStop',!!session);
@@ -97,7 +104,7 @@ function setupCockpit(){
       write('touchHint','Resume to reconnect. Unpair removes access and requires a new code.');
       return;
     }
-    write('touchMode',session.controls?'Game controls allowed':'Display and layout editing');
+    write('touchMode',inviting?'Pairing code ready':session.controls?'Game controls allowed':'View only');
     const web=!!session.link;
     visible('touchDirect',web);visible('touchLocal',!web);
     write('touchScan',web?(inviting?'Scan the private QR code to open':'Return in the same browser to'):'Scan with your camera or open');
@@ -115,9 +122,21 @@ function setupCockpit(){
     if(touch.open)watch=setInterval(()=>refresh('GET'),3000);
   }
   let pending=false;
+  allow.onchange=async()=>{
+    if(pending||!revision){allow.checked=!allow.checked;return;}
+    pending=true;allow.disabled=true;
+    const requested=allow.checked;
+    try{
+      status(await pc('touch/controls','POST',{controls:requested,revision}));
+    }catch{
+      allow.checked=!requested;
+      try{status(await pc('touch'))}catch{}
+      write('touchNote','Could not confirm the change. Check the current device and try again.');
+    }finally{pending=false;allow.disabled=false;}
+  };
   async function refresh(method,path='touch'){
     if(pending)return;
-    pending=true;
+    pending=true;allow.disabled=true;
     $('touchStart').disabled=true;
     try{
       if(!key){write('touchNote','Run Starlemetry.exe to pair a device.');return}
@@ -128,7 +147,7 @@ function setupCockpit(){
     }catch{
       write('touchNote','Cannot reach the device service. Check your network and reopen this panel.');
       $('touchStart').disabled=!$('touchAddress').value;
-    }finally{pending=false}
+    }finally{pending=false;allow.disabled=false}
   }
   $('openTouch').onclick=()=>{touch.showModal();refresh('GET')};
   $('preferences').addEventListener('toggle',()=>{
