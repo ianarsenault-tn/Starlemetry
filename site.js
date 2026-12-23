@@ -139,6 +139,11 @@ const shots=[
     "mfd-phone",
     "Phone layout",
     "Portrait phone display with Carrack readings and three columns of controls."
+  ],
+  [
+    "mfd-lights",
+    "MFD indicators",
+    "Anvil Carrack touchscreen with landing gear down and exterior lights on, using simulated telemetry."
   ]
 ];
 const one=q=>document.querySelector(q);
@@ -151,8 +156,8 @@ function reveal(image){
     image.animate([{opacity:.34,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
 }
 for(const img of all('#heroImage,#featureImage,#largeImage'))img.addEventListener('load',()=>reveal(img));
-const galleryVersion=()=> 'Version 0.10';
-const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.10';
+const galleryVersion=()=> 'Version 0.11';
+const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.11';
 let current=0,feature=1;
 
 function select(index) {
