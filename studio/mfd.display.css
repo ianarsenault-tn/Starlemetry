@@ -67,7 +67,7 @@ body:not([data-motion=minimal])::after,body:not([data-motion=minimal]) dialog[op
  #mfd.mfCockpit .mfDial{height:94px}
  #mfd.mfCockpit #mfGrid{flex:1;grid-template-rows:repeat(4,minmax(94px,1fr))}
  #mfd.mfCockpit .mfKey strong{font-size:clamp(13px,3.7vw,17px)}
- #mfd.mfCockpit .mfKey svg{width:28px;height:28px}
+ #mfd.mfCockpit .mfKey svg{width:31px;height:31px}
  #mfd.mfCockpit .mfTop #mfSwitchText{display:none}
  #mfd.mfCockpit .mfTop #mfSwitch svg{display:block}
  #mfd.mfCockpit .mfTop #mfSwitch{flex:0 0 44px;margin:0}

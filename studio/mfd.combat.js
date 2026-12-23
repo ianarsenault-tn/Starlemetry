@@ -200,8 +200,8 @@ function setupCombat({request,drawHull,invoke}){
       keys=options.map(a=>{
         const b=make('button',area);
         b.title=a.name+' · Confirmation required';b.dataset.action=a.name;
-        const icon=svg('svg',b,{viewBox:'0 0 24 24','aria-hidden':'true'});
-        svg('path',icon,{d:actionPaths.power});
+        svg('svg',b,{'aria-hidden':'true'});
+        mfdIcons.bind(b,a);
         make('span',b,a.title);
         b.onclick=e=>{if(e.isTrusted&&e.detail<=1)invoke(a,b)};
         return b;

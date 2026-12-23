@@ -4,16 +4,22 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.10 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.10/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.10)
+**[Download Starlemetry 0.11 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.11/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.11)
 
 [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/#screenshots) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
-## New in version 0.10
+## New in version 0.11
 
-- **Pair once.** Bookmark the MFD in the same browser. Starlemetry remembers one device and keeps commands locked when you reconnect. Use **Pause sharing** to keep the pairing or **Unpair** to remove it.
-- **Raise and lower your landing gear.** The **Landing gear** button now handles both directions. Separate **Deploy gear** and **Retract gear** commands remain available when the game offers them.
-- **Record and replay from the dashboard.** Press **Shift+R** to start or stop recording and **L** to open your saved flights.
-- **Live controls only.** The desktop and paired controls stay locked until you enable them. Replay is read-only.
+Press **V** to open the Vehicle MFD. These controls work on your PC and on a paired phone or tablet.
+
+![Starlemetry MFD with the landing gear down and exterior lights on, using simulated telemetry](docs/screenshots/mfd-lights.jpg)
+
+- **Watch the landing gear move.** The strut folds and extends as the game reports gear travel. The button waits for movement to finish before accepting another tap.
+- **Check the lights at a glance.** The icon glows when the exterior lights are on. The door panels, lock and speed limiter also follow telemetry, including changes made from the cockpit.
+- **See when a command is accepted.** A radar sweep, docking clamps or a radio pulse acknowledge the request. Check the game for the outcome.
+- **Keep your layout.** The 26 built-in actions have distinct icons that follow your button assignments on the PC and paired displays. For static indicators, choose **Minimal** on the PC or turn on reduced motion on your phone.
+
+**Upgrading from 0.10?** Open your saved MFD bookmark in the same browser and reload the page to pick up the new controls. See the [pairing guide](https://github.com/ianarsenault-tn/Starlemetry/wiki/Vehicle-MFD-and-device-pairing) if you need to reconnect.
 
 ## Combat, power and flight instruments
 
@@ -32,7 +38,7 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 | **Flight settings** | **Day and night brightness** |
 | ![Landing and instrument preferences](docs/screenshots/settings.jpg) | ![Brightness, motion and rendering options](docs/screenshots/display-settings.jpg) |
 
-[Read the 0.10 patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
+[Read the 0.11 patch notes](https://ianarsenault-tn.github.io/Starlemetry/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
 
 ## Record and replay a flight
 

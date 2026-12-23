@@ -1,0 +1,53 @@
+/* Instrument geometry is drawn in a 32-unit viewBox on both displays. */
+#mfd [data-glyph] svg{stroke-width:2;overflow:visible;pointer-events:none;flex-shrink:0}
+#mfd .mfKey.mfLit svg{filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 36%,transparent))}
+#mfd [data-glyph] .mfFine{stroke-width:1.45;opacity:.58}
+#mfd [data-glyph] .mfPane{fill:currentColor;fill-opacity:.09}
+#mfd [data-glyph] .mfShade{fill:currentColor;fill-opacity:.25;stroke:none}
+#mfd [data-glyph] .mfSolid{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center}
+#mfd [data-glyph] .mfSign{stroke-width:1.65}
+#mfd [data-glyph] :is(.mfRotor,.mfFork,.mfSpark,.mfBridge,.mfBeams){transform-origin:16px 16px}
+#mfd [data-glyph] .mfHead{transform-origin:16px 18px}
+#mfd [data-glyph] .mfExhaust{transform-origin:16px 21px}
+#mfd [data-glyph] [class^=mfWave]{transform-origin:16px 16px;stroke-width:2.5}
+
+/* The chassis is fixed. The tire parks under the right side of the bay.
+   Stop short of either end until a fully deployed/retracted frame arrives. */
+.mfKey .mfStrut{transform-origin:10px 10px}
+.mfKey .mfJoint{fill:#071b2e}
+.mfKey .mfHatch{transform-origin:29px 9px;transform:rotate(-10deg)}
+.mfKey .mfTick{opacity:.52}
+.mfKey[data-reading=Up] .mfStrut{transform:rotate(-63deg)}
+.mfKey[data-reading=Up] .mfHatch{transform:rotate(0deg)}
+.mfKey[data-reading=Deploying] .mfStrut{transform:rotate(-16deg)}
+.mfKey[data-reading=Retracting] .mfStrut{transform:rotate(-46deg)}
+.mfKey:is([data-reading=Deploying],[data-reading=Retracting]) .mfTick{color:var(--amber);stroke-width:3;opacity:1}
+.mfKey[data-reading=Down] .mfTick{opacity:1}
+
+/* Light spill belongs to the lamp alone. Off and missing signals have none. */
+.mfKey .mfBeams{opacity:.3;transform:scaleX(.75)}
+.mfKey .mfFilament{opacity:.5}
+.mfKey .mfLens{fill:currentColor;fill-opacity:0}
+#mfd .mfKey[data-reading=On] .mfBeams{opacity:1;transform:none;stroke-width:2.5}
+#mfd .mfKey[data-reading=On] .mfFilament{opacity:1;color:#fff}
+#mfd .mfKey[data-reading=On] .mfLens{fill-opacity:.48}
+#mfd .mfKey[data-glyph^=lights][data-reading=On] svg{color:var(--tint);filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px color-mix(in srgb,currentColor 60%,transparent))}
+.mfKey .mfShackle{transform-origin:10px 14px}
+.mfKey[data-reading=Unlocked] .mfShackle{transform:rotate(-22deg)}
+.mfKey[data-reading=Open] .mfLeft{transform:translateX(-5px)}
+.mfKey[data-reading=Open] .mfRight{transform:translateX(5px)}
+.mfKey .mfNeedle{transform-origin:16px 19px}
+.mfKey[data-reading=Off] .mfNeedle{transform:rotate(-56deg)}
+.mfKey[data-reading=On] .mfNeedle{transform:rotate(44deg)}
+.mfKey[data-reading=Idle] .mfWarp{transform:translateY(3px)}
+.mfKey[data-reading=Idle] .mfWake{opacity:.3}
+.mfKey[data-reading=Off] .mfCourse{opacity:.45}
+.mfKey[data-glyph=coupled][data-reading=Off] .mfBridge{transform:scaleX(.1);opacity:.2}
+.mfKey[data-glyph=coupled][data-reading=Off] .mfLeft{transform:translateX(-2px)}
+.mfKey[data-glyph=coupled][data-reading=Off] .mfRight{transform:translateX(2px)}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.motionPaused):not([data-motion=minimal]) .mfTravel svg *{transition:transform .36s cubic-bezier(.28,.12,.14,1),opacity .24s,fill-opacity .24s}
+ body:not(.motionPaused):not([data-motion=minimal]) .mfTravel svg .mfStrut{transition:transform .68s cubic-bezier(.36,.04,.23,1)}
+ body:not(.motionPaused):not([data-motion=minimal]) .mfTravel:is([data-reading=Deploying],[data-reading=Retracting]) svg .mfStrut{transition-duration:1.2s}
+ body[data-motion=cinematic]:not(.motionPaused) .mfTravel svg .mfStrut{transition-duration:1s}
+}

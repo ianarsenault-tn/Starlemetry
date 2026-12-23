@@ -11,7 +11,7 @@
 - **Cockpit mode** gives touch controls more space and opens full screen in supported browsers. Choose the corners icon to enter or exit.
 
 - **Combat & power** opens with **C** or from the Vehicle MFD. Check nine system switches, directional shields, weapon readiness, countermeasures and alerts. Select the compact flight strip for details. Supported power commands require confirmation.
-- **Vehicle MFD** opens with **V**. Use 12 configurable touch buttons alongside live vehicle instruments. Choose actions, labels, colors and supported hold times. Swap positions and save layouts by vehicle class.
+- **Vehicle MFD** opens with **V**. Use 12 configurable touch buttons alongside live vehicle instruments. Choose actions, labels, colors and supported hold times. Swap positions and save layouts by vehicle class. The 26 built-in actions have distinct icons. Watch the gear move and the lights glow as telemetry changes. A brief sweep or pulse acknowledges an accepted command.
 - **Pair device** opens a dedicated HTTPS MFD on one phone or tablet on your private network. Save the pairing, pause sharing, resume or unpair. Game controls are optional and start locked. The main dashboard stays on the gaming PC.
 - **RSI profile** loads public citizen details on request. Use your current telemetry handle or enter a handle manually. Refresh or remove it from Flight settings.
 

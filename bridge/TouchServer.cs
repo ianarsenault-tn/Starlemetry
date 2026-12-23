@@ -258,8 +258,8 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display) : 
             });
             server=builder.Build();
             var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html"))
-                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.display.css"))
-                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.combat.js")+Resource("mfd.js")+Resource("touch.js"));
+                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.icons.css")+Resource("mfd.display.css"))
+                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.icons.js")+Resource("mfd.combat.js")+Resource("mfd.js")+Resource("touch.js"));
             server.Use(async(ctx,next)=>{
                 var req=ctx.Request;
                 ctx.Response.Headers["Cache-Control"]="no-store";
