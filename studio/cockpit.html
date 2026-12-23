@@ -14,6 +14,12 @@
   <header><div><div class="label">Vehicle MFD</div><h2 id="touchTitle">Pair a device</h2></div><button class="icon close" aria-label="Close device settings"></button></header>
   <div id="touchSetup">
     <p>Connect your phone or tablet to your home Wi-Fi. Keep Star Citizen on Local Only. Your device can see vehicle data and edit layouts.</p>
+    <label for="touchTransport">Connection</label>
+    <select id="touchTransport">
+      <option value="web">Starlemetry.com · Recommended</option>
+      <option value="local">Offline · Local certificate</option>
+    </select>
+    <p id="touchTransportHelp">Scan a secure link in Safari. Internet access introduces the devices. Instruments and controls travel directly over Wi-Fi. Keep the dashboard tab open.</p>
     <label for="touchAddress">PC network</label><select id="touchAddress"></select>
     <label class="cpCheck"><input id="touchRemember" type="checkbox" checked>Remember this device</label>
     <p id="touchDuration">Sharing resumes when Starlemetry starts on this network.</p>
@@ -26,13 +32,16 @@
     <p id="touchPeer"></p>
     <div id="touchInvite">
       <div id="touchQr" aria-label="QR code for the MFD address"></div>
-      <p>Scan with your camera or open <strong id="touchUrl"></strong></p>
+      <p><span id="touchScan">Scan with your camera or open</span> <strong id="touchUrl"></strong></p>
+      <p id="touchDirect" hidden>Allow local network access if prompted. Keep the PC dashboard open. If a certificate warning appears, stop.</p>
+      <div id="touchLocal">
       <p>Safari may warn that this connection is not private. This PC hosts the MFD and creates its own certificate. Check the details below before entering a code.</p>
       <details><summary>Local HTTPS certificate</summary>
         <p>On trusted home Wi-Fi, compare the full HTTPS address and port with the one above. If Safari shows certificate details, match its entire SHA-256 fingerprint to this one.</p>
         <code id="touchPrint"></code>
         <p>If both match and the only warning is about trust, you can continue if Safari allows it. Enter only the pairing code. If you cannot check both or either differs, stop and use the PC MFD.</p>
       </details>
+      </div>
       <div id="touchPin">
         <p>Enter this code on your device within five minutes.</p>
         <output id="touchCode"></output>

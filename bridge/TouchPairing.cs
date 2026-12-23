@@ -2,10 +2,10 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.AspNetCore.DataProtection;
 
-// Only the device verifier, PC certificate and chosen interface survive a restart.
+// Identity is the local certificate or the private WebRTC rendezvous key.
 // Never serialize a game passphrase, session token or live control ticket.
 sealed record TouchPairing(string Address, string Adapter, string Mask, int Port,
-    string Verifier, byte[] Identity, bool Controls, bool Paused = false);
+    string Verifier, byte[] Identity, bool Controls, bool Paused = false, bool Web = false);
 
 sealed partial class DisplayStore
 {

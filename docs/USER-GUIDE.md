@@ -89,13 +89,19 @@ On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness f
 ## Pair a phone or tablet
 
 1. Leave Starlemetry running on the gaming PC. Connect both devices to the same trusted home network. Leave Star Citizen on **Local Only**. Keep the game passphrase on the PC.
-2. On the PC, open **Flight settings → Pair device** and select your home network. Leave **Remember this device** checked to reconnect when Starlemetry starts. Leave **Allow game controls** off for telemetry and layout editing, or turn it on to allow live commands.
-3. Choose **Start pairing**. If Windows asks for network permission, restrict it to your private home network. Scan the QR with your camera or open the displayed HTTPS address in your browser. The QR contains only the address.
-4. If your browser shows a certificate warning, follow the checks below before entering the code.
+2. Open **Flight settings → Pair device** on the PC. Choose **Starlemetry.com** and the PC adapter connected to your home router. Leave **Remember this device** checked to reconnect later. **Allow game controls** is optional and off by default. If you already paired with an IP address, select **Sharing on → Unpair** first. Your button layouts stay on the PC.
+3. Choose **Start pairing**. Scan the QR code directly from the PC with your phone camera. It contains a private invitation. Keep the code and any screenshots private.
+4. Open **https://mfd.starlemetry.com/** in your regular Safari tab. Keep the PC dashboard tab open. Allow local network access if prompted. No extra software or certificate profiles are required. **Stop if you see a certificate warning on this domain.**
 5. Enter the eight-digit code within five minutes. Bookmark the page in your regular browser. One browser can pair at a time. Open the bookmark to reconnect. Controls start locked. Choose **Unlock live** only when ready to send commands.
 6. On the PC, use **Flight settings → Sharing on → Pause sharing** to stop access without forgetting the device. **Resume** restores access. **Unpair** removes access and requires a new code next time.
 
-**If Safari warns that the connection is not private**, the MFD page is hosted by Starlemetry on your gaming PC. Starlemetry creates its own HTTPS certificate. Safari does not automatically trust that certificate, so you may see this warning even on home Wi-Fi. Remembering a device does not remove the warning.
+**How it connects.** Starting or reconnecting needs internet access. Cloudflare serves the MFD and passes encrypted connection details between browsers. It can see connection metadata such as IP addresses, timing and a random room identifier. The pairing code, vehicle readings, layouts and commands travel directly over the encrypted WebRTC connection. There is no cloud relay for gameplay. If the internet drops after pairing, keep both tabs open. Reloading requires internet access again.
+
+**Reconnecting.** Open [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. The PC stores the pairing under your Windows account and the phone uses site storage. Clearing website data, using Private Browsing or changing the PC address can require pairing again. If the phone waits for the PC, check that the dashboard is open, sharing is enabled and both devices are on the same home network. Guest networks, VPNs and firewalls can block direct connections. Never forward ports.
+
+### Offline pairing
+
+Select **Offline · Local certificate** before starting pairing to use the original PC-hosted page without internet access. Only this option uses the local IP address and PC certificate. Safari may warn that it cannot verify the certificate.
 
 1. Start pairing yourself on the PC. Keep both devices on your trusted home network. Scan the QR code directly from your PC.
 2. Check the full HTTPS address on the iPhone against the one beside the QR code, including the numbers after the colon.
@@ -105,7 +111,7 @@ On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness f
 
 [How Safari checks certificates](https://support.apple.com/guide/iphone/iph1b914c6d4/ios)
 
-**When to pair again.** The bookmark depends on the same PC address, port and browser data. A new address, a different browser, cleared site data or an expired cookie can require a fresh pairing. Choose **Unpair**, then pair again. The PC renews the browser cookie for a year on each successful reconnection. Your browser can clear it sooner. If you turn off **Remember this device**, the pairing is temporary and ends on exit, after two minutes without contact or after 12 hours. Reloading a temporary session requires pairing again.
+**Offline bookmarks** depend on the same PC address, port and browser cookie. The PC renews the cookie for a year on each successful reconnection. Your browser can clear it sooner. For either method, turning off **Remember this device** makes the pairing temporary. It ends on exit, after two minutes without contact or after 12 hours at most. A disconnected temporary display can require a new scan.
 
 If the page cannot load, check that the PC address is for your home network, both devices share the same subnet and the router allows devices to reach one another. Guest Wi-Fi often isolates devices. Keep the port private. Do not enable router port forwarding.
 

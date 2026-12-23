@@ -8,7 +8,7 @@ from integration import CHROME, PROOF, child, bridge_url
 from exit_launcher import header
 
 launcher=os.environ.get('STARLEMETRY_EXE','Starlemetry.exe')
-site='https://ianarsenault-tn.github.io/Starlemetry/'
+site='https://starlemetry.com/'
 
 def run(browser):
     errors,requests=[],[]
