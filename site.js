@@ -149,6 +149,31 @@ const shots=[
     "mfd-pairing",
     "Pair a device",
     "Starlemetry.com pairing settings in the simulator. Choose your home Ethernet or Wi-Fi adapter on your PC."
+  ],
+  [
+    "mobile-map-wide",
+    "Tablet Star Map",
+    "Wiley Flats on Wala, with nearby sites, a selected waypoint and an active quantum target on a paired tablet."
+  ],
+  [
+    "mobile-map",
+    "Phone Star Map",
+    "Wiley Flats highlighted on Wala with the phone directory collapsed."
+  ],
+  [
+    "mobile-station",
+    "Orbital station",
+    "Port Tressler on a paired phone during a simulated quantum jump."
+  ],
+  [
+    "mobile-flight",
+    "Flight instruments",
+    "Flight view on a paired phone with a larger speed gauge, heading and fuel readings."
+  ],
+  [
+    "mobile-help",
+    "View only help",
+    "Setup steps for enabling game controls from a paired phone."
   ]
 ];
 const one=q=>document.querySelector(q);
@@ -161,8 +186,8 @@ function reveal(image){
     image.animate([{opacity:.34,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
 }
 for(const img of all('#heroImage,#featureImage,#largeImage'))img.addEventListener('load',()=>reveal(img));
-const galleryVersion=()=> 'Version 0.12';
-const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.12';
+const galleryVersion=()=> 'Version 0.13';
+const url=i=>'media/'+shots[i][0]+'.jpg?v=v0.13';
 let current=0,feature=1;
 
 function select(index) {
