@@ -4,6 +4,8 @@ Starlemetry runs on the same Windows PC as Star Citizen. The launcher reads tele
 
 To use a phone or tablet, open **Flight settings → Pair device** on the PC after launch. The browser on the second device needs no app install. See **Pair a phone or tablet** in the User guide.
 
+**Safari on iPhone.** Your gaming PC hosts the MFD and creates its own HTTPS certificate. Safari may warn that the connection is not private. On trusted home Wi-Fi, compare the full address and SHA-256 fingerprint with **Local HTTPS certificate** on the PC. Continue only if both match and the only warning is about trust. If you cannot check both, use the PC MFD instead. Enter only the pairing code on your phone.
+
 Already extracted the ZIP? Start with [First launch](#first-launch). To finish a session, see [Close Starlemetry](#close-starlemetry).
 
 ## Download and extract

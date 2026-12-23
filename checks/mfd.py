@@ -219,6 +219,12 @@ def run(browser):
         desktop.check('#touchRemember')
         desktop.check('#touchCommands');desktop.click('#touchStart')
         expect(desktop.locator('#touchQr svg')).to_be_visible()
+        expect(desktop.locator('#touchInvite')).to_contain_text('Safari may warn')
+        cert=desktop.locator('#touchInvite summary')
+        cert.click()
+        fingerprint=pc('touch')['session']['fingerprint']
+        expect(desktop.locator('#touchPrint')).to_have_text(':'.join(fingerprint[i:i+2] for i in range(0,64,2)))
+        cert.click()
         page,url,auth=pair()
         expect(page.locator('#mfLink')).to_have_text('Link simulator')
         page.tap('#mfLink')
