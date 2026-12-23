@@ -6,14 +6,14 @@ A second-screen companion for Star Citizen on Windows. Track a jump, see how muc
 
 **[Download Starlemetry 0.10 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.10/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.10)
 
-[Try the interactive console](https://ianarsenault-tn.github.io/Starlemetry/#console) · [Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
+[Screenshot gallery](https://ianarsenault-tn.github.io/Starlemetry/#screenshots) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
 
 ## New in version 0.10
 
 - **Pair once.** Bookmark the MFD in the same browser. Starlemetry remembers one device and keeps commands locked when you reconnect. Use **Pause sharing** to keep the pairing or **Unpair** to remove it.
 - **Raise and lower your landing gear.** The **Landing gear** button now handles both directions. Separate **Deploy gear** and **Retract gear** commands remain available when the game offers them.
 - **Record and replay from the dashboard.** Press **Shift+R** to start or stop recording and **L** to open your saved flights.
-- **Live controls only.** The desktop and paired controls stay locked until you enable them. Replay is read-only. Explore simulated controls and the Stanton map in the [browser demo](https://ianarsenault-tn.github.io/Starlemetry/#console).
+- **Live controls only.** The desktop and paired controls stay locked until you enable them. Replay is read-only.
 
 ## Combat, power and flight instruments
 
