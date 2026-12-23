@@ -100,6 +100,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   function dismiss(){clearTimeout(timeout);guarded=null;if(el('Guard').open)el('Guard').close()}
   function lock(){
     clearTimeout(feedback);
+    mfdIcons.cancel();
     savedMessage='';
     panel.querySelectorAll('.mfPulse').forEach(b=>b.classList.remove('mfPulse'));
     serial++;forget(ticket);ticket=null;pending=loading=false;dismiss();
@@ -178,7 +179,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
   const buttons=Array.from({length:12},(_,i)=>{
     const b=document.createElement('button');
     b.className='mfKey';b.dataset.slot=i;
-    b.innerHTML='<small>'+slotNo(i)+'</small><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><strong></strong><span></span>';
+    b.innerHTML='<small>'+slotNo(i)+'</small><i></i><svg aria-hidden="true"></svg><strong></strong><span></span>';
     b.onclick=e=>{
       if(!e.isTrusted||e.detail>1||saving)return;
       if(edit){
@@ -202,7 +203,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
       b.classList.toggle('mfUnavailable',!edit&&!ok);
       b.classList.toggle('mfSelected',!!edit&&index===i);
       b.classList.toggle('mfRisk',!!a?.guarded);
-      b.querySelector('path').setAttribute('d',a?actionPaths[a.icon]:'M5 12h14M12 5v14');
+      mfdIcons.bind(b,a);
       set(b.querySelector('strong'),k?(k.label||a.title):edit?'Assign':'Empty');
       b.title=k?a.title+' · '+a.name:'Empty';
       b.setAttribute('aria-label',slotNo(i)+' '+(k?.label||'')+' '+b.title);
@@ -215,16 +216,11 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
     const ground=[2,3].includes(s?.vehicleType);
     const source=!s?'Telemetry offline':(replaying()?'Replay':simulator?'Simulator':'Telemetry')+' / '+(ground?'Ground':s.seated?'In vehicle':'On foot');
     if(combat){combatPanel.render(s,source);return}
-    const gear=['','Up','Deploying','Down','Retracting'][f.gear];
-    const stateText=(v,a='On',b='Off')=>v==null?'':v?a:b;
-    const values={v_lights:stateText(x.lights),[toggle]:gear,[up]:gear,[down]:gear,
-      v_lock_all_doors:['','Unlocked','Locked'][x.locks],v_close_all_doors:['','Open','Closed'][x.doors],
-      v_ifcs_speed_limiter_toggle:stateText(f.limiter),v_ifcs_cruise_mode_toggle:stateText(f.cruise),
-      v_ifcs_toggle_vector_decoupling:stateText(f.coupled),v_toggle_qdrive_engagement:stateText(x.spooled,'Spooled','Idle')};
+    const values=mfdIcons.readings(f,x),gear=values[toggle];
     const slots=active();
     buttons.forEach((b,i)=>{
       const k=slots[i],a=k&&info(k);
-      const state=k?values[k.name]:'';
+      const state=k&&Object.hasOwn(values,k.name)?values[k.name]:'';
       if(!edit&&(!controls||replaying()||!freshFrame())){
         set(b.querySelector('span'),state||'');
         b.disabled=true;
@@ -234,7 +230,7 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
         b.classList.toggle('mfUnavailable',!ok&&!moving);
         set(b.querySelector('span'),gear||(!ok?'Unavailable':'Flight'));
       }else set(b.querySelector('span'),!k?'':!edit&&!usable(k)?'Unavailable':a.guarded?'Confirm':k.label?a.title:k.holdMs?time(k.holdMs):state||a.group);
-      b.classList.toggle('mfLit',!!state&&['On','Locked','Closed','Down','Spooled'].includes(state));
+      mfdIcons.reflect(b,edit?'':state);
     });
     if(edit)return;
     set(el('Source'),source);
@@ -314,6 +310,8 @@ function setupMfd({token,controls=true,remote=false,simulator=false,connect,repl
         if(call===serial&&el('Message').textContent===result)say(explain());
       },3500);
     },Math.max(0,Math.max(400,ok?item.holdMs:0)-(performance.now()-start)));
+    // Command handling is complete even if this browser lacks SVG animation support.
+    if(ok)mfdIcons.acknowledge(button);
   }
   el('Confirm').onclick=e=>{
     if(!guarded||!e.isTrusted||e.detail>1)return;

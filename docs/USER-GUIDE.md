@@ -47,6 +47,10 @@ Opening the deck leaves the controls locked until you unlock them. Replay is rea
 
 Press **V** or choose **Flight settings → Controls → Vehicle MFD**. The Action Deck also has a Vehicle MFD button. The display shows heading, speed, radar altitude, vertical speed, shields, hull and fuel when available. On ground vehicles it shows km/h, door and lock states and boost. A dash means the game has not supplied that reading.
 
+**Reading the buttons.** The landing gear folds as the game reports it moving. The light icon glows while the exterior lights are on. Door panels, locks and the speed limiter also follow telemetry, even when you operate them from the cockpit. A brief radar sweep or radio pulse means the game accepted a command. Check the game for the result.
+
+The icons follow your button assignments. Choose **Minimal** on the PC or use your phone's reduced motion setting to keep the state indicators without the animation.
+
 For larger touch targets, press the four corners icon in the MFD header. **Cockpit mode** hides layout editing and uses full screen when the browser permits it. The lock indicator remains visible. Tap the inward corners to leave cockpit mode before editing. On a phone, the monitor and shield icons switch between the vehicle and combat views.
 
 ![Cockpit mode on a paired display with simulated readings](screenshots/cockpit-mode.jpg)
