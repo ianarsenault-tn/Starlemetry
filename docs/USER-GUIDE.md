@@ -91,9 +91,19 @@ On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness f
 1. Leave Starlemetry running on the gaming PC. Connect both devices to the same trusted home network. Leave Star Citizen on **Local Only**. Keep the game passphrase on the PC.
 2. On the PC, open **Flight settings → Pair device** and select your home network. Leave **Remember this device** checked to reconnect when Starlemetry starts. Leave **Allow game controls** off for telemetry and layout editing, or turn it on to allow live commands.
 3. Choose **Start pairing**. If Windows asks for network permission, restrict it to your private home network. Scan the QR with your camera or open the displayed HTTPS address in your browser. The QR contains only the address.
-4. The PC creates a local certificate. If Safari cannot verify the connection, stop. The certificate fingerprint is under **Local HTTPS certificate**. The public download site and this local display use different certificates.
+4. If your browser shows a certificate warning, follow the checks below before entering the code.
 5. Enter the eight-digit code within five minutes. Bookmark the page in your regular browser. One browser can pair at a time. Open the bookmark to reconnect. Controls start locked. Choose **Unlock live** only when ready to send commands.
 6. On the PC, use **Flight settings → Sharing on → Pause sharing** to stop access without forgetting the device. **Resume** restores access. **Unpair** removes access and requires a new code next time.
+
+**If Safari warns that the connection is not private**, the MFD page is hosted by Starlemetry on your gaming PC. Starlemetry creates its own HTTPS certificate. Safari does not automatically trust that certificate, so you may see this warning even on home Wi-Fi. Remembering a device does not remove the warning.
+
+1. Start pairing yourself on the PC. Keep both devices on your trusted home network. Scan the QR code directly from your PC.
+2. Check the full HTTPS address on the iPhone against the one beside the QR code, including the numbers after the colon.
+3. On the PC, expand **Local HTTPS certificate**. If Safari offers certificate details, compare its full **SHA-256 fingerprint** with the one on the PC. Ignore spaces, colons and letter case. Every digit and letter must match.
+4. If the only warning is about trust and both the address and fingerprint match, you have verified the PC's certificate. You can continue to that page if Safari offers the option. Enter only the eight-digit pairing code. Keep the game passphrase on the PC.
+5. If the fingerprint is missing, anything differs, or Safari blocks access, stop and use **V** on the PC. A local address alone cannot verify the server. Leave Safari's security settings enabled and never install a certificate profile to pair.
+
+[How Safari checks certificates](https://support.apple.com/guide/iphone/iph1b914c6d4/ios)
 
 **When to pair again.** The bookmark depends on the same PC address, port and browser data. A new address, a different browser, cleared site data or an expired cookie can require a fresh pairing. Choose **Unpair**, then pair again. The PC renews the browser cookie for a year on each successful reconnection. Your browser can clear it sooner. If you turn off **Remember this device**, the pairing is temporary and ends on exit, after two minutes without contact or after 12 hours. Reloading a temporary session requires pairing again.
 

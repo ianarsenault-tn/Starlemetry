@@ -27,15 +27,17 @@
     <div id="touchInvite">
       <div id="touchQr" aria-label="QR code for the MFD address"></div>
       <p>Scan with your camera or open <strong id="touchUrl"></strong></p>
+      <p>Safari may warn that this connection is not private. This PC hosts the MFD and creates its own certificate. Check the details below before entering a code.</p>
+      <details><summary>Local HTTPS certificate</summary>
+        <p>On trusted home Wi-Fi, compare the full HTTPS address and port with the one above. If Safari shows certificate details, match its entire SHA-256 fingerprint to this one.</p>
+        <code id="touchPrint"></code>
+        <p>If both match and the only warning is about trust, you can continue if Safari allows it. Enter only the pairing code. If you cannot check both or either differs, stop and use the PC MFD.</p>
+      </details>
       <div id="touchPin">
         <p>Enter this code on your device within five minutes.</p>
         <output id="touchCode"></output>
       </div>
       <p id="touchBookmark">Bookmark this page. Reopen it in the same browser to connect automatically.</p>
-      <details><summary>Local HTTPS certificate</summary>
-        <p>This PC creates the certificate. If the browser cannot verify it, stop and check the connection. The SHA-256 fingerprint is shown below.</p>
-        <code id="touchPrint"></code>
-      </details>
     </div>
     <p id="touchHint"></p>
     <div class="cpLine">
