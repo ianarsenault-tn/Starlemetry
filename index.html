@@ -17,10 +17,8 @@
 <link rel="icon" href="./favicon-32.png?v=v0.10" type="image/png" sizes="32x32">
 <link rel="icon" href="./favicon.svg?v=v0.10" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=v0.10" sizes="256x256">
-<link rel="stylesheet" href="style.css?v=v0.10">
-<link rel="stylesheet" href="console.css?v=v0.10">
+<link rel="stylesheet" href="style.css?v=v0.10.1">
 <script src="site.js?v=v0.10" defer></script>
-<script src="console.js?v=v0.10" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +28,6 @@
   <a class="brand" href="#top"><img src="media/Starlemetry-horizontal.svg" width="419" height="64" alt="Starlemetry"></a>
   <nav aria-label="Main">
     <a href="#screenshots">Screenshots</a>
-    <a class="tryLink" href="#console">Try console</a>
     <a href="#features">Features</a>
     <a href="#patch-notes">Patch notes</a>
     <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki">Guide</a>
@@ -58,90 +55,6 @@
     </div>
     <div class="annotation"><a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Release-notes" data-gallery-version>Version 0.10</a><span>Simulated telemetry</span></div></figcaption>
   </figure>
-</section>
-<section id="console" aria-labelledby="tryTitle">
-  <h2 id="tryTitle">Try Starlemetry</h2>
-  <p class="tryLead">Choose a waypoint on the star map, lower the gear or take a hit. Record up to 30 seconds and replay your flight here. This interactive preview uses simulated data and stays in this tab.</p>
-  <div class="trainer" data-view="flight">
-    <div class="consoleHead">
-      <div class="consoleID"><img src="media/Starlemetry.svg" alt="" width="34" height="34"><div>Vehicle MFD<small>Simulated telemetry</small></div></div>
-      <div class="consoleViews" role="group" aria-label="Display">
-        <button aria-pressed="true" data-view="flight">Flight</button>
-        <button aria-pressed="false" data-view="combat">Combat &amp; power</button>
-        <button aria-pressed="false" data-view="map">Star map</button>
-      </div>
-      <button id="demoReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>Reset</button>
-    </div>
-    <div id="destination" hidden>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V3m0 1c5-5 9 5 15 0v10c-5 5-10-5-15 0"/></svg>
-      <span>Waypoint</span><strong id="demoTarget"></strong><button id="clearTarget">Clear</button>
-    </div>
-    <div class="demoMap" hidden>
-      <div class="mapField">
-        <div class="mapPath"><button id="allStanton">Stanton</button><span id="mapPath"></span></div>
-        <div class="orbitView" role="group" aria-label="Select a planet, moon or station"></div>
-        <small>Orbital schematic · Not to scale</small>
-      </div>
-      <div class="siteInfo">
-        <small id="objectType"></small><h3 id="objectName"></h3><p id="objectNote"></p>
-        <div id="places"></div>
-        <button id="setTarget">Set waypoint</button>
-      </div>
-    </div>
-    <div class="consoleMain">
-      <div class="instruments">
-        <div><small id="readout">Speed</small><strong id="reading">185</strong><span id="units">m/s</span></div>
-        <dl id="meters"></dl>
-      </div>
-      <div class="scope">
-        <svg viewBox="-176 -176 352 352" fill="none" role="img" aria-label="Ship with four shield faces">
-          <defs>
-            <radialGradient id="haze"><stop stop-color="#1784c4" stop-opacity=".35"/><stop offset="1" stop-color="#1974a8" stop-opacity="0"/></radialGradient>
-            <linearGradient id="wing" x1="0" y1=".25" x2="1" y2=".55"><stop stop-color="#126589"/><stop offset="1" stop-color="#092942"/></linearGradient>
-            <pattern id="raster" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#4dcbfa" stroke-opacity=".28" d="M0 2h4"/></pattern>
-            <g id="half" stroke-linejoin="round">
-              <path fill="url(#wing)" d="M8 -65L21 -28 84 33 84 54 64 49 22 27 12 54Z"/>
-              <path fill="#165373" d="M15 -21L67 29 31 20 14 5Z"/>
-              <path d="M35 -8v42M42 -1v38M52 9v33M75 24v27M17 1l66 40M65 48v-8l-43-22M13 40l29 34-2 7-35-14" />
-              <path fill="#0d354d" d="M17 -28l9 11 5 58-5 18H12L8 9Z"/>
-              <path fill="#1f7196" d="M18 -12l6 8 1 35-10 3Z"/>
-              <path d="M14 42h16M14 47h14M13 52h14M80 27V2M76 25V8"/>
-              <path class="jet" d="M15 61l4 19 5-19" fill="#63eaff"/>
-              <circle class="lamp" cx="83" cy="38" r="2.4" fill="#ffb557" stroke="none"/>
-            </g>
-          </defs>
-          <circle r="174" fill="url(#haze)"/>
-          <g stroke="#2d5976" stroke-width="1">
-            <circle r="153" stroke-dasharray="1 7.01" stroke-width="6"/>
-            <circle r="148"/><circle r="119"/><circle r="92" stroke-dasharray="2 5"/>
-            <path d="M-163 0H163M0 -163V163" stroke-dasharray="2 6"/>
-            <path d="M-103 -103L103 103M-103 103L103 -103" opacity=".32"/>
-          </g>
-          <circle id="pulse" r="130" stroke="#84f5ff" stroke-width="2" opacity="0"/>
-          <g id="arcs" stroke="#52e9ff" stroke-width="6" stroke-linecap="round"></g>
-          <g id="vessel" stroke="#75e4ff" stroke-width="1.15">
-            <use href="#half"/><use href="#half" transform="scale(-1 1)"/>
-            <path fill="#17698c" d="M0 -104L9 -74 13 -36 12 44 7 69H-7L-12 44-13-36-9-74Z"/>
-            <path fill="#03172b" d="M0 -76L6 -56 8 -31 0 -20-8 -31-6 -56Z"/>
-            <path d="M0 -74v51M-6 -52H6M-12 -14L0 -4 12 -14M-12 -6L0 4l12-10M-11 16H11L6 42H-6Z"/>
-            <path fill="url(#raster)" d="M0 -98L14 -35 84 33V54L30 31 14 52 8 69H-8L-14 52-30 31-84 54V33L-14-35Z"/>
-            <path id="struts" stroke="#ffbd61" stroke-width="4" stroke-linecap="round" d="M0 -40v10M-20 24v13M20 24v13"/>
-          </g>
-        </svg>
-        <div id="scopeLabel">Flight systems</div>
-      </div>
-      <div id="pads" role="group" aria-label="Simulated controls"></div>
-    </div>
-    <div class="demoBar">
-      <span id="log" role="status">Ready for your first command.</span>
-      <div class="demoTransport">
-        <button id="demoRecord"><i></i><span>Record</span></button>
-        <button id="demoPlay" disabled>Replay</button>
-        <input id="demoSeek" type="range" min="0" max="30000" step="50" value="0" disabled aria-label="Replay position">
-        <output id="demoTime">0:00</output>
-      </div>
-    </div>
-  </div>
 </section>
 <section id="features" aria-labelledby="inside">
   <h2 id="inside">Inside the flight deck</h2>
@@ -174,7 +87,7 @@
       <details name="chapters" data-slide="24">
         <summary><span>05</span>Game Telemetry Action Deck</summary>
         <p class="soon"><b>Live controls</b> Press A to connect and browse the game&#8217;s action list. Choose Unlock live, select an action and press Send to game. Send a tap or a supported hold of up to 10 seconds.</p>
-        <p>Save up to nine favorites. Changing seats or losing the signal locks controls again. Try a sensor ping in the <a href="#console">interactive console</a>.</p>
+        <p>Save up to nine favorites. Changing seats or losing the signal locks controls again.</p>
         <button type="button" data-enlarge="24">View screenshot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </details>
       <details name="chapters" data-slide="16">
@@ -241,7 +154,7 @@
         <p><strong>Remember your display.</strong> Pair a phone or tablet once, then open its bookmark in the same browser. Pause sharing keeps the pairing. Unpair removes it.</p>
         <p><strong>Landing gear.</strong> Tap to lower the gear and tap again to raise it. The control waits for the gear to finish moving. Separate deploy and retract buttons are available on supported seats.</p>
         <p><strong>Record from the dashboard.</strong> Press Shift+R to record or stop and save. Press L for Saved flights, then choose Replay. Disconnect &amp; replay ends the live connection first. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Recording-and-replay">Replay guide</a></p>
-        <p><strong>Live controls only.</strong> Practice has been removed from the app. Controls start locked and replay is read-only. Try the simulated controls and star map in the <a href="#console">browser console</a>.</p>
+        <p><strong>Live controls only.</strong> Practice has been removed from the app. Controls start locked and replay is read-only.</p>
       </div>
       <div class="map-preview">
         <button type="button" data-enlarge="10" aria-haspopup="dialog" aria-label="Enlarge the landing gear controls"><img src="media/action-deck.jpg?v=v0.10" width="1600" height="900" loading="lazy" alt="The locked Action Deck with landing gear selected and separate deploy and retract controls."></button>
