@@ -35,6 +35,9 @@ def refresh_guide(source):
     if '<!-- guide:moments -->' in source:
         sections.append(('moments','<h3 id="bookmark-and-review-a-flight">Bookmark and review a flight</h3>','<p><strong>Gaps</strong>'))
         sections.append(('warnings','<h3 id="choose-flight-warnings">Choose flight warnings</h3>','<h2 '))
+    if '<!-- guide:backup -->' in source:
+        sections.append(('setup','<h2 id="set-up-your-first-flight">Set up your first flight</h2>','<h2 '))
+        sections.append(('backup','<h2 id="back-up-and-restore-settings">Back up and restore settings</h2>','<h2 '))
     for key,start,end in sections:
         i=body.index(start)+(0 if key=='adaptive' else len(start))
         content=body[i:body.index(end,i)].strip()

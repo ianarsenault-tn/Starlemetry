@@ -66,6 +66,7 @@ def test(base,tmp):
     rejected(lambda:validate(lambda r:read(r).replace('guide.css?v='+c,'guide.css?v='+b),c,assets),'stale media')
     rejected(lambda:validate(lambda r:read(r).replace('Clear layer','outdated text'),c,assets),'check mining')
     rejected(lambda:validate(lambda r:read(r).replace('Shift+B','outdated text'),c,assets),'check replay')
+    rejected(lambda:validate(lambda r:read(r).replace('Review previous settings','outdated text'),c,assets),'check backup')
     rejected(lambda:check_digest(ZIP,'sha256:'+'a'*64,'a'*64+'  '+SETUP),'filename')
     rejected(lambda:check_digest(ZIP,'sha256:'+'b'*64,'a'*64+'  '+ZIP),'digest')
     print('PASS replacement of unpublished preview, stable and patch archives, repeated builds, rollback, stale guide and checksum failures')

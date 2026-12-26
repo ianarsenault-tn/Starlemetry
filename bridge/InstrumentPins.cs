@@ -4,9 +4,9 @@ using System.Text.Json;
 // cannot restore a layout. Each small write changes just one ship or the
 // shared baseline, even when two tabs have opened different editors.
 sealed class InstrumentPins(bool simulator) {
-    private sealed record Layouts(string[] Shared,Dictionary<string,string[]> Ships,int Version=2);
+    internal sealed record Layouts(string[] Shared,Dictionary<string,string[]> Ships,int Version=2);
     private static readonly JsonSerializerOptions json=new(JsonSerializerDefaults.Web);
-    private readonly object gate=new();
+    internal readonly object Gate=new();
     private readonly string path=Path.Combine(simulator
         ? Path.Combine(Path.GetTempPath(),"Starlemetry-simulator")
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData,
@@ -17,30 +17,31 @@ sealed class InstrumentPins(bool simulator) {
     private static bool IsShip(string? id)=>id is {Length:>0 and <=96} && char.IsAsciiLetterOrDigit(id[0]) &&
         id.All(c=>char.IsAsciiLetterOrDigit(c)||c is '_' or '-');
     private static bool FileError(Exception ex)=>ex is IOException or UnauthorizedAccessException or System.Security.SecurityException or JsonException;
-    private Layouts Load(){
+    internal static bool Valid(Layouts? data) => data is {Version:2,Ships.Count:<=512} && IsLayout(data.Shared) &&
+        data.Ships.All(pair=>IsShip(pair.Key)&&IsLayout(pair.Value));
+    internal Layouts Load(){
         if(!File.Exists(path))return new([],new());
         var raw=File.ReadAllText(path);
         // Original installations store a bare list of shared pins.
         var data=raw.TrimStart().StartsWith('[')
             ? new Layouts(JsonSerializer.Deserialize<string[]>(raw)!,new())
             : JsonSerializer.Deserialize<Layouts>(raw,json);
-        if(data is not {Version:2,Ships.Count:<=512} || !IsLayout(data.Shared) ||
-            data.Ships.Any(pair=>!IsShip(pair.Key)||!IsLayout(pair.Value)))throw new JsonException();
-        return data;
+        if(!Valid(data))throw new JsonException();
+        return data!;
     }
     public IResult Read(){
-        lock(gate){
+        lock(Gate){
             try{return Results.Json(Load(),json);}
             catch(Exception ex) when(FileError(ex)){return Results.StatusCode(503);}
         }
     }
     public IResult Save(string[] list,string? ship){
         if(!IsLayout(list)||(ship!=null&&!IsShip(ship)))return Results.BadRequest();
-        lock(gate)return Write(ship,list);
+        lock(Gate)return Write(ship,list);
     }
     public IResult Remove(string ship){
         if(!IsShip(ship))return Results.BadRequest();
-        lock(gate)return Write(ship,null);
+        lock(Gate)return Write(ship,null);
     }
     private IResult Write(string? ship,string[]? list){
         var temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";

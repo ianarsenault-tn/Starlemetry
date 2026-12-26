@@ -38,7 +38,9 @@ You can check your installed version in the launcher window, the browser tab or 
 3. Look for a new **browser tab** showing the microTech atlas. If it does not open, copy the entire address from the launcher window into Edge or Chrome on this PC. The port can change each time you launch.
 4. Drag the tab to your second monitor. With the dashboard focused, press **F** to enter or leave full screen. The sliders icon opens **Flight settings**, where **Open the user guide** brings you back here.
 
-![The starting atlas with Flyby and Fleet below microTech, Connect in the top bar and Exit at the far right](screenshots/first-launch.jpg)
+![The simulator shows the starting atlas with Get started beside Flyby and Fleet. In normal use the top bar shows Connect.](screenshots/setup-atlas.jpg)
+
+On a fresh profile, choose **Get started** below the planet name. You can connect to the game, pair a screen or choose **Restore settings** to review a backup from another PC. Skip setup to hide this shortcut. The checklist stays available in **Flight settings → Devices**.
 
 Before connecting, you can explore **Destinations**, select **Flyby** for a camera pass or open **Fleet** to set up your instruments.
 

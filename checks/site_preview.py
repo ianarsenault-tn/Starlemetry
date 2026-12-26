@@ -64,6 +64,13 @@ def run(site,proof):
                             expect(page.locator('#largeImage')).to_have_attribute('src','/media/'+slug+'.png?v='+tag)
                             assert page.locator('#largeImage').evaluate('async e=>{await e.decode();return e.naturalWidth}')>0
                             page.click('#close')
+                    if tuple(map(int,tag[1:].split('.'))) >= (0,18):
+                        page.click('[data-filter=setup]')
+                        for title,slug in [('Your first flight','setup-guide'),('Back up and restore','settings-backup')]:
+                            page.locator('.gallery button').filter(has_text=title).click()
+                            expect(page.locator('#largeImage')).to_have_attribute('src','/media/'+slug+'.png?v='+tag)
+                            assert page.locator('#largeImage').evaluate('async e=>{await e.decode();return e.naturalWidth}')==1440
+                            page.click('#close')
                 if path=='/guide/':
                     if not page.locator('#query').is_visible():page.click('#topics')
                     page.fill('#query','Organize control pages')
@@ -95,6 +102,18 @@ def run(site,proof):
                         img.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
                         assert img.evaluate('async e=>{await e.decode();return e.naturalWidth}')==1440
                         if proof:page.screenshot(path=proof/f'site-moments-{width}.png',animations='disabled')
+                    if tuple(map(int,tag[1:].split('.'))) >= (0,18):
+                        checked(page,'/guide/#set-up-your-first-flight')
+                        expect(page.locator('#set-up-your-first-flight')).to_be_visible()
+                        expect(page.locator('#install')).to_contain_text('Get started')
+                        checked(page,'/guide/#back-up-and-restore-settings')
+                        expect(page.locator('#back-up-and-restore-settings')).to_be_visible()
+                        expect(page.locator('#install')).to_contain_text('Review previous settings')
+                        for slug in ('setup-guide-narrow','settings-backup-narrow'):
+                            img=page.locator('img[src*="'+slug+'"]')
+                            img.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                            assert img.evaluate('async e=>{await e.decode();return e.naturalWidth}')==390
+                        if proof:page.screenshot(path=proof/f'site-backup-{width}.png',animations='disabled')
             assert not errors,errors
             print('PASS six routes with offline release API, gallery, guide search, links and width',width)
             if width==1440:

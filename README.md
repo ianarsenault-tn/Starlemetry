@@ -66,7 +66,9 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 
 Choose **Record** in the dashboard header or press **Shift+R** with Starlemetry focused. Choose **Stop & save** when finished. Open **Saved flights** with the play icon or **L** and select **Replay**. If still connected, **Disconnect & replay** ends live telemetry first. The player supports pause, scrubbing, speed changes and event jumps.
 
-**In development for 0.17** — Mark a moment with **Shift+B** during recording. Open **Diagnostics → Flight debrief** in replay to revisit a bookmark or jump to the steepest touchdown, lowest shields, top speed outside quantum travel or peak load. Turn off minor system warnings independently on the PC and paired Flight display.
+**In development for 0.18** — Choose **Get started** on a new installation. Use **Flight settings → Devices → Back up & restore** to move your layouts and preferences between PCs. Review the changes before applying them and undo the last restore. Pairing credentials and recordings stay local.
+
+**Flight recorder improvements** — Mark a moment with **Shift+B** during recording. Open **Diagnostics → Flight debrief** in replay to revisit a bookmark or jump to the steepest touchdown, lowest shields, top speed outside quantum travel or peak load. Turn off minor system warnings independently on the PC and paired Flight display.
 
 ## Vehicle MFD and phone pairing
 

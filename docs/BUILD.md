@@ -12,8 +12,15 @@ Run these checks after packaging. Use the verified public 0.13.1 ZIP for the two
 dotnet run --project installer/tests/UpdateTests.csproj -- .
 python -B checks/installation.py
 python -B checks/upgrade.py PATH_TO_0_13_1_ZIP
+python -B checks/upgrade.py PATH_TO_0_17_ZIP
+python -B checks/settings_transfer.py
+python -B checks/paired_cadence.py --resources PATH_TO_0_13_1_ZIP PATH_TO_0_17_ZIP dist/0.18/Starlemetry-Windows-x64.zip
 python -B checks/direct_upgrade.py PATH_TO_0_13_1_ZIP --wrangler PATH_TO_WRANGLER_JS
 ```
+
+The backup rehearsal runs against the packaged app using a temporary profile, the local simulator and Chrome. It includes an interrupted restore, a locked file, older settings, a changed preview, portrait and recording preservation, and undo. The upgrade checks also exercise a restore with a remembered display. Keep the list of prior ZIP digests in **checks/upgrade.py** aligned with the builds being compared.
+
+For performance comparisons, use the verified baseline, preceding build and candidate ZIPs on the same Windows PC with the same browser and simulator. Run one simulator at a time. The optional **--resources** flag samples only the launcher subprocess and reads the SDK counters after each five-second polling window. CPU is expressed as a percentage of one logical processor. Memory values are point samples of the working set and private commit. The first sample can include startup costs. Use **--parked-only** with **--resources** in reverse build order to repeat that measurement and record another window after a 12-second wait. Measure graphics and mobile rendering separately.
 
 Use **--check-public** instead of the final dot on the dotnet command for an optional read-only GitHub release lookup. Test Start menu shortcuts, Windows Installed apps, cancellation, restart and uninstall in a disposable interactive Windows account before publishing. Run the [website checks](RELEASE-SITE.md) on every stable release.
 

@@ -738,4 +738,4 @@ if(startName.startsWith('ship/')){
   const requested=fleet.find(row=>row.id===startName.slice(5)&&(!row.extra||['mauler','javelin'].includes(row.hull)));
   if(requested)openHangar(!!requested.extra,requested);
 }
-if(key){readStream();setupUpdates();setupFlightChoices(mfdDisplay.bars,flightFx);}
+if(key){readStream();setupUpdates();setupRecovery();setupFlightChoices(mfdDisplay.bars,flightFx);}

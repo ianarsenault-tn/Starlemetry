@@ -41,6 +41,12 @@ var display = new DisplayStore(test);
 var live = new Receiver(test,recorder);
 using var updates=new Updates(test,display,live,app.Lifetime);
 await using var touch = new TouchServer(test,live,display,new TouchAtlas(files));
+try{display.RecoverSettings(pins);}
+catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or JsonException){
+    Console.Error.WriteLine("Cannot finish settings recovery. Close other Starlemetry windows, check your profile folder and relaunch. Your recovery file was kept.");
+    Environment.ExitCode=1;
+    return;
+}
 app.Use(async (ctx, next) => {
     var req = ctx.Request;
     var origin = $"http://127.0.0.1:{ctx.Connection.LocalPort}";
@@ -122,6 +128,11 @@ app.MapPost("/api/actions/lock", (ActionLock input) => live.LockActions(input));
 app.MapGet("/api/instruments", pins.Read);
 app.MapPost("/api/instruments", pins.Save);
 app.MapDelete("/api/instruments", pins.Remove);
+app.MapGet("/api/settings",display.SettingsStatus);
+app.MapPost("/api/settings/started",display.FinishSetup);
+app.MapGet("/api/settings/export",()=>display.ExportSettings(pins));
+app.MapPost("/api/settings/preview",(Func<HttpContext,Task<IResult>>)(ctx=>display.ImportSettings(ctx,pins,live,false)));
+app.MapPost("/api/settings/restore",(Func<HttpContext,Task<IResult>>)(ctx=>display.ImportSettings(ctx,pins,live,true)));
 app.MapGet("/api/flight-settings", display.FlightSettings);
 app.MapPost("/api/flight-settings", display.SaveFlightSettings);
 app.MapGet("/api/display", display.Read);

@@ -120,7 +120,7 @@ def run(archive=DEFAULT_ARCHIVE,after=None):
                 help.wait_for_load_state()
                 expect(help.locator('h1')).to_have_count(3)
                 assert help.evaluate('[...document.images].every(i=>i.naturalWidth>0) && [...document.querySelectorAll("nav a")].every(a=>document.getElementById(a.hash.slice(1)))')
-                for label,anchor in [('First launch','first-launch'),('Connect','connect-to-star-citizen'),('Exit','close-starlemetry'),
+                for label,anchor in [('First launch','first-launch'),('Backup','back-up-and-restore-settings'),('Connect','connect-to-star-citizen'),('Exit','close-starlemetry'),
                                      ('Vehicle MFD','use-the-vehicle-mfd'),('Pair a device','pair-a-phone-or-tablet'),('RSI profile','load-an-rsi-profile')]:
                     help.locator('nav').get_by_text(label,exact=True).click()
                     expect(help.locator('#'+anchor)).to_be_in_viewport()

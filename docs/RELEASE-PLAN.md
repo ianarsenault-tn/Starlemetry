@@ -17,8 +17,8 @@ Refresh [Starlemetry.com](https://starlemetry.com/) with each stable release, in
 | 0.14 · Locally verified | Adaptive Flight on a phone or tablet, manual lock, precision landing, quantum destination models, warning preferences, optional screen wake and keyboard help | [Cockpit verification](#cockpit-verification) |
 | 0.15 · Locally verified | Windows setup and updates brought forward, multiple MFD pages, touch editing, presets by vehicle and layout exchange | [MFD workspace verification](#mfd-workspace-verification) and [installation and website checks](#installation-and-website-checks) |
 | 0.16 · Locally verified | Save favorites, plan advisory multi-stop routes and sync personal waypoints. Expand the [POI directory and mining overlay](MAP-EXPANSION.md) | [Navigation verification](#navigation-verification) and [mining and station revision](#mining-and-station-revision) |
-| 0.17 · Locally verified | Prioritize alerts, review flight analytics, record and replay | Check alert timing, legacy recordings, interrupt recovery, time seeking and silent read-only playback |
-| 0.18 | Guided setup, settings backup, restore and packaging refinements | Test clean install, upgrade, rollback, export and restore with disposable profiles containing existing settings, pairings and recordings |
+| 0.17 · Locally verified | Prioritize alerts, review flight analytics, record and replay | [Alerts and replay verification](#alerts-and-replay-verification) |
+| 0.18 · Locally verified | Guided setup, settings backup, restore and packaging refinements | [First launch and recovery verification](#first-launch-and-recovery-verification). Windows shell integration still needs an interactive test. |
 | 0.19 | Resolve release blockers, improve accessibility and performance | Repeat the pairing and gameplay matrix, review privacy and compatibility, measure CPU, memory and telemetry cadence and document open issues |
 | 1.0 | Release candidate, approved publication and live verification | Freeze candidate and hashes, check packages and public copy, secure release approval, publish matching mobile client, packages, screenshots, notes, README, wiki, website and guide, then verify live links and pairing |
 
@@ -180,3 +180,52 @@ Both Windows upgrade rehearsals, from 0.13.1 and 0.16, passed in isolated verifi
 The local **Starlemetry.com** preview at **858a7fa0f2c04237668c1831a19505ce9defef4a** includes the packaged replay and alert instructions, simulator screenshot, current patch notes, links and file sizes. All six pages passed at 320, 390 and 1440 pixels with an offline release API. Tested complete and incomplete newer releases, unexpected asset URLs and prerelease responses. The site history test rejects outdated shortcut text and checks that published notes survive future releases.
 
 OS integration, physical phone and in-game checks, publication and live validation remain outstanding. The installed app and public services were left unchanged.
+
+## First launch and recovery verification
+
+0.18 is an isolated development build. The player flows are documented in the [installation guide](INSTALL.md#first-launch) and [settings guide](USER-GUIDE.md#back-up-and-restore-settings).
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows ZIP | 666,760,479 | ce78dc412f3713645921e5d36250c5e521e5afa7fc5cb384b03bad2eb8d9002a |
+| Setup | 666,884,608 | fbe91bdfe0e970ba59fcbb2364d84e253e3edfb2242d296bf457652fd1c4ea8a |
+| Patch | 63,444,480 | 7a4be4bbc0fa158d35584242f261a4c5e7c066616e54f60d4902429b7346e6ab |
+
+- **Packaged app.** The isolated Windows suite checked all 452 models, 237 paired map assets, 32 globe animation tracks and both connection methods. Simulated flight transitions, reconnect, permissions, touch layouts, update prompts and offline help passed. The 72,000-sample replay fixture indexed in 1.0 s in this run. The updater tests also covered version ordering, redirect handling, download integrity, patch fallback and the Windows file zone.
+- **First use.** Verified the atlas shortcut at six viewport sizes and the setup and restore dialogs at 1440 × 960, 390 × 844, 320 × 640 and 740 × 375. Tested skipping and reopening setup, navigating to pairing, connecting to the simulator and opening backup from a new profile.
+- **Settings.** Verified download, validation, preview, cancel, restore, reload, one-step undo and recovery on restart. Rejected invalid sections and stale previews. Tested edits with identical counts. Held a settings file open to force rollback and checked the original file bytes. An interrupted restore was simulated by leaving the previous portable profile at the pending path. Verified recovery before normal startup. Checked that the portrait, flight and update preference stayed local and that applying changes was blocked during telemetry and recording.
+- **Upgrades.** Ran setup in verification mode and applied the patch from both 0.13.1 and 0.17. All 469 files agreed with the ZIP. Rejected missing or damaged assets and verified rollback and preservation of untracked files. The existing simulated HTTPS phone retained its pairing and certificate. Its authorized API rejected access to backup and restore. Verified the original recording by digest, including a 0.17 bookmark. The two-page preset, route, saved places and favorites persisted. A local Worker and two browser instances also resumed the 0.13.1 WebRTC pairing. After restoring PC settings, both pairing methods reconnected locked with no new code.
+- **Website.** Local Pages preview **90cb461ae2357bbff09d79bb0bdf4dd1440e49b9** includes the new atlas, setup and restore screenshots, packaged instructions, release notes, links and download sizes. Tested all six pages at widths 320, 390 and 1440. Tested stale text, future patch history and incomplete, unexpected URL, prerelease and newer stable responses. Public services remain unchanged.
+
+### 0.18 performance comparison
+
+**checks/paired_cadence.py --resources** ran sequentially on the three ZIPs with the same simulator, Chrome dashboard and paired browser on loopback HTTPS. Each five-second window produced 26 or 27 intervals. Median time between requests is in milliseconds. CPU measures the Windows bridge process as a percentage of one logical processor. The first window includes startup work. These short runs exclude browser, GPU and game resource costs.
+
+| State | 0.13.1 ms | 0.17 ms | 0.18 ms | 0.13.1 CPU | 0.17 CPU | 0.18 CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Parked MFD | 182.3 | 182.8 | 184.0 | 24.0% | 23.4% | 30.0% |
+| Cruise | 182.6 | 182.7 | 183.7 | 4.1% | 7.8% | 7.8% |
+| Approach | 182.2 | 182.8 | 183.5 | 4.4% | 3.7% | 3.1% |
+| Quantum | 182.3 | 182.3 | 182.9 | 0.9% | 2.5% | 3.4% |
+| Wala on map | 182.1 | 182.3 | 182.8 | 1.2% | 1.9% | 0.9% |
+| Wala with mining layer | — | 182.3 | 182.4 | — | 2.8% | 2.5% |
+| Mining sheet open | — | 182.2 | 182.4 | — | 1.6% | 1.9% |
+| Planner open | — | 182.3 | 182.5 | — | 2.2% | 0.9% |
+
+| ZIP | Highest sampled working set | Highest sampled private commit | Longest polling interval |
+| --- | ---: | ---: | ---: |
+| 0.13.1 | 177.4 MiB | 126.7 MiB | 183.4 ms |
+| 0.17 | 178.3 MiB | 127.4 MiB | 184.3 ms |
+| 0.18 | 179.0 MiB | 128.0 MiB | 185.9 ms |
+
+All three builds reported 19.5–19.8 Hz at the end of each window with zero gaps and zero interruptions. The largest difference in median polling time between 0.18 and 0.13.1 was 1.7 ms during startup.
+
+A second run used **--parked-only --resources** in reverse order. It sampled the parked MFD again after a further 12 seconds. There were no SDK gaps or interruptions. The higher 0.18 CPU reading needs longer, repeated profiling in 0.19 before attributing it to the app or accepting sustained performance.
+
+| ZIP | CPU after pairing | CPU on second sample | Second median interval | Second working set |
+| --- | ---: | ---: | ---: | ---: |
+| 0.18 | 22.8% | 3.4% | 182.9 ms | 177.4 MiB |
+| 0.17 | 18.4% | 1.6% | 182.7 ms | 171.1 MiB |
+| 0.13.1 | 20.9% | 0.3% | 182.3 ms | 169.7 MiB |
+
+The installer verification path leaves the registry and Start menu untouched. Actual Windows integration, browser and GPU profiling under sustained load, physical devices and in-game behavior remain open. No app restart, live deployment or public release was performed.

@@ -8,6 +8,8 @@ The staging tool runs the app's map resolver with Node. It refreshes the number 
 
 The hosted guide also pulls the warning and replay instructions from the packaged user guide. When the controls or shortcuts change, refresh the matching Features links, the keyboard reference and the replay image in the gallery and guide. Run the browser check against both phone and desktop sizes. Use simulator data in public screenshots.
 
+The setup checklist and restore steps in the hosted guide are also generated from the packaged guide. Capture the PC flow at a narrow width for the guide and at full desktop size for the gallery. Use a fresh simulator profile for the atlas screenshot, then compare two synthetic profiles for the restore illustration. Keep the guide, screenshots and current release notes together when checking the preview.
+
 ## Before publication
 
 1. Start with a clean, separate checkout of the current **gh-pages** branch. Confirm the remote head. Keep **CNAME** set to **starlemetry.com**. Preserve the star field, page transitions, reduced motion behavior and icon assets.

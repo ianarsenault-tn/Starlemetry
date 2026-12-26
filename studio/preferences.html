@@ -69,6 +69,17 @@
       <button class="settingLink" data-help="Manage one paired phone or tablet." id="openTouch" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M6 2h12v20H6zM11 19h2"/></svg><span><span id="touchLabel">Pair device</span><small>Touch display and optional game controls</small></span><i aria-hidden="true">›</i></button>
     <button class="settingLink" id="prefsSignal" aria-haspopup="dialog" data-help="Manage local telemetry from Star Citizen."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span>Game telemetry<small id="prefsStatus">Connect</small></span><i aria-hidden="true">›</i></button>
     <p>Use Local Only in Star Citizen. Starlemetry handles the connection to your paired display.</p>
+    <div id="pcTools" hidden>
+      <h3>This PC</h3>
+      <button class="settingLink" id="openRecovery" aria-haspopup="dialog" data-help="Download your preferences or review a settings file before restoring.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 5v7H3v-7zM3 13h6l1 2h4l1-2h6M7 4h10"/></svg>
+        <span>Back up &amp; restore<small>Flight preferences, layouts and navigation</small></span><i aria-hidden="true">›</i>
+      </button>
+      <button class="settingLink" id="openSetup" aria-haspopup="dialog" data-help="Review how to connect the game and pair a phone.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 19l-9-4-9 4Z"/></svg>
+        <span>Get started<small>Connect Star Citizen and pair a display</small></span><i aria-hidden="true">›</i>
+      </button>
+    </div>
   </section>
   <section id="prefsPersonalization" role="tabpanel" aria-labelledby="tabPersonalization" hidden>
     <h3>Pilot profile</h3>

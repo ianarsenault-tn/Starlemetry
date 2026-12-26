@@ -134,7 +134,7 @@ sealed class Updates(bool simulator,DisplayStore display,Receiver live,IHostAppl
                 lock(gate){state="failed";error="The saved update changed. Please download it again.";}
                 return Results.BadRequest();
             }
-            if(!live.ReserveUpdate()){
+            if(!live.ReserveMaintenance()){
                 lock(gate){state="ready";error="Finish any recording and disconnect from the game before restarting.";}
                 return Results.Conflict();
             }
@@ -144,7 +144,7 @@ sealed class Updates(bool simulator,DisplayStore display,Receiver live,IHostAppl
                 start.ArgumentList.Add(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory));
                 start.ArgumentList.Add(Environment.ProcessId.ToString());
                 using var installer=Process.Start(start)??throw new IOException();
-            }catch{live.CancelUpdate();throw;}
+            }catch{live.ReleaseMaintenance();throw;}
             lock(gate){state="starting";error="";}
             ctx.Response.OnCompleted(()=>{lifetime.StopApplication();return Task.CompletedTask;});
             return Results.NoContent();
@@ -161,11 +161,11 @@ sealed class Updates(bool simulator,DisplayStore display,Receiver live,IHostAppl
 
 sealed partial class Receiver {
     bool updating;
-    public bool ReserveUpdate(){
+    public bool ReserveMaintenance(){
         lock(sync){
             if(updating||active!=null||recorder.Active||recorder.SaveFailed||json==ExitNotice)return false;
             updating=true;return true;
         }
     }
-    public void CancelUpdate(){lock(sync)updating=false;}
+    public void ReleaseMaintenance(){lock(sync)updating=false;}
 }

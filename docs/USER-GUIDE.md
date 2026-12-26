@@ -10,6 +10,21 @@ Choose the smaller patch when offered. A full setup download includes all the mo
 
 Saved instrument layouts, paired device access and recordings stay in your Windows profile. The desktop now remembers the descent warning threshold, callout settings, automatic combat view, animation preference and collapsed navigation. Set those choices once on the new build if your older version reset them at launch.
 
+## Set up your first flight
+
+On a new PC profile, select **Get started** in the atlas. Follow the steps to enable **Game Telemetry** with **Local Only** access. Choose **Connect to game**, enter the game telemetry passphrase on the PC and return to your character. The top bar changes to **Live** when readings arrive. The optional **Pair device** step opens the phone or tablet setup.
+
+You can browse the atlas without connecting. Choose **Skip setup** to hide the shortcut. To open the checklist again, choose **Flight settings → Devices → Get started**.
+
+## Back up and restore settings
+
+1. On the PC, go to **Flight settings → Devices → Back up & restore**. Choose **Save backup**. Keep the dated **Starlemetry-settings** JSON file somewhere private. It includes your custom button labels and saved places.
+2. On the same PC or a different PC, save any recording, disconnect from the game and finish any replay. Open **Back up & restore** and select **Choose backup**. On a new installation, **Get started → Restore settings** takes you there too.
+3. Compare the current and saved settings. The list above the counts flags changes even if the totals are the same. Select **Cancel** to keep everything as it is. Only use a file you trust. **Restore & reload** replaces display and flight preferences, instrument layouts, action pins, MFD pages, saved places, favorites and route stops. It replaces all of these together, including empty lists.
+4. Refresh any other open dashboards and paired displays. Review the restored controls before unlocking. If needed, choose **Review previous settings** to undo the last restore. The PC keeps one undo copy. Each successful restore replaces it.
+
+A normal update keeps your existing pairing and files. No settings import is needed. Backups leave your portrait, pilot profile, local update preference, flight recordings and paired-device access on the original PC. They do not include the game passphrase or grant control permissions. Pair again when moving to another PC.
+
 ## Explore the atlas and connect
 
 The dashboard opens on microTech. Select **Destinations** to find a planet, moon or station. Choose **Flyby** for a camera pass and press **Escape** to return to the atlas.

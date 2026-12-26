@@ -36,6 +36,10 @@ sealed partial class DisplayStore(bool simulator)
         return Results.NoContent();
     });
 
+    static bool ValidPins(string[]? pins) => pins is {Length:<=9} && pins.Distinct().Count()==pins.Length &&
+        pins.All(s=>!string.IsNullOrWhiteSpace(s)&&s.Length<=160&&!s.Any(char.IsControl)) &&
+        JsonSerializer.SerializeToUtf8Bytes(pins).Length<=1024;
+
     // Store only action names. The ability to send a command is never saved.
     public IResult ActionPins() => ActionPins(null);
     public IResult ActionPins(string[]? pins)
@@ -47,11 +51,8 @@ sealed partial class DisplayStore(bool simulator)
                     if(!File.Exists(file) || new FileInfo(file).Length>1024) return Results.Json(Array.Empty<string>());
                     return Results.Json(JsonSerializer.Deserialize<string[]>(File.ReadAllBytes(file)) ?? []);
                 }
-                if(pins.Length>9 || pins.Distinct().Count()!=pins.Length ||
-                   pins.Any(s=>string.IsNullOrWhiteSpace(s) || s.Length>160 || s.Any(char.IsControl)))
-                    return Results.BadRequest();
+                if(!ValidPins(pins))return Results.BadRequest();
                 var bytes=JsonSerializer.SerializeToUtf8Bytes(pins);
-                if(bytes.Length>1024) return Results.BadRequest();
                 Directory.CreateDirectory(directory);
                 var temp=Path.Combine(directory,Path.GetRandomFileName());
                 try {

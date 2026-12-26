@@ -41,6 +41,19 @@ def verify(engine,old,new):
                 expect(phone.locator('#mfBadge')).to_have_text('Locked')
                 assert pc('touch')['remembered'] and pc('touch')['session']['device']
                 assert phone.evaluate('!location.hash && isSecureContext')
+                if version==VERSION:
+                    original=pc('settings/export')
+                    changed=dict(original,screen=dict(original['screen'],quality='eco'))
+                    preview=pc('settings/preview','POST',changed)
+                    pc('settings/restore?preview='+preview['token'],'POST',changed)
+                    phone.goto('about:blank')
+                    p.reload()
+                    phone.goto(LOCAL+'/')
+                    expect(phone.locator('#mfd')).to_be_visible(timeout=30000)
+                    expect(phone.locator('#mfBadge')).to_have_text('Locked')
+                    assert pc('touch')['remembered'] and pc('touch')['session']['device']
+                    assert pc('settings/export')==changed
+                    print('PASS restored PC preferences, reloaded both displays and resumed the remembered WebRTC pairing locked')
                 phone.goto('about:blank')
                 pc('exit?confirm=exit','POST')
                 app.wait(10)

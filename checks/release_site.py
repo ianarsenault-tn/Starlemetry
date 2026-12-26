@@ -117,11 +117,18 @@ def validate(get,version,assets,*,preview=False):
             if tuple(map(int,version.split('.'))) >= (0,17):
                 check(all(s in src for s in ['id="bookmark-and-review-a-flight"', 'Shift+B',
                       'id="choose-flight-warnings"', 'flight-moments.png']), 'check replay and warning instructions')
+            if tuple(map(int,version.split('.'))) >= (0,18):
+                check(all(s in src for s in ['id="set-up-your-first-flight"', 'id="back-up-and-restore-settings"',
+                      'Review previous settings','Restore &amp; reload','settings-backup-narrow.png','setup-guide-narrow.png','setup-atlas.jpg']),
+                      'check backup and first flight instructions')
         elif route=='/features/' and tuple(map(int,version.split('.'))) >= (0,16):
             check('/guide/#find-mining-areas' in src,'missing mining reference link')
             if tuple(map(int,version.split('.'))) >= (0,17):
                 check('/guide/#choose-flight-warnings' in src and '/guide/#bookmark-and-review-a-flight' in src,
                       'missing replay and warning links')
+            if tuple(map(int,version.split('.'))) >= (0,18):
+                check('/guide/#set-up-your-first-flight' in src and '/guide/#back-up-and-restore-settings' in src,
+                      'missing setup and backup links')
         if route not in ('/patch-notes/','/guide/'):
             labels=re.findall(r'>Version ('+VERSION+r')<',src)
             check(labels and all(label==version for label in labels),'version labels')

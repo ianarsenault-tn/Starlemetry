@@ -1,0 +1,53 @@
+.pcDialog{width:min(94vw,560px);padding:clamp(18px,3vw,34px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#235475 transparent}
+.pcDialog h2{font-size:clamp(24px,4.6vw,34px)}
+.pcDialog p{font-size:15px;line-height:1.5;margin:12px 0}
+.pcDialog .plain,.pcDialog .primary{min-height:44px;height:auto;font-size:15px;padding-block:10px;letter-spacing:0;text-transform:none}
+.pcDialog .plain{color:var(--cyan);display:inline-flex;align-items:center;gap:7px}
+.pcDialog .plain:hover{color:white}
+.pcDialog .primary{min-width:0}
+.pcDialog .icon.close{align-self:start}
+.pcDialog .pcNote,.pcDialog small{font-size:13px;color:#a5c2da}
+.pcDialog .pcResult{color:var(--cyan);overflow-wrap:anywhere}
+.pcDialog .pcResult:empty{display:none}
+.pcDialog .pcResult.warn{color:var(--gold)}
+.setupSteps{list-style:none;padding:0;counter-reset:guide-step;margin:14px 0 0}
+.setupSteps li{padding:18px 0 13px 45px;position:relative;border-top:1px solid #244158;counter-increment:guide-step}
+.setupSteps li::before{content:counter(guide-step,decimal-leading-zero);position:absolute;left:0;top:14px;width:30px;height:30px;border:1px solid #1c7896;border-radius:50%;display:grid;place-items:center;font:600 12px monospace;color:var(--cyan);background:#053045}
+.setupSteps li:last-child{padding-bottom:6px}
+.setupSteps small{margin-left:8px;font-weight:400}
+.setupSteps p{margin:6px 0}
+.setupSteps b{color:var(--cyan)}
+.setupSteps dl{display:grid;grid-template-columns:1fr auto;gap:7px 15px;border-radius:7px;background:#031425;padding:12px 15px;margin:10px 0;font-size:14px}
+.setupSteps dd{color:var(--cyan);font-weight:600;margin:0;text-align:right}
+#guideConnect{margin:8px 0 4px}
+.pcFoot,.backupActions{display:flex;gap:6px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pcFoot{padding-top:10px;border-top:1px solid #244158}
+#guideSkip,#backBackup{color:#c4d7e8}
+.backupActions{justify-content:start;margin:20px 0 14px;gap:10px}
+.backupActions svg{width:18px;height:18px;flex:none}
+.backupActions button{flex:auto;display:flex;gap:8px;align-items:center;justify-content:center}
+#loadBackup{border:1px solid #286986;padding-inline:15px;border-radius:7px}
+#backupSource{outline:none;overflow-wrap:anywhere;font-size:16px;font-weight:500;color:var(--cyan);margin:15px 0}
+#reviewBackup table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+#reviewBackup tr{border-bottom:1px solid #20415b}
+#reviewBackup th:first-child{text-align:left}
+#reviewBackup :is(th,td){padding:6px 1px;font-weight:500}
+#reviewBackup td{text-transform:capitalize}
+#reviewBackup th{color:#abcae0}
+#reviewBackup .changed td:last-child{color:var(--cyan);font-weight:600}
+#pcTools h3{margin-top:22px}
+#atlas .actions:has(#guideStart:not([hidden])){gap:clamp(12px,1.6vw,22px);white-space:nowrap}
+@media(max-width:880px),(max-height:510px){
+  #guideStart{min-width:0;padding:0 13px}
+  #atlas .actions:has(#guideStart:not([hidden])) svg{display:none}
+}
+@media(max-width:450px){
+  .pcDialog :is(p,.plain,.primary){font-size:14px}
+  .pcDialog .pcNote{font-size:13px}
+  #reviewBackup table{font-size:12px}
+  .setupSteps li{padding-left:32px}
+  .setupSteps li::before{width:24px;height:24px;top:17px;font-size:10px}
+  .setupSteps dl{font-size:13px;gap:6px;padding:9px}
+  #atlas .actions:has(#guideStart:not([hidden])) button{font-size:14px;letter-spacing:0}
+  #applyBackup{padding-inline:12px}
+}

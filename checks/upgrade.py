@@ -30,7 +30,8 @@ def verify(browser,previous):
     def before(work):
         trusted={'f1ce79fe64edcd37d376a80ba0c22f4236f74cb60d8e981d420015cc62b5b225':'0.13.1',
                  '3d3ce29af4b0dbb17cbddec1ac9d63ac3d4927b09d5da1cc99c3d9a9978de833':'0.15',
-                 'fda8d99b2dfef158e6712a1e6f26ad8c1fcd4c51b21390b510aa24ed9c4a8e4b':'0.16'}
+                 'fda8d99b2dfef158e6712a1e6f26ad8c1fcd4c51b21390b510aa24ed9c4a8e4b':'0.16',
+                 '09f00971285c1e5d236db0358b882f64bac45008ab9f76655054eb058c2180af':'0.17'}
         source=trusted[digest(previous)]
         with zipfile.ZipFile(previous) as z:z.extractall(work)
         old=work/'Starlemetry'
@@ -45,12 +46,13 @@ def verify(browser,previous):
                 p.wait_for_timeout(100)
             else:raise AssertionError('No simulator signal')
             pc('record/start','POST')
+            if source=='0.17':pc('record/bookmark','POST')
             pc('mfd','POST',dict(ship=ship,slots=slots))
-            if source=='0.16':
+            if source in ('0.16','0.17'):
                 route=['m/0','m/0/marker/om1']
                 prev['plan']=pc('plan/save','POST',dict(pc('plan'),saved=route,favorites=route[:1],stops=route[::-1]))
                 assert prev['plan']['stops']==route[::-1]
-            if source in ('0.15','0.16'):
+            if source in ('0.15','0.16','0.17'):
                 snap=pc('workspace/read','POST',dict(ship=ship))
                 pages=[dict(title='Docking',slots=slots),dict(title='Cruise',slots=list(reversed(slots)))]
                 pc('workspace/save','POST',dict(ship=ship,revision=snap['revision'],pages=pages))
@@ -90,6 +92,7 @@ def verify(browser,previous):
             p.close()
             phone.goto('about:blank')
         flight,=(work/'Starlemetry-simulator/Flights').glob('flight-*.ndjson')
+        if source=='0.17':assert b'"bookmark":' in flight.read_bytes()
         prev['log']=(flight,digest(flight))
         print('PASS paired simulated phone and saved flight, MFD, instruments, action pins and display on',source)
         return old
@@ -111,6 +114,30 @@ def verify(browser,previous):
                 expect(phone.locator('#mfd')).to_be_visible()
                 expect(phone.locator('#mfBadge')).to_have_text('Locked')
                 assert pc('touch')['session']['device']
+                assert not pc('settings')['first']
+                if not repeat:
+                    auth={'X-Starlemetry':phone.evaluate('session.token')}
+                    assert phone.request.get(prev['url']+'api/vehicle',headers=auth).status==200
+                    assert phone.request.get(prev['url']+'api/settings/export',headers=auth).status==404
+                    assert phone.request.post(prev['url']+'api/settings/restore',headers=auth,data={}).status==404
+                    original=pc('settings/export')
+                    changed=dict(original,screen=dict(original['screen'],quality='eco'))
+                    preview=pc('settings/preview','POST',changed)
+                    assert preview['changes']==['display']
+                    pc('settings/restore?preview='+preview['token'],'POST',changed)
+                    prev['display']['quality']='eco'
+                    if 'plan' in prev:
+                        assert pc('plan')['revision']!=prev['plan']['revision']
+                        prev['plan']['revision']=pc('plan')['revision']
+                    if 'workspace' in prev:
+                        savedPages=pc('workspace/read','POST',dict(ship=ship))
+                        assert savedPages['revision']!=prev['workspace']['revision']
+                        prev['workspace']['revision']=savedPages['revision']
+                    assert pc('settings/export')==changed and pc('touch')['remembered']
+                    phone.reload()
+                    expect(phone.locator('#mfBadge')).to_have_text('Locked')
+                    print('PASS backup restored with a remembered phone, controls locked')
+                    p.reload()
                 assert digest(prev['log'][0])==prev['log'][1]
                 assert pc('updates')['simulator']
                 pc('updates/install','POST',status=409)

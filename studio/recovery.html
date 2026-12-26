@@ -1,0 +1,45 @@
+<dialog id="setupGuide" class="pcDialog" aria-labelledby="guideTitle">
+  <header><div><div class="label">Starlemetry · <!--APP_VERSION--></div><h2 id="guideTitle">Your first flight</h2></div>
+    <button class="icon close" aria-label="Close setup"></button></header>
+  <ol class="setupSteps">
+    <li><strong>Enable telemetry in Star Citizen</strong>
+      <p>Open Options → Comms, FOIP, VR &amp; Head Tracking.</p>
+      <dl><dt>Local Services Access</dt><dd>Local Only</dd><dt>Game Telemetry</dt><dd>Yes</dd></dl>
+      <p>For Ping and Server FPS, also enable Game Telemetry Debug Info.</p>
+    </li>
+    <li><strong>Connect on this PC</strong>
+      <p>Copy the game’s telemetry passphrase. Enter it in Starlemetry, then return to your character. Look for <b>Live</b> in the top bar.</p>
+      <button id="guideConnect" class="primary" aria-haspopup="dialog">Connect to game</button>
+    </li>
+    <li><strong>Pair a phone or tablet <small>Optional</small></strong>
+      <p>Use the same Wi-Fi and scan the code with your camera. The display starts locked. Only enable Game Telemetry Actions if you want to control the game.</p>
+      <button id="guidePair" class="plain" aria-haspopup="dialog">Pair device <span aria-hidden="true">→</span></button>
+    </li>
+  </ol>
+  <div class="pcFoot"><button id="guideRestore" class="plain" aria-haspopup="dialog">Restore settings</button><button id="guideSkip" class="plain">Skip setup</button></div>
+  <p class="pcResult" id="guideResult" role="status"></p>
+</dialog>
+<dialog id="recovery" class="pcDialog" aria-labelledby="recoveryTitle">
+  <header><div><div class="label">This PC · Settings</div><h2 id="recoveryTitle">Back up &amp; restore</h2></div>
+    <button class="icon close" aria-label="Close backup and restore"></button></header>
+  <div id="backupChoices">
+    <p>Save your flight and display preferences, instrument layouts, MFD pages, action pins and navigation in one file.</p>
+    <div class="backupActions">
+      <button id="saveBackup" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save backup</button>
+      <button id="loadBackup" class="plain"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M7 7l5-5 5 5M4 15v5h16v-5"/></svg>Choose backup</button>
+      <input type="file" id="settingsFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="pcNote">Pairings, portraits, pilot profiles, recordings and update preferences stay on this PC. Your passphrase and control permissions are never included.</p>
+    <button id="restoreUndo" class="plain" hidden>Review previous settings <span aria-hidden="true">→</span></button>
+    <p class="pcNote" id="undoNote" hidden>Starlemetry kept a copy from just before your last restore.</p>
+  </div>
+  <section id="reviewBackup" hidden>
+    <h3 id="backupSource" tabindex="-1"></h3>
+    <p class="pcNote" id="backupAreas"></p>
+    <table aria-label="Settings comparison"><thead><tr><th scope="col">Settings</th><th scope="col">Current</th><th scope="col">Backup</th></tr></thead><tbody id="backupRows"></tbody></table>
+    <p>Restore replaces these settings and reloads this dashboard. Reopen any other tabs and paired displays to refresh them. Your current settings will be saved for undo.</p>
+    <p class="pcNote">Only restore files you trust. Review button assignments before unlocking controls.</p>
+    <div class="pcFoot"><button id="backBackup" class="plain">Cancel</button><button id="applyBackup" class="primary">Restore &amp; reload</button></div>
+  </section>
+  <p class="pcResult" role="status" id="backupResult"></p>
+</dialog>

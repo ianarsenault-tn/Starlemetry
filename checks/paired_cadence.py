@@ -8,6 +8,8 @@ import os
 import socket
 import ssl
 import statistics
+import ctypes
+import time
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import urlparse
@@ -16,7 +18,26 @@ from playwright.sync_api import sync_playwright, expect
 from integration import CHROME, child, bridge_url
 from portable import check_files, extracted_build
 
-def measure(browser,archive):
+def bridge_cost(app):
+    # The only process sampled is the temporary launcher started by this test.
+    # https://learn.microsoft.com/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex
+    # https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes
+    class Counters(ctypes.Structure):
+        _fields_=[('size',ctypes.c_uint32),('faults',ctypes.c_uint32)]+[
+            (name,ctypes.c_size_t) for name in ('peak','working','peakPaged','paged',
+            'peakNonPaged','nonPaged','pagefile','peakFile','private')]
+    h=ctypes.c_void_p(int(app._handle))
+    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+    info=Counters()
+    info.size=ctypes.sizeof(info)
+    times=[ctypes.c_uint64() for _ in range(4)]
+    if not kernel.GetProcessTimes(h,*(ctypes.byref(t) for t in times)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    if not kernel.K32GetProcessMemoryInfo(h,ctypes.byref(info),info.size):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return time.perf_counter(),(times[2].value+times[3].value)/1e7,info.working/2**20,info.private/2**20
+
+def measure(browser,archive,resources=False,parked=False):
     version=archive.parent.name
     with extracted_build() as tmp,patch.dict(os.environ,TEMP=tmp,TMP=tmp,
             DOTNET_BUNDLE_EXTRACT_BASE_DIR=str(Path(tmp)/'runtime')):
@@ -68,14 +89,30 @@ def measure(browser,archive):
             assert not phone.evaluate('document.hidden')
             def sample(mode):
                 phone.wait_for_timeout(850)
+                if resources:
+                    start,cpu,_,_=bridge_cost(app)
                 phone.evaluate('samples.length=0')
                 phone.wait_for_timeout(5000)
                 times=phone.evaluate('samples.slice()')
                 spans=sorted(b-a for a,b in zip(times,times[1:]))
                 assert len(spans)>=3 and not errors,(mode,errors,len(spans))
+                detail=''
+                if resources:
+                    end,now,working,private=bridge_cost(app)
+                    reading=desktop.evaluate('''async()=> {
+                        const r=await fetch('/api/diagnostics',{headers:{'X-Starlemetry':key}});
+                        const {hz,interruptions,gaps}=await r.json();
+                        return {hz,interruptions,gaps};
+                    }''')
+                    detail=f'bridge CPU {100*(now-cpu)/(end-start):.1f}% of one core, working {working:.1f} MiB, private {private:.1f} MiB, SDK {reading}'
                 print(version,mode,'n',len(spans),'median',round(statistics.median(spans),1),
-                      'ms, max',round(max(spans),1),'ms',flush=True)
+                      'ms, max',round(max(spans),1),'ms',detail,flush=True)
             sample('MFD parked')
+            if parked:
+                phone.wait_for_timeout(12000)
+                sample('MFD settled')
+                phone.close();desktop.close()
+                return
             phone.tap('#mfd [data-screen=flight]')
             phase('cruise')
             sample('Flight cruise')
@@ -111,8 +148,10 @@ def measure(browser,archive):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archives',type=Path,nargs='+')
+    parser.add_argument('--resources',action='store_true',help='Also sample the Windows bridge process and SDK diagnostics.')
+    parser.add_argument('--parked-only',action='store_true',help='Compare startup and steady parked MFD costs without a flight.')
     args=parser.parse_args()
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=['--disable-background-networking'])
-        for path in args.archives:measure(browser,path.resolve())
+        for path in args.archives:measure(browser,path.resolve(),args.resources,args.parked_only)
         browser.close()
