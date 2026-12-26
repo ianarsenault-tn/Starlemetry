@@ -8,6 +8,8 @@ A second-screen companion for Star Citizen on Windows. Track a jump, see how muc
 
 [Screenshot gallery](https://starlemetry.com/screenshots/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](https://starlemetry.com/guide/) · [Features](docs/FEATURES.md)
 
+**Development builds** include [adaptive Flight](docs/USER-GUIDE.md#navigate-on-a-phone-or-tablet), [multi-page controls](docs/USER-GUIDE.md#organize-control-pages) and [Windows setup and updates](docs/USER-GUIDE.md#software-updates). See the [release plan](docs/RELEASE-PLAN.md) for local test results and the [website checklist](docs/RELEASE-SITE.md) for each new release.
+
 ## New in version 0.13.1
 
 **Reconnect without starting over.** If the PC goes offline, the phone keeps the saved pairing and tries again. Reopen your bookmark to see [Try again or Forget this PC](docs/screenshots/paired-recovery.png). Controls lock on reconnect. Check the game before repeating an interrupted command.

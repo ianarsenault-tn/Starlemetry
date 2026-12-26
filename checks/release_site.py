@@ -18,13 +18,21 @@ VERSION=r'(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){1,3}'
 def require(ok,message):
     if not ok:raise ValueError(message)
 
-def fetch(url):
+def fetch(url,*,release_asset=False):
     req=Request(url,headers={'User-Agent':'Starlemetry-site-check','Cache-Control':'no-cache'})
     with urlopen(req,timeout=15) as r:
-        require(r.status==200 and r.geturl()==url,'Unexpected URL or status for '+url)
+        # Only request release files at a validated GitHub URL. GitHub redirects to signed storage.
+        final=r.geturl()
+        require(r.status==200 and (final==url or release_asset and
+                final.startswith('https://release-assets.githubusercontent.com/')),'Unexpected URL or status for '+url)
         data=r.read(2_000_001)
         require(len(data)<=2_000_000,'Oversized response for '+url)
         return data.decode('utf-8-sig')
+
+def check_digest(name,expected,source):
+    fields=source.split()
+    require(len(fields)==2 and fields[1]==name and re.fullmatch('[0-9a-f]{64}',fields[0]) and
+            expected=='sha256:'+fields[0], 'Wrong digest or filename in '+name+'.sha256')
 
 def public():
     release=json.loads(fetch('https://api.github.com/repos/'+REPO+'/releases/latest'))
@@ -38,6 +46,8 @@ def public():
         require(asset['state']=='uploaded' and asset['size']>0 and
                 asset['browser_download_url']==RELEASES+'download/'+tag+'/'+name,'Check release asset '+name)
         assets[name]=asset['size']
+        if name in (ZIP,SETUP):
+            check_digest(name,asset.get('digest'),fetch(asset['browser_download_url']+'.sha256',release_asset=True))
     return tag[1:],assets
 
 def packages(folder):
@@ -46,8 +56,7 @@ def packages(folder):
         path=folder/name
         checksum=folder/(name+'.sha256')
         with path.open('rb') as f:
-            require(hashlib.file_digest(f,'sha256').hexdigest()==checksum.read_text().split()[0],
-                    'Checksum mismatch for '+name)
+            check_digest(name,'sha256:'+hashlib.file_digest(f,'sha256').hexdigest(),checksum.read_text())
         for file in (path,checksum):assets[file.name]=file.stat().st_size
     return assets
 
@@ -62,11 +71,13 @@ class Page(HTMLParser):
     def where(self,key):
         return [attrs for _,attrs in self.nodes if key in attrs]
 
-def validate(get,version,assets):
+def validate(get,version,assets,*,preview=False):
     require(re.fullmatch(VERSION,version),'Invalid version')
     tag='v'+version
     expected='Version '+version
     base=RELEASES+'download/'+tag+'/'
+    if tuple(map(int,version.split('.'))) >= (0,15):
+        require(SETUP in assets,'Windows setup is missing from this release')
     files=[ZIP,SETUP] if SETUP in assets else [ZIP]
     for name in files:
         require(assets.get(name) and assets.get(name+'.sha256'),'Missing download or checksum for '+name)
@@ -74,6 +85,7 @@ def validate(get,version,assets):
     for route in ROUTES:
         src=get(route)
         page=Page(src)
+        require(preview or 'data-release-preview' not in src,'Preview has no approved release date')
         def check(condition,message):
             if not condition:errors.append(route+' '+message)
         check(not any(s in src for s in ('â€','Â·','\ufffd','Ã¢')), 'possible text encoding error')
@@ -86,16 +98,25 @@ def validate(get,version,assets):
         links={a['href'] for a in page.where('href')}
         for ref in ['/download/','/guide/','/patch-notes/']:
             if route!=ref:check(ref in links,'missing navigation to '+ref)
+        if route!='/patch-notes/':
+            cache_versions=re.findall(r'(?:/media/[^"?]*\?v=v|/guide/guide\.(?:js|css)\?v=|/Starlemetry/blob/v)('+VERSION+r')',src)
+            check(all(number==version for number in cache_versions),'stale media, guide cache or source link')
         if route=='/guide/':
+            check(not re.search(r'\b[0-9a-fA-F]{64}\b',src),'replace copied hashes with the matching download checksum link')
+            check('.sha256' in src and '/download/' in links,'missing checksum instructions')
             check(f'class="guide-version">{version}<' in src,'guide version')
             if SETUP in assets:
                 check(SETUP in src and 'Install &amp; restart' in src,'missing current setup and update instructions')
+                check(all(s in src for s in ['workspaces.json','organize-control-pages','Flight display','Keep screen awake']),
+                      'check MFD and Flight instructions')
         elif route!='/patch-notes/':
             labels=re.findall(r'>Version ('+VERSION+r')<',src)
             check(labels and all(label==version for label in labels),'version labels')
         if route=='/patch-notes/':
+            check(src.count('data-tag="'+tag+'"')==1,'expected a single latest release entry')
             news=re.search(r'<article\b[^>]*data-tag="([^"]+)"[^>]*>(.*?)</article>',src,re.S)
             check(news and news[1]==tag and f'id="patch-title">{expected}<' in news[2],'latest patch notes')
+            if not preview:check(news and '<time datetime="' in news[2],'missing release date')
             check(news and base+files[-1] in news[2] and 'class="upgrade"' in news[2],'upgrade instructions and download')
         else:
             for href in links:
@@ -106,6 +127,10 @@ def validate(get,version,assets):
             check(any(node['href']=='/patch-notes/' for node in page.where('data-release')),'missing local notes')
             size=int(assets[files[-1]]/1048576+.5)
             check(f'data-size>{size} MiB<' in src,'incorrect primary download size')
+            if SETUP in files:
+                check(any(a['href']==base+SETUP for a in page.where('data-setup')),'installer link missing')
+                if route=='/download/':
+                    check(f'data-zip-size>{int(assets[ZIP]/1048576+.5)} MiB<' in src,'incorrect ZIP size')
             if route=='/download/':
                 for name in files:
                     check(base+name in links and base+name+'.sha256' in links,'download or checksum missing for '+name)
@@ -122,10 +147,12 @@ def main():
     where=parser.add_mutually_exclusive_group(required=True)
     where.add_argument('--site',type=Path,help='Staged gh-pages checkout, independent of the application repository')
     where.add_argument('--live',action='store_true',help='Compare public HTML with GitHub latest')
+    parser.add_argument('--preview',action='store_true',help='Allow undated notes in a staged local preview only')
     parser.add_argument('--public-release',action='store_true',help='Check a local site against GitHub latest')
     parser.add_argument('--expected-tag',help='Fail if the stable release has not advanced to this tag')
     parser.add_argument('--wait',type=int,default=0,help='Retry for at most this many seconds during publication')
     args=parser.parse_args()
+    if args.preview and (args.live or args.public_release):parser.error('Preview is for unpublished local packages only')
     app=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
     end=time.monotonic()+max(0,args.wait)
     while True:
@@ -138,7 +165,7 @@ def main():
                 if path.endswith('/'):file=file/'index.html'
                 return file.read_text(encoding='utf-8-sig')
             if args.site:require(read('/CNAME').strip()=='starlemetry.com','Restore Pages custom domain')
-            validate(read,version,assets)
+            validate(read,version,assets,preview=args.preview)
             return 0
         except (ValueError,KeyError,OSError) as exc:
             print('Site verification failed:',exc,file=sys.stderr,flush=True)

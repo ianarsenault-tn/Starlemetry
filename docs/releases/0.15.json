@@ -1,0 +1,15 @@
+{
+  "title": "Build your own cockpit",
+  "changes": [
+    ["Organize your controls", "Keep up to six pages per vehicle. Move a button between pages, start with a template or import a layout from a friend. Review the assignments before saving. Updates from another display lock your controls."],
+    ["Follow your flight", "On a paired phone or tablet, Flight can show a 3D destination during quantum travel and switch to precision landing on approach. Tap Auto to lock a view, adjust warnings or keep a supported screen awake."],
+    ["Install once", "Windows setup adds a Start menu entry. Review a new release at startup or check Flight settings → Updates. Choose a smaller patch when your installed models match. The portable ZIP is still available."]
+  ],
+  "image": "mobile-quantum",
+  "caption": "A jump to Wiley Flats shows its parent moon, Wala. This example uses simulated telemetry.",
+  "links": [
+    ["Organize pages", "organize-control-pages"],
+    ["Mobile Flight", "navigate-on-a-phone-or-tablet"]
+  ],
+  "upgrade": "Save your flight, choose Exit and run setup once with the same Windows account. Launch Starlemetry from Start. Check your settings and flights before retiring the old folder. Reload the paired display in its original browser and keep its site data. Controls reconnect locked."
+}

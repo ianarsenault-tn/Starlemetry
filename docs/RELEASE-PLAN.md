@@ -69,6 +69,10 @@ On the packaged 0.15 build, the Windows simulator and headless browsers passed l
 - The first website check at 9be27c6f57d017074ef990b88790ee51417bc119 checked all six routes but missed a stale inline ZIP hash in the 0.13.1 guide. The ZIP, GitHub asset digest and checksum file agreed. A separate guide correction links to the checksum file. The local check intentionally rejected that site against development 0.15. The read-only release workflow is staged locally. Check it on GitHub after publication.
 - Before release, verify a real signed or unsigned installer handoff from a published test package on a disposable Windows profile, Windows publisher prompts, Start menu registration, restart, Installed apps removal and rollback. The automated installer runs in verification mode and skips OS integration. Physical iPhone and game tests remain deferred. The running installation and live services were left alone.
 
+### Website preview
+
+The Pages preview in the separate site checkout at **d925c69** follows the standalone 0.13.1 checksum correction **0658439**. Neither commit is a deployment. The new release check accepted the corrected 0.13.1 checkout against the public package and rejected the old guide. All six 0.15 routes passed a local package comparison. Headless Chromium checked 1440, 390 and 320 pixel widths with an offline API, gallery filtering, guide search and fragment links. Simulated GitHub responses verified complete stable updates and rejected a missing checksum, wrong download URL and prerelease. A disposable second release retained prior notes, dates and package links. The publication check rejected an undated preview.
+
 ### Paired display cadence
 
 Median request intervals in milliseconds across the same four foreground loopback simulator sequences. Each sample contained 26 or 27 intervals. These measurements cover polling cadence only.

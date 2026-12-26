@@ -3,6 +3,9 @@ name: Check Starlemetry.com against the published release
 on:
   release:
     types: [published]
+  # Catch stale pages if a publication event was missed or the site changed later.
+  schedule:
+    - cron: '23 12 * * 2'
   workflow_dispatch:
 
 permissions:
@@ -10,7 +13,7 @@ permissions:
 
 jobs:
   verify-public-pages:
-    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    if: github.event_name != 'release' || !github.event.release.prerelease
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -20,4 +23,4 @@ jobs:
       - name: Check the public release and allow time for Pages deployment
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: python3 -B checks/release_site.py --live --expected-tag "$RELEASE_TAG" --wait 900
+        run: python3 -B checks/release_site.py --live --expected-tag "$RELEASE_TAG" --wait "${{ github.event_name == 'release' && 900 || 0 }}"
