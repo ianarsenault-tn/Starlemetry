@@ -279,6 +279,39 @@ const shots=[
     "A simulator profile compared with the settings in a backup file before restoring.",
     "setup",
     "png"
+  ],
+  [
+    "flight-assistant",
+    "Flight assistant",
+    "Readiness, automatic recording, voice warnings and privacy options on the PC.",
+    "setup"
+  ],
+  [
+    "route-preview",
+    "Route sharing",
+    "Review Wiley Flats, Area18 and Port Tressler before replacing the current route.",
+    "map",
+    "png"
+  ],
+  [
+    "exploration-journal",
+    "Exploration journal",
+    "Location notes for Wiley Flats on Wala and a saved entry for Area18.",
+    "map"
+  ],
+  [
+    "local-mineables",
+    "Local mineables",
+    "Hadanite highlighted on Aberdeen in the hand tool section of the area report.",
+    "map",
+    "png"
+  ],
+  [
+    "manage-flights",
+    "Manage flights",
+    "Select individual flights or choose Delete all flights before reviewing the confirmation.",
+    "flight",
+    "png"
   ]
 ];
 const one=q=>document.querySelector(q);
