@@ -265,6 +265,20 @@ const shots=[
     "A simulated flight debrief with two bookmarks and shortcuts to recorded flight highlights.",
     "flight",
     "png"
+  ],
+  [
+    "setup-guide",
+    "Your first flight",
+    "The checklist for connecting local telemetry, restoring settings or pairing a display.",
+    "setup",
+    "png"
+  ],
+  [
+    "settings-backup",
+    "Back up and restore",
+    "A simulator profile compared with the settings in a backup file before restoring.",
+    "setup",
+    "png"
   ]
 ];
 const one=q=>document.querySelector(q);
@@ -277,7 +291,7 @@ function reveal(image){
     image.animate([{opacity:.34,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
 }
 for(const img of all('#heroImage,#featureImage,#largeImage'))img.addEventListener('load',()=>reveal(img));
-const bundled='v0.17';
+const bundled='v0.18';
 const url=i=>'/media/'+shots[i][0]+'.'+(shots[i][4]||'jpg')+'?v='+bundled;
 const hero=one('#heroImage');
 const gallery=one('.gallery');
