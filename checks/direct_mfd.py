@@ -316,6 +316,8 @@ def run(pc_browser,phone_browser):
         else: raise AssertionError("Did not resume")
         phone.reload()
         expect(phone.locator('#mfd')).to_be_visible(timeout=30000)
+        # Wait for the PC to finish refreshing the resumed pairing.
+        expect(desktop.locator('#touchAllow')).to_be_enabled()
         desktop.click('#touchUnpair')
         expect(desktop.locator('#touchSetup')).to_be_visible()
         assert not state()['remembered'] and not state()['session']

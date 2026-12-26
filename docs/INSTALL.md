@@ -17,6 +17,8 @@ Already extracted the ZIP? Start with [First launch](#first-launch). To finish a
 3. Run setup, leave **Add a desktop shortcut** checked if you want one, and choose **Install**. Follow your Windows security policy. Starlemetry installs for your account.
 4. Choose **Open Starlemetry**. Next time, open **Starlemetry** from Start. An old portable shortcut will still launch the old copy.
 
+**Already using 1.0?** Open **Flight settings → Updates → Check now** or select **Review** when prompted at startup. Choose **Download patch** if available. Finish recording and disconnect before **Install & restart**. The installer adds Starlemetry to Start. To stay portable, extract the latest ZIP into a new folder instead.
+
 Upgrading from **0.13.1** takes one manual installation. Choose **Starlemetry-Setup-x64.exe** even if you see a smaller patch in the download list. Your saved files stay under the same Windows profile. Leave the old folder in place until you have checked your new installation. Patches are for the in-app updater only.
 
 ## Download and extract

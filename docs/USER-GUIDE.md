@@ -6,7 +6,11 @@ For your first session, open **Starlemetry** from Start or **Starlemetry.exe** i
 
 On the PC, use **Flight settings → Updates** to check for a stable release, read its notes, or turn **Check at startup** on or off. If you see an update notice, select **Review** or **Later**. Checking does not download an installer. You can continue using the installed version offline.
 
-If you used 0.13.1, run **Starlemetry-Setup-x64.exe** once under the same Windows account. For later releases, choose the smaller patch in **Updates** when offered. A full setup download includes all the models. Finish recording and disconnect before **Install & restart**. Launch the new version from Start and reconnect to the game. A remembered display uses the same browser and reconnects with controls locked. Keep its saved site data. To stay portable, update with a fresh ZIP.
+**From 1.0.** Choose **Review** on the startup notice or open **Flight settings → Updates → Check now**. Select **Download patch** when offered. Starlemetry reuses your models if they match. Otherwise, choose the full installer. Save your flight, stop recording and disconnect from the game before choosing **Install & restart**. Check the new version in **Updates**, then reconnect.
+
+**Remembered displays.** Reload the phone or tablet in the same browser. Keep its site data. Controls reconnect locked. The 1.0.1 mobile fix keeps your approach readings and touchdown summary together during a continuous descent.
+
+**Portable and older versions.** The in-app installer creates a Start menu installation under your Windows account. To stay portable, extract the latest ZIP to a new folder. From 0.13.1, run **Starlemetry-Setup-x64.exe** once under the same Windows account.
 
 Saved instrument layouts, paired device access and recordings stay in your Windows profile. The desktop remembers the descent warning threshold, callout settings, automatic combat view, animation preference and collapsed navigation. Set those choices once on the new build if your older version reset them at launch.
 

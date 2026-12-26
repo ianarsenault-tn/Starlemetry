@@ -37,6 +37,8 @@ def run(browser,phone_browser,engine,exe):
         else:raise AssertionError('No parked frame')
         p.keyboard.press('v')
         expect(p.locator('#mfShip')).to_contain_text('Light freighter')
+        # The vehicle name can arrive before its editable layout.
+        expect(p.locator('#mfEdit')).to_be_enabled()
         p.focus('#mfEdit')
         p.keyboard.press('Enter')
         expect(p.locator('#mfScope')).to_be_focused()

@@ -27,14 +27,15 @@ def verify(browser,previous):
         page.set_default_timeout(9500)
         page.goto(base)
         return page,session(page,base)
+    trusted={'f1ce79fe64edcd37d376a80ba0c22f4236f74cb60d8e981d420015cc62b5b225':'0.13.1',
+             '3d3ce29af4b0dbb17cbddec1ac9d63ac3d4927b09d5da1cc99c3d9a9978de833':'0.15',
+             'fda8d99b2dfef158e6712a1e6f26ad8c1fcd4c51b21390b510aa24ed9c4a8e4b':'0.16',
+             '09f00971285c1e5d236db0358b882f64bac45008ab9f76655054eb058c2180af':'0.17',
+             'ce78dc412f3713645921e5d36250c5e521e5afa7fc5cb384b03bad2eb8d9002a':'0.18',
+             'dc3d22e86ccd56f1fbfd3c9442c94e12a627bce40082c3ad305135b822f84451':'0.19',
+             '20d7e7860115303b4c64350e7c694b24984f1eaad1d90e3a6acaa3ee4e477b8b':'1.0'}
+    source=trusted[digest(previous)]
     def before(work):
-        trusted={'f1ce79fe64edcd37d376a80ba0c22f4236f74cb60d8e981d420015cc62b5b225':'0.13.1',
-                 '3d3ce29af4b0dbb17cbddec1ac9d63ac3d4927b09d5da1cc99c3d9a9978de833':'0.15',
-                 'fda8d99b2dfef158e6712a1e6f26ad8c1fcd4c51b21390b510aa24ed9c4a8e4b':'0.16',
-                 '09f00971285c1e5d236db0358b882f64bac45008ab9f76655054eb058c2180af':'0.17',
-                 'ce78dc412f3713645921e5d36250c5e521e5afa7fc5cb384b03bad2eb8d9002a':'0.18',
-                 'dc3d22e86ccd56f1fbfd3c9442c94e12a627bce40082c3ad305135b822f84451':'0.19'}
-        source=trusted[digest(previous)]
         version=tuple(map(int,source.split('.')))
         with zipfile.ZipFile(previous) as z:z.extractall(work)
         old=work/'Starlemetry'
@@ -177,11 +178,13 @@ def verify(browser,previous):
         assert not errors,errors
         print('PASS original device rejoined locked without a code, profile and flight retained, startup preference and choices persisted')
     managed=None
-    if digest(previous)=='dc3d22e86ccd56f1fbfd3c9442c94e12a627bce40082c3ad305135b822f84451':
+    installers={'0.19':'bae4b68d1a77a1ec6214c6d75d2b123c97bc6ce1b1c404edab46105531bcfe1f',
+                '1.0':'121656fc50383e0714839573400001511bd7b55a8ae59b476b8f7e6e6fd38295'}
+    if source in installers:
         old_setup=previous.parent/'Starlemetry-Setup-x64.exe'
-        assert digest(old_setup)=='bae4b68d1a77a1ec6214c6d75d2b123c97bc6ce1b1c404edab46105531bcfe1f'
+        assert digest(old_setup)==installers[source]
         def verify_switch(exe,rollback):
-            version='0.19' if rollback else VERSION
+            version=source if rollback else VERSION
             with child(exe,'--no-browser','--simulator') as app:
                 p,pc=desktop(app,version)
                 for route in routes:assert pc(route)==prev[route],route
