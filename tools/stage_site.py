@@ -24,11 +24,14 @@ def replace_one(source,pattern,html):
 def refresh_guide(source):
     # Reuse the wording that ships in the app. Never copy embedded screenshot data.
     body=guide.render('USER-GUIDE.md')
-    for key,start,end in (
+    sections=[
         ('updates','<h2 id="software-updates">Software updates</h2>','<h2 '),
         ('pages','<h3 id="organize-control-pages">Organize control pages</h3>','<h3 '),
         ('exchange','<h3 id="share-or-import-a-layout">Share or import a layout</h3>','<p>For live input,'),
-        ('adaptive','<p>Choose <strong>Flight</strong> for adaptive instruments.', '<p>Choose <strong>Star map</strong>')):
+        ('adaptive','<p>Choose <strong>Flight</strong> for adaptive instruments.', '<p>Choose <strong>Star map</strong>')]
+    if '<!-- guide:planning -->' in source:
+        sections.append(('planning','<h3 id="save-places-and-plan-a-trip">Save places and plan a trip</h3>','<h2 '))
+    for key,start,end in sections:
         i=body.index(start)+(0 if key=='adaptive' else len(start))
         content=body[i:body.index(end,i)].strip()
         require(content and 'data:image' not in content, 'Review the '+key+' section of the guide')

@@ -86,6 +86,15 @@ def measure(browser,archive):
             if phone.locator('#mfMode').count():
                 expect(phone.locator('#mfVista')).to_have_attribute('data-model','Wala',timeout=18000)
             sample('Flight quantum')
+            phone.tap('#mfd [data-screen=map]')
+            phone.fill('#mapSearch','Wiley Flats')
+            phone.press('#mapSearch','Enter')
+            expect(phone.locator('#mapOverlay')).to_have_attribute('data-loaded','Models/Wala.glb',timeout=18000)
+            sample('Map Wala')
+            if phone.locator('#planOpen').is_visible():
+                phone.tap('#planOpen')
+                expect(phone.locator('#planStatus')).to_contain_text('Advisory')
+                sample('Map planner')
             phone.close()
             desktop.close()
 

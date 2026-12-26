@@ -28,12 +28,14 @@ def verify(browser,previous):
         page.goto(base)
         return page,session(page,base)
     def before(work):
-        assert digest(previous)=='f1ce79fe64edcd37d376a80ba0c22f4236f74cb60d8e981d420015cc62b5b225'
+        trusted={'f1ce79fe64edcd37d376a80ba0c22f4236f74cb60d8e981d420015cc62b5b225':'0.13.1',
+                 '3d3ce29af4b0dbb17cbddec1ac9d63ac3d4927b09d5da1cc99c3d9a9978de833':'0.15'}
+        source=trusted[digest(previous)]
         with zipfile.ZipFile(previous) as z:z.extractall(work)
         old=work/'Starlemetry'
         with child('checks/bin/Release/net10.0/win-x64/Simulator.exe') as sim,child(old/'Starlemetry.exe','--no-browser','--simulator') as app:
             assert 'ready' in sim.stdout.readline()
-            p,pc=desktop(app,'0.13.1')
+            p,pc=desktop(app,source)
             p.click('#signal')
             p.get_by_role('button',name='Start simulator').click()
             sim.stdin.write('parked\n');sim.stdin.flush()
@@ -43,6 +45,14 @@ def verify(browser,previous):
             else:raise AssertionError('No simulator signal')
             pc('record/start','POST')
             pc('mfd','POST',dict(ship=ship,slots=slots))
+            if source=='0.15':
+                snap=pc('workspace/read','POST',dict(ship=ship))
+                pages=[dict(title='Docking',slots=slots),dict(title='Cruise',slots=list(reversed(slots)))]
+                pc('workspace/save','POST',dict(ship=ship,revision=snap['revision'],pages=pages))
+                prev['workspace']=pc('workspace/read','POST',dict(ship=ship))
+                vehicle=prev['workspace']['vehicle']
+                assert [row['title'] for row in vehicle]==['Docking','Cruise']
+                assert vehicle[0]['slots'][0]['label']==vehicle[1]['slots'][11]['label']=='Gear'
             pc('instruments?ship='+ship,'POST',['ping','speed'])
             pc('action-pins','POST',['v_deploy_landing_system'])
             pc('display','POST',dict(quality='high',finalApproach=False,showPortrait=False,portrait=None,
@@ -76,7 +86,7 @@ def verify(browser,previous):
             phone.goto('about:blank')
         flight,=(work/'Starlemetry-simulator/Flights').glob('flight-*.ndjson')
         prev['log']=(flight,digest(flight))
-        print('PASS paired simulated phone and saved flight, MFD, instruments, action pins and display on 0.13.1')
+        print('PASS paired simulated phone and saved flight, MFD, instruments, action pins and display on',source)
         return old
     def after(work,exe):
         phone=prev['phone']
@@ -84,6 +94,9 @@ def verify(browser,previous):
             with child(exe,'--no-browser','--simulator') as app:
                 p,pc=desktop(app,VERSION)
                 for route in routes:assert pc(route)==prev[route],route
+                if 'workspace' in prev:
+                    assert pc('workspace/read','POST',dict(ship=ship))==prev['workspace']
+                    print('PASS saved multi-page vehicle layout unchanged')
                 saved=pc('touch')['session']
                 assert saved['url']==prev['url'] and saved['code'] is None and saved['fingerprint']==prev['fingerprint']
                 phone.goto(prev['url'])

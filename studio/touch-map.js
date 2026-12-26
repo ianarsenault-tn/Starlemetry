@@ -59,7 +59,7 @@ async function binary(file,signal){
   chain=load.catch(()=>{});
   return load;
 }
-const map=setupNavigation({trigger:null,thumbnailUrl,onClose(){
+const map=setupNavigation({trigger:null,thumbnailUrl,planRequest:plans?request:null,onClose(){
   cancelAnimationFrame(animation);
   canvas.remove();canvas.width=canvas.height=1;
   recent=lastDecision=null;
@@ -70,7 +70,7 @@ const close=dialog.querySelector('.close');
 close.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg>';
 close.onclick=()=>dialog.close();
 dialog.querySelector('.mapHint').textContent='Drag to rotate · Pinch to zoom';
-dialog.querySelector('#mapWaypoint small').textContent='Device waypoint';
+if(!plans)dialog.querySelector('#mapWaypoint small').textContent='Device waypoint';
 // Keep the globe prominent in portrait. Typing reveals the directory, while
 // selecting a location returns the space to the map and dismisses the keyboard.
 const find=dialog.querySelector('.mapFind'),browse=document.createElement('button');

@@ -31,9 +31,18 @@ Press **M** in Starlemetry or select the orbit icon beside the Action deck. The 
 3. On a world, open **Nearby** for moons and stations, **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Select a Lagrange point, then its station in the list. **Reference only** indicates geometry without an indexed station. These points may be unavailable as jump targets in the game.
 4. Use **All POIs** at the top right of a planet or moon to show or hide its surface pins. The counter shows how many sites have coordinates. Icons in the list and on the globe identify categories such as mining, medical and security. Category labels are based on names and do not confirm current services. Rotate the globe to see the far side or zoom in to reveal more names. Selecting a site highlights it in both views. The switch stays in the same position as you browse other worlds in this tab.
 5. Choose a pin or select a location in **POIs** to read its details below the map. A **Mapped** site rotates into view. Distances between sites follow an approximate surface arc. **Area only** entries, including station facilities, open their parent model. You can still look up locations and read details with pins off. Terrain and orbit spacing are illustrative.
-6. Choose **Set waypoint**. The gold waypoint stays in this tab while you browse or return to flight. Select its name to revisit it or use **Clear waypoint** to remove it. Reloading or closing the tab clears it. Choose your actual route in Star Citizen.
+6. Choose **Set waypoint** to replace the active stop. Select the gold waypoint to revisit it. Choose **Clear waypoint** to remove the last stop. If you have more stops, **Next stop** advances the list. Starlemetry never changes your route in the game.
 
 When connected, select **Reported location** to focus on your last reported area. Choose **Follow** in the top bar to follow the quantum target during a jump and the reported area otherwise. Browsing, searching or closing the map turns Follow off. If the target is unknown it still appears by name. Cyan and gold arcs connect known locations in the same view. They show relationships only. Travel time and distance come from the game, and Starlemetry does not calculate a player position along the line. Replay uses recorded locations.
+
+### Save places and plan a trip
+
+1. Open a destination and select **Plan** in the upper left of the map. The sheet shows the selected location. Opening it pauses Follow so you can work on the place you chose.
+2. Choose **Save place**. Open **Saved** and tap the star beside a location to add it to **Favorites**. Choose the name to reopen it on the map. Removing a saved place also removes its star. It keeps any planned stop.
+3. Choose **Add stop** at a destination or use the plus button beside a saved place. The first of up to 12 different stops becomes the active waypoint. Use the arrows to reorder them and the cross to remove a stop. To keep your current waypoint and add another, use **Add stop**.
+4. Select the gold waypoint to see the active stop. After you arrive, choose **Next stop** or use the arrow beside the waypoint. Stops advance only when you choose. Check jump access, fuel and the actual course in Star Citizen.
+
+The PC saves up to 64 places, favorites and your route. A paired display can view and change them even when game controls are off. Updates appear within a few seconds while the map is open. If someone saves first or a connection drops, choose **Refresh** in Plan and check the saved result before editing again. If Plan is missing on a phone, update the PC and reload the paired browser. With an older PC, the phone waypoint lasts only for that tab.
 
 ## Use the action deck
 
@@ -143,7 +152,7 @@ Choose **Flight** for adaptive instruments. Tap **Auto** at the top to open **Fl
 - **Flight warnings** can flag gear up during a low approach, high descent rate below 150 m and low hydrogen or quantum fuel. Adjust each warning in **Flight display**. These messages are advisory and never send commands.
 - **Keep screen awake** is optional and applies across tabs while the page is visible. Check its status in **Flight display**. Device power settings may override it. Preferences stay in this browser when storage is available.
 
-Choose **Star map** for the interactive map. Drag to rotate, pinch to zoom and tap a world or station to inspect it. In portrait orientation, use **Browse** or tap the search field to open the directory. Select **POIs** to read about a site. **Set waypoint** places a pin on this device until you clear it or reload. It does not change the PC waypoint or your in-game route. Use the arrow icon to follow a recognized location or quantum target.
+Choose **Star map** for the interactive map. Drag to rotate, pinch to zoom and tap a world or station to inspect it. In portrait orientation, use **Browse** or tap the search field to open the directory. Select **POIs** to read about a site. **Set waypoint** updates the same personal waypoint as the PC. Open **Plan** for saved places, favorites and advisory stops. Use the arrow icon to follow a recognized location or quantum target.
 
 **How it connects.** Starting or reconnecting needs internet access. Cloudflare serves the interface and passes encrypted connection details between browsers. It can see connection metadata such as IP addresses, timing and a random room identifier. The pairing code, vehicle readings, layouts, models and commands travel directly over the encrypted WebRTC connection. While the map is open, the PC shares recognized map locations and quantum targets with available travel estimates. The first time you open the web map it downloads the viewer and directory. Reloading the page requires internet access again.
 

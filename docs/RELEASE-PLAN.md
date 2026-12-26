@@ -16,7 +16,7 @@ Refresh [Starlemetry.com](https://starlemetry.com/) with each stable release, in
 | --- | --- | --- |
 | 0.14 · Locally verified | Adaptive Flight on a phone or tablet, manual lock, precision landing, quantum destination models, warning preferences, optional screen wake and keyboard help | [Cockpit verification](#cockpit-verification) |
 | 0.15 · Locally verified | Windows setup and updates brought forward, multiple MFD pages, touch editing, presets by vehicle and layout exchange | [MFD workspace verification](#mfd-workspace-verification) and [installation and website checks](#installation-and-website-checks) |
-| 0.16 | Save favorites, plan advisory multi-stop routes and sync personal waypoints. Expand the [POI directory and mining overlay](MAP-EXPANSION.md) | Verify parent bodies, coordinate sources and resource filters, waypoint conflicts, offline access and parity across displays |
+| 0.16 · In development | Save favorites, plan advisory multi-stop routes and sync personal waypoints. Expand the [POI directory and mining overlay](MAP-EXPANSION.md) | [Navigation verification](#navigation-verification). Verify parent bodies, coordinate sources and resource filters, offline access and parity across displays |
 | 0.17 | Prioritize alerts, review flight analytics, record and replay | Check alert timing, legacy recordings, interrupt recovery, time seeking and silent read-only playback |
 | 0.18 | Guided setup, settings backup, restore and packaging refinements | Test clean install, upgrade, rollback, export and restore with disposable profiles containing existing settings, pairings and recordings |
 | 0.19 | Resolve release blockers, improve accessibility and performance | Repeat the pairing and gameplay matrix, review privacy and compatibility, measure CPU, memory and telemetry cadence and document open issues |
@@ -85,3 +85,34 @@ Median request intervals in milliseconds across the same four foreground loopbac
 | Quantum | 182.5 | 182.1 | 182.1 |
 
 The observed maxima across all four samples were 185.7, 185.7 and 183.7 ms respectively. The simulator does not perform a background release lookup. Measure startup and downloads in the Windows release rehearsal as well.
+
+## Navigation verification
+
+The first 0.16 development package adds advisory plans, synchronized personal waypoints and saved destinations. It does not yet include the mining layer or expanded POI data. Continue to use the [map expansion criteria](MAP-EXPANSION.md) for those. Do not publish these packages as final.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows ZIP | 666,671,748 | 9400009c00fbe9adbe1888fed2d72e4cfe3c1428af4095fd72879042ca40d720 |
+| Setup | 666,796,032 | fc4c14fdb871c58f3d0018abd26f9b38b80a7ca5340e49240ee6d7c6df14d255 |
+| Patch | 63,355,904 | 3621ae821eb915e328565ada6793f5ff2b279b7ef5fcd39769f8fcae2ba13bd0 |
+
+- The isolated packaged Windows suite passed, including local HTTPS and emulated pairing with a direct WebRTC channel. Saved Wiley Flats on Wala, added Area18 and Port Tressler, starred, reordered and advanced stops manually. View only allowed plan changes with no game commands. Checked six phone and tablet sizes with 44 pixel minimum targets in the planner.
+- The current catalog has 981 selectable IDs. The bridge builds its allowlist from the same resolver as the displays. Entries are tied to the pinned model order and normalized local names. Preserve these IDs or migrate the stored data when retiring or renaming locations. The test used a full 64-place list, 64 stars and 12 stops. Invalid IDs, duplicates, unauthorized reads and writes, too many destinations, oversized input and unknown fields were rejected. A lost save stayed unconfirmed until refresh. A stale save could not replace newer data. The plan survived a dashboard reload and a launcher restart. A damaged file was retained for recovery.
+- The offline development viewer also passed navigation through all three systems, orbit selection, site details and small layouts. It keeps the original tab-only waypoint when a PC bridge is absent.
+- Both the published 0.13.1 ZIP and the pinned 0.15 development ZIP passed the local upgrade rehearsal to this build. Unpacked setup and patch files matched all 469 files from the new ZIP. The remembered HTTPS display resumed locked without entering a code. Previous layouts, action pins and a flight recording survived. The two-page vehicle preset from 0.15 matched the complete saved workspace before and after another restart. Windows setup ran only in its isolated verification mode. A separate test confirmed the remembered WebRTC pairing from 0.13.1 resumed locked without a code on this package using a local Worker emulator.
+- Pages preview **1e9b477** carries forward the unpublished 0.15 changes without adding a fictitious public release. The hosted guide preview includes the packaged plan instructions. Browser checks passed at 320, 390 and 1440 pixels. The 0.13.1 maintenance correction is independently staged. The preview and workflow require publication before the checks run on GitHub.
+
+### Navigation polling comparison
+
+Foreground loopback HTTPS polling medians in milliseconds, with 26 or 27 intervals per phase. All builds used the same simulator, Windows host and browser size as the prior comparison. Every archive passed the model integrity check.
+
+| State | 0.13.1 | 0.15 | 0.16 |
+| --- | ---: | ---: | ---: |
+| Parked MFD | 182.6 | 182.6 | 182.6 |
+| Cruise | 183.0 | 182.5 | 182.6 |
+| Approach | 182.5 | 182.5 | 182.6 |
+| Quantum | 182.5 | 181.9 | 182.1 |
+| Wala on map | 182.2 | 182.4 | 182.5 |
+| Planner open | — | — | 182.5 |
+
+Maximum observed intervals were 186.1, 183.6 and 184.4 ms respectively. The samples measure browser polling times only. Physical devices, real Wi-Fi, game performance, command latency and operating-system installer integration remain separate tests.

@@ -94,7 +94,7 @@ The Windows launcher and setup are unsigned. Windows may ask you to verify the p
 
 ## Update or remove
 
-Touch layouts live in `workspaces.json` (older layouts in `mfd.json`) and an optional public RSI profile lives in `pilot.json` in the data folder below. Pairing codes and unlocked controls are temporary. **Remember this device** saves the connection under your Windows account. **Pause sharing** before taking the PC to a different network. Choose **Unpair** to remove access before uninstalling.
+The PC stores saved destinations, favorites and advisory stops in `navigation.json`. Paired browsers can read and update this plan even in View only. Touch layouts live in `workspaces.json` (older layouts in `mfd.json`) and an optional public RSI profile lives in `pilot.json` in the data folder below. Pairing codes and unlocked controls are temporary. **Remember this device** saves the connection under your Windows account. **Pause sharing** before taking the PC to a different network. Choose **Unpair** to remove access before uninstalling.
 
 1. Select **Review** in the update notice or open **Flight settings → Updates** and select **Check now**. Use **Later** to keep flying. **Check at startup** is optional and checks GitHub for a stable release without sending your game or pairing data.
 2. Read **Patch notes**. Choose **Download patch** to reuse matching models, or **Full installer** to replace the complete set. If model files have changed or are missing, download the full setup when offered. You can cancel a download.

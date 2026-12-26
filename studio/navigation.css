@@ -197,3 +197,76 @@
   #mapPin svg,.mapItem i{display:none}
   .mapSelection{flex-wrap:wrap;gap:3px}
 }
+
+/* Personal navigation stays in one focused sheet, clear of the instrument strip. */
+#starMap #planOpen{
+  position:absolute;left:var(--edge);top:14px;display:flex;align-items:center;gap:9px;padding:0 14px;
+  height:46px;min-width:44px;color:#e0f1ff;background:#06182ced;border:1px solid #38627f;
+  font-size:15px;font-weight:600
+}
+#starMap #planOpen[hidden],#planDialog [hidden],#planCount[hidden]{display:none}
+#planOpen svg,#planDialog svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#planOpen svg{color:#2de6ff}
+#planCount{font:700 13px var(--mono);color:#ffbe67}
+#planOpen:not([hidden])~#mapNotice{top:72px}
+#planNotice{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);max-width:90%;width:max-content;padding:10px 14px;border:1px solid #ac7430;background:#251b12;color:#ffcb87;border-radius:6px;font-size:14px;pointer-events:none}
+#starMap #planOpen.planIssue{border-color:#ffbd64;color:#ffbd64}
+#starMap #planDialog{
+  position:fixed;inset:0;margin:auto;padding:0;max-width:none;max-height:none;
+  width:min(490px,calc(100vw - 24px));height:min(640px,calc(100dvh - 28px));
+  background:linear-gradient(145deg,#0d253b,#05111f 65%);border:1px solid #315473;
+  border-radius:16px;overflow:hidden;color:#e5f4ff;box-shadow:0 24px 84px #0009;
+  text-align:left;font:400 15px/1.42 "Segoe UI",system-ui,sans-serif
+}
+#planDialog::backdrop{background:#000712b8}
+#starMap #planDialog[open]{display:flex;flex-direction:column}
+#planDialog .planHead,#planDialog #planActions,#planDialog .planTabs,#planDialog .planRow,#planDialog .planFoot{display:flex;align-items:center}
+#planDialog button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:none;border:0;color:#abc9df;padding:0 6px;gap:4px;font-weight:600;font-size:14px;flex:none}
+#planDialog button:enabled:hover,#planDialog button:focus-visible{background:#12354c;color:#67eaff}
+#planDialog button:disabled{opacity:.34}
+#planDialog .planHead{justify-content:space-between;padding:12px 12px 8px 22px}
+#planDialog h2{margin:0;color:#f1f9ff;font-size:24px;letter-spacing:-.045em;line-height:1.15}
+#planDialog .planPick{margin:0 20px 8px;padding:14px 16px;background:#081726;border:1px solid #22415a;border-radius:9px;min-width:0}
+#planDialog small,#planDialog strong{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#planDialog small{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8dabbf}
+#planDialog strong{font-size:16px;line-height:1.6;font-weight:600;letter-spacing:-.01em;color:#e5f4ff}
+#planDialog .planPick strong{font-size:21px}
+#planDialog #planActions{gap:10px;margin-top:8px}
+#planDialog #planActions button{flex:1;border:1px solid #396281;color:#d4e9f9}
+#planDialog #planActions #planAppend:enabled{background:#26dcf8;border-color:#26dcf8;color:#042336}
+#planDialog .planTabs{border-bottom:1px solid #27435a;margin:0 20px}
+#planDialog .planTabs button{flex:1;border-radius:0;border-bottom:2px solid transparent;padding:0}
+#planDialog button[aria-pressed=true],#planDialog #planSave[aria-pressed=true]{color:#31e3ff;border-color:#31e3ff}
+#planDialog .planRow button[aria-pressed=true] svg{fill:#ffbe61;color:#ffbe61}
+#planDialog #planList{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 14px 16px 20px;touch-action:pan-y}
+#planDialog .planRow{border-bottom:1px solid #1c374c;min-height:72px}
+#planDialog #planList p{max-width:28ch;text-align:center;color:#a9c3d6;margin:32px auto}
+#planDialog .planPlace{flex:1;align-items:flex-start;text-align:left;flex-direction:column;min-width:0;gap:2px;padding:8px 3px}
+#planDialog .currentStop small{color:#ffbe61}
+#planDialog .planFoot{font-size:13px;min-height:48px;padding:6px 20px;color:#9dbed4;gap:8px;justify-content:space-between;border-top:1px solid #254156}
+#planDialog #planRetry{color:#ffbe61}
+@media(max-width:700px),(max-height:510px){
+  #starMap #planOpen{left:8px;top:7px;padding:0 10px;font-size:13px;gap:5px;height:44px}
+  #planOpen:not([hidden])~#mapNotice{top:56px}
+  #planDialog .planHead{padding:4px 6px 4px 14px}
+  #planDialog h2{font-size:21px}
+  #planDialog .planPick{margin:0 12px 6px;padding:10px 12px}
+  #planDialog .planTabs{margin:0 12px}
+  #planDialog .planTabs button{font-size:13px}
+  #planDialog #planList{padding:0 6px 12px 12px}
+  #planDialog .planFoot{padding:6px 14px}
+}
+@media(max-height:510px){
+  #starMap #planDialog[open]{width:min(710px,calc(100vw - 24px));display:grid;grid-template-columns:38% 62%;grid-template-rows:52px minmax(0,1fr) auto}
+  #planDialog .planHead{grid-area:1/1}
+  #planDialog .planPick{grid-area:2/1;align-self:start;max-height:100%;overflow:auto}
+  #planDialog .planTabs{grid-area:1/2}
+  #planDialog #planList{grid-area:2/2}
+  #planDialog .planFoot{grid-column:1/-1;min-height:36px}
+  #planDialog #planActions{flex-direction:column;gap:6px}
+  #planDialog #planActions button{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+  #planDialog[open]{animation:openPlan .18s ease-out}
+  @keyframes openPlan{from{opacity:0;transform:translateY(8px)}}
+}

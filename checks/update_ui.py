@@ -21,7 +21,7 @@ def run(browser,exe):
         expect(q('#updateAction')).to_be_disabled()
         expect(q('#updateState')).to_have_text('Simulator session')
         saved=dict(state='available',kind='patch',size=63320064,full=True,received=0,enabled=True,
-                   available='0.15.1',installed=VERSION,simulator=False,error='')
+                   available=VERSION+'.1',installed=VERSION,simulator=False,error='')
         commands=[]
         def handle(route):
             req=route.request
@@ -41,7 +41,7 @@ def run(browser,exe):
         p.route(base+'api/updates',handle)
         p.route(base+'api/updates/**',handle)
         p.reload()
-        expect(q('#updateHeadline')).to_have_text('Starlemetry 0.15.1')
+        expect(q('#updateHeadline')).to_have_text('Starlemetry '+VERSION+'.1')
         expect(q('#updateNotice')).to_be_visible()
         assert not commands
         p.screenshot(path=PROOF/'update-banner.png')

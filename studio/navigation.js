@@ -1,4 +1,4 @@
-// A waypoint is a local bookmark. This directory has no write path to the game.
+// A plan is advisory. This directory has no write path to the game.
 function mapDirectory(entries,lookup){
   const systems=new Map(),models=new Map(),all=[];
   const prefixes={Hurston:'HUR',Crusader:'CRU',ArcCorp:'ARC',microTech:'MIC',
@@ -50,7 +50,14 @@ function mapDirectory(entries,lookup){
     }
     n.mapped=n.sites.filter(site=>site.coords);
   }
+  // The model index is fixed by verify_map_ids. POI order, aliases and labels can change independently.
+  const byId=new Map(),numbers=new Map(entries.map((entry,i)=>[entry,i]));
   for(const n of all){
+    n.id=n.type==='system'?'s/'+normalize(n.name):n.asset?'m/'+numbers.get(n.asset):
+      'm/'+numbers.get(n.parent.asset)+'/'+n.type+'/'+normalize(n.name);
+    if(byId.has(n.id)||n.id.includes('undefined'))throw Error('Duplicate or invalid map ID '+n.id);
+    n.canPlan=n.type!=='system'&&n.type!=='point'&&!(n.asset||n.parent?.asset)?.status;
+    byId.set(n.id,n);
     n.context=n.parent&&n.parent.type!=='system'?n.parent.name:n.system;
     if(n.type==='site'||n.type==='facility'){
       n.symbol=poiSymbol(n);
@@ -66,7 +73,7 @@ function mapDirectory(entries,lookup){
     const local=n?.children.find(c=>['facility','site','marker','point'].includes(c.type)&&ids.includes(normalize(c.name)));
     return local||n||null;
   }
-  return {all,systems,models,resolve};
+  return {all,systems,models,resolve,byId};
 }
 
 // Directory and projected labels share one set of pictograms. Names classify
@@ -164,10 +171,10 @@ function poiInfo(pick){
   return description+(nearest?' About '+Math.round(km).toLocaleString()+' km along the surface to '+nearest.name+'.':'');
 }
 
-function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl}={}){
+function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,planRequest}={}){
   const dialog=$('starMap'),search=$('mapSearch'),list=$('mapResults'),scope=$('mapFilters');
   const state={system:null,focus:null,pick:null,points:false,here:null,jump:null,plan:null,filter:'',showPois:true};
-  let directory,scene,decision,rows=[],limit,following=false;
+  let directory,scene,decision,rows=[],limit,following=false,planner;
   // One public image directory keeps map selections off the hosting service.
   // The PC and the offline client already carry their thumbnails inline.
   let thumbnails;
@@ -274,7 +281,11 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl}={}){
     const {pick,plan}=state;
     const active=plan===pick;
     writeAttr($('mapPin'),'aria-pressed',active);
-    write('mapPinText',active?'Clear waypoint':'Set waypoint');
+    const next=active&&planner?.hasNext;
+    write('mapPinText',next?'Next stop':active?'Clear waypoint':'Set waypoint');
+    writeAttr($('mapClear'),'aria-label',planner?.hasNext?'Advance to next stop':'Clear personal waypoint');
+    $('mapClear').title=$('mapClear').getAttribute('aria-label');
+    planner?.selection();
     write('mapPlanName',plan?qualified(plan):'None set');
     $('mapWaypoint').disabled=!plan;
     visible('mapClear',!!plan);
@@ -381,6 +392,10 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl}={}){
     directory??=mapDirectory(catalog,index);
     scene??=createMapScene(state,visit);
     dialog.showModal();
+    if(planRequest){
+      planner??=mapPlanner(planRequest,directory,state,route,visit,()=>follow(false));
+      planner.open();
+    }
     scene.start();
     sync();
     if(!state.system)visit(directory.systems.get(state.here?.system||wanted?.system||'Stanton'));
@@ -396,8 +411,8 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl}={}){
   $('mapJump').onclick=()=>visit(state.jump);
   $('mapFollow').onclick=()=>follow(!following);
   $('mapWaypoint').onclick=()=>visit(state.plan);
-  $('mapClear').onclick=()=>{state.plan=null;route();};
-  $('mapPin').onclick=()=>{state.plan=state.plan===state.pick?null:state.pick;route();};
+  $('mapClear').onclick=()=>{if(planner)return planner.advance();state.plan=null;route();};
+  $('mapPin').onclick=()=>{if(planner)return planner.pin();state.plan=state.plan===state.pick?null:state.pick;route();};
   for(const b of $('mapSystems').children)b.onclick=()=>visit(directory.systems.get(b.textContent));
   search.oninput=()=>{if(following)follow(false);results();};
   search.onkeydown=e=>{
@@ -405,7 +420,7 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl}={}){
     if(e.key==='Escape'&&search.value){e.preventDefault();search.value='';results();}
   };
   dialog.addEventListener('keydown',e=>{
-    if(e.target===search||e.ctrlKey||e.metaKey||e.altKey)return;
+    if($('planDialog').open||e.target===search||e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.key.toLowerCase()==='m'&&!e.repeat){e.stopPropagation();dialog.close();}
     else if(e.key==='/'){e.preventDefault();search.focus();}
     else if(e.key==='Backspace'){e.preventDefault();up();}
@@ -414,6 +429,7 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl}={}){
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
     follow(false);
+    planner?.close();
     imageObserver?.disconnect();
     if(imageObserver){thumbnails=null;list.replaceChildren()}
     scene.stop();onClose?.();

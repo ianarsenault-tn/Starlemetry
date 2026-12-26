@@ -30,12 +30,13 @@
 
 - **Adaptive mobile Flight** follows cruise, approach, touchdown and quantum travel in the pilot seat. Lock a view, customize gear, descent and fuel warnings, or request an awake screen. Matched destinations reuse the Star map models.
 - **Shortcut help** opens with **?** on the dashboard or from **Flight settings → Controls**.
-- **Mobile Star map** uses the same searchable directory and POI notes. Explore 3D worlds and stations, browse the location list, follow a recognized quantum target or set a waypoint on this device. The PC sends compressed models on demand.
+- **Mobile Star map** uses the same searchable directory and POI notes. Explore 3D worlds and stations, browse the location list, follow a recognized quantum target or share a personal waypoint with your PC. The PC sends compressed models on demand.
 
 - **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls. Matching category icons and highlighted selections connect the directory to the map. Zoom in for more labels.
 - **Orbital views** show moons, stations, six orbital markers and L1–L5 reference diagrams. Select a point to see its indexed station where available.
 - **POIs** include 531 surface sites and 50 station facilities with selection details. Use **All POIs** to show or hide 489 approximate globe pins across 25 bodies. Area-only entries open the parent model.
-- **Personal waypoint** lets you keep a destination in view alongside your reported location and current quantum target. It stays in the current tab and sends no actions.
+- **Personal waypoint** lets you keep a destination in view alongside your reported location and current quantum target. It stays on your PC and updates across paired displays. No commands go to Star Citizen.
+- **Flight plan** saves up to 64 places with favorites. Add, reorder and manually advance up to 12 stops across systems. The PC keeps the plan after exit.
 
 ## Flight deck
 

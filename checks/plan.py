@@ -1,0 +1,178 @@
+"""Two displays and one advisory flight plan, using only an isolated simulator."""
+from pathlib import Path
+from queue import Queue
+from threading import Thread
+from unittest.mock import patch
+from urllib.parse import urlparse
+import hashlib, json, os, socket, ssl, zipfile
+from playwright.sync_api import sync_playwright,expect
+from integration import CHROME, PROOF, bridge_url, child
+from installation import digest
+from portable import extracted_build, DEFAULT_ARCHIVE
+from upgrade import session
+
+def run(browser,exe,work):
+    profile=work/'Starlemetry-simulator'
+    profile.mkdir(exist_ok=True)
+    events=Queue()
+    errors=[]
+    with child('checks/bin/Release/net10.0/win-x64/Simulator.exe') as sim,child(exe,'--no-browser','--simulator') as app:
+        assert 'ready' in sim.stdout.readline()
+        Thread(target=lambda:[events.put(row.strip()) for row in sim.stdout],daemon=True).start()
+        def phase(name):
+            sim.stdin.write(name+'\n');sim.stdin.flush()
+        p=browser.new_page(viewport={'width':1440,'height':900})
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.set_default_timeout(7200)
+        base=bridge_url(app)
+        p.goto(base)
+        pc=session(p,base)
+        path=profile/'navigation.json'
+        empty=pc('plan')
+        assert empty==dict(version=1,revision='empty',stops=[],saved=[],favorites=[])
+        assert p.request.get(base+'api/plan').status==403
+        assert p.request.post(base+'api/plan/save',data=empty).status==403
+        ids=json.loads(Path('.build/touch-index.json').read_bytes())['destinations']
+        assert len(ids)==len(set(ids))>950
+        for invalid in [dict(extra='x'),dict(stops=['../path']),dict(version=2),dict(stops=None),
+                        dict(stops=[ids[0],ids[0]]),dict(stops=[ids[0],None]),dict(saved=ids[:65]),
+                        dict(stops=ids[:13]),dict(favorites=ids[:1]),dict(saved=ids[:1],favorites=[ids[0]]*2)]:
+            pc('plan/save','POST',dict(empty,**invalid),400)
+        assert not path.exists()
+        pc('plan/save','POST',dict(empty,extra='x'*17000),413)
+        longest=sorted(ids,key=len,reverse=True)[:64]
+        full=pc('plan/save','POST',dict(empty,saved=longest,favorites=longest,stops=longest[:12]))
+        assert pc('plan')==full
+        pc('plan/save','POST',dict(empty,revision=full['revision']))
+        print('PASS directory IDs, authentication, shape, version, duplicates, list limits and favorites')
+        def pick(page,name):
+            page.fill('#mapSearch',name)
+            page.press('#mapSearch','Enter')
+            expect(page.locator('#mapTitle')).to_have_text(name)
+        def planner(page):
+            page.click('#planOpen')
+            expect(page.locator('#planDialog')).to_be_visible()
+            expect(page.locator('#planStatus')).to_contain_text('Advisory')
+        def action(page,selector):
+            page.click(selector)
+            expect(page.locator('#planStatus')).to_contain_text('Advisory')
+        p.click('#flightSettings');p.click('#quickPair')
+        p.select_option('#touchTransport','local')
+        p.uncheck('#touchRemember')
+        p.click('#touchStart')
+        expect(p.locator('#touchQr svg')).to_be_visible()
+        invite=pc('touch')['session']
+        url=invite['url']
+        assert url.startswith('https://127.0.0.1:')
+        with socket.create_connection(('127.0.0.1',urlparse(url).port),timeout=5) as sock:
+            with ssl._create_unverified_context().wrap_socket(sock,server_hostname='127.0.0.1') as tls:
+                assert hashlib.sha256(tls.getpeercert(True)).hexdigest().upper()==invite['fingerprint']
+        phone=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,ignore_https_errors=True).new_page()
+        phone.on('pageerror',lambda e:errors.append(str(e)))
+        phone.set_default_timeout(9000)
+        phone.goto(url)
+        phone.fill('#mfCode',invite['code'])
+        phone.tap('#mfJoin')
+        expect(phone.locator('#mfBadge')).to_have_text('View only')
+        for _ in range(3):
+            if not p.locator('dialog[open]').count():break
+            p.keyboard.press('Escape')
+        p.click('#openMap')
+        pick(p,'Wiley Flats')
+        p.click('#mapPin')
+        expect(p.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
+        planner(p)
+        action(p,'#planSave')
+        action(p,'[aria-label^="Favorite · Wiley"]')
+        p.click('#planClose')
+        phone.tap('#mfd [data-screen=map]')
+        expect(phone.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
+        pick(phone,'Area18')
+        planner(phone)
+        action(phone,'#planAppend')
+        action(phone,'#planSave')
+        phone.tap('#planFavorites')
+        expect(phone.locator('#planList')).to_contain_text('Wiley Flats')
+        phone.tap('#planClose')
+        pick(phone,'Port Tressler')
+        planner(phone)
+        action(phone,'#planAppend')
+        expect(phone.locator('#planList .planRow')).to_have_count(3)
+        expect(p.locator('#planCount')).to_have_text('3')
+        for w,h in [(390,844),(320,640),(844,390),(667,375),(768,1024),(1024,768)]:
+            phone.set_viewport_size({'width':w,'height':h})
+            phone.wait_for_timeout(280)
+            dim=phone.locator('#planDialog').evaluate('e=>[e.clientWidth,e.scrollWidth,e.clientHeight,e.scrollHeight]')
+            assert dim[1]<=dim[0]+1 and dim[3]<=dim[2]+1,(w,h,dim)
+            assert phone.locator('#planDialog button:visible').evaluate_all('a=>a.every(b=>b.getBoundingClientRect().width>=44 && b.getBoundingClientRect().height>=44)')
+            if w in (390,667,320):phone.screenshot(path=PROOF/f'plan-{w}.png')
+        phone.set_viewport_size({'width':390,'height':844})
+        action(phone,'[aria-label^="Move earlier · Area18"]')
+        expect(p.locator('#mapPlanName')).to_contain_text('Area18')
+        phone.tap('#planClose')
+        p.click('#mapClear')
+        expect(phone.locator('#mapPlanName')).to_contain_text('Wiley Flats')
+        print('PASS shared phone and desktop plan, six touch sizes, favorites, reorder and manual advancement')
+        planner(p)
+        p.wait_for_timeout(350)
+        p.screenshot(path=PROOF/'plan-desktop.png')
+        p.click('#planRoute')
+        expect(p.locator('#planList .planRow')).to_have_count(2)
+        prev=pc('plan')
+        pc('plan/save','POST',empty,409)
+        assert prev==pc('plan')
+        def intervene(route):
+            pc('plan/save','POST',dict(prev,stops=prev['stops'][:1]),200)
+            route.continue_()
+        p.route('**/api/plan/save',intervene,times=1)
+        p.click('[aria-label^="Remove stop · Wiley"]')
+        expect(p.locator('#planRetry')).to_be_visible()
+        expect(p.locator('#planStatus')).to_contain_text('Changed')
+        p.click('#planRetry')
+        expect(p.locator('#planList .planRow')).to_have_count(1)
+        assert pc('plan')['stops']==prev['stops'][:1]
+        saves=[]
+        def interrupt(route):
+            saves.append(True)
+            route.abort()
+        p.route('**/api/plan/save',interrupt)
+        p.click('[aria-label^="Remove stop · Wiley"]')
+        expect(p.locator('#planStatus')).to_contain_text('interrupted')
+        p.wait_for_timeout(2700)
+        assert len(saves)==1 and pc('plan')['stops']==prev['stops'][:1]
+        p.unroute('**/api/plan/save',interrupt)
+        p.click('#planRetry')
+        expect(p.locator('#planStatus')).to_contain_text('Advisory')
+        p.click('#planClose')
+        p.reload()
+        p.click('#openMap')
+        expect(p.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
+        assert not errors and events.empty(),errors
+        phone.close();p.close()
+        print('PASS conflict refresh, interrupted write without retries, dashboard reload and no game commands')
+    with child(exe,'--no-browser','--simulator') as app:
+        page=browser.new_page()
+        base=bridge_url(app)
+        page.goto(base)
+        pc=session(page,base)
+        after=pc('plan')
+        assert after['saved']==prev['saved'] and after['favorites']==prev['favorites'] and after['stops']==prev['stops'][:1]
+        path.write_bytes(b'invalid')
+        pc('plan',status=503)
+        pc('plan/save','POST',after,503)
+        assert path.read_bytes()==b'invalid'
+        page.close()
+        print('PASS persistent plan across launcher restart and damaged file preserved')
+
+if __name__=='__main__':
+    with extracted_build() as tmp,patch.dict(os.environ,TEMP=tmp,TMP=tmp,DOTNET_BUNDLE_EXTRACT_BASE_DIR=tmp+'/bundle'):
+        work=Path(tmp)
+        exe=os.environ.get('STARLEMETRY_EXE')
+        if not exe:
+            assert digest(DEFAULT_ARCHIVE)==DEFAULT_ARCHIVE.with_suffix('.zip.sha256').read_text().split()[0]
+            with zipfile.ZipFile(DEFAULT_ARCHIVE) as archive:archive.extractall(tmp)
+            exe=work/'Starlemetry/Starlemetry.exe'
+        with sync_playwright() as engine:
+            browser=engine.chromium.launch(executable_path=CHROME,headless=True)
+            try:run(browser,exe,work)
+            finally:browser.close()

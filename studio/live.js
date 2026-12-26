@@ -711,7 +711,14 @@ const mfdDisplay=setupMfd({token:key,simulator:fixture,connect:()=>$('signal').c
 const flightPower=combatStrip($('combatStrip'),()=>mfdDisplay.open('combat'));
 const systemsPower=combatStrip($('combatAccess'),()=>mfdDisplay.open('combat'));
 setupCockpit();setupSettings();
-const starMap=setupNavigation({onClose(){fit();previous=performance.now();dirty=true;}});
+async function mapRequest(path,data){
+  const res=await fetch('/api/'+path,{method:data?'POST':'GET',cache:'no-store',
+    headers:{'Content-Type':'application/json','X-Starlemetry':key},body:data&&JSON.stringify(data),
+    signal:AbortSignal.timeout(5500)});
+  if(!res.ok)throw Object.assign(Error('Plan unavailable'),{status:res.status});
+  return res.json();
+}
+const starMap=setupNavigation({planRequest:key?mapRequest:null,onClose(){fit();previous=performance.now();dirty=true;}});
 setupInstrumentNavigation({mfd:mfdDisplay,map:starMap,deck:actionDeck});
 setupShare();
 const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instruments=createInstruments();

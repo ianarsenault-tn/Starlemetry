@@ -109,6 +109,9 @@ def validate(get,version,assets,*,preview=False):
                 check(SETUP in src and 'Install &amp; restart' in src,'missing current setup and update instructions')
                 check(all(s in src for s in ['workspaces.json','organize-control-pages','Flight display','Keep screen awake']),
                       'check MFD and Flight instructions')
+            if tuple(map(int,version.split('.'))) >= (0,16):
+                check('navigation.json' in src and 'save-places-and-plan-a-trip' in src and 'Add stop' in src and
+                      'Your device waypoint belongs to this session' not in src,'check saved route instructions')
         elif route!='/patch-notes/':
             labels=re.findall(r'>Version ('+VERSION+r')<',src)
             check(labels and all(label==version for label in labels),'version labels')

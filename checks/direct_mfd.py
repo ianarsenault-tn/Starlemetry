@@ -177,6 +177,12 @@ def run(pc_browser,phone_browser):
         expect(phone.locator('#mapNotice')).to_be_empty()
         phone.tap('#mapPin')
         expect(phone.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
+        if not LIVE:
+            phone.tap('#planOpen')
+            phone.tap('#planSave')
+            expect(phone.locator('#planSaved')).to_have_text('Saved 1')
+            phone.tap('#planClose')
+            print('PASS direct WebRTC flight plan save in View only')
         phone.wait_for_timeout(850)
         for w,h in [(390,844),(320,640),(844,390),(768,1024),(1024,768)]:
             phone.set_viewport_size(dict(width=w,height=h))
@@ -303,6 +309,7 @@ def run(pc_browser,phone_browser):
             login=response.json()
             login.pop('navigation',None)
             login.pop('workspaces',None)
+            login.pop('plans',None)
             route.fulfill(response=response,json=login)
         desktop.route('**/api/touch/link',legacy)
         desktop.uncheck('#touchRemember')
@@ -322,7 +329,7 @@ def run(pc_browser,phone_browser):
         phone.tap('#mfAccess button')
         phone.tap('#mfd [data-screen=combat]')
         expect(phone.locator('#mfCombat')).to_be_visible()
-        assert 'vehicle' in legacy_ops and not {'navigation','map/model','workspace/read','workspace/save'}.intersection(legacy_ops)
+        assert 'vehicle' in legacy_ops and not {'navigation','map/model','workspace/read','workspace/save','plan','plan/save'}.intersection(legacy_ops)
         assert not state()['remembered']
         desktop.click('#touchStop')
         expect(desktop.locator('#touchSetup')).to_be_visible()

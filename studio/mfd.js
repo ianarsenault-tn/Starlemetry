@@ -1,6 +1,6 @@
 // Shared by the dashboard and the small paired-device page. No bridge or
 // permission is inferred from a saved keycap, even if the action ID matches.
-function setupMfd({token,controls=true,remote=false,navigation=false,workspaces=!remote,simulator=false,connect,replaying=()=>false,drawHull,transport}){
+function setupMfd({token,controls=true,remote=false,navigation=false,plans=false,workspaces=!remote,simulator=false,connect,replaying=()=>false,drawHull,transport}){
   const el=id=>document.getElementById('mf'+id),panel=document.getElementById('mfd');
   const set=(node,value)=>{if(node.textContent!==value)node.textContent=value};
   const show=(id,value)=>{el(id).hidden=!value};
@@ -94,7 +94,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,workspaces=
       script.src='/atlas.js';script.onload=()=>finish(true);script.onerror=()=>finish(false);
       document.head.append(script);
     });
-    atlas=createTouchMap(request,simulator,()=>{panel.scrollTop=0;sync(true)});
+    atlas=createTouchMap(request,simulator,()=>{panel.scrollTop=0;sync(true)},plans);
     return atlas;
   }
   async function navigate(view){

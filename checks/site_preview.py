@@ -53,6 +53,12 @@ def run(site,proof):
                     expect(page.locator('#viewer')).to_be_visible()
                     page.wait_for_function('document.getElementById("largeImage").naturalWidth>0')
                     page.click('#close')
+                    if tuple(map(int,tag[1:].split('.'))) >= (0,16):
+                        page.click('[data-filter=map]')
+                        page.locator('.gallery button').filter(has_text='Multi-stop route').click()
+                        expect(page.locator('#largeImage')).to_have_attribute('src','/media/mobile-plan.png?v='+tag)
+                        page.wait_for_function('document.getElementById("largeImage").naturalWidth>0')
+                        page.click('#close')
                 if path=='/guide/':
                     if not page.locator('#query').is_visible():page.click('#topics')
                     page.fill('#query','Organize control pages')
@@ -61,6 +67,11 @@ def run(site,proof):
                     if proof:page.screenshot(path=proof/f'site-guide-{width}.png',animations='disabled')
                     checked(page,'/guide/#update-or-uninstall')
                     expect(page.locator('#install')).to_contain_text('Install & restart')
+                    if tuple(map(int,tag[1:].split('.'))) >= (0,16):
+                        checked(page,'/guide/#save-places-and-plan-a-trip')
+                        expect(page.locator('#save-places-and-plan-a-trip')).to_be_visible()
+                        expect(page.locator('#star-map')).to_contain_text('Add stop')
+                        if proof:page.screenshot(path=proof/f'site-planning-{width}.png',animations='disabled')
             assert not errors,errors
             print('PASS six routes with offline release API, gallery, guide search, links and width',width)
             if width==1440:

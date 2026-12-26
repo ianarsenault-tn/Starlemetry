@@ -100,6 +100,8 @@ app.MapPost("/api/actions/list", live.ListActions);
 app.MapGet("/api/action-pins", (Func<IResult>)display.ActionPins);
 app.MapPost("/api/action-pins", (string[] pins) => display.ActionPins(pins));
 app.MapGet("/api/mfd", display.ReadMfd);
+app.MapGet("/api/plan",display.ReadPlan);
+app.MapPost("/api/plan/save",(Func<HttpContext,Task<IResult>>)display.SavePlan);
 app.MapPost("/api/mfd", (Func<HttpContext,Task<IResult>>)display.SaveMfd);
 app.MapGet("/api/workspace/version",()=>Results.Json(new {revision=display.ChangedWorkspace}));
 app.MapPost("/api/workspace/read",(Func<HttpContext,Task<IResult>>)display.ReadWorkspace);

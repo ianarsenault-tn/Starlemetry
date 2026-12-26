@@ -240,12 +240,12 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             token=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
             lastContact=Environment.TickCount64;
             expires=lastContact+120_000;
-            if(web)return Results.Json(new {token,controls,simulator,remember,credential,navigation=true,workspaces=true,
+            if(web)return Results.Json(new {token,controls,simulator,remember,credential,navigation=true,workspaces=true,plans=true,
                 seed=saved==null?null:Convert.ToHexString(saved.Identity)});
             if(credential!=null)ctx.Response.Cookies.Append(Cookie(ctx),credential,new CookieOptions{
                 Path="/",HttpOnly=true,Secure=true,SameSite=SameSiteMode.Strict,MaxAge=TimeSpan.FromDays(365)
             });
-            return Results.Json(new {token,controls,simulator,remember,navigation=true,workspaces=true});
+            return Results.Json(new {token,controls,simulator,remember,navigation=true,workspaces=true,plans=true});
         }
         private IResult Pair(PairRequest input,HttpContext ctx) {
             lock(sync) {
@@ -321,6 +321,8 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
                 case "map/model":return await atlas.Model(ctx);
                 case "hull":return Hull();
                 case "mfd":return display.ReadMfd();
+                case "plan":return display.ReadPlan();
+                case "plan/save":return await display.SavePlan(ctx);
                 case "workspace/read":return await display.ReadWorkspace(ctx);
                 case "workspace/save":return await display.SaveWorkspace(ctx);
                 case "save":return await display.SaveMfd(ctx);
@@ -421,6 +423,8 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             server.MapPost("/api/map/model",(Func<HttpContext,Task<IResult>>)atlas.Model);
             server.MapGet("/api/hull",Hull);
             server.MapGet("/api/mfd",display.ReadMfd);
+            server.MapGet("/api/plan",display.ReadPlan);
+            server.MapPost("/api/plan/save",(Func<HttpContext,Task<IResult>>)display.SavePlan);
             server.MapPost("/api/mfd",(Func<HttpContext,Task<IResult>>)display.SaveMfd);
             server.MapPost("/api/workspace/read",(Func<HttpContext,Task<IResult>>)display.ReadWorkspace);
             server.MapPost("/api/workspace/save",(Func<HttpContext,Task<IResult>>)display.SaveWorkspace);

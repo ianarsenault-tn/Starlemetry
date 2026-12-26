@@ -6,13 +6,15 @@ using System.Text.Json;
 // a catalog ID. It cannot request a path, a fleet model or an SDK frame.
 sealed class TouchAtlas(IReadOnlyDictionary<string,string> files)
 {
-    private sealed record DirectoryIndex(string?[] Files,string[] Names);
+    private sealed record DirectoryIndex(string?[] Files,string[] Names,string[] Destinations);
     private static Stream Resource(string name)=>Assembly.GetExecutingAssembly().GetManifestResourceStream(name)!;
     private static DirectoryIndex Load(){
         using var stream=Resource("touch-index.json");
         return JsonSerializer.Deserialize<DirectoryIndex>(stream,JsonSerializerOptions.Web)!;
     }
     private static readonly DirectoryIndex index=Load();
+    private static readonly HashSet<string> destinations=new(index.Destinations,StringComparer.Ordinal);
+    public static bool IsDestination(string id)=>destinations.Contains(id);
     private static readonly HashSet<string> names=new(index.Names,StringComparer.OrdinalIgnoreCase);
     private readonly SemaphoreSlim loading=new(1);
     private static string? Name(JsonElement node){

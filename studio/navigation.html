@@ -27,7 +27,12 @@
     </div>
     <div id="mapStage">
       <canvas id="mapOverlay" tabindex="0" aria-label="3D map. Drag to rotate, scroll or pinch to zoom. Arrow keys rotate, plus and minus zoom. Use the locations list to select by keyboard."></canvas>
+      <button id="planOpen" hidden aria-label="Flight plan and saved places" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></svg>
+        <span>Plan</span><b id="planCount" hidden></b>
+      </button>
       <div id="mapNotice" role="status"></div>
+      <div id="planNotice" role="status" hidden></div>
       <button id="mapPois" role="switch" aria-label="All POIs" aria-checked="true" aria-describedby="mapCoverage" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
         <span>All POIs<small id="mapCoverage"></small></span><i aria-hidden="true"></i>
@@ -62,4 +67,21 @@
       </div>
     </div>
   </section>
+  <dialog id="planDialog" aria-labelledby="planHeading">
+    <div class="planHead">
+      <h2 id="planHeading">Flight plan</h2>
+      <button id="planClose" aria-label="Close flight plan" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="planPick">
+      <small id="planContext"></small><strong id="planPick"></strong>
+      <div id="planActions">
+        <button id="planSave"></button><button id="planAppend"></button>
+      </div>
+    </div>
+    <div class="planTabs">
+      <button id="planRoute">Route</button><button id="planSaved">Saved</button><button id="planFavorites">Favorites</button>
+    </div>
+    <div id="planList" aria-label="Destinations"></div>
+    <div class="planFoot"><span id="planStatus" role="status"></span><button id="planRetry" hidden>Refresh</button></div>
+  </dialog>
 </dialog>
