@@ -21,6 +21,7 @@ async function poll(){
     if(response.status===403){
       display.observe({status:'lost'});
       const next=session.remember?await resume():null;
+      if(next && !next.ok && ![403,404,409].includes(next.status))throw Error();
       if(!next?.ok){
         const issue=next?.status===409?'Active in another tab. Reload to use this one.':'Pairing ended. Open device settings on the PC.';
         display.observe({status:'lost',issue});
@@ -45,6 +46,7 @@ async function openDevice(){
       invite.hidden=false;
       return;
     }
+    if(r.status!==403)throw Error();
     title.textContent='Device already paired';
     statusLine.textContent='Use the original browser or unpair the old device on the PC.';
   }catch{

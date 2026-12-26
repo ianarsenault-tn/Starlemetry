@@ -38,5 +38,5 @@ sealed partial class DisplayStore
         }
     }
     public static bool PairingError(Exception e) => e is IOException or UnauthorizedAccessException
-        or CryptographicException or InvalidOperationException or JsonException;
+        or CryptographicException or InvalidOperationException or JsonException or PlatformNotSupportedException;
 }

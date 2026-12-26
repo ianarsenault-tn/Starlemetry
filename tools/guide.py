@@ -44,7 +44,10 @@ def render(file):
     return '\n'.join(parts)
 
 def build(destination=ROOT/'START HERE.html'):
+    from xml.etree import ElementTree
+    version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
     template=(ROOT/'tools/guide.html').read_text('utf8')
+    template=template.replace('<head>',f'<head>\n<meta name="starlemetry-version" content="{version}">')
     body='\n'.join(render(name+'.md') for name in GUIDES)
     logo=data(ROOT/'brand/Starlemetry-horizontal.svg','svg+xml')
     template=template.replace('GUIDE_ICON',data(ROOT/'brand/Starlemetry-app.svg','svg+xml'))

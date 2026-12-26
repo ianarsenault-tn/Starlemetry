@@ -92,6 +92,8 @@ def run(browser, directory):
         save(loc('showPortrait').click)
         expect(loc('portraitPreview')).to_be_hidden()
         assert not json.loads(prefs.read_bytes())['ShowPortrait']
+        # Leave the old origin before stopping its stream and launcher.
+        page.goto('about:blank')
     with child('Starlemetry.exe','--simulator','--no-browser') as proc:
         page.goto(bridge_url(proc),wait_until='domcontentloaded')
         load_samples(page)

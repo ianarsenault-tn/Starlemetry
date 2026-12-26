@@ -91,8 +91,17 @@ def run(browser):
     page.screenshot(path=PROOF/'mfd-lamps-on.png')
     change(systems={'lights':False})
     assert not glow(lamp)
+    # Capture animation start even if Playwright returns after the short sweep.
+    ping.locator('.mfRotor').evaluate("""node=>{
+      window.pingMoved=false;
+      const deadline=performance.now()+3000;
+      requestAnimationFrame(function sample(){
+        if(node.getAnimations().length)window.pingMoved=true;
+        else if(performance.now()<deadline)requestAnimationFrame(sample);
+      });
+    }""")
     ping.tap()
-    assert motion(ping.locator('.mfRotor'))
+    page.wait_for_function('window.pingMoved')
     page.emulate_media(reduced_motion='reduce')
     change(flight={'gear':3},systems={'lights':True})
     pose(gear,'Down')

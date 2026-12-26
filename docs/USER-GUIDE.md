@@ -97,6 +97,10 @@ On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness f
 5. Enter the eight-digit code within five minutes. Bookmark the page in your regular browser. One browser can pair at a time. Open the bookmark to reconnect. Controls start locked. Choose **Unlock live** only when ready to send commands.
 6. On the PC, use **Flight settings → Sharing on → Pause sharing** to stop access without forgetting the device. **Resume** restores access. **Unpair** removes access and requires a new code next time.
 
+**Waiting for your PC** means the browser is trying to reconnect. Open the PC dashboard, resume sharing and check Wi-Fi. On the Starlemetry.com connection you can tap **Try again** to reconnect sooner. A brief interruption keeps the pairing and locks the controls. Check the in-game result of any interrupted command before pressing it again.
+
+**Forget this PC** removes the saved pairing from this browser after you confirm. If you have replaced your PC, reopen your bookmark and choose it on the waiting screen. To revoke access on the old PC, select **Unpair** there too. If the phone says **Pair again**, use a fresh invitation from the PC.
+
 ### Enable or disable phone controls
 
 Tap **View only** on the phone for instructions. Pairing gives you instruments, layout editing and map access. The PC decides whether the phone can send commands.

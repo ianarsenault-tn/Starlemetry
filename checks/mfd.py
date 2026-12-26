@@ -139,6 +139,7 @@ def run(browser):
             page.set_default_timeout(7500)
             assert page.request.get(url+'api/vehicle').status==403
             assert page.request.get(url+'api/hull').status==403
+            assert page.request.get(url+'atlas.js').status==403
             assert page.request.post(url+'pair',data={'code':'00000000'}).status==403
             page.goto(url)
             expect(page.locator('#mfPractice')).to_have_count(0)
@@ -165,11 +166,36 @@ def run(browser):
         page.tap('#mfHelp')
         expect(page.locator('#mfAccess')).to_be_visible()
         old_revision=pc('touch')['revision']
+        if os.environ.get('STARLEMETRY_CHECK_TRANSFERS')=='1':
+            import base64, gzip, json
+            root=Path(__file__).resolve().parents[1]
+            index=json.loads((root/'.build/touch-index.json').read_bytes())['files']
+            total=count=0
+            for i,key in enumerate(index):
+                if key is None:continue
+                response=page.request.post(url+'api/map/model',headers=auth,data={'id':i})
+                try:
+                    assert response.ok,(key,response.status)
+                    data=base64.b64decode(response.json()['data'],validate=True)
+                    assert len(data)<=2_900_000 and gzip.decompress(data)==(root/key.lstrip('/')).read_bytes(),key
+                    total+=len(data)
+                    count+=1
+                finally:response.dispose()
+            print('PASS',count,'lossless station transfers,',total,'gzip bytes',flush=True)
+        invalid={**auth,'Content-Type':'application/json'}
+        for body in ['{','null','{"id":"0"}']:
+            assert page.request.post(url+'api/map/model',headers=invalid,data=body).status==400
+        assert page.request.post(url+'api/map/model',headers=invalid,data=' '*1100+'{}').status==413
+        assert page.request.post(url+'api/map/model',headers=auth,data='no').status==415
+        assert page.request.get(url+'api/vehicle',headers=auth).ok
         desktop.check('#touchAllow')
         expect(page.locator('#mfAccess')).to_be_hidden()
         expect(page.locator('#mfLink')).to_have_text('Link simulator')
         assert desktop.request.post(base+'api/touch/controls',headers={'X-Starlemetry':desktop.locator('meta[name=starlemetry-key]').get_attribute('content')},
             data={'revision':old_revision,'controls':False}).status==409
+        for endpoint in ['actions/lock','actions/trigger','mfd']:
+            assert page.request.post(url+'api/'+endpoint,headers=invalid,data='{').status==400
+        print('PASS paired malformed JSON, size, media type and session continuity',flush=True)
         with page.expect_response(url+'api/actions/list') as unlock:
             page.tap('#mfLink')
         stale=unlock.value.json()['ticket']

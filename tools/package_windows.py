@@ -1,10 +1,12 @@
 """Build the launcher and ZIP without staging another copy of the model library."""
 import hashlib, json, subprocess, sys, zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 import guide
 
 ROOT=guide.ROOT
-OUT=ROOT/'dist'
+VERSION=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
+OUT=ROOT/'dist'/VERSION
 PUBLISH=ROOT/'.build/portable'
 ARCHIVE=OUT/'Starlemetry-Windows-x64.zip'
 
@@ -46,7 +48,7 @@ def build():
     subprocess.run(['dotnet','publish','bridge/Starlemetry.csproj','-c','Release','--no-restore',
         '--self-contained','true','-p:IncludeNativeLibrariesForSelfExtract=true',
         '-p:EnableCompressionInSingleFile=true','-o',str(PUBLISH)],cwd=ROOT,check=True)
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True,exist_ok=True)
     temp=ARCHIVE.with_suffix('.partial')
     with zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as archive:
         for file,name in sources():
@@ -54,6 +56,6 @@ def build():
     with temp.open('rb') as f:sha=hashlib.file_digest(f,'sha256').hexdigest()
     temp.replace(ARCHIVE)
     ARCHIVE.with_suffix('.zip.sha256').write_text(sha+'  '+ARCHIVE.name+'\n',encoding='ascii')
-    print(ARCHIVE.name, ARCHIVE.stat().st_size,sha)
+    print(ARCHIVE, ARCHIVE.stat().st_size,sha)
 
 if __name__=='__main__':build()

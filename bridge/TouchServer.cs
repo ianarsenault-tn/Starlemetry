@@ -275,7 +275,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
                 if(saved==null)return Results.NotFound();
                 if((web?webSecret:ctx.Request.Cookies[Cookie(ctx)]) is not {Length:64} secret ||
                     !CryptographicOperations.FixedTimeEquals(Digest(secret),Convert.FromHexString(saved.Verifier)))
-                    return Results.StatusCode(403);
+                    return Results.StatusCode(web?410:403);
                 // Explicitly opening a tab takes over. Do not let a background
                 // reconnect from a previous tab steal it back.
                 if(mode=="retry" && peer!=null && ctx.Request.Headers["X-Starlemetry"]!=token)
@@ -306,10 +306,13 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
         // endpoint. No remote URL, HTTP method or header can select a PC API.
         public async Task<IResult> Link(HttpContext ctx){
             var headers=ctx.Request.Headers;
-            if(!web || headers["X-Mfd-Link"]!=linkId || !Valid || !ctx.Request.HasJsonContentType())return Results.StatusCode(403);
+            if(!web || headers["X-Mfd-Link"]!=linkId || !Valid)return Results.StatusCode(403);
+            if(!ctx.Request.HasJsonContentType())return Results.StatusCode(415);
             var operation=headers["X-Mfd-Operation"].ToString();
-            if(operation=="pair" && await ctx.Request.ReadFromJsonAsync<PairRequest>() is {} pair)
-                return Pair(pair,ctx);
+            if(operation=="pair"){
+                var (pair,error)=await TouchJson.Read<PairRequest>(ctx);
+                return error ?? (pair?.Code==null ? Results.BadRequest() : Pair(pair,ctx));
+            }
             if(operation=="resume")return Reconnect(ctx,headers["X-Mfd-Device"].ToString());
             if(!Authorized(ctx))return Results.StatusCode(403);
             switch(operation){
@@ -341,10 +344,16 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             switch(operation){
                 case "actions/catalog":return await live.DiscoverActions(false,ct,owner);
                 case "actions/list":return await live.DiscoverActions(true,ct,owner);
-                case "actions/lock" when await ctx.Request.ReadFromJsonAsync<ActionLock>(ct) is {} data:
-                    return live.LockActions(data,owner);
-                case "actions/trigger" when await ctx.Request.ReadFromJsonAsync<ActionInput>(ct) is {} input:
+                case "actions/lock":{
+                    var (data,error)=await TouchJson.Read<ActionLock>(ctx);
+                    return error ?? (data?.Ticket==null ? Results.BadRequest() : live.LockActions(data,owner));
+                }
+                case "actions/trigger":{
+                    var (input,error)=await TouchJson.Read<ActionInput>(ctx);
+                    if(error!=null)return error;
+                    if(input?.Ticket==null || input.Name==null)return Results.BadRequest();
                     return await live.TriggerAction(input,ct,owner);
+                }
                 default:return Results.StatusCode(403);
             }
         }
@@ -389,7 +398,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
                    req.Host.Value!=$"{host.Address}:{ctx.Connection.LocalPort}" ||
                    (req.Headers.TryGetValue("Origin",out var origin) && origin!="https://"+req.Host.Value) ||
                    (req.Path!="/" && (req.Headers["Sec-Fetch-Site"].ToString() is "cross-site" or "same-site" ||
-                     (req.Path!="/pair" && req.Path!="/resume" && req.Path!="/atlas.js" && !Authorized(ctx))))) {
+                     (req.Path!="/pair" && req.Path!="/resume" && !Authorized(ctx))))) {
                     ctx.Response.StatusCode=403;return;
                 }
                 await next();
@@ -397,7 +406,14 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             server.MapGet("/",()=>Results.Content(html,"text/html"));
             server.MapPost("/pair",Pair);
             server.MapPost("/resume",(HttpContext ctx)=>Reconnect(ctx));
-            server.MapGet("/atlas.js",()=>Results.Stream(Assembly.GetExecutingAssembly().GetManifestResourceStream("atlas.js")!,"text/javascript"));
+            server.MapGet("/atlas.js",(HttpContext ctx)=>{
+                Stream stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("atlas.js.gz")!;
+                if(ctx.Request.GetTypedHeaders().AcceptEncoding?.Any(e=>
+                    e.Value.Equals("gzip",StringComparison.OrdinalIgnoreCase) && (e.Quality??1)>0)==true)
+                    ctx.Response.Headers.ContentEncoding="gzip";
+                else stream=new System.IO.Compression.GZipStream(stream,System.IO.Compression.CompressionMode.Decompress);
+                return Results.Stream(stream,"text/javascript");
+            });
             server.MapGet("/api/vehicle",()=>Vehicle());
             server.MapGet("/api/navigation",()=>Vehicle(true));
             server.MapPost("/api/map/model",(Func<HttpContext,Task<IResult>>)atlas.Model);

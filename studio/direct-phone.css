@@ -7,3 +7,7 @@ body.touchMfd{min-height:100dvh;background:radial-gradient(ellipse at 80% 0%,#10
 #mfPairNote:empty{display:none}
 #mfPairing #mfPairNote{margin-bottom:0}
 #mfInvite:not([hidden])+#mfPairNote{color:var(--amber)}
+
+#mfRecovery:not([hidden]){display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#mfRecovery button{flex:1 1 120px;min-height:46px;font-size:15px}
+#mfPairing #mfForget{color:#b9d4e4;background:transparent;border:1px solid #33556c}

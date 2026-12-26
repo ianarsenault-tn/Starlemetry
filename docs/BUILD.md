@@ -17,7 +17,7 @@ dotnet restore bridge/Starlemetry.csproj --locked-mode
 python -B tools/package_windows.py
 ```
 
-The packaging script builds the dashboard, renders the three Markdown guides into a single offline page, publishes the self-contained Windows launcher, verifies the model inventory and creates the ZIP and checksum in `dist`. Close any previously running development launcher before copying a new build over it.
+The packaging script builds the dashboard, renders the three Markdown guides into a single offline page, publishes the self-contained Windows launcher, verifies the model inventory and creates the ZIP and checksum in `dist/<version>/`. The version comes from `bridge/Starlemetry.csproj`. Close any previously running development launcher before copying a new build over it.
 
 ```powershell
 Copy-Item -LiteralPath .build/portable/Starlemetry.exe -Destination Starlemetry.exe
@@ -39,6 +39,21 @@ The dashboard build also generates the mobile map script, catalog index and comp
 The [study register](../studio/vehicle-references.json) records the source URL, SHA-256 and previous top, side and front silhouette scores for each of the 31 revised designs. If you have the reference files locally, place them in `.build/ref/vehicle/` as `<reference>.ctm` using the register’s `reference` field, then run `python -B checks/vehicle_silhouettes.py`. The X1 and X1 Force both use `x1.ctm`. Building and running Starlemetry requires no vehicle CTMs.
 
 The check centers each body, scales its longest axis to unit length and compares the filled outlines of the procedural draft and viewer model. Each view scores the intersection area divided by the union area. The three views carry equal weight. This measures proportions in one pose. It cannot establish how closely the equipment details or moving parts match a particular game build.
+
+## Verify a Windows release
+
+Build the Windows package, offline assets and simulator first. Install Python Playwright, Chrome and the Playwright Chromium browser. Run the following commands from the checkout with the source used to build the ZIP. Use only a trusted local build. The adjacent checksum detects accidental changes and does not authenticate a download.
+
+```powershell
+python -m playwright install chromium
+npm install --prefix .build/verification --no-save --no-package-lock wrangler@4.150.0
+python -B pairing/build.py
+python -B checks/verify_windows.py --wrangler .build/verification/node_modules/wrangler/bin/wrangler.js
+```
+
+The verifier defaults to `dist/<version>/Starlemetry-Windows-x64.zip`. Pass `--archive` to select another path. Keep the `.zip.sha256` file beside it. The verifier checks the checksum, dashboard, guide, launcher version and model inventory. Every launcher test uses the one extracted package with temporary profiles and the simulator. A stale root launcher cannot change the result. The offline flight preview uses the matching dashboard in the checkout.
+
+Leave loopback ports 12942, 52789 and 52890 available. The verifier starts and stops a local Worker emulator, tests both pairing methods, compares all station downloads against their GLBs, and runs the instrument, animation, recovery and interface checks. No game passphrase or production deployment is needed. Screenshots go to `output/playwright/release/` by default. Set `STARLEMETRY_PROOF` for a separate destination.
 
 ## Run checks
 

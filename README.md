@@ -4,11 +4,19 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.13 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.13/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.13)
+**[Download Starlemetry 0.13.1 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.13.1/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.13.1)
 
-[Screenshot gallery](https://starlemetry.com/#screenshots) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md) · [Features](docs/FEATURES.md)
+[Screenshot gallery](https://starlemetry.com/screenshots/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](https://starlemetry.com/guide/) · [Features](docs/FEATURES.md)
 
-## New in version 0.13
+## New in version 0.13.1
+
+**Reconnect without starting over.** If the PC goes offline, the phone keeps the saved pairing and tries again. Reopen your bookmark to see [Try again or Forget this PC](docs/screenshots/paired-recovery.png). Controls lock on reconnect. Check the game before repeating an interrupted command.
+
+**Load the Star Map faster.** The viewer and thumbnail directory load separately. Compressed station transfers were 30% smaller across 205 models in local tests. All 452 original models and 32 mobile globe animations are unchanged. The phone clears its compressed model cache after a minute with the map closed.
+
+[Read the patch notes](https://starlemetry.com/patch-notes/) · [Update an existing installation](https://starlemetry.com/guide/#update-or-uninstall) · [Reconnect your phone](https://starlemetry.com/guide/#pair)
+
+## Mobile Star Map and controls
 
 **Take the Star Map into the cockpit.** Tap **Star map** on a paired phone or tablet to explore Stanton, Pyro and Nyx. Drag to orbit, pinch to zoom or search for a destination. Try **Wiley Flats** on Wala to read the site notes and set a waypoint for this session. The pin stays on that display and leaves the PC waypoint and in-game route unchanged.
 
@@ -18,9 +26,9 @@ A second-screen companion for Star Citizen on Windows. Track a jump, see how muc
 
 - **Switch views in one tap.** Go straight from Combat to the map, the MFD or the larger Flight gauges. The PC also has a Deck shortcut. Use the chevron to collapse the bar.
 - **Change permissions without pairing again.** Tap **View only** for help. On the PC, use **Flight settings → Sharing on → Allow game controls**. To send commands, enable **Game Telemetry Actions** in Star Citizen and choose **Unlock live** on the MFD or Combat panel. Turning permission off locks the device immediately.
-- **Already paired with 0.12?** Run 0.13, keep the PC dashboard tab open and reload [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. Keep your saved site data. The map works in View only.
+- **Already paired through Starlemetry.com?** Run 0.13.1, keep the PC dashboard tab open and reload [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. Keep your saved site data. The map works in View only.
 
-[Mobile navigation](docs/USER-GUIDE.md#navigate-on-a-phone-or-tablet) · [Control permissions](docs/USER-GUIDE.md#enable-or-disable-phone-controls) · [Patch notes](https://starlemetry.com/#patch-notes)
+[Mobile navigation](docs/USER-GUIDE.md#navigate-on-a-phone-or-tablet) · [Control permissions](docs/USER-GUIDE.md#enable-or-disable-phone-controls) · [Patch notes](https://starlemetry.com/patch-notes/)
 
 ## Animated MFD controls
 
@@ -50,7 +58,7 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 | **Flight settings** | **Day and night brightness** |
 | ![Landing and instrument preferences](docs/screenshots/settings.jpg) | ![Brightness, motion and rendering options](docs/screenshots/display-settings.jpg) |
 
-[Read the 0.13 patch notes](https://starlemetry.com/#patch-notes) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
+[Read the 0.13.1 patch notes](https://starlemetry.com/patch-notes/) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
 
 ## Record and replay a flight
 
@@ -93,7 +101,7 @@ Press **M** to explore Stanton, Pyro and Nyx in 3D. Search for **Wiley Flats** t
 - **Explore orbital markers and Lagrange points.** Select **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Open any of the 27 indexed Lagrange stations from its point.
 - **Find a POI.** Browse 531 surface locations and 50 facilities across 41 stations. Toggle **All POIs** to show or hide 489 approximate surface pins. Select a location for details, including nearby landmarks where available.
 
-The map uses the SDK’s named locations and schematic orbits. Reference points may be unavailable as jump targets. [Learn the map controls](docs/USER-GUIDE.md#navigate-with-the-star-map) or [read the patch notes](https://starlemetry.com/#patch-notes).
+The map uses the SDK’s named locations and schematic orbits. Reference points may be unavailable as jump targets. [Learn the map controls](docs/USER-GUIDE.md#navigate-with-the-star-map) or [read the patch notes](https://starlemetry.com/patch-notes/).
 
 | Wiley Flats on Wala | Lagrange points around microTech |
 | --- | --- |

@@ -138,8 +138,7 @@ using var recorderTimer=new Timer(_=>live.Tick(),null,100,100);
 await app.StartAsync();
 await touch.Restore();
 var url=app.Urls.Single()+"/";
-var version = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
-Console.WriteLine($"Starlemetry {version} {(test?"test simulator":"for Star Citizen")}  |  Actions locked at startup  |  SDK sc-5.0.4");
+Console.WriteLine($"Starlemetry {Program.AppVersion} {(test?"test simulator":"for Star Citizen")}  |  Actions locked at startup  |  SDK sc-5.0.4");
 Console.WriteLine(url);
 Console.WriteLine(tabSession ? "Closes after 60 seconds without a viewer." :
     "Leave this window open while flying. Use Exit in the dashboard or press Ctrl+C here to quit.");
@@ -444,4 +443,9 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
             }
         };
     }
+}
+
+partial class Program
+{
+    internal static readonly string AppVersion = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
 }
