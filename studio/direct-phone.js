@@ -60,9 +60,13 @@
     if(channel?.readyState!=='open'||channel.bufferedAmount>65536)return Promise.reject(Error());
     const id=++serial;
     return new Promise((resolve,reject)=>{
+      const message=JSON.stringify({id,op,body,ticket,device:credential});
+      if(op==='workspace/save'&&new TextEncoder().encode(message).length>49152){
+        reject(Object.assign(Error('Layout too large'),{status:413}));return;
+      }
       const timer=setTimeout(()=>{calls.delete(id);reject(Error())},op==='actions/trigger'?16000:6000);
       calls.set(id,{resolve,reject,timer,text:''});
-      channel.send(JSON.stringify({id,op,body,ticket,device:credential}));
+      channel.send(message);
     });
   }
   async function transport(op,body,token){

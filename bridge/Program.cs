@@ -94,6 +94,8 @@ app.MapGet("/api/action-pins", (Func<IResult>)display.ActionPins);
 app.MapPost("/api/action-pins", (string[] pins) => display.ActionPins(pins));
 app.MapGet("/api/mfd", display.ReadMfd);
 app.MapPost("/api/mfd", (Func<HttpContext,Task<IResult>>)display.SaveMfd);
+app.MapPost("/api/workspace/read",(Func<HttpContext,Task<IResult>>)display.ReadWorkspace);
+app.MapPost("/api/workspace/save",(Func<HttpContext,Task<IResult>>)display.SaveWorkspace);
 app.MapGet("/api/pilot", display.ReadPilot);
 app.MapGet("/api/pilot/current", live.CurrentHandle);
 app.MapPost("/api/pilot", display.LoadPilot);
