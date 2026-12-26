@@ -379,7 +379,47 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
     readings();
   }
   let lastHeading=null;
+  // Suggest, never move keys under a finger. Cache page matches by layout
+  // identity and activity, independent of telemetry rate.
+  let hintPages,hintContext,hintIndex=-1;
+  function suggest(s){
+    const hint=el('Suggest'),f=s?.flight,x=s?.systems;
+    const pages=layouts[model]??layouts[shared];
+    let context='';
+    if(ready&&!edit&&!flight&&!combat&&!pending&&!guarded&&!opening&&!saving&&!replaying()&&
+        s?.game===3&&s.seated&&!s.menuOpen&&!document.body.classList.contains('manualPages')){
+      if([3,5].includes(x?.seat)||[3,4,5,6].includes(x?.alerts?.missile)||[3,4,5,6].includes(x?.alerts?.hit))context='Combat';
+      else if(s.vehicleType===1&&f&&!f.landed&&([2,3].includes(f.gear)||
+        Number.isFinite(f.radar)&&f.radar>0&&f.radar<450&&f.vsi<-1))context='Landing';
+      else if((s.operatorMode??x?.seat)===7)context='Mining';
+      else if((s.operatorMode??x?.seat)===11)context='Salvage';
+    }
+    if(hintPages!==pages||hintContext!==context){
+      hintPages=pages;hintContext=context;hintIndex=-1;
+      if(context&&pages?.length>1){
+        const match={Mining:/mining|mine|industry/i,Salvage:/salvage|industry/i,
+          Combat:/combat|weapons|defen[cs]e/i,Landing:/landing|approach|docking/i}[context];
+        hintIndex=pages.findIndex(page=>match.test(page.title));
+        if(hintIndex<0){
+          const action={Mining:/mining/,Salvage:/salvage/,Combat:/countermeasure|weapon|shield/,Landing:/landing|docking/}[context];
+          hintIndex=pages.findIndex(page=>page.title!=='Main'&&page.slots.some(k=>k&&action.test(k.name)));
+        }
+      }
+    }
+    const showHint=hintIndex>=0?hintIndex!==position(model):context==='Combat';
+    if(hint.hidden===showHint)hint.hidden=!showHint;
+    if(showHint){
+      set(hint,context+' →');
+      const title='Open '+(pages?.[hintIndex]?.title||'Combat & power');
+      if(hint.title!==title)hint.title=title;
+    }
+  }
+  el('Suggest').onclick=()=>{
+    if(!freshFrame()||pending||guarded||edit||el('Suggest').hidden)return;
+    if(hintIndex>=0)turn(0,hintIndex);else navigate('combat');
+  };
   function readings(){
+    suggest(freshFrame()?frame:null);
     const s=freshFrame()?frame:null,f=s?.flight||{},x=s?.systems||{};
     const ground=[2,3].includes(s?.vehicleType);
     const source=!s?'Telemetry offline':(replaying()?'Replay':simulator?'Simulator':'Telemetry')+' / '+(ground?'Ground':s.seated?'In vehicle':'On foot');
@@ -530,6 +570,8 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
       controls=s.controls;accessVersion=s.accessVersion;
       if(changedAccess){lock();catalog([])}
     }
+    if(remote&&s.suggestPages!==frame?.suggestPages)document.body.classList.toggle('manualPages',s.suggestPages===false);
+    if(remote&&s.miningHints!==frame?.miningHints)document.body.classList.toggle('manualMining',s.miningHints===false);
     if(api.mapOpen)atlas.observe(s);
     const restart=s.status==='online'&&frame?.status==='online'&&Number(s.seq)<Number(frame.seq);
     const changed=s.status!==frame?.status||s.issue!==frame?.issue;

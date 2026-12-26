@@ -74,6 +74,23 @@ def run(browser,exe,work):
         phone.fill('#mfCode',invite['code'])
         phone.tap('#mfJoin')
         expect(phone.locator('#mfBadge')).to_have_text('View only')
+        for width,height in ((390,844),(320,640),(667,375),(844,390),(1024,768)):
+            phone.set_viewport_size(dict(width=width,height=height))
+            bars=[]
+            for mode,nxt in zip(('vehicle','combat','flight','map'),('combat','flight','map','vehicle')):
+                host='#starMap' if mode=='map' else '#mfd'
+                nav=phone.locator(host+' .viewBar')
+                expect(nav.locator('[aria-current]')).to_have_attribute('data-screen',mode)
+                phone.wait_for_timeout(150)
+                bars.append(nav.evaluate("""n=>[n,...n.children].map(e=>{
+                  const {x,y,width,height}=e.getBoundingClientRect();
+                  return [x,y,width,height].map(Math.round);
+                })"""))
+                if width in [390,667]:phone.screenshot(path=PROOF/f'paired-{width}-{mode}.png')
+                nav.locator(f'[data-screen={nxt}]').tap()
+            assert all(b==bars[0] for b in bars),(width,bars)
+        print('PASS paired Flight, MFD, Combat and Map anchors and tab positions')
+        phone.set_viewport_size(dict(width=390,height=844))
         for _ in range(3):
             if not p.locator('dialog[open]').count():break
             p.keyboard.press('Escape')
@@ -84,10 +101,23 @@ def run(browser,exe,work):
         planner(p)
         action(p,'#planSave')
         action(p,'[aria-label^="Favorite · Wiley"]')
+        p.click('#planShare')
+        p.click('#shareCopy')
+        code=p.input_value('#shareCode')
+        p.click('#shareClose')
         p.click('#planClose')
         phone.tap('#mfd [data-screen=map]')
         expect(phone.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
         before=pc('plan')
+        planner(phone)
+        phone.tap('#planShare')
+        phone.fill('#routeInput',code)
+        expect(phone.locator('#routePreview')).to_contain_text('Wiley Flats')
+        expect(phone.locator('#routeResult')).to_contain_text('1 stop in your current plan')
+        phone.screenshot(path=PROOF/'route-phone.png',animations='disabled')
+        phone.tap('#shareClose')
+        phone.tap('#planClose')
+        assert pc('plan')==before
         outside=[]
         phone.on('request',lambda r:outside.append(r.url) if urlparse(r.url).hostname not in (None,'127.0.0.1','localhost') else None)
         p.click('#mineOpen')
@@ -164,6 +194,22 @@ def run(browser,exe,work):
         action(phone,'#planAppend')
         expect(phone.locator('#planList .planRow')).to_have_count(3)
         expect(p.locator('#planCount')).to_have_text('3')
+        route=pc('plan')
+        phone.tap('#planShare')
+        phone.tap('#shareCopy')
+        shared=phone.input_value('#shareCode')
+        phone.tap('#shareClose')
+        planner(p)
+        p.click('#planShare')
+        p.fill('#routeInput',shared)
+        stops=p.locator('#routePreview li').all_text_contents()
+        assert [v.split(' · ')[0] for v in stops]==['Wiley Flats','Area18','Port Tressler'],stops
+        expect(p.locator('#routeResult')).to_contain_text('3 stops in your current plan')
+        p.locator('#routeShare').screenshot(path=PROOF/'route-preview.png',animations='disabled')
+        p.click('#shareClose')
+        p.click('#planClose')
+        assert pc('plan')==route
+        print('PASS three ordered stops from phone to desktop without modifying either plan')
         for w,h in [(390,844),(320,640),(844,390),(667,375),(768,1024),(1024,768)]:
             phone.set_viewport_size({'width':w,'height':h})
             phone.wait_for_timeout(280)
@@ -228,6 +274,31 @@ def run(browser,exe,work):
         assert path.read_bytes()==b'invalid'
         page.close()
         print('PASS persistent plan across launcher restart and damaged file preserved')
+
+    # A recipient has a different PC profile, browser, and an empty plan.
+    recipient=work/'recipient'
+    recipient.mkdir()
+    with patch.dict(os.environ,TEMP=str(recipient),TMP=str(recipient)),child(exe,'--no-browser','--simulator') as app:
+        page=browser.new_page(viewport={'width':1366,'height':768})
+        base=bridge_url(app)
+        page.goto(base)
+        other=session(page,base)
+        assert other('plan')==empty
+        page.click('#openMap')
+        planner(page)
+        page.click('#planShare')
+        page.fill('#routeInput',shared)
+        expect(page.locator('#routePreview li')).to_have_count(3)
+        expect(page.locator('#routeAccept')).to_have_text('Use this route')
+        assert other('plan')==empty
+        page.click('#routeAccept')
+        expect(page.locator('#routeShare')).to_be_hidden()
+        expect(page.locator('#planList .planRow')).to_have_count(3)
+        imported=other('plan')
+        assert imported['stops']==route['stops'] and not imported['saved'] and not imported['favorites']
+        assert not other('journal') and path.read_bytes()==b'invalid'
+        page.close()
+        print('PASS independent recipient imported only ordered stops from a mobile route code')
 
 if __name__=='__main__':
     with extracted_build() as tmp,patch.dict(os.environ,TEMP=tmp,TMP=tmp,DOTNET_BUNDLE_EXTRACT_BASE_DIR=tmp+'/bundle'):

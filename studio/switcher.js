@@ -32,7 +32,10 @@ function instrumentBars(remote=false){
       b.title=b.title||label;
       b.setAttribute('aria-label',label);
       b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg><span>'+short+'</span>';
-      b.onclick=()=>{if(!b.hasAttribute('aria-current'))go(key)};
+      b.onclick=()=>{
+        if(key==='map'&&document.body.classList.contains('streamer'))return;
+        if(!b.hasAttribute('aria-current'))go(key);
+      };
       nav.append(b);
     }
     const toggle=document.createElement('button');

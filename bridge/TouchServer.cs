@@ -297,7 +297,8 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             using var doc=JsonDocument.Parse(live.Current);
             var root=doc.RootElement;
             object? Get(string name)=>root.TryGetProperty(name,out var node)?node.Clone():null;
-            lock(sync)return Results.Json(new {controls,accessVersion,layoutRevision=display.ChangedWorkspace,status=Get("status"),seq=Get("seq"),game=Get("game"),menuOpen=Get("menuOpen"),
+            var hints=live.Suggestions;
+            lock(sync)return Results.Json(new {hints.SuggestPages,hints.MiningHints,controls,accessVersion,layoutRevision=display.ChangedWorkspace,status=Get("status"),seq=Get("seq"),game=Get("game"),menuOpen=Get("menuOpen"),
                 route=navigating?atlas.Route(root):null,
                 role=Get("role"),locomotion=Get("locomotion"),seated=Get("seated"),shipClass=Get("shipClass"),
                 ship=Get("ship"),vehicleType=Get("vehicleType"),flight=Get("flight"),systems=Get("systems")});

@@ -171,10 +171,10 @@ function validateSample(s){
                 ![f.coupled,f.landed,f.cruise,f.limiter,f.safe,f.safeOverride,f.boosting,f.critical].every(bool))))invalidFlight();
   return s;
 }
-async function readFlight(stream,index,progress=()=>{}){
+async function readFlight(stream,index,progress=()=>{},summaryOnly=false){
   const reader=stream.getReader(), decoder=new TextDecoder('utf-8',{fatal:true});
   const events=flightEvents(index,2000),logic=flightDirector(index),points=[],bookmarks=[];
-  let meta=null,end=null,bytes=0,buffer='',count=0,then=performance.now();
+  let meta=null,end=null,bytes=0,buffer='',count=0,rows=0,then=performance.now();
   function line(raw){
     if(!raw.trim())return;
     if(raw.length>32768||end)invalidFlight();
@@ -196,12 +196,13 @@ async function readFlight(stream,index,progress=()=>{}){
       if(typeof row.finish!=='string'||row.frames!==count)invalidFlight();
       end=row;return;
     }
-    if(points.length>=200000)invalidFlight();
+    if(++rows>200000)invalidFlight();
     const s=validateSample(row.sample),prior=points.at(-1)?.s;
     if(s.seq!=null&&prior?.seq!=null&&BigInt(s.seq)<BigInt(prior.seq))logic.reset();
     const d=logic.step(s,t);
     events.push(s,d,t);
     if(s.status==='online')count++;
+    if(summaryOnly&&points.length>1)points.pop();
     points.push({t,s,d,count,gaps:events.gaps,interruptions:events.interruptions,issue:events.issue});
   }
   try{
@@ -213,7 +214,13 @@ async function readFlight(stream,index,progress=()=>{}){
       const lines=(buffer+decoder.decode(value,{stream:true})).split('\n');
       buffer=lines.pop();
       if(buffer.length>32768)invalidFlight();
-      for(const raw of lines)line(raw);
+      for(const raw of lines){
+        line(raw);
+        if(summaryOnly&&performance.now()-then>5){
+          progress(count);
+          await new Promise(resolve=>setTimeout(resolve,6));then=performance.now();
+        }
+      }
       if(performance.now()-then>45){
         progress(count);
         await new Promise(resolve=>setTimeout(resolve,0));

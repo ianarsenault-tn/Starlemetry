@@ -101,7 +101,8 @@ function draw(t){
 }
 function observe(frame){
   const route=frame.route,jump=route?.jump;
-  recent={status:frame.status,game:frame.game,qt:jump?{...jump,dest:{name:jump.name}}:null};
+  recent={status:frame.status,game:frame.game,seated:frame.seated,vehicleType:frame.vehicleType,
+    shipClass:frame.shipClass,ship:frame.ship,operatorMode:frame.systems?.seat,qt:jump?{...jump,dest:{name:jump.name}}:null};
   const at=index.locate(route?.here.map(name=>({name})));
   lastDecision=jump?{at,...index.destination(recent.qt.dest,at.system),
     mode:jump.state===3?'align':'quantum',target:jump.name}:{at};

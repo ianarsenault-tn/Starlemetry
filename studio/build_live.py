@@ -115,8 +115,9 @@ def build():
     parts['STYLE']+=read('navigation.css')+read('preferences.css')+read('mfd.display.css')+read('mfd.workspace.css')
     parts['STYLE']+=read('switcher.css')+read('updates.css')+read('recovery.css')
     parts['DECK']+=read('updates.js')+read('recovery.js')
-    parts['DECK']+=read('preferences.js')
-    for section in ('diagnostics','deck','preferences','hangar','instruments','actions','navigation','mfd','cockpit','updates','recovery'):
+    parts['DECK']+=read('preferences.js')+read('companion.js')
+    parts['STYLE']+=read('companion.css')
+    for section in ('diagnostics','deck','preferences','hangar','instruments','actions','navigation','mfd','cockpit','updates','recovery','companion'):
         html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))
     version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
     html=html.replace('<!--APP_VERSION-->',escape(version))

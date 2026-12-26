@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 // All writer methods are serialized by Receiver. Only its filtered, public frame
 // representation reaches this class. No request metadata or raw protobufs.
-sealed class FlightRecorder(bool simulator) {
+sealed partial class FlightRecorder(bool simulator) {
     const int FrameLimit=180_000;
     const long BytesLimit=128L*1024*1024;
     const long DurationLimit=4*60*60*1000L;
@@ -21,14 +21,15 @@ sealed class FlightRecorder(bool simulator) {
     public bool Active=>writer!=null;
     public bool SaveFailed=>result=="storage";
     public object Snapshot(long now)=>new {
-        active=Active,file=name,reason=result,frames,bytes,bookmarks,
+        active=Active,automatic=Active&&automatic,autoIssue,file=name,reason=result,frames,bytes,bookmarks,
         durationMs=Active?now-started:elapsed,
         limit=Math.Min(100,Math.Round(100*Math.Max((double)bytes/BytesLimit,
             Math.Max((double)frames/FrameLimit,(double)(Active?now-started:elapsed)/DurationLimit)),1))
     };
     static bool FileError(Exception ex)=>ex is IOException or UnauthorizedAccessException or System.Security.SecurityException;
-    public bool Start(long now,string initial) {
+    public bool Start(long now,string initial,bool auto=false) {
         if(Active)return false;
+        automatic=auto;handled=true;autoIssue=null;
         var utc=DateTime.UtcNow;
         var id=$"flight-{utc:yyyyMMdd'T'HHmmssfff'Z'}-{Guid.NewGuid().ToString("N")[..8]}.ndjson";
         result=null;name=null;previousStatus=null;
@@ -63,6 +64,7 @@ sealed class FlightRecorder(bool simulator) {
     }
     public void Sample(long now,string json,bool frame) {
         if(!Active||(!frame && json==previousStatus))return;
+        if(automatic&&bytes+LineLimit+256>=allowance){Stop(now,"budget");return;}
         if(now-started>=DurationLimit || frames>=FrameLimit || bytes+LineLimit+256>=BytesLimit) {
             Stop(now,"limit");return;
         }
@@ -84,12 +86,14 @@ sealed class FlightRecorder(bool simulator) {
     public void Stop(long now,string reason) {
         if(!Active)return;
         elapsed=now-started;
+        if(reason=="budget")autoIssue="budget";
         try {
             Write(JsonSerializer.Serialize(new {finish=reason,t=elapsed,frames}));
             writer!.Dispose();writer=null;result=reason;
         }catch(Exception ex) when(FileError(ex)){Fail();}
     }
     void Fail() {
+        if(automatic)autoIssue="storage";
         result="storage";elapsed=Environment.TickCount64-started;
         try {writer?.Dispose();}catch(Exception ex) when(FileError(ex)){}
         writer=null;
@@ -153,7 +157,7 @@ sealed class FlightRecorder(bool simulator) {
                         finish=end.GetString();durationMs=ms;count=n;
                     }
                 }catch(JsonException){} // Interrupted files are replayable up to the last complete sample.
-                flights.Add(new {file=id,legacy,bytes=file.Length,finish,durationMs,frames=count});
+                flights.Add(new {file=id,legacy,bytes=file.Length,revision=File.GetLastWriteTimeUtc(file.SafeFileHandle).Ticks.ToString(),active=!legacy&&Active&&name==id,finish,durationMs,frames=count});
             }catch(Exception ex) when(FileError(ex)){} // In use, moved or inaccessible.
         }
         return Results.Json(new {flights});

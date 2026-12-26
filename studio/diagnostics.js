@@ -32,6 +32,7 @@ function notifyFlight(text,warning=false){
   noticeTimer=setTimeout(()=>visible('recNotice',false),warning?11000:4500);
 }
 function resultText(r){
+  if(r?.reason==='budget')return 'Flight saved at the automatic recording budget.';
   if(r?.reason==='storage')return 'Recording stopped. Check free disk space and folder permissions. The last complete samples may be recoverable.';
   if(r?.reason==='limit')return 'Recording saved at the file limit. Start another recording to continue.';
   if(r?.reason==='oversize')return 'Recording saved. The next sample exceeded the file format limit.';
@@ -50,6 +51,9 @@ async function refreshMeter(){
       if(request!==meterVersion||playback)return;
       const was=meter?.recording,r=data.recording;
       meter=data;
+      if(r.active&&r.automatic&&!was?.active)notifyFlight('Automatic recording started · Shift+R to save');
+      if(r.autoIssue&&r.autoIssue!==was?.autoIssue&&!was?.active)
+        notifyFlight(r.autoIssue==='budget'?'Recording budget reached. Review Saved flights.':'Cannot start automatic recording. Check storage.',true);
       if(was?.active&&!r.active&&!recordBusy){
         const warn=['storage','limit','oversize'].includes(r.reason);
         if(diag.open){
@@ -324,6 +328,7 @@ function stampFor(file){
 }
 async function listFlights(){
   const request=++listVersion,list=$('flightList');
+  companion.history([]);
   list.replaceChildren();
   write('folderHint',key?fixture?'Simulator only · %TEMP%\\Starlemetry-simulator\\Flights':'%LOCALAPPDATA%\\Starlemetry\\Flights':
         'Open a Starlemetry .ndjson flight file. Playback stays on this device.');
@@ -335,12 +340,13 @@ async function listFlights(){
     const {flights}=await (await apiRead('flights',AbortSignal.timeout(6000))).json();
     if(request!==listVersion||!diag.open)return;
     write('flightCount',num(flights.length)+(flights.length===1?' saved flight':' saved flights'));
+    companion.history(flights);
     for(const file of flights){
       const row=document.createElement('div'),about=document.createElement('div'),date=document.createElement('strong'),
         stats=document.createElement('small'),name=document.createElement('small'),button=document.createElement('button');
       row.className='flightRow';
       date.textContent=stampFor(file.file);
-      const fields=[file.finish?clockText(file.durationMs):'Interrupted',file.finish?num(file.frames)+' frames':'Recovery available',
+      const fields=[file.active?'Recording now':file.finish?clockText(file.durationMs):'Interrupted',file.active?'In use':file.finish?num(file.frames)+' frames':'Recovery available',
         sizeText(file.bytes)];
       if(file.finish==='limit')fields.push('File limit');
       if(fixture)fields.push('Simulator');
@@ -369,7 +375,7 @@ function syncLibraryControls(){
   $('loadFlight').disabled=!!(active||connected||recordBusy||loadingFlight);
   write('fileHint',active?'Stop and save your recording before replaying a flight.':
     connected?'Replay disconnects the game stream. To open a separate file, disconnect from the game first.':
-    'Replays run locally. To remove a flight, delete its .ndjson file in File Explorer. Recordings include your route and ship data. Keep them private.');
+    'Replays run locally. Use Manage flights to remove saved recordings. Downlink archives stay read-only. Recordings include your route and ship data. Keep them private.');
 }
 $('loadFlight').onclick=()=>$('flightFile').click();
 $('flightFile').onchange=()=>{

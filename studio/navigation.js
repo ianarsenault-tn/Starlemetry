@@ -189,7 +189,7 @@ function poiInfo(pick){
   return description+(nearest?' About '+Math.round(km).toLocaleString()+' km along the surface to '+nearest.name+'.':'');
 }
 
-function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,planRequest}={}){
+function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,journal,planRequest}={}){
   const dialog=$('starMap'),search=$('mapSearch'),list=$('mapResults'),scope=$('mapFilters');
   const state={system:null,focus:null,pick:null,points:false,here:null,jump:null,plan:null,filter:'',showPois:true,showMineables:false};
   let directory,scene,decision,rows=[],limit,following=false,planner;
@@ -281,6 +281,7 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,planRequest}
     visible('mapInfo',!!note);
     write('mapInfo',note);
     updateLayer();
+    visible('mapJournal',!!journal&&!!pick.canPlan&&!points);
     visible('mapPin',!!focus&&!points&&!focus.asset.status);
     results();
     route();
@@ -414,6 +415,7 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,planRequest}
     if(location!==state.here||destination!==state.jump)scene.refresh();
   }
   function open(){
+    if(document.body.classList.contains('streamer'))return;
     if(dialog.open)return;
     directory??=mapDirectory(catalog,index);
     state.miningAreas??=miningIndex(directory);
@@ -434,6 +436,7 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,planRequest}
     $('mineOpen').onclick=show;
     show();
   };
+  if(journal)$('mapJournal').onclick=()=>journal(directory,state.pick,visit);
   $('mapBack').onclick=up;
   $('mapMineables').onclick=()=>{
     state.showMineables=!state.showMineables;

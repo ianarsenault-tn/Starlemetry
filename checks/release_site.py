@@ -192,13 +192,14 @@ def main():
     parser.add_argument('--public-release',action='store_true',help='Check a local site against GitHub latest')
     parser.add_argument('--expected-tag',help='Fail if the stable release has not advanced to this tag')
     parser.add_argument('--wait',type=int,default=0,help='Retry for at most this many seconds during publication')
+    parser.add_argument('--package-dir',type=Path,help='Local candidate directory with packages and checksums')
     args=parser.parse_args()
     if args.preview and (args.live or args.public_release):parser.error('Preview is for unpublished local packages only')
     app=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
     end=time.monotonic()+max(0,args.wait)
     while True:
         try:
-            version,assets=public() if args.live or args.public_release else (app,packages(ROOT/'dist'/app))
+            version,assets=public() if args.live or args.public_release else (app,packages(args.package_dir or ROOT/'dist'/app))
             require(not args.expected_tag or args.expected_tag=='v'+version,'Latest stable release is v'+version)
             def read(path):
                 if args.live:return fetch(SITE+path)

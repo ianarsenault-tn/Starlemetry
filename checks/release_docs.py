@@ -93,10 +93,11 @@ def main():
     parser.add_argument("--wiki", type=Path, required=True)
     parser.add_argument("--site", type=Path, required=True)
     parser.add_argument("--notes", type=Path, help="Write a draft GitHub release body with verified checksums")
+    parser.add_argument('--package-dir',type=Path,help='Local candidate directory with packages and checksums')
     args = parser.parse_args()
     version = ElementTree.parse(ROOT / "bridge/Starlemetry.csproj").findtext(".//Version")
     require(re.fullmatch(VERSION, version), "Invalid release version")
-    folder = ROOT / "dist" / version
+    folder = args.package_dir or ROOT / "dist" / version
     data = json.loads((ROOT / f"docs/releases/{version}.json").read_text(encoding="utf-8"))
     patches = list(folder.glob("Starlemetry-Patch-x64-*.exe"))
     require(len(patches) == 1 and re.fullmatch(r"Starlemetry-Patch-x64-[a-f0-9]{64}\.exe", patches[0].name),

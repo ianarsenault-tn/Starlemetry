@@ -214,6 +214,15 @@ function conditionWindow(){
   }
   return {sample,clear};
 }
+// A filter suggestion, never a claim that the active loadout can extract ore.
+function miningEquipment(s){
+  if(s?.status!=='online'||s.game!==3||!s.seated)return '';
+  const id=(s.shipClass+' '+s.ship).toLowerCase().replaceAll('_',' ');
+  const mining=operatorActivity(s)==='mining';
+  if(s.vehicleType===1&&(mining||/\b(prospector|mole|golem)\b/.test(id)))return 'Ship';
+  if([2,3].includes(s.vehicleType)&&(mining||/\b(roc|atls geo)\b/.test(id)))return 'Vehicle';
+  return '';
+}
 function operatorActivity(s){
   const mode=s.operatorMode??s.systems?.seat;
   return mode===7?'mining':mode===11?'salvage':null;

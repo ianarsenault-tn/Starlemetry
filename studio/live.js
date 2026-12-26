@@ -575,6 +575,7 @@ function receive(s){
   if(online!=='off'){
     const d=dataFrame(s,lastSignal);
     observeFlight(s,d,lastSignal);
+    companion.observe(s,d,lastSignal);
     recorderTrace.sample(s,lastSignal);
   }
   if(!fixture)performanceNotice(s,lastSignal);
@@ -722,7 +723,8 @@ async function mapRequest(path,data){
   if(!res.ok)throw Object.assign(Error('Plan unavailable'),{status:res.status});
   return res.json();
 }
-const starMap=setupNavigation({planRequest:key?mapRequest:null,onClose(){fit();previous=performance.now();dirty=true;}});
+const companion=setupCompanion();
+const starMap=setupNavigation({journal:key?companion.journal:null,planRequest:key?mapRequest:null,onClose(){fit();previous=performance.now();dirty=true;}});
 setupInstrumentNavigation({mfd:mfdDisplay,map:starMap,deck:actionDeck});
 setupShare();
 const flightFx=createFlightMotion(),recorderTrace=createRecorderTrace(),instruments=createInstruments();

@@ -59,6 +59,12 @@ When connected, select **Reported location** to focus on your last reported area
 
 The PC saves up to 64 places, favorites and your route. A paired display can view and change them even when game controls are off. Updates appear within a few seconds while the map is open. If someone saves first or a connection drops, choose **Refresh** in Plan and check the saved result before editing again. If Plan is missing on a phone, update the PC and reload the paired browser. With an older PC, the phone waypoint lasts only for that tab.
 
+**Share a route.** Open **Star map → Plan → Share route**. Choose **Copy route** and send the code in chat, or choose **Share** on a supported phone. The code contains only the ordered stops. Anyone with it can see those destinations. It contains no live position, pilot, device details or journal entries.
+
+**Import a route.** Paste the whole code under **Import a route** on the same screen. Review the names in order. Choose **Use this route** or **Replace current route** to apply it to the PC and its paired display. This keeps your saved places and favorites. Close the window to cancel. If the route is rejected, check that both players have the same map version and the code includes up to 12 different destinations.
+
+**Exploration journal.** Select a destination on the PC, choose **Journal**, enter a note and select **Save note**. Search for a place or a word, then select a result to return there. Choose **Delete note** and confirm to remove it. The journal holds 256 notes of up to 1,200 characters on this PC. It stays separate from shared routes and settings backups.
+
 ### Find mining areas
 
 Open a planet or moon and switch on **Mineables** below **All POIs**. The area report lists materials by **Mining ship** (Prospector or MOLE), **Ground vehicle** (ROC or ROC-DS) and **Hand tool** (Multi-Tool). You can hide POI pins independently. Selecting a site keeps the report for its whole planet or moon visible. If a world has no report, choose a listed moon to see its own materials.
@@ -68,6 +74,8 @@ Open a planet or moon and switch on **Mineables** below **All POIs**. The area r
 3. To save a world, select it and choose **Plan → Save place**. Browsing reports leaves your route alone. Open **Mining** again and select **Clear layer** to hide the highlights.
 
 This offline selection covers 22 materials across 25 worlds and five belts in the SCMINER Alpha 5.0 directory. Coverage varies by system. An empty result means no matching report in this selection. Scan in Star Citizen for actual deposits. Resource locations can change with a patch.
+
+When telemetry identifies a mining ship or rover, choose **Use ship** or **Use rover** to filter reports for that equipment. Look for **Your vehicle** in a local report. You can still switch filters manually. These suggestions use the reported vehicle or operating mode. Check your tools and scan in game before starting work.
 
 ## Use the action deck
 
@@ -114,6 +122,8 @@ For larger touch targets, press the four corners icon in the MFD header. **Cockp
 - Select **Done** to return to the editor, then **Save layout**. Use the arrows or page menu above the controls to switch pages. A single-page layout keeps the whole panel for your instruments.
 - Set **Save layout for** to **All vehicles** for a shared default. Select a vehicle to customize it. Starlemetry loads its preset when you take the seat. An open draft stays with its original class if you change vehicles.
 - If another display saves first, review its saved pages before reloading. **Back** keeps your draft open. Export it if you want to keep both versions.
+
+With multiple pages, the MFD can suggest a page when you approach a landing, enter combat, mine or salvage. Use descriptive names such as **Landing**, **Combat**, **Mining** or **Salvage**, or choose the **Landing** or **Mining & salvage** template. Tap the suggestion to switch. If there is no combat page, the combat suggestion opens **Combat & power**. Suggestions never activate a game control or move buttons while you are using them.
 
 ### Share or import a layout
 
@@ -274,6 +284,12 @@ Open **Flight settings → Flight** on the PC. On a paired display, open **Fligh
 
 The flight cue puts an incoming missile first, followed by major equipment or threat alerts. Approach warnings about gear and descent come before lower-priority advisories. Flashing and steady indicators of the same severity have equal priority. A reported hit does not identify the weapon.
 
+On the PC, open **Flight settings → Flight → Flight assistant**. Select a readiness tile to connect telemetry, pair a display, review phone permissions or manage saved flights. The assistant shows PC authorization. Enable Game Telemetry Actions in Star Citizen and unlock the MFD separately to send commands.
+
+**Voice warnings** are optional. Choose fuel below 15%, shields below 25%, hull below 50% or gear up during a low approach. Use **Play sample** to test your browser. A local English voice reads the warning or a tone sounds when no voice is available. Gear warnings require a descent below 150 m of reported radar height. Warnings pause during replay and rearm after recovery.
+
+**Context & privacy** lets you turn off mining and MFD suggestions or enable **Streamer mode**. Streamer mode masks the pilot, locations, contracts and pairing information on the PC dashboard and prevents opening the map there. Turn it off to manage paired devices or use the map. It does not anonymize paired displays, recordings, files or other windows.
+
 ## Drive, mine and salvage
 
 Open **Fleet**, filter by **Ground** or **Gravlev** and choose a vehicle. Select **Edit layout** to open its instrument settings. The vehicle readings appear when you take the appropriate seat in the game.
@@ -335,8 +351,14 @@ In replay, open **Jump to event → Bookmarks** or choose **Diagnostics → Flig
 
 **Review a moment** opens the highest recorded speed outside alignment and quantum travel, the peak measured load, the lowest recorded shield level or the steepest observed touchdown. Only highlights with readings appear. Touchdown rate uses the last airborne sample before contact. The log records changes in the leading threat or major alert. A single warning can cover multiple impacts.
 
+**Automatic recording** is off by default. In **Flight settings → Flight → Flight assistant**, enable **Record from the pilot seat** and choose a budget from 256 MiB to 8 GiB. A stable pilot seat starts a new recording. Leaving it for four seconds saves the flight. Stopping manually keeps it stopped until you leave the seat. Existing Starlemetry recordings count toward the budget. The launcher stops automatic recording at the limit and keeps your previous flights. Manual recording remains available.
+
+**Compare recordings.** Open **Saved flights → Compare flights**. Select up to six completed recordings and choose **Compare selected** to review duration, landings, fuel use and combat losses. The comparison uses recorded changes in percentage points. It skips gaps over one second.
+
+**Remove recordings.** In **Saved flights → Manage flights**, select individual entries and choose **Delete selected**, or choose **Delete all flights**. Review the count and size before choosing **Delete permanently**. Make a copy first if you want to keep a flight. Deletion also removes its bookmarks. It skips active, changed or inaccessible files, read-only Downlink archives and external files. It keeps your journal, settings, device pairings and current route.
+
 **Gaps** counts pauses of 250 milliseconds to 2 seconds between fresh updates. A longer pause counts as a signal loss. Skips in the game’s sequence numbers are common during normal flight. A **Viewer gap** means this browser tab missed an update the launcher received.
 
-Recording starts only when requested. Flights under `%LOCALAPPDATA%\Starlemetry\Flights` contain your ship, route and selected telemetry. Treat them as private. Use **Open file** for a saved flight. Back up a flight before deleting its file in File Explorer. The launcher keeps the passphrase in memory during the connection and excludes it from recordings and layouts.
+Recording starts manually unless you enable automatic recording. Flights under `%LOCALAPPDATA%\Starlemetry\Flights` contain your ship, route and selected telemetry. Treat them as private. Use **Open file** for a saved flight. The launcher keeps the passphrase in memory during the connection and excludes it from recordings and layouts.
 
 To move your layouts to another PC, close both launchers and copy `%LOCALAPPDATA%\Starlemetry\instruments.json` to the same location on the new machine. Back up any existing file first. The standalone development HTML preview uses separate browser storage.

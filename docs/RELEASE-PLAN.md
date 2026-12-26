@@ -270,7 +270,7 @@ The four phase columns show median milliseconds between mobile telemetry request
 
 The public baseline is still v0.13.1. These results apply to the local Windows candidate and its matching mobile client. Public release requires approval. The PC installation and live services were untouched.
 
-### Frozen downloads
+### Initial candidate downloads (superseded)
 
 | Windows x64 file | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -311,8 +311,30 @@ Same sustained loopback test as 0.19. The intervals are medians in milliseconds 
 
 The 1.0 bridge started at 25.3% and used 2.0%, 1.7% and 1.8% of one core in successive parked windows. PC and paired browser main-thread activity in the third window was 2.4% and 0.4%. The paired page used 2.1% while showing Wala in quantum and 3.3% on its map. These samples were higher than 0.19. SDK readings stayed at 19.3–19.8 Hz without gaps or interruptions. The mining layer, search and planner medians were 182.5, 182.5 and 182.4 ms. The baseline had simpler mobile views. Direct WebRTC rendering and network latency are separate from this local poll interval. No physical GPU, battery or in-game results are implied.
 
+## 1.0 flight assistant and route sharing candidate
+
+These local builds supersede the initial candidate. They have not been published. The Windows executables are unsigned. The patch uses the same model inventory as above.
+
+| Windows x64 file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Starlemetry-Setup-x64.exe | 666,921,472 | `e85239043c8d6d69fbb50b5e51d4ecdfd4e5f11f957755e40817d737be8a3e85` |
+| Starlemetry-Windows-x64.zip | 666,796,333 | `e8d15c126e3d0ed90c832eafcd28730790a546b66f5b652987e0860f68d08d3b` |
+| Matching patch | 63,476,736 | `5d3ed208bd8716bd249dc7d71819493f493cff664b78492939947c50d99d5629` |
+
+The staged mobile client has index SHA-256 7966ed264c68407ee25907cdbc5b59eb09696993a42998c368be5253a32e7379 and app script SHA-256 aef53dedb9bc97a918ad049f83edf8611a46551dfc5362c6476e5dc4331fd13d. Recreate it with the prior public map retained. The mobile interface uses the same route code as the PC.
+
+### Verification of the follow-up changes
+
+- The Windows suite passed on the flight assistant build. It exercised both pairing paths, session recovery, permissions, replay, offline help, editor changes, updates and settings transfers. After a final change to singular and plural route text and code wrapping, the setup, patch and portable ZIP matched across 469 files. The ZIP check verified all 452 models. The mobile catalog check covered 237 destinations and the original animation tracks for 32 globes.
+- At a 2516 by 938 CSS pixel viewport the navigation bar started at (980, 20) and measured 556 by 50 on Flight, MFD, Combat, Star map and Deck. The header tests check every button at ten sizes from 320 to 2516 pixels wide. Recording checks cover thirteen widths including the breakpoints. The smaller graph stays visible at 1440 pixels.
+- With isolated profiles the simulator covered readiness, alert priority and rearming with a speech stub, seat changes, manual stops, storage limits, comparison and cleanup. Cancel kept the files. Confirming removed only selected, unchanged recordings. The active writer, a read-only archive, settings and journal survived. No real recordings were deleted.
+- A mobile plan with Wiley Flats, Area18 and Port Tressler was previewed on the PC. A separate, empty profile imported all three in order without the sender's saved places, favorites or notes. Invalid codes and conflicting edits left the current plan intact. The local Worker emulator also confirmed locked reconnect and no duplicate commands.
+- A short loopback test compared the preceding mineables build with the flight assistant build. Both delivered 19.3–19.8 simulated SDK updates per second, with no gaps or interruptions. Median paired display request intervals were 182.6–183.2 ms before and 182.3–183.0 ms after. These are polling intervals, not Wi-Fi latency. No game, physical phone or battery measurements are implied.
+
+The final ZIP passed all 11 sustained loopback samples at 19.5–20.0 simulated SDK updates per second with zero gaps or interruptions. Median request intervals were 182.8 ms parked, 182.6 ms in cruise, 183.0 ms on approach, 183.8 ms in quantum travel and 183.1 ms at Wala. The longest measured interval was 185.9 ms. The final parked sample used 1.8% of one logical processor and 175.5 MiB working / 124.1 MiB private. See the 0.13.1 and initial candidate comparison above. Both Chromium and WebKit completed the phone route preview and independent recipient checks.
+
 ### Publication checklist
 
-- Local Pages preview `a20e8dd50e657f8775afda9209819fb3eb9bba1c` and wiki preview `c581c9d095a607a474023e4f23d8c458f222b72e` are based on public revisions `9be27c6` and `62928b2`. All six website pages, 117 section links, download fallbacks, gallery and guide search passed at 320, 390 and 1440 pixels. The release history rehearsal covered later versions, small patches, stale content and incorrect checksums. The documentation check compares the README, wiki, guide and release assets. Follow the [site procedure](RELEASE-SITE.md) for every release.
+- Local Pages preview `075c5dfda6cd636f86f65ac5634c16f942c56a4d` and wiki preview `803f8de909caf2e149bd6eeaf3fef58ebcd187b2` are based on public revisions `9be27c6` and `62928b2`. All six website pages, 117 section links, download fallbacks, gallery and guide search passed at 320, 390 and 1440 pixels. The release history rehearsal covered later versions, small patches, stale content and incorrect checksums. The documentation check compares the README, wiki, guide and release assets. Follow the [site procedure](RELEASE-SITE.md) for every release.
 - Keep the real Windows publisher prompt, Installed Apps integration, restart and removal on an isolated interactive Windows account separate from the test harness. Physical iPhone and tablet resume and in-game verification remain deferred.
 - After approval, recheck upstream commits, use the protected repository process, confirm package and mobile hashes and publish the matching release. Stage Pages with the actual publication date, update the wiki and verify the live downloads, pairing site, guide, release history and release-check workflow. Record the published revisions and any outstanding issues.

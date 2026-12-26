@@ -46,7 +46,7 @@ function setupCockpit(){
     }finally{for(const b of buttons)b.disabled=false}
   }
   if(key)lookup('read');
-  $('openPilot').onclick=()=>pilot.showModal();
+  $('openPilot').onclick=()=>{if(!body.classList.contains('streamer'))pilot.showModal()};
   $('pilotCurrent').onclick=()=>lookup('current');
   $('pilotLoad').onclick=()=>lookup('load');
   $('pilotRemove').onclick=()=>lookup('remove');
@@ -149,7 +149,7 @@ function setupCockpit(){
       $('touchStart').disabled=!$('touchAddress').value;
     }finally{pending=false;allow.disabled=false}
   }
-  $('openTouch').onclick=()=>{touch.showModal();refresh('GET')};
+  $('openTouch').onclick=()=>{if(body.classList.contains('streamer'))return;touch.showModal();refresh('GET')};
   $('preferences').addEventListener('toggle',()=>{
     if(key&&$('preferences').open&&!touch.open)refresh('GET');
   });

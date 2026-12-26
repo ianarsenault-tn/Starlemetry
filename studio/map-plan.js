@@ -16,6 +16,8 @@ function mapPlanner(request,directory,state,route,visit,stopFollowing){
     $('planRetry').disabled=loading;
     open.classList.toggle('planIssue',!!problem);
     $('mapPin').disabled=!allow();
+    $('planShare').disabled=!allow();
+    if(share.open&&data?.revision!==previewRevision)preview();
     $('mapClear').disabled=!allow();
     $('planActions').inert=list.inert=!allow();
   };
@@ -37,7 +39,7 @@ function mapPlanner(request,directory,state,route,visit,stopFollowing){
     status();
   }
   async function read(force=false){
-    if(loading||saving||document.hidden||!$('starMap').open)return;
+    if(loading||saving||share.open||document.hidden||!$('starMap').open)return;
     const current=generation;
     loading=true;
     if(force)status();
@@ -157,6 +159,67 @@ function mapPlanner(request,directory,state,route,visit,stopFollowing){
       if(popup.open)([...list.querySelectorAll('button:enabled')].find(b=>b.getAttribute('aria-label')===focus)||tabs[tab]).focus({preventScroll:true});
     });
   }
+  const share=$('routeShare'),input=$('routeInput'),use=$('routeAccept'),code=$('shareCode');
+  let previewRevision,imported=[];
+  // This portable code contains directory IDs only. Never serialize the
+  // complete plan, its revision, the PC address or an active pairing URL.
+  function preview(){
+    previewRevision=data?.revision;
+    imported=[];use.disabled=true;
+    $('routePreview').replaceChildren();
+    const raw=input.value.trim(),count=data?.stops.length||0;
+    use.textContent=count?'Replace current route':'Use this route';
+    if(!raw){write('routeResult','');return}
+    try{
+      if(!/^SL1-[a-zA-Z0-9_-]{1,4092}$/.test(raw))throw Error();
+      const bin=atob(raw.slice(4).replaceAll('-','+').replaceAll('_','/'));
+      const ids=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+      if(!Array.isArray(ids)||ids.length<1||ids.length>12||new Set(ids).size!==ids.length||
+         ids.some(id=>typeof id!=='string'||!resolve(id)?.canPlan))throw Error();
+      for(const id of ids){
+        const n=resolve(id),li=document.createElement('li');
+        li.textContent=n.name+' · '+n.context;$('routePreview').append(li);
+      }
+      imported=ids;use.disabled=!allow();
+      write('routeResult',count?'This replaces '+count+(count===1?' stop':' stops')+' in your current plan. Saved places and favorites stay as they are.':'Check the order before importing.');
+    }catch{write('routeResult','Invalid route or unknown destination. Check the full code and map version.')}
+  }
+  function exportCode(){
+    const text=JSON.stringify(data.stops),bytes=new TextEncoder().encode(text);
+    return 'SL1-'+btoa(String.fromCharCode(...bytes)).replaceAll('/','_').replaceAll('+','-').replace(/=+$/,'');
+  }
+  $('planShare').onclick=()=>{
+    if(!allow())return;
+    code.value=input.value='';code.hidden=true;
+    $('shareCopy').disabled=$('shareSend').disabled=!data.stops.length;
+    $('shareCopy').textContent=data.stops.length?'Copy route · '+data.stops.length:'No stops to share';
+    $('shareSend').hidden=!navigator.share||!data.stops.length;
+    preview();share.showModal();share.querySelector('.shareInner').scrollTop=0;
+  };
+  $('shareCopy').onclick=async()=>{
+    if(!data?.stops.length)return;
+    code.value=exportCode();code.hidden=false;
+    try{await navigator.clipboard.writeText(code.value);write('routeResult','Copied. Your friend can paste the code here under Import a route.')}
+    catch{code.focus();code.select();write('routeResult','Copy the selected code to send it to another pilot.')}
+  };
+  $('shareSend').onclick=async()=>{
+    if(!data?.stops.length)return;
+    try{await navigator.share({text:exportCode()})}
+    catch(e){if(e.name!=='AbortError')write('routeResult','Use Copy route to share this plan.')}
+  };
+  input.oninput=preview;
+  use.onclick=async()=>{
+    if(!allow()||!imported.length||previewRevision!==data.revision)return;
+    const ids=imported.slice();use.disabled=true;input.disabled=true;
+    await change(d=>{d.stops=ids});
+    input.disabled=false;
+    if(!share.open)return;
+    if(problem){write('routeResult',problem);return}
+    share.close();switchTab('stops');tell('Route imported · '+ids.length+' stops');
+  };
+  $('shareClose').onclick=()=>share.close();
+  share.onkeydown=e=>e.stopPropagation();
+  share.onclose=()=>{input.value=code.value='';imported=[];$('routePreview').replaceChildren()};
   function switchTab(key){tab=key;draw();list.scrollTop=0}
   for(const [key,button] of Object.entries(tabs))button.onclick=()=>switchTab(key);
   $('planSave').onclick=()=>{if(!data.saved.includes(state.pick.id))switchTab('saved');savePlace(state.pick.id)};
@@ -182,7 +245,7 @@ function mapPlanner(request,directory,state,route,visit,stopFollowing){
       timer=setInterval(()=>{if(!problem)read()},2500);
     },
     close(){
-      generation++;clearInterval(timer);tell('');if(popup.open)popup.close();
+      generation++;clearInterval(timer);tell('');if(share.open)share.close();if(popup.open)popup.close();
     }
   };
 }

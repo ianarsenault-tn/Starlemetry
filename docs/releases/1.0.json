@@ -6,24 +6,28 @@
       "Run Windows setup once, open Starlemetry from Start and choose Get started. The checklist walks you through local telemetry and pairing a second display. The portable ZIP remains available."
     ],
     [
+      "Check flight readiness",
+      "Check telemetry, phone permissions and recording in Flight assistant. Choose voice warnings, pilot-seat recording with a storage limit and a streamer mode for the PC."
+    ],
+    [
       "Follow a flight on your phone",
       "Flight follows cruise, precision landing and quantum travel. Pin a view, adjust warnings or keep the screen awake on supported devices. Returning from another app requests fresh readings. Controls reconnect locked."
     ],
     [
       "Make the controls yours",
-      "Arrange up to six pages of 12 buttons for each vehicle. Move buttons between pages, share a layout file and check imported actions before saving."
+      "Arrange up to six pages of 12 buttons for each vehicle. Move buttons between pages, share a layout file and check imported actions before saving. The instrument bar stays centered as you switch views. Tap a suggested page to open it."
     ],
     [
       "Plan across displays",
-      "Save up to 64 destinations, mark favorites and line up 12 stops. The PC and paired display share the plan. Choose Next stop yourself and set your actual course in Star Citizen."
+      "Save up to 64 destinations, mark favorites and line up 12 stops. The PC and paired display share the plan. Choose Next stop yourself and set your actual course in Star Citizen. Share a route code and review incoming stops before replacing your plan. Keep private location notes on the PC."
     ],
     [
       "Find a mining area",
-      "Filter offline reports for 22 materials across 25 worlds and five belts. Scan in game to confirm deposits. The station guide adds floor and service notes for 11 destinations at Levski."
+      "Filter offline reports for 22 materials across 25 worlds and five belts. Scan in game to confirm deposits. The station guide adds floor and service notes for 11 destinations at Levski. Use the suggested filter for your mining ship or rover."
     ],
     [
       "Review a flight",
-      "Mark up to 64 moments per flight with Shift+B. Open Flight debrief in replay and jump to a bookmark, a peak reading or a landing."
+      "Mark up to 64 moments per flight with Shift+B. Open Flight debrief in replay and jump to a bookmark, a peak reading or a landing. Compare six recordings or remove selected or all saved flights after confirmation."
     ],
     [
       "Keep your settings",

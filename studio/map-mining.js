@@ -98,6 +98,10 @@ function gearLabel(gear){
   return label;
 }
 
+function preferredGear(){
+  if(document.body.classList.contains('manualMining')||(typeof playback!=='undefined'&&playback))return '';
+  return miningEquipment(recent);
+}
 function miningLayer(directory,state,visit,render){
   const modal=$('mineDialog'),open=$('mineOpen'),list=$('mineList'),query=$('mineSearch');
   const areas=state.miningAreas;
@@ -133,6 +137,13 @@ function miningLayer(directory,state,visit,render){
   }
   function update(){
     const matches=miningMatches(areas,filters());
+    const suggested=preferredGear(),hint=$('mineSuggest');
+    hint.hidden=!suggested||suggested===$('mineGear').value;
+    if(!hint.hidden){
+      hint.textContent=suggested==='Ship'?'Use ship':'Use rover';
+      hint.title='Filter by your current equipment · '+miningGear[suggested][0];
+      hint.onclick=()=>{$('mineGear').value=suggested;update()};
+    }
     list.replaceChildren();list.scrollTop=0;
     write('mineCount',matches.length+(matches.length===1?' area':' areas'));
     $('mineShow').disabled=!matches.length;
@@ -235,7 +246,13 @@ function showAreaReport(state,world,visit){
     const records=area.records.filter(r=>r.gear===gear);
     if(!records.length)continue;
     const section=document.createElement('div'),row=document.createElement('span');
-    section.append(gearLabel(gear),row);
+    const method=gearLabel(gear);
+    if(gear===preferredGear()){
+      method.classList.add('suggested');
+      method.title+=' · Matches your vehicle';
+      const hint=document.createElement('small');hint.textContent='Your vehicle';method.append(hint);
+    }
+    section.append(method,row);
     panel.append(section);
     for(const [i,record] of records.entries()){
       if(i)row.append(' · ');

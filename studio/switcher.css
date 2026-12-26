@@ -223,3 +223,87 @@
  #mfd:not(.mfEditing) .mfTop #mfEdit{font-size:0;gap:0;min-width:44px}
  #mfd:not(.mfEditing) .mfTop #mfEdit svg{display:block}
 }
+
+/* The viewport, never the title, sets the centre line of each rail.
+   Reserve a separate row when the flanking controls need the width. */
+body{--rail-height:clamp(72px,9.6vh,96px);--rail-y:calc(var(--rail-height)/2);--rail-reserve:0px}
+body :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar{
+ position:fixed;inset:var(--rail-y) auto auto 50%;transform:translate(-50%,-50%);margin:0;
+ width:max-content;max-width:calc(100vw - 12px);z-index:10;gap:2px;box-sizing:border-box;padding:3px
+}
+body :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar button:is([data-screen],.viewFold){
+ box-sizing:border-box;flex:none;width:100px;min-width:0;height:42px;min-height:42px;gap:6px;
+ font:600 14px/1 'Segoe UI',system-ui,sans-serif;padding:0;white-space:nowrap
+}
+body :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar button.viewFold{width:38px}
+body :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar button[data-screen] span{display:inline}
+body :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar.folded button[data-screen]{display:none}
+body:not(.touchMfd) :is(.top,#mfd .mfTop,#starMap .mapBar,#starMap .mapBrand,#actionDeck header){min-height:var(--rail-height);height:auto}
+body:not(.touchMfd) #mfd .mfTop{padding-block:9px}
+body:not(.touchMfd) #actionDeck{margin:0 auto auto;width:100%;max-width:100%;height:100dvh;max-height:none;border:0;border-radius:0}
+body:not(.touchMfd) #actionDeck header{position:sticky;top:0;z-index:5;background:#081a2a;padding-block:8px}
+body:not(.touchMfd) #mfd .mfTop #mfHelp{margin-left:auto}
+body #starMap .mapBar #mapTrail{margin-right:auto;max-width:max(80px,calc(50vw - 350px - clamp(310px,24vw,460px)))}
+@media(max-width:1900px){
+ body:not(.touchMfd) :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar button[data-screen]{width:44px}
+ body:not(.touchMfd) :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar button[data-screen] span{display:none}
+ body #starMap .mapBar #mapTrail{max-width:calc(50vw - 206px - clamp(310px,24vw,460px))}
+}
+@media(max-width:1439px){
+ body:not(.touchMfd){--rail-y:29px;--rail-reserve:58px;--rail-height:54px}
+ body:not(.touchMfd) :is(.top,#mfd .mfTop,#actionDeck header){padding-top:calc(var(--rail-reserve) + 4px);padding-bottom:5px}
+ body:not(.touchMfd) #starMap[open]{padding-top:var(--rail-reserve)}
+ body:not(.touchMfd) #starMap .mapBar #mapTrail{max-width:none}
+ body:not(.touchMfd) .top{background:linear-gradient(#041120db,#04112066 85%,transparent)}
+ body:not(.touchMfd) #mfd .mfTop #mfHelp{margin-left:0;margin-right:auto}
+}
+@media(min-width:621px) and (max-width:1439px){
+ body:not(.touchMfd) :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar button[data-screen]{width:100px}
+ body:not(.touchMfd) :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar button[data-screen] span{display:inline}
+}
+@media(max-width:620px){
+ body:not(.touchMfd) :is(.top,#mfd .mfTop,#starMap .mapBar,#actionDeck header) nav.viewBar button[data-screen]{width:clamp(44px,15vw,64px)}
+}
+/* Phones share a single safe-area anchor in Flight, MFD, Combat and Map. */
+body.touchMfd{--rail-y:calc(env(safe-area-inset-top) + 30px);--rail-reserve:calc(env(safe-area-inset-top) + 60px)}
+body.touchMfd #starMap[open],body.touchMfd #starMap[open]:has(.viewBar.folded){padding-top:var(--rail-reserve)}
+body.touchMfd #mfd .mfTop:has(.viewBar){padding-top:var(--rail-reserve)}
+body.touchMfd #starMap .mapBar #mapTrail{max-width:none}
+body.touchMfd :is(#mfd .mfTop,#starMap .mapBar) nav.viewBar button:is([data-screen],.viewFold){min-height:46px;width:clamp(56px,20vw,104px)}
+body.touchMfd :is(#mfd .mfTop,#starMap .mapBar) nav.viewBar button.viewFold{width:44px}
+@media(max-width:600px){
+ body.touchMfd :is(#mfd .mfTop,#starMap .mapBar) nav.viewBar:not(.folded) button[data-screen]{flex-direction:column;gap:3px;font-size:11px;padding:0}
+}
+
+@media(min-width:1440px) and (max-width:3000px){
+ body:not(.touchMfd) .top .right{gap:10px}
+ body:not(.touchMfd) .top .icons{gap:6px}
+ .top .recShortcuts button{padding:0;width:40px}
+ .top .recShortcuts span,.top #exitLauncher span{display:none}
+}
+@media(min-width:1440px) and (max-width:2080px){
+ body:not(.touchMfd) .top{padding-inline:24px}
+}
+@media(min-width:1440px) and (max-width:1550px){
+ body:not(.touchMfd) .top .right .icon{width:36px}
+ body:not(.touchMfd) .top .right .icons{gap:3px}
+ body:not(.touchMfd) .top .right:has(.recShortcuts){gap:4px}
+ .top #diagnose.recording{font-size:12px;gap:5px}
+ .top #recMini{width:38px}
+}
+
+/* Keep space for the dial and the third row of controls in short landscapes. */
+@media(orientation:landscape) and (min-width:620px) and (max-height:540px) {
+ body.touchMfd :is(#mfd .mfTop,#starMap .mapBar) nav.viewBar:not(.folded) button[data-screen]{width:46px;flex:none}
+ body.touchMfd :is(#mfd .mfTop,#starMap .mapBar) nav.viewBar:not(.folded) button[data-screen] span{display:none}
+ body.touchMfd #mfd:not(.mfEditing) .mfTop:has(.viewBar){min-height:60px;padding:4px 8px;gap:5px;flex-wrap:nowrap}
+ body.touchMfd #mfd:not(.mfEditing) .mfTop #mfHelp{margin:0;font-size:11px;padding-inline:4px}
+ body.touchMfd #mfd:not(.mfEditing) .mfTop :is(#mfLink,#mfEdit,#mfMode){flex:none;min-width:44px;padding-inline:6px;font-size:13px}
+ body.touchMfd #mfd:not(.mfEditing) .mfTop #mfEdit{margin-left:auto;gap:0;font-size:0}
+ body.touchMfd #mfd:not(.mfEditing) .mfTop #mfEdit svg{display:block}
+ body.touchMfd #mfd:not(.mfEditing) .mfTop #mfMode{margin-left:auto}
+ body.touchMfd #mfd:not(.mfEditing) .mfTop .mfTools{margin-left:0}
+ body.touchMfd #mfd.mfCockpit .mfTop .mfTools{margin-left:auto}
+ body.touchMfd #mfd:not(.mfEditing) .mfTop .mfBrand{display:none}
+ body.touchMfd #mfd:not(.mfEditing) .mfTop #mfLink{margin-left:0}
+}

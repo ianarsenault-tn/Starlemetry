@@ -78,7 +78,11 @@
 - **Flight warnings** prioritize missiles and major alerts. Hide minor system advisories separately on the PC and paired Flight display without hiding power panel faults.
 - **Bookmarks** mark up to 64 moments per recording with **Shift+B**. In replay, jump directly to a mark, peak load, lowest shields, top speed outside quantum travel or the steepest observed touchdown.
 - **Flight debrief** summarizes time by activity, fuel use, combat losses, peak load and landings for the current session or a full recording.
-- **Flight recorder** stores selected telemetry locally on request. **Shift+R** starts or stops recording. **L** opens **Saved flights**. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.
+- **Flight assistant** checks telemetry, device access and recording. Choose voice alerts, automatic recording, a storage limit and streamer mode.
+- **Route sharing** lets you send up to 12 ordered stops. Preview a route before importing it on a PC or paired display.
+- **Exploration journal** keeps location notes on the PC. Mining equipment hints and suggested MFD pages adapt to your activity.
+- **Flight history** compares up to six completed flights and lets you delete selected or all saved Starlemetry recordings after confirmation.
+- **Flight recorder** stores selected telemetry locally. **Shift+R** starts or stops recording. **L** opens **Saved flights**. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.
 - **Exit** disconnects all dashboards using the launcher and shuts it down. **Save & exit** finishes an active recording first.
 - **Motion settings** include Minimal, Immersive and Cinematic with subtle star and station lighting effects. Rendering quality is independently adjustable. Altitude audio starts muted.
 

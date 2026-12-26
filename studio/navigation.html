@@ -58,6 +58,9 @@
     <div id="mapMinerals" aria-live="polite" aria-atomic="true" hidden></div>
     <div class="mapSelection">
       <div><span id="mapKind"></span><h3 id="mapTitle"></h3><p id="mapInfo" hidden></p></div>
+      <button id="mapJournal" hidden aria-haspopup="dialog" title="Exploration journal" aria-label="Exploration journal">
+        <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 3v18M11 8h5m-5 4h4"/></svg><span>Journal</span>
+      </button>
       <button id="mapPin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 21V3m0 1c6-5 7 5 15 0v10c-8 5-9-5-15 0"/></svg><span id="mapPinText">Set waypoint</span></button>
     </div>
     <div class="mapRoute">
@@ -99,7 +102,7 @@
       <select id="mineSystem" aria-label="Star system">
         <option value="">All systems</option><option>Stanton</option><option>Pyro</option><option>Nyx</option>
       </select>
-      <div id="mineSummary"><span role="status" id="mineCount"></span><button id="mineReset">Reset filters</button></div>
+      <div id="mineSummary"><span role="status" id="mineCount"></span><button id="mineSuggest" hidden></button><button id="mineReset">Reset filters</button></div>
     </div>
     <div id="mineList" aria-label="Matching areas" role="region" tabindex="0"></div>
     <div class="mineFoot">
@@ -107,9 +110,24 @@
       <div><button id="mineOff" hidden>Clear layer</button><button id="mineShow">Show on map</button></div>
     </div>
   </dialog>
+  <dialog id="routeShare" aria-labelledby="shareHeading">
+    <div class="planHead"><h2 id="shareHeading">Share route</h2>
+      <button id="shareClose" aria-label="Close route sharing"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="shareInner">
+      <p>Send the stops in your flight plan. No tracking, bookmarks or pilot details.</p>
+      <div class="shareRow"><button id="shareCopy">Copy route</button><button id="shareSend" hidden>Share…</button></div>
+      <textarea readonly id="shareCode" hidden rows="2" aria-label="Your route code"></textarea>
+      <label for="routeInput">Import a route</label>
+      <textarea id="routeInput" maxlength="4096" rows="3" placeholder="Paste a Starlemetry route code" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+      <ol id="routePreview"></ol>
+      <p id="routeResult" role="status"></p>
+      <button id="routeAccept" disabled>Use this route</button>
+    </div>
+  </dialog>
   <dialog id="planDialog" aria-labelledby="planHeading">
     <div class="planHead">
       <h2 id="planHeading">Flight plan</h2>
+      <button id="planShare" aria-haspopup="dialog">Share route</button>
       <button id="planClose" aria-label="Close flight plan" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="planPick">

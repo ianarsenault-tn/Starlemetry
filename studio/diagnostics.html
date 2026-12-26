@@ -109,7 +109,9 @@
       <input type="file" accept=".ndjson" id="flightFile" hidden>
       <button class="plain" id="loadFlight"><svg viewBox="0 0 24 24"><path d="M3 18V5h6l3 3h9v3M3 19l3-8h16l-3 8H3Z"/></svg>Open file</button>
     </div>
+    <div class="libraryActions"><button class="plain" id="historyOpen" hidden>Compare flights</button>
+      <button class="plain" id="manageFlights" hidden>Manage flights</button></div>
     <div id="flightList"></div>
-    <p class="recPolicy" id="fileHint">Replays run locally. To remove a flight, delete its .ndjson file in File Explorer. Recordings contain your route and ship data. Keep them private.</p>
+    <p class="recPolicy" id="fileHint">Replays run locally. Use Manage flights to remove saved recordings. Downlink archives stay read-only. Recordings contain your route and ship data. Keep them private.</p>
   </section>
 </dialog>

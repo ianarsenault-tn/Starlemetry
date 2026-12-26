@@ -38,6 +38,7 @@ var files = Directory.EnumerateFiles(Path.Combine(root, "Models"), "*.glb", Sear
 var recorder = new FlightRecorder(test);
 var pins = new InstrumentPins(test);
 var display = new DisplayStore(test);
+recorder.Options=display.LoadAssists();
 var live = new Receiver(test,recorder);
 using var updates=new Updates(test,display,live,app.Lifetime);
 await using var touch = new TouchServer(test,live,display,new TouchAtlas(files));
@@ -65,7 +66,8 @@ app.Use(async (ctx, next) => {
     }
     await next();
 });
-app.MapGet("/", () => Results.Content(shell, "text/html", Encoding.UTF8));
+app.MapGet("/", () => Results.Content(recorder.Options.Streamer?
+    shell.Replace("<body data-mode=", "<body class=\"streamer\" data-mode="):shell, "text/html", Encoding.UTF8));
 app.MapGet("/START HERE.html", () => Results.File(Path.Combine(home,"START HERE.html"),"text/html; charset=utf-8"));
 app.MapGet("/Models/{**file}", (HttpContext c) =>
     files.TryGetValue(c.Request.Path.Value!,out var path)
@@ -106,6 +108,10 @@ app.MapPost("/api/actions/list", live.ListActions);
 app.MapGet("/api/action-pins", (Func<IResult>)display.ActionPins);
 app.MapPost("/api/action-pins", (string[] pins) => display.ActionPins(pins));
 app.MapGet("/api/mfd", display.ReadMfd);
+app.MapGet("/api/companion",()=>Results.Json(recorder.Options));
+app.MapPost("/api/companion",(AssistOptions value)=>display.SaveAssists(value,recorder));
+app.MapGet("/api/journal",display.ReadNotes);
+app.MapPost("/api/journal",(Func<HttpContext,Task<IResult>>)display.SaveNote);
 app.MapGet("/api/plan",display.ReadPlan);
 app.MapPost("/api/plan/save",(Func<HttpContext,Task<IResult>>)display.SavePlan);
 app.MapPost("/api/mfd", (Func<HttpContext,Task<IResult>>)display.SaveMfd);
@@ -140,6 +146,8 @@ app.MapPost("/api/display", (Func<HttpContext,Task<IResult>>)display.Save);
 app.MapPost("/api/record/start", live.StartRecording);
 app.MapPost("/api/record/stop", live.StopRecording);
 app.MapPost("/api/record/bookmark", live.MarkRecording);
+app.MapGet("/api/record/storage",recorder.Storage);
+app.MapPost("/api/flights/remove",(Func<HttpContext,Task<IResult>>)recorder.Remove);
 app.MapGet("/api/flights", recorder.Library);
 app.MapGet("/api/flights/{id}", (string id) => recorder.Read(id));
 app.MapGet("/api/stream", async (HttpContext c) => {
@@ -190,6 +198,7 @@ if(!args.Contains("--no-browser")){
 await app.WaitForShutdownAsync();
 
 sealed partial class Receiver(bool test,FlightRecorder recorder) {
+    public AssistOptions Suggestions=>recorder.Options;
     private readonly object sync = new();
     private CancellationTokenSource? active;
     private string json = "{\"status\":\"off\"}";
@@ -211,6 +220,7 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
         });
     }
     private void ResetMeter() {
+        recorder.ResetSeat();
         currentHandle=null;
         streaming=false;last=received=repeats=gaps=interruptions=0;
         arrivals.Clear();sequence=null;ForgetContract();
@@ -257,7 +267,10 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
     public void Tick() {
         lock(sync) {
             long now=Environment.TickCount64;
-            CheckStale(now);recorder.Tick(now);
+            CheckStale(now);
+            if(!streaming)recorder.Seat(now,false);
+            recorder.Manage(now,streaming,json);
+            recorder.Tick(now);
         }
     }
     public const string ExitNotice="{\"status\":\"exited\"}";
@@ -321,6 +334,9 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
             sequence=seq;received++;last=now;streaming=true;
             arrivals.Enqueue(now);Trim(now);
             json=JsonSerializer.Serialize(Extract(frame,intervalMs));
+            var actor=frame.Actor?.State;
+            recorder.Seat(now,(int?)frame.Game?.State==3&&actor?.Locomotion==ActorLocomotionState.Seated&&
+                (int)actor.CrewRole==1&&(int?)frame.Vehicle?.State?.Type is 1 or 2 or 3);
             recorder.Sample(now,json,true);
             return true;
         }

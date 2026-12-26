@@ -40,12 +40,14 @@ function mfdWorkspaces({el,set,slot,defaults,info,turn,apply}){
     flight:['v_flightready','v_toggle_landing_system','v_lights','v_toggle_docking_request',
       'v_ifcs_speed_limiter_toggle','v_ifcs_cruise_mode_toggle','v_ifcs_toggle_vector_decoupling','v_toggle_qdrive_engagement',
       'v_invoke_ping','v_target_hail','v_close_all_doors','v_lock_all_doors'],
+    landing:['v_toggle_landing_system','v_toggle_docking_request','v_lights','v_ifcs_speed_limiter_toggle',
+      'v_target_hail','v_ifcs_cruise_mode_toggle','v_close_all_doors','v_lock_all_doors'],
     industry:['v_invoke_ping','v_scanning_trigger_scan','v_toggle_mining_laser_type','v_salvage_toggle_gimbal_mode',
       'v_lights','v_toggle_landing_system','v_ifcs_speed_limiter_toggle','v_toggle_docking_request'],
     ground:['v_lights','v_invoke_ping','v_lock_all_doors','v_unlock_all_doors',
       'v_close_all_doors','v_open_all_doors','v_flightready','v_power_set_on']
   };
-  const titles={flight:'Flight',ground:'Ground',industry:'Industry',general:'General',empty:'Page'};
+  const titles={landing:'Landing',flight:'Flight',ground:'Ground',industry:'Industry',general:'General',empty:'Page'};
   let snapshot,page=0,review,next,sequence=0;
   function pager(pages,position,editing,disabled){
     const enabled=!!pages&&(editing||pages.length>1);

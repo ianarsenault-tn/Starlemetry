@@ -165,6 +165,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--site',type=Path,required=True,help='Isolated Pages checkout with the release template')
     parser.add_argument('--date',type=date.fromisoformat,help='Approved publication date, YYYY-MM-DD. Omit for a preview.')
+    parser.add_argument('--package-dir',type=Path,help='Local candidate directory with packages and checksums')
     args=parser.parse_args()
     site=args.site.resolve()
     branch=subprocess.check_output(['git','-C',site,'branch','--show-current'],text=True).strip()
@@ -173,7 +174,7 @@ def main():
     version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
     require(re.fullmatch(VERSION,version),'Expected a numbered release')
     data=json.loads((ROOT/'docs/releases'/f'{version}.json').read_text('utf8'))
-    output=compile_pages(site,version,packages(ROOT/'dist'/version),data,args.date)
+    output=compile_pages(site,version,packages(args.package_dir or ROOT/'dist'/version),data,args.date)
     require(all(path.resolve().is_relative_to(site) for path in output),'Refusing output outside preview')
     for path,text in output.items():
         path.write_bytes(text.encode('utf8'))

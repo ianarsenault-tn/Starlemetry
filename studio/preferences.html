@@ -10,6 +10,10 @@
     <button role="tab" id="tabPersonalization" aria-controls="prefsPersonalization" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Personalization</button>
   </nav>
   <section id="prefsFlight" role="tabpanel" aria-labelledby="tabFlight">
+    <button id="openAssist" class="settingLink" hidden aria-haspopup="dialog" data-help="Check your connections, set recording limits, choose voice warnings and protect your stream.">
+      <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+      <span>Flight assistant<small id="assistSummary">Readiness, recording, voice &amp; privacy</small></span><i aria-hidden="true">›</i>
+    </button>
     <h3>Flight instruments</h3>
     <button id="configureMetrics" data-help="Pin up to six readings and save layouts for individual vehicles. Unpinned slots change with your flight phase." aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 8 0-1 7 4 4v1H5v-1l4-4-1-7m4 12v6" /></svg>
