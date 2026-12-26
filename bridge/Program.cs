@@ -11,13 +11,20 @@ using Sc.Game.Telemetry.V1;
 // Local, single-user display. Logging stays off. Flight capture is opt-in.
 var test = args.Contains("--simulator");
 var tabSession = args.Contains("--tab");
+var interactive=OperatingSystem.IsWindows()&&!test&&!tabSession&&!args.Contains("--no-browser");
+using var desktop=interactive?new DesktopLaunch("Starlemetry.Dashboard"):null;
+if(desktop is {Primary:false})return;
+void StartupError(string message){
+    Console.Error.WriteLine(message);
+    if(interactive)DesktopLaunch.Notice(message);
+    Environment.ExitCode=1;
+}
 long lastViewer=Environment.TickCount64;
 var home = AppContext.BaseDirectory;
 var bundled = Directory.Exists(Path.Combine(home,"Resources"));
 var root = bundled ? Path.Combine(home,"Resources") : home;
 if (!File.Exists(Path.Combine(root, "Starlemetry.html")) || !Directory.Exists(Path.Combine(root,"Models"))) {
-    Console.Error.WriteLine("Starlemetry needs its display and models. Choose Extract All on the ZIP, then run Starlemetry.exe beside the Resources folder.");
-    if(!Console.IsInputRedirected){Console.WriteLine("Press Enter to exit.");Console.ReadLine();}
+    StartupError("Starlemetry needs its display and models. Choose Extract All on the ZIP, then run Starlemetry.exe beside the Resources folder.");
     return;
 }
 var builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions {
@@ -44,8 +51,7 @@ using var updates=new Updates(test,display,live,app.Lifetime);
 await using var touch = new TouchServer(test,live,display,new TouchAtlas(files));
 try{display.RecoverSettings(pins);}
 catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or JsonException){
-    Console.Error.WriteLine("Cannot finish settings recovery. Close other Starlemetry windows, check your profile folder and relaunch. Your recovery file was kept.");
-    Environment.ExitCode=1;
+    StartupError("Cannot finish settings recovery. Close other Starlemetry windows, check your profile folder and relaunch. Your recovery file was kept.");
     return;
 }
 app.Use(async (ctx, next) => {
@@ -176,7 +182,7 @@ var url=app.Urls.Single()+"/";
 Console.WriteLine($"Starlemetry {Program.AppVersion} {(test?"test simulator":"for Star Citizen")}  |  Actions locked at startup  |  SDK sc-5.0.4");
 Console.WriteLine(url);
 Console.WriteLine(tabSession ? "Closes after 60 seconds without a viewer." :
-    "Leave this window open while flying. Use Exit in the dashboard or press Ctrl+C here to quit.");
+    "Use Exit in the dashboard to close Starlemetry.");
 if(tabSession){
     // A hosted preview has no user-facing console. Stop when its last viewer goes away.
     _=Task.Run(async ()=>{
@@ -191,10 +197,8 @@ if(tabSession){
         }catch(OperationCanceledException){}
     });
 }
-if(!args.Contains("--no-browser")){
-    try { Process.Start(new ProcessStartInfo(url){UseShellExecute=true}); }
-    catch { Console.WriteLine("Open the address above in your browser."); }
-}
+if(desktop!=null)desktop.Listen(()=>DesktopLaunch.Browser(url));
+else if(!args.Contains("--no-browser"))DesktopLaunch.Browser(url);
 await app.WaitForShutdownAsync();
 
 sealed partial class Receiver(bool test,FlightRecorder recorder) {

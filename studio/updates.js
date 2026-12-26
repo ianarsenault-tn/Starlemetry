@@ -56,11 +56,18 @@ function setupUpdates(){
       info('Downloading · '+pct+'%',type+' · '+mib+' MiB. You can close this panel while the download finishes.');
       button(action,'Cancel download','cancel');
     }else if(state==='ready'){
-      info(next+' is ready','Download verified. Starlemetry will close, install for this Windows account and reopen. '+kept+' Reconnect to the game after restarting.');
+      info(next+' is ready',data.error?kept:'Download verified. Starlemetry will close, install for this Windows account and reopen. '+kept+' Reconnect to the game after restarting.');
+      if(data.error)text('updateNotes','Open release ↗');
       button(action,'Install & restart','install');
       if(patch&&data.full)button(alt,'Full installer','download?choice=setup');
-    }else if(state==='starting'||state==='verifying'){
-      info('Preparing update…','Keep this window open until Windows starts setup.');button(action,'Please wait');
+    }else if(state==='verifying'){
+      info('Verifying download…','Checking the saved file against the release before opening setup.');
+      button(action,'Cancel','cancel');
+    }else if(state==='launching'){
+      info('Waiting for Windows…','Check for a setup or security prompt. If setup does not open within a minute, Starlemetry will stay open.');
+      button(action,'Cancel','cancel');
+    }else if(state==='starting'){
+      info('Setup is open','Starlemetry will restart after the update.');button(action,'Please wait');
     }else info(state==='offline'?'Unable to check':'Check for a newer version','Starlemetry keeps working offline.');
     warn(data.error);
     banner();
@@ -76,8 +83,15 @@ function setupUpdates(){
     try{
       let failed=false;
       if(command){
+        if(command==='install'){
+          // Keep the status and Cancel control responsive during Windows shell prompts.
+          render({...current,state:'verifying',error:''});
+          timer=setTimeout(()=>refresh(),450);
+          const result=await invoke(command);
+          if(result.status===204){finishExit();return}
+          return refresh();
+        }
         const response=await invoke(command);
-        if(command==='install'&&response.status===204){finishExit();return}
         failed=!response.ok;
       }
       const result=await invoke('');
@@ -88,8 +102,9 @@ function setupUpdates(){
       if(data.state==='ready'&&['models','downloading'].includes(current?.state))declined=false;
       render(data);
       if(failed&&!data.error)warn('Could not apply the change. Please try again.');
-      if(['checking','models','downloading','verifying'].includes(data.state))timer=setTimeout(()=>refresh(),data.state==='checking'?850:1100);
+      if(['checking','models','downloading','verifying','launching'].includes(data.state))timer=setTimeout(()=>refresh(),data.state==='checking'?850:1100);
     }catch{
+      if(command==='install')return refresh();
       if(call!==epoch)return;
       busy=false;
       if(current)render(current);

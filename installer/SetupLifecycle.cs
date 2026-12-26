@@ -135,6 +135,17 @@ namespace Rehearsal {
                     !Directory.Exists(root),"Expected a disposable installation");
                 string saved=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"saved.txt");
                 File.WriteAllText(saved,"keep");
+                string ticket=Guid.NewGuid().ToString("N");
+                Check(!Setup.ConfirmLaunch(ticket),"Expired handoff accepted");
+                string name=@"Local\Starlemetry.Update."+ticket;
+                using(var ready=new EventWaitHandle(false,EventResetMode.ManualReset,name+".ready"))
+                using(var go=new EventWaitHandle(false,EventResetMode.ManualReset,name+".go")){
+                    var waiting=System.Threading.Tasks.Task.Run(()=>Setup.ConfirmLaunch(ticket));
+                    Check(ready.WaitOne(3000)&&!waiting.IsCompleted,"Setup started before permission");
+                    go.Set();
+                    Check(waiting.Result,"Setup did not accept a live handoff");
+                }
+                Console.WriteLine("PASS setup needs a live update ticket before applying changes");
                 Install(args[0],null);
                 string first=Active();
                 CheckLink(Path.Combine(Deployment.Menu,"Starlemetry.lnk"),"");

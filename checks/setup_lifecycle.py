@@ -18,7 +18,7 @@ def run(folder):
         if digest(package) != Path(str(package) + ".sha256").read_text().split()[0]:
             raise ValueError("Checksum mismatch for " + package.name)
         packages.append(package)
-    with TemporaryDirectory(dir=ROOT / ".build") as tmp:
+    with TemporaryDirectory(prefix="starlemetry-setup-", dir=os.environ.get("STARLEMETRY_TEST_TEMP") or ROOT / ".build") as tmp:
         # Bind the platform boundaries in the test assembly only. Neither setup
         # nor its payload is started. All real .lnk files stay under tmp.
         sandbox = Path(tmp)
@@ -43,7 +43,7 @@ def run(folder):
         except subprocess.CalledProcessError as error:
             raise RuntimeError(error.stderr.decode("utf-8", errors="replace")) from error
         print(result.stdout.decode("utf-8", errors="replace").strip())
-        if result.stdout.count(b"PASS ") != 3:
+        if result.stdout.count(b"PASS ") != 4:
             raise RuntimeError("Incomplete installation rehearsal")
 
 

@@ -26,7 +26,8 @@ sealed class Updates(bool simulator,DisplayStore display,Receiver live,IHostAppl
     string? file;
     long received;
     string state="idle",error="";
-    bool Busy=>state is "checking" or "models" or "downloading" or "verifying" or "starting";
+    bool Busy=>state is "checking" or "models" or "downloading" or "verifying" or "launching" or "starting";
+    internal TimeSpan LaunchTimeout {get;init;}=TimeSpan.FromSeconds(60);
     readonly CancellationTokenSource closing=CancellationTokenSource.CreateLinkedTokenSource(lifetime.ApplicationStopping);
     CancellationTokenSource? transfer;
     public void Start(){
@@ -118,19 +119,24 @@ sealed class Updates(bool simulator,DisplayStore display,Receiver live,IHostAppl
     }
     public IResult Cancel(){
         lock(gate){
-            if(state is not ("models" or "downloading"))return Results.Conflict();
+            if(state is not ("models" or "downloading" or "verifying" or "launching"))return Results.Conflict();
             transfer?.Cancel();return Results.NoContent();
         }
     }
     public async Task<IResult> Install(HttpContext ctx){
         string target,expected;
+        CancellationTokenSource request;
         lock(gate){
             if(simulator||state!="ready"||file==null||asset==null)return Results.Conflict();
-            state="verifying";target=file;expected=asset.Sha256;
+            request=transfer=CancellationTokenSource.CreateLinkedTokenSource(closing.Token,ctx.RequestAborted);
+            state="verifying";error="";target=file;expected=asset.Sha256;
         }
+        bool reserved=false,started=false;
+        FileStream? handle=null;
+        Task? launch=null;
         try{
-            await using var handle=new FileStream(target,FileMode.Open,FileAccess.Read,FileShare.Read,131072,true);
-            if(Convert.ToHexStringLower(await SHA256.HashDataAsync(handle,ctx.RequestAborted))!=expected){
+            handle=new FileStream(target,FileMode.Open,FileAccess.Read,FileShare.Read,131072,true);
+            if(Convert.ToHexStringLower(await SHA256.HashDataAsync(handle,request.Token))!=expected){
                 lock(gate){state="failed";error="The saved update changed. Please download it again.";}
                 return Results.BadRequest();
             }
@@ -138,22 +144,75 @@ sealed class Updates(bool simulator,DisplayStore display,Receiver live,IHostAppl
                 lock(gate){state="ready";error="Finish any recording and disconnect from the game before restarting.";}
                 return Results.Conflict();
             }
-            try{
-                var start=new ProcessStartInfo(target){UseShellExecute=true,WorkingDirectory=display.UpdateFolder};
-                start.ArgumentList.Add("--update");
-                start.ArgumentList.Add(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory));
-                start.ArgumentList.Add(Environment.ProcessId.ToString());
+            reserved=true;
+            var id=Guid.NewGuid().ToString("N");
+            var name=@"Local\Starlemetry.Update."+id;
+            using var arrived=new EventWaitHandle(false,EventResetMode.ManualReset,name+".ready");
+            using var permit=new EventWaitHandle(false,EventResetMode.ManualReset,name+".go");
+            var start=new ProcessStartInfo(target){
+                UseShellExecute=true,ErrorDialog=true,WindowStyle=ProcessWindowStyle.Normal,
+                WorkingDirectory=display.UpdateFolder
+            };
+            start.ArgumentList.Add("--update");
+            start.ArgumentList.Add(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory));
+            start.ArgumentList.Add(Environment.ProcessId.ToString());
+            start.ArgumentList.Add(id);
+            lock(gate){
+                request.Token.ThrowIfCancellationRequested();
+                state="launching";
+            }
+
+            // Windows can hold ShellExecuteEx indefinitely, even without a visible
+            // prompt. Keep the download locked while the shell still owns the call.
+            // Only a setup that arrives within this attempt can receive permission.
+            var token=request.Token;
+            using var deadline=CancellationTokenSource.CreateLinkedTokenSource(token);
+            deadline.CancelAfter(LaunchTimeout);
+            launch=Task.Run(()=>{
+                token.ThrowIfCancellationRequested();
                 using var installer=Process.Start(start)??throw new IOException();
-            }catch{live.ReleaseMaintenance();throw;}
-            lock(gate){state="starting";error="";}
+            });
+            try{
+                while(!arrived.WaitOne(0)){
+                    if(launch.IsCompleted)await launch;
+                    await Task.Delay(100,deadline.Token);
+                }
+                lock(gate){
+                    deadline.Token.ThrowIfCancellationRequested();
+                    permit.Set();
+                    started=true;state="starting";
+                }
+            }catch(OperationCanceledException) when(deadline.IsCancellationRequested&&!token.IsCancellationRequested){
+                lock(gate){
+                    state="ready";
+                    error="Windows did not start setup within a minute. Check for a Windows prompt or open the release page for manual setup.";
+                }
+                return Results.StatusCode(504);
+            }
             ctx.Response.OnCompleted(()=>{lifetime.StopApplication();return Task.CompletedTask;});
             return Results.NoContent();
+        }catch(OperationCanceledException) when(request.IsCancellationRequested){
+            lock(gate){state="ready";error="Update canceled. Starlemetry is still running.";}
+            return Results.Conflict();
         }catch(Exception){
             lock(gate){
                 state=File.Exists(target)?"ready":"failed";
-                error="The installer did not start. Your current version is still running.";
+                error="Windows did not start setup. You can retry or use the full installer from the release page.";
             }
             return Results.StatusCode(503);
+        }finally{
+            if(handle!=null){
+                if(launch==null)handle.Dispose();
+                else _=launch.ContinueWith(t=>{
+                    _=t.Exception;
+                    handle.Dispose();
+                },CancellationToken.None,TaskContinuationOptions.ExecuteSynchronously,TaskScheduler.Default);
+            }
+            if(reserved&&!started)live.ReleaseMaintenance();
+            lock(gate){
+                if(transfer==request)transfer=null;
+                request.Dispose();
+            }
         }
     }
     public void Dispose(){closing.Cancel();http.Dispose();closing.Dispose();}

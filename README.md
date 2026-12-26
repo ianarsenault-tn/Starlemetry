@@ -160,7 +160,7 @@ Browse **Fleet** to inspect spacecraft, ground vehicles and gravlevs. The [user 
 ![Windows setup window with an optional desktop shortcut](docs/screenshots/windows-setup.png)
 
 1. Download **Starlemetry-Setup-x64.exe** and choose **Install**. Choose **Open Starlemetry**. The launcher opens your dashboard in a browser.
-2. Leave the launcher open or minimized. For help, choose **Get started**. If the tab is missing, use the full local address printed in the launcher.
+2. Choose **Get started** for help. If you close the tab, open Starlemetry again to return to the running dashboard. Use **Exit** in the dashboard when you finish.
 3. Move the tab to your second screen and press **F** for full screen.
 4. Follow the [illustrated telemetry setup](docs/INSTALL.md#connect-to-star-citizen). Choose **Connect**, enter the game telemetry passphrase and select **Connect locally**. Look for **Live** and check that **Diagnostics → Fresh frames** increases.
 5. Take the pilot seat and press **I** to view your layout. If this ship still uses the shared layout, choose **Save for this ship** to give it its own pins. Unpinned slots follow the current flight phase.

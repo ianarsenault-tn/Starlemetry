@@ -1,5 +1,5 @@
 """Check every asset, then run a sample extraction with no game or shared runtime."""
-import hashlib, json, os, re, subprocess, tempfile, zipfile
+import hashlib, json, os, re, struct, subprocess, tempfile, zipfile
 from pathlib import Path
 import argparse, time
 from contextlib import contextmanager
@@ -77,6 +77,14 @@ def run(archive=DEFAULT_ARCHIVE,after=None):
     with extracted_build() as tmp:
         check_files(tmp,archive,full=after is not None)
         home=Path(tmp)/'Starlemetry'
+        with (home/'Starlemetry.exe').open('rb') as app:
+            app.seek(0x3c)
+            header,=struct.unpack('<I',app.read(4))
+            app.seek(header)
+            assert app.read(4)==b'PE\0\0'
+            app.seek(header+24+68)  # Subsystem in the PE optional header
+            assert struct.unpack('<H',app.read(2))[0]==2, 'Expected a GUI launcher without a console window'
+        print('PASS Windows GUI subsystem, no console window',flush=True)
         print('Launcher:',home/'Starlemetry.exe',flush=True)
         env=dict(os.environ,TMP=tmp,TEMP=tmp,DOTNET_ROOT=tmp,DOTNET_ROOT_X64=tmp,
                  DOTNET_MULTILEVEL_LOOKUP='0',DOTNET_BUNDLE_EXTRACT_BASE_DIR=str(Path(tmp)/'runtime'))

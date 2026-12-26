@@ -1,6 +1,6 @@
 # User guide
 
-For your first session, open **Starlemetry** from Start or **Starlemetry.exe** in the portable folder, leave its launcher window open and move the browser tab to your second monitor. The **Install** section of **START HERE.html** walks through each screen. With the dashboard focused, press **F** to toggle full screen.
+For your first session, open **Starlemetry** from Start or **Starlemetry.exe** in the portable folder and move the browser tab to your second monitor. The **Install** section of **START HERE.html** walks through each screen. With the dashboard focused, press **F** to toggle full screen.
 
 ## Software updates
 
@@ -323,7 +323,7 @@ Press **I** and select **Vehicle** to pin speed in km/h, seat mode, mode time, d
 - **Quit completely.** Select **Exit** at the top right, shown as a power symbol on smaller screens. Choose **Exit Starlemetry** or **Save & exit**. The launcher stops for all its tabs. If the browser shows **Launcher closed**, close that tab. Your game stays open.
 - **If saving fails**, choose **Cancel** and check **Diagnostics → Saved flights**. **Exit anyway** closes the launcher without confirming a complete recording.
 
-Closing a browser tab alone leaves the launcher running. Use its address to reopen the dashboard, or press **Ctrl+C** in the launcher window to shut it down. On your next launch, use the new tab and connect with your current game telemetry passphrase.
+Closing the tab leaves Starlemetry running in the background. Open Starlemetry again to return to the same dashboard, then use **Exit** to close the app. On your next launch, use the new tab and connect with your current game telemetry passphrase.
 
 ## Tune the display
 

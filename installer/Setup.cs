@@ -32,13 +32,30 @@ internal sealed class Setup : Form {
             }catch(Exception e){Console.Error.WriteLine(e.Message);return 1;}
         }
         int pid=0;
-        if(args.Length!=3||args[0]!="--update"||!int.TryParse(args[2],out pid)||pid<=0){
+        if(args.Length==4&&args[0]=="--update"){
+            if(!int.TryParse(args[2],out pid)||pid<=0||!ConfirmLaunch(args[3]))return 1;
+        }else if(args.Length!=3||args[0]!="--update"||!int.TryParse(args[2],out pid)||pid<=0){
             source=null;pid=0;
         }
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         Application.Run(new Setup(source,pid));
         return 0;
+    }
+    // Older dashboards send three arguments. New ones must still be waiting
+    // for this exact attempt, even if Windows delayed its security prompt.
+    internal static bool ConfirmLaunch(string ticket){
+        Guid id;
+        if(!Guid.TryParseExact(ticket,"N",out id))return false;
+        string name=@"Local\Starlemetry.Update."+id.ToString("N");
+        try{
+            using(var permit=System.Threading.EventWaitHandle.OpenExisting(name+".go"))
+            using(var arrived=System.Threading.EventWaitHandle.OpenExisting(name+".ready")){
+                arrived.Set();
+                return permit.WaitOne(15000);
+            }
+        }catch(System.Threading.WaitHandleCannotBeOpenedException){return false;}
+        catch(UnauthorizedAccessException){return false;}
     }
     Setup(string from,int pid) {
         SuspendLayout();

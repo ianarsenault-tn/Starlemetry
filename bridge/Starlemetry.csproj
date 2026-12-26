@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
     <Product>Starlemetry</Product>
     <Version>1.0.1</Version>
     <Description>Starlemetry · Star Citizen flight companion</Description>
