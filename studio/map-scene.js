@@ -170,14 +170,16 @@ function createMapScene(state,visit){
     return false;
   }
   function accent(node){
-    return belongs(state.plan,node)?gold:belongs(state.here,node)||belongs(state.jump,node)||hover===node||node===state.pick?cyan:white;
+    return belongs(state.plan,node)?gold:belongs(state.here,node)||belongs(state.jump,node)||hover===node||node===state.pick?cyan:
+      state.mining?.worlds.has(node)||state.mining?.parents.has(node)?'#73ecc3':white;
   }
   function hit(node,x,y,radius){
     targets.push({node,x,y,radius,contains:(a,b)=>Math.hypot(a-x,b-y)<=Math.max(radius,14)});
   }
   const boxes=[],pictograms=new Map();
   function label(node,x,y,r,text=node.name,mini=false,optional=false){
-    const color=accent(node),tag=belongs(state.here,node)?'YOU':belongs(state.jump,node)?'QT':belongs(state.plan,node)?'PIN':'';
+    const color=accent(node),tag=belongs(state.here,node)?'YOU':belongs(state.jump,node)?'QT':belongs(state.plan,node)?'PIN':
+      state.mining?.worlds.has(node)?'REF':state.mining?.parents.has(node)?'↳':'';
     const selected=node===state.pick,icon=node.symbol;
     const font=icon?bounded(W*.0105,12,16)+(selected?1:0):mini||W<610?11:bounded(W*.012,13,17);
     ctx.font='600 '+font+'px "Segoe UI", sans-serif';
@@ -395,6 +397,7 @@ function createMapScene(state,visit){
     const intro=animate?1-Math.pow(1-bounded((now-arrival)/650,0,1),3):1;
     targets.length=boxes.length=0;ctx.clearRect(0,0,W,H);
     boxes.push({x:W-58,y:H/2-72,w:58,h:144});
+    boxes.push({x:0,y:0,w:state.mining?175:116,h:$('planOpen').hidden?62:116});
     if(view==='local'&&state.focus.type==='world'){
       const w=W<530?166:236;
       boxes.push({x:W-w,y:0,w,h:W<530?57:78});

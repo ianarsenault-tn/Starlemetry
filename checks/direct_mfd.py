@@ -152,6 +152,12 @@ def run(pc_browser,phone_browser):
         expect(phone.locator('#mapOverlay')).to_have_attribute('data-loaded','Stanton',timeout=25000)
         expect(phone.locator('#mapNotice')).to_be_empty()
         if not LIVE:
+            phone.tap('#mineOpen')
+            phone.fill('#mineSearch','Quantainium')
+            phone.select_option('#mineRegion','Belt')
+            expect(phone.locator('#mineList')).to_contain_text('Aaron Halo')
+            phone.tap('#mineClose')
+            expect(phone.locator('#mineLabel')).to_have_text('Mining')
             desktop.unroute('**/api/touch/link',busy_once)
             assert len(busy)>1 and busy[0]==busy[1],busy
             assert phone.evaluate("performance.getEntriesByType('resource').some(e=>e.name.includes('/atlas-'))")

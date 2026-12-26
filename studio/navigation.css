@@ -270,3 +270,79 @@
   #planDialog[open]{animation:openPlan .18s ease-out}
   @keyframes openPlan{from{opacity:0;transform:translateY(8px)}}
 }
+
+/* Area reports are optional and independent of the personal plan. */
+#starMap #mineOpen{
+  position:absolute;left:var(--edge);top:14px;display:flex;align-items:center;gap:8px;min-width:44px;
+  min-height:46px;padding:0 13px;border:1px solid #38627f;color:#e0f1ff;background:#06182ced;
+  font-size:15px;font-weight:600
+}
+#starMap #planOpen:not([hidden])+#mineOpen{top:68px}
+#mineOpen svg,#mineClose svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#mineOpen svg,#starMap .oreArea small{color:#73ecc3}
+#starMap #mineOpen:is(:hover,.mineActive){color:#89f7d1;background:#062a2ef5;border-color:#48b998}
+#starMap .mapItem.oreArea{box-shadow:inset 2px 0 #73ecc3}
+#starMap #mineDialog{
+  position:fixed;inset:0;margin:auto;padding:0;max-width:none;max-height:none;overflow:hidden;
+  width:min(525px,calc(100vw - 24px));height:min(718px,calc(100dvh - 28px));color-scheme:dark;
+  background:linear-gradient(145deg,#0d253b,#05111f 68%);border:1px solid #315473;border-radius:16px;
+  box-shadow:0 24px 84px #0009;color:#e5f4ff;text-align:left;font:400 15px/1.42 "Segoe UI",system-ui,sans-serif;
+  --pad:20px
+}
+#starMap #mineDialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#mineDialog::backdrop{background:#000712bc}
+#mineDialog :is(.mineHead,.mineFoot>div,#mineSummary),#mineDialog button{display:flex;align-items:center;justify-content:space-between}
+#mineDialog button{min-height:44px;min-width:44px;background:none;border:0;justify-content:center;padding:0 6px;color:#acd2e7;font-size:14px;font-weight:600}
+#mineDialog button:disabled{opacity:.48}
+#mineDialog button[hidden]{display:none}
+#mineDialog button:enabled:is(:focus-visible,:hover){background:#12354c;color:#67eaff}
+#mineDialog .mineHead{padding:10px calc(var(--pad) - 6px) 6px var(--pad)}
+#starMap #mineHeading{font-size:24px;line-height:1.15}
+#mineFilters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-content:start;min-height:0;overflow-y:auto;padding:0 var(--pad)}
+#mineFilters :is(input,select){
+  min-width:0;background:#041320;color:#d8edf8;border:1px solid #335572;border-radius:6px;
+  font:inherit;height:44px;padding:0 8px;width:100%;color-scheme:dark
+}
+#mineFilters :is(input,select):focus-visible{outline:2px solid #32e1fc;outline-offset:-2px}
+#mineFilters input{grid-column:1/-1;font-size:16px;padding-inline:12px}
+#mineFilters input::placeholder{color:#9ebbd0}
+#mineSummary{grid-column:1/-1;margin-top:-5px}
+#mineSummary span,#mineList small{font:600 11px var(--mono);color:#73ecc3;letter-spacing:.08em;text-transform:uppercase}
+#mineList{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;border-block:1px solid #27435a;padding:0 calc(var(--pad) - 5px)}
+#mineList button{justify-content:space-between;gap:8px;text-align:left;line-height:1.45;width:100%;padding:13px 6px;border-bottom:1px solid #1a3548;border-radius:0;white-space:normal}
+#mineList button>span{display:grid;gap:3px}
+#mineList strong{font-size:19px;font-weight:600;color:#e8f6ff;line-height:1.28}
+#mineList span span{display:grid;grid-template-columns:60px 1fr;color:#c3d9ea;font-weight:400}
+#mineList b{color:#8dabc1;font-size:13px;font-weight:600}
+#mineList i{width:9px;height:9px;flex:none;margin-right:4px;border:solid #82bccf;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+#mineList p{max-width:30ch;color:#aac4d6;margin:22px auto;text-align:center}
+#mineDialog .mineFoot{padding:12px var(--pad) 16px}
+#mineDialog .mineFoot p{margin:0 0 10px;font-size:13px;line-height:1.4;color:#a6c4d8}
+#mineDialog .mineFoot>div{gap:10px}
+#mineDialog #mineShow{flex:1;color:#022335;background:#29dffa}
+#mineDialog #mineShow:enabled:hover{background:#70edff}
+#mineDialog #mineOff{flex:1;border:1px solid #42677f}
+@media(max-width:640px),(max-height:530px){
+  #starMap #mineOpen{left:8px;top:7px;font-size:13px;min-height:44px;gap:5px;padding:0 9px}
+  #starMap #planOpen:not([hidden])+#mineOpen{top:56px}
+  #starMap #mineDialog{--pad:12px}
+  #starMap #mineHeading{font-size:21px}
+  #mineDialog .mineHead{padding-block:4px}
+  #mineFilters{gap:6px}
+  #mineFilters select{padding:0 2px;font-size:13px}
+  #mineDialog .mineFoot{padding-block:9px}
+  #mineList button{font-size:13px}
+  #mineList span span{grid-template-columns:53px 1fr}
+}
+@media(max-height:530px) and (min-width:540px){
+  #starMap #mineDialog[open]{width:min(800px,calc(100vw - 24px));grid-template-columns:43% 57%;grid-template-rows:auto minmax(0,1fr) auto}
+  #mineDialog .mineHead{grid-area:1/1}
+  #mineFilters{grid-area:2/1;grid-template-columns:1fr 1fr}
+  #mineFilters #mineSystem{grid-column:1/-1}
+  #mineList{grid-area:1/2/3/3;border:0;border-left:1px solid #27435a}
+  #mineDialog .mineFoot{grid-column:1/-1;display:grid;grid-template-columns:43% 57%;align-items:center;border-top:1px solid #27435a}
+  #mineDialog .mineFoot p{font-size:12px;margin:0 8px 0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  #mineDialog[open]{animation:openPlan .18s ease-out}
+}

@@ -16,7 +16,7 @@ Refresh [Starlemetry.com](https://starlemetry.com/) with each stable release, in
 | --- | --- | --- |
 | 0.14 · Locally verified | Adaptive Flight on a phone or tablet, manual lock, precision landing, quantum destination models, warning preferences, optional screen wake and keyboard help | [Cockpit verification](#cockpit-verification) |
 | 0.15 · Locally verified | Windows setup and updates brought forward, multiple MFD pages, touch editing, presets by vehicle and layout exchange | [MFD workspace verification](#mfd-workspace-verification) and [installation and website checks](#installation-and-website-checks) |
-| 0.16 · In development | Save favorites, plan advisory multi-stop routes and sync personal waypoints. Expand the [POI directory and mining overlay](MAP-EXPANSION.md) | [Navigation verification](#navigation-verification). Verify parent bodies, coordinate sources and resource filters, offline access and parity across displays |
+| 0.16 · Locally verified | Save favorites, plan advisory multi-stop routes and sync personal waypoints. Expand the [POI directory and mining overlay](MAP-EXPANSION.md) | [Navigation verification](#navigation-verification) and [mining and station revision](#mining-and-station-revision) |
 | 0.17 | Prioritize alerts, review flight analytics, record and replay | Check alert timing, legacy recordings, interrupt recovery, time seeking and silent read-only playback |
 | 0.18 | Guided setup, settings backup, restore and packaging refinements | Test clean install, upgrade, rollback, export and restore with disposable profiles containing existing settings, pairings and recordings |
 | 0.19 | Resolve release blockers, improve accessibility and performance | Repeat the pairing and gameplay matrix, review privacy and compatibility, measure CPU, memory and telemetry cadence and document open issues |
@@ -88,7 +88,7 @@ The observed maxima across all four samples were 185.7, 185.7 and 183.7 ms respe
 
 ## Navigation verification
 
-The first 0.16 development package adds advisory plans, synchronized personal waypoints and saved destinations. It does not yet include the mining layer or expanded POI data. Continue to use the [map expansion criteria](MAP-EXPANSION.md) for those. Do not publish these packages as final.
+The first 0.16 development package added advisory plans, synchronized personal waypoints and saved destinations. The [mining and station revision](#mining-and-station-revision) below supersedes this package. Neither is a public release.
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -97,7 +97,7 @@ The first 0.16 development package adds advisory plans, synchronized personal wa
 | Patch | 63,355,904 | 3621ae821eb915e328565ada6793f5ff2b279b7ef5fcd39769f8fcae2ba13bd0 |
 
 - The isolated packaged Windows suite passed, including local HTTPS and emulated pairing with a direct WebRTC channel. Saved Wiley Flats on Wala, added Area18 and Port Tressler, starred, reordered and advanced stops manually. View only allowed plan changes with no game commands. Checked six phone and tablet sizes with 44 pixel minimum targets in the planner.
-- The current catalog has 981 selectable IDs. The bridge builds its allowlist from the same resolver as the displays. Entries are tied to the pinned model order and normalized local names. Preserve these IDs or migrate the stored data when retiring or renaming locations. The test used a full 64-place list, 64 stars and 12 stops. Invalid IDs, duplicates, unauthorized reads and writes, too many destinations, oversized input and unknown fields were rejected. A lost save stayed unconfirmed until refresh. A stale save could not replace newer data. The plan survived a dashboard reload and a launcher restart. A damaged file was retained for recovery.
+- This first package had 981 selectable IDs. The bridge builds its allowlist from the same resolver as the displays. Entries are tied to the pinned model order and normalized local names. Preserve these IDs or migrate the stored data when retiring or renaming locations. The test used a full 64-place list, 64 stars and 12 stops. Invalid IDs, duplicates, unauthorized reads and writes, too many destinations, oversized input and unknown fields were rejected. A lost save stayed unconfirmed until refresh. A stale save could not replace newer data. The plan survived a dashboard reload and a launcher restart. A damaged file was retained for recovery.
 - The offline development viewer also passed navigation through all three systems, orbit selection, site details and small layouts. It keeps the original tab-only waypoint when a PC bridge is absent.
 - Both the published 0.13.1 ZIP and the pinned 0.15 development ZIP passed the local upgrade rehearsal to this build. Unpacked setup and patch files matched all 469 files from the new ZIP. The remembered HTTPS display resumed locked without entering a code. Previous layouts, action pins and a flight recording survived. The two-page vehicle preset from 0.15 matched the complete saved workspace before and after another restart. Windows setup ran only in its isolated verification mode. A separate test confirmed the remembered WebRTC pairing from 0.13.1 resumed locked without a code on this package using a local Worker emulator.
 - Pages preview **1e9b477** carries forward the unpublished 0.15 changes without adding a fictitious public release. The hosted guide preview includes the packaged plan instructions. Browser checks passed at 320, 390 and 1440 pixels. The 0.13.1 maintenance correction is independently staged. The preview and workflow require publication before the checks run on GitHub.
@@ -116,3 +116,34 @@ Foreground loopback HTTPS polling medians in milliseconds, with 26 or 27 interva
 | Planner open | — | — | 182.5 |
 
 Maximum observed intervals were 186.1, 183.6 and 184.4 ms respectively. The samples measure browser polling times only. Physical devices, real Wi-Fi, game performance, command latency and operating-system installer integration remain separate tests.
+
+## Mining and station revision
+
+0.16 development packages with the optional mining layer and expanded Levski directory.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows ZIP | 666,683,465 | fda8d99b2dfef158e6712a1e6f26ad8c1fcd4c51b21390b510aa24ed9c4a8e4b |
+| Setup | 666,807,808 | 5d9401e14f7ce9916eff5238bf20137a1eab9cd44bd947cfe7afb5e7d4dc4e89 |
+| Patch | 63,367,168 | 8e88f4fd62d6d2f64dc332d03ddb404d396075fed08b4c7908a0aaabe44d40d2 |
+
+- Compared the two generated destination lists. All 981 existing IDs remain selectable. The 10 additions are inside Levski. **checks/map_inventory.py** found 531 sites, 489 positioned, 42 area only and 60 facilities. The resolver found all 25 mining worlds and five system-level belt reports. The [selection and its limits](MAP-EXPANSION.md) are documented separately.
+- The packaged Windows suite passed with simulated game data. Verified the ZIP, all 452 models, all 237 map assets and 32 original globe animation tracks. Exercised the paired map through local HTTPS and a local Worker with a WebRTC channel. Tested the mining sheet at six touch sizes. Filtering preserved the existing plan and did not send game commands. Tested no results, mismatched equipment, wrong versions, stale or ambiguous names, scoped station notes and links to a system rather than a false surface coordinate. The offline viewer released all result rows after 16 open, filter and close cycles.
+- Foreground loopback medians in milliseconds for 26 or 27 intervals per phase, using the same simulator and browser configuration. Maximum observed intervals by package were 186.9, 183.6 and 183.7 ms. This measures polling cadence. It does not establish actual game frame rate, device performance or network latency.
+
+| State | 0.13.1 | 0.15 | 0.16 |
+| --- | ---: | ---: | ---: |
+| Parked MFD | 183.3 | 182.6 | 182.6 |
+| Cruise | 182.5 | 182.6 | 182.5 |
+| Approach | 182.5 | 182.6 | 182.5 |
+| Quantum | 182.5 | 182.5 | 182.0 |
+| Wala on map | 182.5 | 182.4 | 182.0 |
+| Wala with mining layer | — | — | 182.2 |
+| Mining sheet open | — | — | 182.4 |
+| Planner open | — | — | 182.2 |
+
+Both upgrade rehearsals from 0.13.1 and 0.15 passed with this ZIP and the matching patch and setup in isolated verification mode. Checked 469 unpacked files, corrupt and missing model sources, rollback and preservation of user files. Both simulated HTTPS devices resumed locked with existing pairings. Profiles, recording and preferences survived. The 0.15 multi-page preset survived another restart. The local Worker test also resumed an existing 0.13.1 WebRTC pairing with controls locked.
+
+Local Pages preview **e3c77e647bfd2b7ead9c55f7fb6932f5997b9861** includes two simulator images, mining instructions, station totals, features and notes. All six routes passed at widths 320, 390 and 1440 with the release API offline. Tested newer, incomplete, unexpected URL and prerelease responses separately. The staging test corrected stale station totals in a temporary copy and preserved archived release text. Phone captures now use the portrait style throughout the guide.
+
+Publication, real game and physical display verification remain outstanding. No Windows user installation, public release or hosted client was changed.

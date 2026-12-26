@@ -91,6 +91,16 @@ def measure(browser,archive):
             phone.press('#mapSearch','Enter')
             expect(phone.locator('#mapOverlay')).to_have_attribute('data-loaded','Models/Wala.glb',timeout=18000)
             sample('Map Wala')
+            if phone.locator('#mineOpen').count():
+                phone.tap('#mineOpen')
+                phone.fill('#mineSearch','Laranite')
+                phone.tap('#mineShow')
+                sample('Map Wala with mining')
+                phone.tap('#mineOpen')
+                sample('Mining results')
+                phone.tap('#mineClose')
+                phone.fill('#mapSearch','Wiley Flats')
+                phone.press('#mapSearch','Enter')
             if phone.locator('#planOpen').is_visible():
                 phone.tap('#planOpen')
                 expect(phone.locator('#planStatus')).to_contain_text('Advisory')

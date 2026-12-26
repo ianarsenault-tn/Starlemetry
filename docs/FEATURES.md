@@ -34,7 +34,8 @@
 
 - **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls. Matching category icons and highlighted selections connect the directory to the map. Zoom in for more labels.
 - **Orbital views** show moons, stations, six orbital markers and L1–L5 reference diagrams. Select a point to see its indexed station where available.
-- **POIs** include 531 surface sites and 50 station facilities with selection details. Use **All POIs** to show or hide 489 approximate globe pins across 25 bodies. Area-only entries open the parent model.
+- **POIs** include 531 surface sites and 60 station facilities with selection details. Use **All POIs** to show or hide 489 approximate globe pins across 25 bodies. Area-only entries open the parent model. Levski has 11 interior destinations with floor and service notes.
+- **Mining reference** filters 22 materials by gear, environment and system on PC and paired displays. Browse 25 worlds and five belts offline. These selected community reports offer a starting area. Scan in game for actual deposits.
 - **Personal waypoint** lets you keep a destination in view alongside your reported location and current quantum target. It stays on your PC and updates across paired displays. No commands go to Star Citizen.
 - **Flight plan** saves up to 64 places with favorites. Add, reorder and manually advance up to 12 stops across systems. The PC keeps the plan after exit.
 

@@ -101,7 +101,8 @@ Press **M** to explore Stanton, Pyro and Nyx in 3D. Search for **Wiley Flats** t
 - **Follow your flight.** When connected, select **Follow** to see your current area and watch the map switch to your quantum destination. Time and distance appear when supplied by the game.
 - **Plan your next stop.** Set a personal waypoint in gold while the game’s target stays cyan. Your waypoint lasts for the browser tab and leaves your in-game route unchanged.
 - **Explore orbital markers and Lagrange points.** Select **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Open any of the 27 indexed Lagrange stations from its point.
-- **Find a POI.** Browse 531 surface locations and 50 facilities across 41 stations. Toggle **All POIs** to show or hide 489 approximate surface pins. Select a location for details, including nearby landmarks where available.
+- **Find a POI.** Browse 531 surface locations and 60 facilities across 41 stations. Toggle **All POIs** to show or hide 489 approximate surface pins. Select a location for details, including nearby landmarks where available. Levski includes floor and service notes.
+- **Find mining areas.** In **Star map → Mining**, filter 22 materials by system, gear and environment. Select a world or explore a belt at system level. These offline [SCMINER](https://scminer.rocks/data/ore-by-location) references cover 30 areas. Scan in game to find deposits.
 
 The map uses the SDK’s named locations and schematic orbits. Reference points may be unavailable as jump targets. [Learn the map controls](docs/USER-GUIDE.md#navigate-with-the-star-map) or [read the patch notes](https://starlemetry.com/patch-notes/).
 

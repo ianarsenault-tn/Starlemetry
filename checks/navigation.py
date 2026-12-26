@@ -39,7 +39,7 @@ def run(browser):
     }""")
     print('Map inventory',counts,flush=True)
     assert counts['models']==237 and counts['valid'] and counts['worlds']==32
-    assert counts['mapped']==489 and counts['facilities']==50 and counts['markers']==31*6
+    assert counts['mapped']==489 and counts['facilities']==60 and counts['markers']==31*6
     assert counts['described'] and counts['placed']
     assert counts['stations']==27 and counts['sites']>=527
     load_samples(pg)
@@ -116,7 +116,7 @@ def run(browser):
     choose('Port Tressler')
     loaded('Models/Stanton/Port-Tressler.glb')
     pg.locator('.mapItem').filter(has_text='Port Tressler Clinic').click()
-    expect(elem('mapKind')).to_contain_text('Area only')
+    expect(elem('mapKind')).to_contain_text('Interior')
     expect(elem('mapPois')).to_be_hidden()
     expect(elem('mapInfo')).to_contain_text('Medical facility')
     elem('mapPin').click()
@@ -173,6 +173,55 @@ def run(browser):
     loaded('Nyx')
     choose('Levski')
     loaded('Models/Nyx/Levski.glb')
+    choose('Grand Barter Bazaar')
+    expect(elem('mapInfo')).to_contain_text('Sublevel 02')
+    expect(elem('mapKind')).to_contain_text('Interior')
+    choose('Ore Refinery')
+    expect(elem('mapInfo')).to_contain_text('Sublevel 03')
+    assert pg.evaluate('''()=>{
+      const d=mapDirectory(catalog,index),a=miningIndex(d);
+      return a.length===30&&a.every(r=>r.target.system===r.system&&
+        (r.region==='Belt'?r.target.type==='system':r.target.name===r.name&&!r.target.coords))&&
+        d.all.filter(n=>n.type==='facility'&&n.parent.name==='Levski'&&namedNote(n)&&!n.coords).length===11;
+    }''')
+    elem('mineOpen').click()
+    expect(elem('mineCount')).to_have_text('30 areas')
+    elem('mineSearch').fill('lindinium')
+    elem('mineList').get_by_text('Glaciem Ring').click()
+    expect(elem('mapTitle')).to_have_text('Nyx system')
+    expect(elem('mapInfo')).to_contain_text('Glaciem Ring')
+    expect(elem('mapPin')).to_be_hidden()
+    elem('mineOpen').click()
+    elem('mineSearch').fill('Hadani')
+    elem('mineGear').select_option('Vehicle')
+    expect(elem('mineShow')).to_be_disabled()
+    elem('mineGear').select_option('Hand')
+    elem('mineList').get_by_text('Aberdeen').click()
+    expect(elem('mapTitle')).to_have_text('Aberdeen')
+    expect(elem('mapInfo')).to_contain_text('Hadanite')
+    elem('mineOpen').click()
+    elem('mineSearch').press('m')
+    expect(elem('mineDialog')).to_be_visible()
+    elem('mineClose').click()
+    expect(elem('mapInfo')).to_contain_text('Hadanite')
+    elem('mineOpen').click()
+    elem('mineOff').click()
+    expect(elem('mapInfo')).to_be_hidden()
+    # Exercise repeated searches and dismissal. Closed sheets must release their rows.
+    assert pg.evaluate('''async()=>{
+      const input=$('mineSearch'),list=$('mineList'),panel=$('mineDialog');
+      for(let i=0;i<16;i++){
+        $('mineOpen').click();
+        if(list.childElementCount!==30||input.value)return false;
+        input.value='gold';
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        if(list.childElementCount!==11)return false;
+        const done=new Promise(resolve=>panel.addEventListener('close',resolve,{once:true}));
+        $('mineClose').click();await done;
+        if(list.childElementCount)return false;
+      }
+      return document.querySelectorAll('#mineDialog').length===1;
+    }''')
     expect(pg.locator('.mapFade')).to_have_count(0)
     pg.keyboard.press('m')
     expect(pg.locator('body > #space')).to_be_visible()

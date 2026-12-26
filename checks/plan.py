@@ -87,6 +87,58 @@ def run(browser,exe,work):
         p.click('#planClose')
         phone.tap('#mfd [data-screen=map]')
         expect(phone.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
+        before=pc('plan')
+        outside=[]
+        phone.on('request',lambda r:outside.append(r.url) if urlparse(r.url).hostname not in (None,'127.0.0.1','localhost') else None)
+        p.click('#mineOpen')
+        p.fill('#mineSearch','Gold')
+        p.select_option('#mineGear','Ship')
+        expect(p.locator('#mineList')).to_contain_text('Bloom')
+        p.wait_for_timeout(400)
+        p.screenshot(path=PROOF/'mining-desktop.png',animations='disabled')
+        p.click('#mineClose')
+        phone.tap('#mineOpen')
+        phone.fill('#mineSearch','Hadanite')
+        phone.select_option('#mineGear','Hand')
+        phone.select_option('#mineSystem','Stanton')
+        expect(phone.locator('#mineList')).to_contain_text('Aberdeen')
+        for w,h in [(390,844),(320,640),(844,390),(667,375),(768,1024),(1024,768)]:
+            phone.set_viewport_size({'width':w,'height':h})
+            phone.wait_for_timeout(240)
+            assert phone.evaluate('''()=>['mineDialog','mineFilters','mineList'].every(id=>{
+              const el=document.getElementById(id);
+              return el.scrollWidth<=el.clientWidth+1&&el.clientHeight>=70&&
+                (id!=='mineDialog'||el.scrollHeight<=el.clientHeight+1);
+            })'''),(w,h)
+            if w in (390,667,320):phone.screenshot(path=PROOF/f'mining-{w}.png')
+        phone.set_viewport_size({'width':390,'height':844})
+        phone.locator('#mineList').get_by_text('Aberdeen').tap()
+        expect(phone.locator('#mapTitle')).to_have_text('Aberdeen')
+        expect(phone.locator('#mapInfo')).to_contain_text('Hadanite')
+        expect(phone.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
+        assert pc('plan')==before and not outside
+        for w,h in [(320,640),(667,375),(390,844)]:
+            phone.set_viewport_size({'width':w,'height':h})
+            phone.wait_for_timeout(300)
+            assert phone.evaluate('''()=>['mineOpen','planOpen','mapPois'].every(id=>{
+              const el=document.getElementById(id),r=el.getBoundingClientRect();
+              return r.height>=40&&el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+            })'''),(w,h)
+        phone.tap('#mineOpen')
+        phone.tap('#mineReset')
+        phone.select_option('#mineSystem','Pyro')
+        phone.fill('#mineSearch','Stileron')
+        phone.tap('#mineShow')
+        expect(phone.locator('#mapTitle')).to_have_text('Pyro system')
+        expect(phone.locator('#mapInfo')).to_contain_text('Akiro Cluster')
+        phone.tap('#mineOpen')
+        phone.tap('#mineReset')
+        expect(phone.locator('#mineCount')).to_have_text('30 areas')
+        phone.tap('#mineOff')
+        expect(phone.locator('#mapInfo')).to_be_hidden()
+        expect(phone.locator('#mineLabel')).to_have_text('Mining')
+        assert pc('plan')==before
+        print('PASS offline area filters, unchanged plan and mobile mining layouts',flush=True)
         pick(phone,'Area18')
         planner(phone)
         action(phone,'#planAppend')

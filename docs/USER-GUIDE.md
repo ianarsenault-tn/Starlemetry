@@ -30,7 +30,7 @@ Press **M** in Starlemetry or select the orbit icon beside the Action deck. The 
 2. Search across all systems with **/**. Try **Wiley Flats** to open Wala, or **Port Tressler** to explore the station. Press **Enter** to select the first match. Check the parent world or system when names repeat.
 3. On a world, open **Nearby** for moons and stations, **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Select a Lagrange point, then its station in the list. **Reference only** indicates geometry without an indexed station. These points may be unavailable as jump targets in the game.
 4. Use **All POIs** at the top right of a planet or moon to show or hide its surface pins. The counter shows how many sites have coordinates. Icons in the list and on the globe identify categories such as mining, medical and security. Category labels are based on names and do not confirm current services. Rotate the globe to see the far side or zoom in to reveal more names. Selecting a site highlights it in both views. The switch stays in the same position as you browse other worlds in this tab.
-5. Choose a pin or select a location in **POIs** to read its details below the map. A **Mapped** site rotates into view. Distances between sites follow an approximate surface arc. **Area only** entries, including station facilities, open their parent model. You can still look up locations and read details with pins off. Terrain and orbit spacing are illustrative.
+5. Choose a pin or select a location in **POIs** to read its details below the map. A **Mapped** site rotates into view. Distances between sites follow an approximate surface arc. **Area only** sites open their world without a pin. **Interior** entries open their station. Try **Levski → POIs → Ore Refinery** for floor and service details. You can still look up locations and read details with pins off. Terrain and orbit spacing are illustrative.
 6. Choose **Set waypoint** to replace the active stop. Select the gold waypoint to revisit it. Choose **Clear waypoint** to remove the last stop. If you have more stops, **Next stop** advances the list. Starlemetry never changes your route in the game.
 
 When connected, select **Reported location** to focus on your last reported area. Choose **Follow** in the top bar to follow the quantum target during a jump and the reported area otherwise. Browsing, searching or closing the map turns Follow off. If the target is unknown it still appears by name. Cyan and gold arcs connect known locations in the same view. They show relationships only. Travel time and distance come from the game, and Starlemetry does not calculate a player position along the line. Replay uses recorded locations.
@@ -43,6 +43,14 @@ When connected, select **Reported location** to focus on your last reported area
 4. Select the gold waypoint to see the active stop. After you arrive, choose **Next stop** or use the arrow beside the waypoint. Stops advance only when you choose. Check jump access, fuel and the actual course in Star Citizen.
 
 The PC saves up to 64 places, favorites and your route. A paired display can view and change them even when game controls are off. Updates appear within a few seconds while the map is open. If someone saves first or a connection drops, choose **Refresh** in Plan and check the saved result before editing again. If Plan is missing on a phone, update the PC and reload the paired browser. With an older PC, the phone waypoint lasts only for that tab.
+
+### Find mining areas
+
+1. Open **Star map → Mining** on your PC or paired display. Type a material or an area. Try **Hadanite** with **Hand** and **Stanton**, or **Gold** with **Ship** and **Pyro**. Choose **Vehicle** for ROC mining. Filter by **Worlds** or **Belts** to narrow the list.
+2. Select a result to open its world or system. Choose **Show on map** for an overview. Green **REF** labels mark matching worlds. An arrow on a parent points you to matching moons in **Nearby**. A belt report opens the system without a pin.
+3. To save a world, select it and choose **Plan → Save place**. Browsing reports leaves your route alone. Open **Mining** again and select **Clear layer** to hide the highlights.
+
+This offline selection covers 22 materials across 25 worlds and five belts in the SCMINER Alpha 5.0 directory. Coverage varies by system. An empty result means no matching report in this selection. Scan in Star Citizen for actual deposits. Resource locations can change with a patch.
 
 ## Use the action deck
 

@@ -59,6 +59,11 @@ def run(site,proof):
                         expect(page.locator('#largeImage')).to_have_attribute('src','/media/mobile-plan.png?v='+tag)
                         page.wait_for_function('document.getElementById("largeImage").naturalWidth>0')
                         page.click('#close')
+                        for title,slug in [('Mining reference','mining-mobile'),('Mining by ship','mining-desktop')]:
+                            page.locator('.gallery button').filter(has_text=title).click()
+                            expect(page.locator('#largeImage')).to_have_attribute('src','/media/'+slug+'.png?v='+tag)
+                            assert page.locator('#largeImage').evaluate('async e=>{await e.decode();return e.naturalWidth}')>0
+                            page.click('#close')
                 if path=='/guide/':
                     if not page.locator('#query').is_visible():page.click('#topics')
                     page.fill('#query','Organize control pages')
@@ -72,6 +77,15 @@ def run(site,proof):
                         expect(page.locator('#save-places-and-plan-a-trip')).to_be_visible()
                         expect(page.locator('#star-map')).to_contain_text('Add stop')
                         if proof:page.screenshot(path=proof/f'site-planning-{width}.png',animations='disabled')
+                        checked(page,'/guide/#find-mining-areas')
+                        expect(page.locator('#find-mining-areas')).to_be_visible()
+                        expect(page.locator('#star-map')).to_contain_text('Clear layer')
+                        img=page.locator('#star-map img[src*="mining-mobile"]')
+                        img.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                        assert page.locator('#star-map .example img').evaluate_all('''images=>images.every(i=>
+                            i.width<=i.getAttribute('width')||+i.getAttribute('width')>=+i.getAttribute('height'))''')
+                        assert img.evaluate('async e=>{await e.decode();return e.naturalWidth}')==390
+                        if proof:page.screenshot(path=proof/f'site-mining-{width}.png',animations='disabled')
             assert not errors,errors
             print('PASS six routes with offline release API, gallery, guide search, links and width',width)
             if width==1440:

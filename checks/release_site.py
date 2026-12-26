@@ -112,7 +112,11 @@ def validate(get,version,assets,*,preview=False):
             if tuple(map(int,version.split('.'))) >= (0,16):
                 check('navigation.json' in src and 'save-places-and-plan-a-trip' in src and 'Add stop' in src and
                       'Your device waypoint belongs to this session' not in src,'check saved route instructions')
-        elif route!='/patch-notes/':
+                check('id="find-mining-areas"' in src and 'Clear layer' in src and 'SCMINER' in src and
+                      'Levski' in src and 'Interior' in src,'check mining and station directions')
+        elif route=='/features/' and tuple(map(int,version.split('.'))) >= (0,16):
+            check('/guide/#find-mining-areas' in src,'missing mining reference link')
+        if route not in ('/patch-notes/','/guide/'):
             labels=re.findall(r'>Version ('+VERSION+r')<',src)
             check(labels and all(label==version for label in labels),'version labels')
         if route=='/patch-notes/':

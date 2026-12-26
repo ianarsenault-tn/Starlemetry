@@ -30,7 +30,8 @@ def refresh_guide(source):
         ('exchange','<h3 id="share-or-import-a-layout">Share or import a layout</h3>','<p>For live input,'),
         ('adaptive','<p>Choose <strong>Flight</strong> for adaptive instruments.', '<p>Choose <strong>Star map</strong>')]
     if '<!-- guide:planning -->' in source:
-        sections.append(('planning','<h3 id="save-places-and-plan-a-trip">Save places and plan a trip</h3>','<h2 '))
+        sections.append(('planning','<h3 id="save-places-and-plan-a-trip">Save places and plan a trip</h3>','<h3 '))
+        sections.append(('mining','<h3 id="find-mining-areas">Find mining areas</h3>','<h2 '))
     for key,start,end in sections:
         i=body.index(start)+(0 if key=='adaptive' else len(start))
         content=body[i:body.index(end,i)].strip()
@@ -38,7 +39,15 @@ def refresh_guide(source):
         first,last='<!-- guide:'+key+' -->','<!-- /guide:'+key+' -->'
         block='\n        '.join([first,*content.splitlines(),last])
         source=replace_one(source,first+'.*?'+last,block)
-    return source
+    # Keep phone captures at reading size on wide displays. The guide has a
+    # dedicated portrait class and the full-resolution capture is still linked.
+    def size_example(match):
+        markup=match[0]
+        size=re.search(r'<img\b[^>]*width="(\d+)"[^>]*height="(\d+)"',markup)
+        if size and int(size[1])<int(size[2]):
+            return markup.replace('class="example"','class="example portrait"',1)
+        return markup
+    return re.sub(r'<figure class="example">.*?</figure>',size_example,source,flags=re.S)
 
 
 def notes(data,version,published,shots,manual):
@@ -90,6 +99,28 @@ def history(source,article,version,old):
     return source[:match.start()]+article+source[match.end():]
 
 
+def refresh_directory(files):
+    # Read the same resolved entries as the app, including parent and duplicate rules.
+    # Only current pages change. Counts in historical patch notes belong to that release.
+    from map_inventory import coverage
+    counts=coverage()
+    guide=files['/guide/']
+    summary=('<strong>{sites} sites</strong> across {bodies} bodies. <strong>{mapped}</strong> have '
+             'approximate positions. The remaining {unplaced} are <strong>Area only</strong>.').format(
+                 **counts,unplaced=counts['sites']-counts['mapped'])
+    guide=replace_one(guide,r'<strong>\d+ sites</strong> across \d+ bodies\. <strong>\d+</strong> have '
+                            r'approximate positions\. The remaining \d+ are <strong>Area only</strong>\.',summary)
+    files['/guide/']=replace_one(guide,r'The directory covers \d+ facilities across \d+ stations\.',
+                                 'The directory covers {facilities} facilities across {stations} stations.'.format(**counts))
+    files['/features/']=replace_one(files['/features/'],r'floor and services for \d+ destinations at Levski',
+                                    'floor and services for {levski} destinations at Levski'.format(**counts))
+    words='zero one two three four five six seven eight nine'.split()
+    n=counts['belts']
+    mining='{materials} materials across {worlds} worlds and '.format(**counts)+(words[n] if n<len(words) else str(n))+' belts'
+    require(mining in files['/guide/'],'Refresh the mining coverage in docs/USER-GUIDE.md')
+    files['/features/']=replace_one(files['/features/'],r'\d+ materials across \d+ worlds and \w+ belts',mining)
+
+
 def compile_pages(site,version,assets,data,published):
     paths={r:site/r.lstrip('/')/'index.html' for r in ROUTES}
     paths['/site.js']=site/'site.js'
@@ -103,6 +134,7 @@ def compile_pages(site,version,assets,data,published):
         require((site/'media'/image).is_file(),'Missing gallery image '+image)
     files['/site.js']=replace_one(js,"const bundled='v"+re.escape(old)+"'","const bundled='v"+version+"'")
     files['/guide/']=refresh_guide(files['/guide/'])
+    refresh_directory(files)
     article=notes(data,version,published,shots,files['/guide/'])
     for route in ROUTES:
         src=files[route]

@@ -1,6 +1,16 @@
 # Star map expansion for 0.16
 
-## Player experience
+## Local verification
+
+The 0.16 preview includes 60 station facilities across 41 stations. Levski now has 11 interior destinations with floor and service notes, including the refinery and supply shop. Its ten new entries have no invented coordinates. All 981 original destination IDs remain selectable. The surface directory is unchanged at 531 entries and 489 approximate positions.
+
+The optional **Mining** layer has a hand-reviewed selection of 189 equipment, area and material associations. It covers 22 materials, 25 worlds and five belts across Stanton, Pyro and Nyx. Every association was checked against the [SCMINER patch 5.0 directory](https://scminer.rocks/data/ore-by-location). Nyx coverage is limited to two belts. The directory marks Nyx I as tentative, so its entries were excluded. **Worlds** and **Belts** are the only environment filters supported by this evidence. There are no cave-specific deposits, yield estimates or rankings. Green **REF** labels and arrows yield to player, waypoint and jump indicators. Choosing a belt opens a system overview.
+
+The layer builds its index on first use, runs offline on both displays and leaves planning to the player. It uses the existing catalog and creates no additional waypoint IDs. Selected filters last until the display reloads or the user clears them. Source notes appear in [SOURCES](../SOURCES.md).
+
+Run **node checks/mining.cjs**, **python -B checks/map_inventory.py** and the packaged browser suite. Recheck the survey when the game changes. Later work can add records for specific caves, player observations and shortcuts from the mining instruments when evidence and interface space permit.
+
+## Original design goals
 
 Keep the standard map uncluttered. A **Mining** layer opens a compact sheet with a searchable material selector, a **Hand / Vehicle / Ship** filter, environment filters and a list of matching areas. Use the same index on the PC and paired screens. Keep that entire flow usable offline, except for opening an optional source link.
 

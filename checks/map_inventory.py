@@ -10,29 +10,44 @@ from catalog import entries
 
 # Use the exact same filtering of aliases, named stations and parent bodies as
 # the two displays. Counts of name matches are descriptive, not service proof.
-def inventory():
+def coverage():
     source="""
     const entries=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
-    const pois=mapDirectory(entries,directory(entries)).all.filter(n=>['site','facility'].includes(n.type));
+    const atlas=mapDirectory(entries,directory(entries));
+    const areas=miningIndex(atlas);
+    const pois=atlas.all.filter(n=>['site','facility'].includes(n.type));
     const rows=pois.map(n=>({
       system:n.system,parent:n.parent.name,name:n.name,type:n.type,
-      placed:!!n.coords,notes:Object.hasOwn(poiNotes,n.name)?'named':
+      placed:!!n.coords,notes:namedNote(n)?'named':
         poiTypes.some(([pattern])=>pattern.test(n.name))?'pattern':'generic',
       description:poiInfo(n)
     }));
-    process.stdout.write(JSON.stringify(rows));
+    process.stdout.write(JSON.stringify({rows,
+      materials:new Set(areas.flatMap(a=>a.records.map(r=>r.material))).size,
+      worlds:areas.filter(a=>a.region==='World').length,
+      belts:areas.filter(a=>a.region==='Belt').length}));
     """
     script="""const fs=require('node:fs');
-    const src=['flight','navigation'].map(n=>fs.readFileSync('studio/'+n+'.js','utf8'));
+    const src=['flight','navigation','map-mining'].map(n=>fs.readFileSync('studio/'+n+'.js','utf8'));
     eval(src.concat(process.argv[1]).join(String.fromCharCode(10)));
     """
     result=subprocess.run(['node','-e',script,source],input=json.dumps(entries).encode(),
                           stdout=subprocess.PIPE,cwd=ROOT,check=True)
-    rows=json.loads(result.stdout)
+    counts=json.loads(result.stdout)
+    rows=counts['rows']
     for row in rows:
         assert row['parent'] and row['name'] and row['description']
         if row['type']=='facility':assert not row['placed']
-    return rows
+    sites=[r for r in rows if r['type']=='site']
+    facilities=[r for r in rows if r['type']=='facility']
+    counts.update(sites=len(sites),mapped=sum(r['placed'] for r in sites),
+                  bodies=len({(r['system'],r['parent']) for r in sites}),facilities=len(facilities),
+                  stations=len({(r['system'],r['parent']) for r in facilities}),
+                  levski=sum(r['parent']=='Levski' and r['system']=='Nyx' for r in facilities))
+    return counts
+
+def inventory():
+    return coverage()['rows']
 
 if __name__=='__main__':
     data=inventory()

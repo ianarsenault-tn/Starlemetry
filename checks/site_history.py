@@ -40,7 +40,13 @@ def test(base,tmp):
         for path,s in result.items():path.write_text(s,encoding='utf8')
         return result
     def read(route):return (tmp/route.lstrip('/')/'index.html' if route.endswith('/') else tmp/route.lstrip('/')).read_text('utf8')
+    manual=tmp/'guide/index.html'
+    outdated,n=re.subn(r'\d+ facilities across \d+ stations','900 facilities across 100 stations',manual.read_text('utf8'))
+    assert n==1
+    manual.write_text(outdated,encoding='utf8')
     create(a)
+    assert '900 facilities across 100 stations' not in manual.read_text('utf8')
+    assert 'class="example portrait"><a href="/media/mining-mobile.png' in manual.read_text('utf8')
     rejected(lambda:validate(read,a,assets),'no approved release date')
     first=create(b,date(2020,1,1))
     assert first==create(b,date(2020,1,1))
@@ -58,6 +64,7 @@ def test(base,tmp):
     rejected(lambda:validate(read,c,{**assets,ZIP:1024}),'incorrect ZIP size')
     rejected(lambda:validate(read,c,{k:v for k,v in assets.items() if k!=SETUP}),'Windows setup is missing')
     rejected(lambda:validate(lambda r:read(r).replace('guide.css?v='+c,'guide.css?v='+b),c,assets),'stale media')
+    rejected(lambda:validate(lambda r:read(r).replace('Clear layer','outdated text'),c,assets),'check mining')
     rejected(lambda:check_digest(ZIP,'sha256:'+'a'*64,'a'*64+'  '+SETUP),'filename')
     rejected(lambda:check_digest(ZIP,'sha256:'+'b'*64,'a'*64+'  '+ZIP),'digest')
     print('PASS replacement of unpublished preview, stable and patch archives, repeated builds, rollback, stale guide and checksum failures')
