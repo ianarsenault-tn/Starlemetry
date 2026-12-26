@@ -46,7 +46,7 @@ def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False,version=VERSION):
         for n in z.namelist():
             assert n.startswith('Starlemetry/') and '..' not in Path(n).parts
             assert 'touch-keys/' not in n.lower()
-            assert not n.lower().endswith(('touch-device.bin','.ctm','.ndjson','instruments.json','display.json','action-pins.json','pilot.json','mfd.json','.tmp','.log','.env'))
+            assert not n.lower().endswith(('touch-device.bin','.ctm','.ndjson','instruments.json','display.json','action-pins.json','pilot.json','mfd.json','workspaces.json','flight-settings.json','updates.json','.tmp','.log','.env'))
             if n in expected:
                 with z.open(n) as model:
                     assert hashlib.file_digest(model,'sha256').hexdigest()==expected[n],n

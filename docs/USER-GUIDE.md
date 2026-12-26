@@ -70,8 +70,22 @@ For larger touch targets, press the four corners icon in the MFD header. **Cockp
 1. Check the vehicle name and lock indicator. **Landing gear** toggles up and down. For separate buttons, assign **Deploy gear** and **Retract gear** when the seat offers them. The gear control waits for movement to finish.
 2. Choose **Edit layout**. Editing locks live commands. **All vehicles** sets your default. When Star Citizen identifies your vehicle, choose its class under **Save layout for** to make an override for that model.
 3. Tap a position. Search by action name or ID, then choose **Assigned action**. Change the label and accent color. For actions supporting a hold, choose a press duration up to 10 seconds. Connect to the game to see its full list.
-4. To rearrange buttons, tap one, choose **Move button** and tap another position. They swap. **Clear** leaves a spare position. **Reset layout** restores defaults or returns the selected vehicle to the shared layout.
-5. Choose **Save layout**. Reopen the MFD on another display to pick up changes saved there. The 12 positions wrap into three columns on narrower phones.
+4. Drag an assigned button to another position, selecting it first on a touchscreen. You can also select **Move button**, change pages if needed and tap a destination. Occupied positions swap. **Clear** leaves an empty position.
+5. Select **Save layout**. The other display refreshes the layout within a few seconds while its MFD is open. A change from another display locks live controls. **Cancel** discards your draft. **Reset layout** restores defaults or returns a vehicle to the shared layout when you save.
+
+### Organize control pages
+
+- Open **Edit layout → Pages**. Choose a page to rename it. Use the arrows to move it earlier or later. Each layout has up to six pages with 12 positions each.
+- Choose a template and select **Add page**. Start blank, duplicate an existing page or use general, flight, industry or ground controls. Star Citizen determines which actions work in the current seat.
+- Select **Done** to return to the editor, then **Save layout**. Use the arrows or page menu above the controls to switch pages. A single-page layout keeps the whole panel for your instruments.
+- Set **Save layout for** to **All vehicles** for a shared default. Select a vehicle to customize it. Starlemetry loads its preset when you take the seat. An open draft stays with its original class if you change vehicles.
+- If another display saves first, review its saved pages before reloading. **Back** keeps your draft open. Export it if you want to keep both versions.
+
+### Share or import a layout
+
+Choose **Edit layout → Pages → Export** to download **Starlemetry-layout.json**. The file contains page names, labels, colors, positions, action IDs and press settings. Review custom labels before sharing. It excludes pilot details, vehicle identifiers, pairing information, recordings and live permissions.
+
+On the receiving display, choose the destination vehicle or **All vehicles**, then **Pages → Import**. Expand each page and check the actual actions under the labels. **Use these pages** replaces the draft. Select **Done → Save layout** to keep the changes. Importing a layout never unlocks or sends a command. An older paired client can only show the first page. Reload the paired page after upgrading the PC.
 
 For live input, follow the [Action Deck setup](#use-the-action-deck). Check the active vehicle, choose **Unlock live**, then tap a button once. **A tap sends the command immediately.** Some commands, including eject and power off, require confirmation. Unavailable buttons cannot send anything. Only one control panel can have permission at a time. A menu, seat change or lost signal invalidates live controls. Check the game before repeating a command.
 

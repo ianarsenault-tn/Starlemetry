@@ -13,7 +13,7 @@ out.mkdir(exist_ok=True)
 def read(name):
     return (studio / name).read_text(encoding='utf8')
 
-css = ''.join(read('mfd'+part+'.css') for part in ('', '.combat', '.icons', '.display'))
+css = ''.join(read('mfd'+part+'.css') for part in ('', '.combat', '.icons', '.display', '.workspace'))
 css += read('navigation.css') + read('switcher.css') + read('mfd.adaptive.css')
 html = read('touch.html').replace('<!--MFD-->', read('mfd.html')+read('navigation.html')+read('mfd.adaptive.html'))
 html = html.replace('/*STYLE*/', css + read('direct-phone.css'))
@@ -22,7 +22,7 @@ html = html.replace('</main>', '<div hidden id="mfRecovery"><button class="mfPri
 html = html.replace('<title>', '<link rel="icon" href="/mark.svg"><meta name="robots" content="noindex"><title>')
 html = html.replace('<small>Starlemetry / Touch MFD</small>', '<header><img width="42" height="42" src="/mark.svg" alt=""><small>Starlemetry / Touch MFD</small></header>')
 js = '\n;\n'.join(read(name+'.js') for name in
-    ('action-info', 'mfd.icons', 'mfd.combat', 'switcher', 'flight', 'mfd.adaptive', 'mfd', 'direct', 'direct-phone'))
+    ('action-info', 'mfd.icons', 'mfd.combat', 'switcher', 'flight', 'mfd.adaptive', 'mfd.workspace', 'mfd', 'direct', 'direct-phone'))
 assert '<script src="/app.js">' in html and 'id="mfd"' in html
 (out/'index.html').write_text(html, encoding='utf8')
 generated=set()

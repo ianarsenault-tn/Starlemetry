@@ -297,7 +297,7 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             using var doc=JsonDocument.Parse(live.Current);
             var root=doc.RootElement;
             object? Get(string name)=>root.TryGetProperty(name,out var node)?node.Clone():null;
-            lock(sync)return Results.Json(new {controls,accessVersion,status=Get("status"),seq=Get("seq"),game=Get("game"),menuOpen=Get("menuOpen"),
+            lock(sync)return Results.Json(new {controls,accessVersion,layoutRevision=display.ChangedWorkspace,status=Get("status"),seq=Get("seq"),game=Get("game"),menuOpen=Get("menuOpen"),
                 route=navigating?atlas.Route(root):null,
                 role=Get("role"),locomotion=Get("locomotion"),seated=Get("seated"),shipClass=Get("shipClass"),
                 ship=Get("ship"),vehicleType=Get("vehicleType"),flight=Get("flight"),systems=Get("systems")});
@@ -388,8 +388,8 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             });
             server=builder.Build();
             var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html")+Resource("navigation.html")+Resource("mfd.adaptive.html"))
-                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.icons.css")+Resource("mfd.display.css")+Resource("navigation.css")+Resource("switcher.css")+Resource("mfd.adaptive.css"))
-                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.icons.js")+Resource("mfd.combat.js")+Resource("switcher.js")+Resource("flight.js")+Resource("mfd.adaptive.js")+Resource("mfd.js")+Resource("touch.js"));
+                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.icons.css")+Resource("mfd.display.css")+Resource("mfd.workspace.css")+Resource("navigation.css")+Resource("switcher.css")+Resource("mfd.adaptive.css"))
+                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.icons.js")+Resource("mfd.combat.js")+Resource("switcher.js")+Resource("flight.js")+Resource("mfd.adaptive.js")+Resource("mfd.workspace.js")+Resource("mfd.js")+Resource("touch.js"));
             server.Use(async(ctx,next)=>{
                 var req=ctx.Request;
                 ctx.Response.Headers["Cache-Control"]="no-store";

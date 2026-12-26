@@ -54,6 +54,8 @@ sealed partial class DisplayStore
     public record WorkspaceChange(string Ship, string Revision, MfdPage[] Pages);
     private record WorkspaceStore(int Version, string Revision, Dictionary<string,MfdPage[]> Vehicles);
     private const string workspaceName="workspaces.json";
+    private string? changedWorkspace;
+    public string? ChangedWorkspace => Volatile.Read(ref changedWorkspace);
 
     private static bool ValidPages(string ship,MfdPage[]? pages) =>
         pages is {Length:>=1 and <=6} &&
@@ -101,6 +103,7 @@ sealed partial class DisplayStore
         if(data.Vehicles.Count>513)return Results.BadRequest();
         var revision=Guid.NewGuid().ToString("N");
         WriteLocal(workspaceName,data with {Revision=revision});
+        Volatile.Write(ref changedWorkspace,revision);
         if(legacy)return Results.NoContent();
         return Results.Json(new {revision});
     });

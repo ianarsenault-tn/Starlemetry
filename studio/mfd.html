@@ -40,6 +40,12 @@
     </section>
     <section class="mfConsole">
       <div class="mfLine mfTitle"><small id="mfBoard">Control panel</small><small id="mfLayout">Shared layout</small></div>
+      <div id="mfPager" hidden>
+        <button id="mfPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <label class="mfPagePicker"><small id="mfPageNumber"></small><select id="mfPage" aria-label="Control page"></select></label>
+        <button id="mfNext" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button id="mfManage" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M9 4v6m7 4v6"/></svg>Pages</button>
+      </div>
       <div id="mfGrid" aria-label="Vehicle controls"></div>
       <div class="mfBar"><span id="mfMessage" role="status"></span><button id="mfCancel" hidden>Cancel</button><button id="mfSave" class="mfPrimary" hidden>Save layout</button></div>
     </section>
@@ -88,6 +94,55 @@
     <section class="cpCommands" id="cpCommands" aria-label="Power controls" hidden><div id="cpActions"></div></section>
     <div id="cpBar" class="mfBar"></div>
   </section>
+</dialog>
+<dialog id="mfPages" aria-labelledby="mfPagesTitle">
+  <div class="mfLine mfSheetsHead">
+    <div><small id="mfPagesScope">All vehicles</small><h2 id="mfPagesTitle">Control pages</h2></div>
+    <button id="mfPagesClose" aria-label="Close pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="mfOrganize">
+    <div id="mfPagesList" role="group" aria-label="Select a page to edit"></div>
+    <label class="mfField" for="mfPageName">Page name</label>
+    <div class="mfArrange">
+      <input id="mfPageName" maxlength="24" autocomplete="off">
+      <button id="mfEarlier" title="Move page earlier" aria-label="Move page earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+      <button id="mfLater" title="Move page later" aria-label="Move page later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+    </div>
+    <div class="mfSheetActions">
+      <button id="mfDuplicate">Duplicate</button><button id="mfDelete">Remove page</button>
+    </div>
+    <section class="mfCreate">
+      <label for="mfTemplate" class="mfField">New page</label>
+      <div class="mfArrange">
+        <select id="mfTemplate" aria-label="Page template">
+          <option value="empty">Blank page</option>
+          <option value="general">General controls</option>
+          <option value="flight">Flight &amp; docking</option>
+          <option value="industry">Mining &amp; salvage</option>
+          <option value="ground">Ground vehicle</option>
+        </select>
+        <button id="mfAddPage">Add page</button>
+      </div>
+      <p id="mfPageCount"></p>
+    </section>
+    <section class="mfExchange">
+      <div class="mfSheetActions">
+        <button id="mfImport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v6h18v-6M12 3v12m-5-5 5 5 5-5"/></svg>Import</button>
+        <input id="mfImportFile" type="file" accept=".json,application/json" hidden>
+        <button id="mfExport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v6h18v-6M12 15V3m-5 5 5-5 5 5"/></svg>Export</button>
+      </div>
+      <p>Share all pages as a JSON file. Only page names and button settings are included.</p>
+    </section>
+  </div>
+  <div id="mfReview" hidden>
+    <p id="mfReviewNote"></p>
+    <div id="mfPreview"></div>
+  </div>
+  <div id="mfPagesError" role="alert" hidden></div>
+  <div class="mfSheetFooter">
+    <button id="mfBack" hidden>Back</button>
+    <button id="mfApply">Done</button>
+  </div>
 </dialog>
 <dialog id="mfAccess" aria-labelledby="mfAccessTitle">
   <small>Paired display</small>
