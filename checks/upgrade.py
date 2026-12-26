@@ -34,7 +34,8 @@ def verify(browser,previous):
              'ce78dc412f3713645921e5d36250c5e521e5afa7fc5cb384b03bad2eb8d9002a':'0.18',
              'dc3d22e86ccd56f1fbfd3c9442c94e12a627bce40082c3ad305135b822f84451':'0.19',
              '20d7e7860115303b4c64350e7c694b24984f1eaad1d90e3a6acaa3ee4e477b8b':'1.0',
-             'f216fadfa790823c11705f431ae92fe31e04bb4b56ab3f977ffcb709a052a878':'1.0.1'}
+             'f216fadfa790823c11705f431ae92fe31e04bb4b56ab3f977ffcb709a052a878':'1.0.1',
+             'bbf6550d39d0b6193a9f3d5ef9835822ffc60c0233f59270343051793a7d7d6f':'1.0.2'}
     source=trusted[digest(previous)]
     def before(work):
         version=tuple(map(int,source.split('.')))
@@ -181,7 +182,8 @@ def verify(browser,previous):
     managed=None
     installers={'0.19':'bae4b68d1a77a1ec6214c6d75d2b123c97bc6ce1b1c404edab46105531bcfe1f',
                 '1.0':'121656fc50383e0714839573400001511bd7b55a8ae59b476b8f7e6e6fd38295',
-                '1.0.1':'87a524273894a775cfae2febfb22699b89bc87354ff7a00e829996001d8e161b'}
+                '1.0.1':'87a524273894a775cfae2febfb22699b89bc87354ff7a00e829996001d8e161b',
+                '1.0.2':'3d4b1c6e957405d4a51366ac3cb634112536c8ce5d273ee3916aba80e0e17990'}
     if source in installers:
         old_setup=previous.parent/'Starlemetry-Setup-x64.exe'
         assert digest(old_setup)==installers[source]

@@ -4,18 +4,18 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 1.0.2 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v1.0.2/Starlemetry-Setup-x64.exe)** · [Portable ZIP](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v1.0.2/Starlemetry-Windows-x64.zip) · [Release notes and checksums](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v1.0.2)
+**[Download Starlemetry 1.0.3 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v1.0.3/Starlemetry-Setup-x64.exe)** · [Portable ZIP](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v1.0.3/Starlemetry-Windows-x64.zip) · [Release notes and checksums](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v1.0.3)
 
 [Install guide](docs/INSTALL.md) · [User guide](https://starlemetry.com/guide/) · [Features](docs/FEATURES.md) · [Screenshots](https://starlemetry.com/screenshots/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki)
 
 ![Simulated quantum travel to Wiley Flats on Wala in landscape Flight view](docs/screenshots/mobile-quantum.png)
 
-## What's fixed in 1.0.2
+## What's fixed in 1.0.3
 
-- **A quieter launch.** Open Starlemetry from Start or the portable folder. The dashboard opens without a Command Prompt window. Open Starlemetry again to recover a closed tab, or use **Exit** on the dashboard to quit.
-- **Clearer updates.** Starting with updates launched from 1.0.2, you can see when Starlemetry is waiting for Windows and cancel before setup starts. If setup takes longer than a minute to open, you can retry. A late installer cannot apply a canceled update.
+- **Windows setup.** The installer creates its window before asking Starlemetry to close. The updated dashboard waits for confirmation, explains when Windows is waiting and blocks repeat launches while a request is pending.
+- **Download recovery.** A brief file lock gets a second chance automatically. If setup cannot start, **Show file** can recheck the download and select it in Explorer. Opening a patch this way requires a managed installation and a separate **Install** click.
 
-**Updating from 1.0 or 1.0.1?** Choose **Review** at startup or **Flight settings → Updates → Check now**. Choose **Download patch** if offered. Stop recording and disconnect before **Install & restart**. If the older app stays on **Preparing update**, follow the [recovery steps](docs/INSTALL.md). Your settings, recordings and remembered devices stay on this PC. To stay portable, extract the new ZIP in a fresh folder.
+**Updating from 1.0.2?** Choose **Review** at startup or **Flight settings → Updates → Check now**. Choose **Download patch** if offered, save your flight and disconnect before **Install & restart**. If Windows does not open setup, use **Open release** and [follow the recovery steps](docs/INSTALL.md#update-or-remove). **Show file** is available for updates started in 1.0.3 or later. Your pairings, settings and flights stay on this PC. To stay portable, extract the new ZIP in a fresh folder.
 
 ## What's new in 1.0
 
@@ -48,7 +48,7 @@ Save your flight and exit. Run **Starlemetry-Setup-x64.exe** under the same Wind
 - **Review saved flights.** Press **L** to compare up to six flights, delete selected recordings or clear all saved Starlemetry flights after confirmation. [View flight management](docs/screenshots/manage-flights.png)
 - **Switch views in one tap.** Go straight from Combat to the map, the MFD or the larger Flight gauges. The PC also has a Deck shortcut. Use the chevron to collapse the bar.
 - **Change permissions without pairing again.** Tap **View only** for help. On the PC, use **Flight settings → Sharing on → Allow game controls**. To send commands, enable **Game Telemetry Actions** in Star Citizen and choose **Unlock live** on the MFD or Combat panel. Turning permission off locks the device immediately.
-- **Already paired through Starlemetry.com?** Run 1.0.2, keep the PC dashboard tab open and reload [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. Keep your saved site data. The map works in View only.
+- **Already paired through Starlemetry.com?** Run 1.0.3, keep the PC dashboard tab open and reload [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. Keep your saved site data. The map works in View only.
 
 [Mobile navigation](docs/USER-GUIDE.md#navigate-on-a-phone-or-tablet) · [Control permissions](docs/USER-GUIDE.md#enable-or-disable-phone-controls) · [Patch notes](https://starlemetry.com/patch-notes/)
 
@@ -80,7 +80,7 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 | **Flight settings** | **Day and night brightness** |
 | ![Landing and instrument preferences](docs/screenshots/settings.jpg) | ![Brightness, motion and rendering options](docs/screenshots/display-settings.jpg) |
 
-[Read the 1.0.2 patch notes](https://starlemetry.com/patch-notes/) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
+[Read the 1.0.3 patch notes](https://starlemetry.com/patch-notes/) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
 
 ## Record and replay a flight
 

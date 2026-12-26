@@ -14,7 +14,7 @@ On the PC, use **Flight settings → Updates** to check for a stable release, re
 
 **Updates started in 1.0.2 or later.** After verification, **Waiting for Windows** means setup is starting. Look for a Windows prompt on the taskbar or press **Alt+Tab**. If you cannot verify the prompt, cancel it. Choose **Cancel** in the dashboard to stay on this version. If setup does not start within a minute, Starlemetry stays open. Retry or choose **Open release** for the full installer. An installer that arrives after cancellation or timeout cannot apply that update.
 
-**Finish from File Explorer.** If you see **Show file**, dismiss any earlier Windows prompt and select **Show file**. Starlemetry checks the download again and selects it in Explorer. Save any recording, choose **Exit** in Starlemetry, then check the selected filename and version before opening it. Choose **Install** and then **Open Starlemetry**. If you use a portable copy and a patch cannot start, choose **Full installer** or **Open release**.
+**Finish from File Explorer in 1.0.3 and later.** When you update from 1.0.2, use **Open release** for the full installer if setup does not open. On 1.0.3 or later, if you see **Show file**, dismiss any earlier Windows prompt and select **Show file**. Starlemetry checks the download again and selects it in Explorer. Save any recording, choose **Exit** in Starlemetry, then check the selected filename and version before opening it. Choose **Install** and then **Open Starlemetry**. If you use a portable copy and a patch cannot start, choose **Full installer** or **Open release**.
 
 **Remembered displays.** Reload the phone or tablet in the same browser. Keep its site data. Controls reconnect locked.
 
