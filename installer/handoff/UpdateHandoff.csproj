@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Include="../../bridge/ReleaseFeed.cs" Link="ReleaseFeed.cs" />
+    <Compile Include="../../bridge/Updates.cs" Link="Updates.cs" />
+    <EmbeddedResource Include="../../tools/assets.sha256" LogicalName="models.sha256" />
+    <!-- Test boundaries only. Neither an HTTP request nor a child process may leave this fixture. -->
+    <Using Include="Fixture.FeedClient" Alias="HttpClient" />
+    <Using Include="Fixture.Launch" Alias="Process" />
+    <Using Include="Fixture.Installation" Alias="AppContext" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+</Project>

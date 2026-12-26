@@ -1,0 +1,146 @@
+using System.Diagnostics;
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text.Json;
+using Fixture;
+using Microsoft.AspNetCore.Http.Features;
+
+class Program {
+    internal static string AppVersion="";
+    static void Check(bool valid,string message){
+        if(!valid)throw new InvalidOperationException(message);
+    }
+    static void Status(IResult result,int expected){
+        var status=((IStatusCodeHttpResult)result).StatusCode;
+        Check(status==expected,$"Expected HTTP {expected}, got {status}");
+    }
+    static Feed.Package Package(string path){
+        var name=Path.GetFileName(path);
+        using var stream=File.OpenRead(path);
+        var digest=Convert.ToHexStringLower(SHA256.HashData(stream));
+        Check(File.ReadAllText(path+".sha256").Trim()==digest+"  "+name,"Check the digest for "+name);
+        return new(path,name,stream.Length,digest);
+    }
+    static async Task CheckHandoff(Updates updates,DisplayStore display,Lifetime lifetime,string home,Feed.Package expected){
+        var response=new Response();
+        var ctx=new DefaultHttpContext();
+        ctx.Features.Set<IHttpResponseFeature>(response);
+        var before=Launch.Calls;
+        Status(await updates.Install(ctx),204);
+        var start=Launch.Captured!;
+        Check(start.UseShellExecute&&start.WorkingDirectory==display.UpdateFolder&&
+              Path.GetDirectoryName(start.FileName)==display.UpdateFolder&&
+              start.ArgumentList.SequenceEqual(new[]{"--update",home,Environment.ProcessId.ToString()}),"Wrong setup arguments");
+        using(var file=File.OpenRead(start.FileName)){
+            Check(Convert.ToHexStringLower(SHA256.HashData(file))==expected.Hash,"Unexpected package selected");
+        }
+        Status(await updates.Install(ctx),409);
+        Check(Launch.Calls==before+1&&lifetime.Stops==0,"Double launch or early stop");
+        await response.Finish();
+        Check(lifetime.Stops==1,"App should stop after the response");
+    }
+    static async Task Main(string[] args){
+        if(args.Length!=2)throw new ArgumentException("Supply the previous trusted Windows ZIP and candidate release folder.");
+        var origin=Package(Path.GetFullPath(args[0]));
+        var candidate=new DirectoryInfo(args[1]);
+        var setup=Package(Path.Combine(candidate.FullName,"Starlemetry-Setup-x64.exe"));
+        var patch=Package(candidate.GetFiles("Starlemetry-Patch-x64-*.exe").Single().FullName);
+        var work=Directory.CreateTempSubdirectory("Starlemetry-handoff-");
+        try{
+            ZipFile.ExtractToDirectory(origin.FileName,work.FullName);
+            var home=Path.Combine(work.FullName,"Starlemetry");
+            Installation.BaseDirectory=home+Path.DirectorySeparatorChar;
+            AppVersion=FileVersionInfo.GetVersionInfo(Path.Combine(home,"Starlemetry.exe")).ProductVersion!.Split('+')[0];
+            var feed=FeedClient.Source;
+            feed.Version=candidate.Name;
+            feed.Files=[setup,patch];
+            var profile=work.CreateSubdirectory("pilot");
+            var display=new DisplayStore(profile.FullName);
+            var live=new Receiver();
+            var lifetime=new Lifetime();
+            var ctx=new DefaultHttpContext();
+            using var updates=new Updates(false,display,live,lifetime);
+            static JsonElement Info(Updates source)=>JsonSerializer.SerializeToElement(((IValueHttpResult)source.Status()).Value);
+            static async Task<JsonElement> Wait(Updates source,string expected){
+                var clock=Stopwatch.StartNew();
+                while(true){
+                    var info=Info(source);
+                    var state=info.GetProperty("state").GetString();
+                    if(state==expected)return info;
+                    if(clock.Elapsed.TotalSeconds>90||state=="failed"||state=="offline")
+                        throw new Exception($"Expected {expected}, got {info}");
+                    await Task.Delay(30);
+                }
+            }
+            Status(display.AutoUpdates(false),204);
+            updates.Start();
+            Check(feed.Checks==0&&Info(updates).GetProperty("state").GetString()=="idle","Startup opt-out ignored");
+            Status(display.AutoUpdates(true),204);
+            updates.Start();
+            var offer=await Wait(updates,"available");
+            Check(feed.Checks==1&&feed.Transfers==0&&offer.GetProperty("kind").GetString()=="patch"&&
+                  offer.GetProperty("available").GetString()==candidate.Name,"Unexpected startup offer or automatic download");
+            Status(await updates.Install(ctx),409);
+            Console.WriteLine($"PASS {AppVersion} to {candidate.Name}, startup opt-out, offer and no unattended installation");
+            feed.Pause=new(TaskCreationOptions.RunContinuationsAsynchronously);
+            Status(updates.Download("setup"),202);
+            await feed.Pause.Task.WaitAsync(TimeSpan.FromSeconds(15));
+            Status(updates.Download("setup"),409);
+            Status(updates.Cancel(),204);
+            await Wait(updates,"available");
+            feed.Pause=null;
+            Check(!Directory.EnumerateFiles(display.UpdateFolder).Any(),"Canceled download left a file");
+            Status(updates.Download("patch"),202);
+            var ready=await Wait(updates,"ready");
+            Check(ready.GetProperty("received").GetInt64()==patch.Bytes,"Wrong patch size");
+            var file=Directory.EnumerateFiles(display.UpdateFolder,"*.exe").Single();
+            if(OperatingSystem.IsWindows())Check(File.ReadAllText(file+":Zone.Identifier").Contains("ZoneId=3"),"Missing file zone");
+            live.active=new object();
+            Status(await updates.Install(ctx),409);
+            live.active=null;
+            live.recorder.Active=true;
+            Status(await updates.Install(ctx),409);
+            live.recorder.Active=false;
+            live.recorder.SaveFailed=true;
+            Status(await updates.Install(ctx),409);
+            live.recorder.SaveFailed=false;
+            Check(Launch.Calls==0&&lifetime.Stops==0,"Restart while flying or recording");
+            Launch.Decline=true;
+            Status(await updates.Install(ctx),503);
+            Check(Launch.Calls==1&&lifetime.Stops==0&&live.ReserveMaintenance(),"Declined setup left the app locked");
+            live.ReleaseMaintenance();
+            Launch.Decline=false;
+            File.AppendAllText(file,"modified in test");
+            Status(await updates.Install(ctx),400);
+            Check(Launch.Calls==1&&lifetime.Stops==0,"Changed installer reached launch");
+            Console.WriteLine("PASS download cancellation, patch, connected flight, active and unsaved recordings, declined launch and changed file");
+            // A separate session takes the normal patch path to completion.
+            var second=new Lifetime();
+            using(var clean=new Updates(false,display,new Receiver(),second)){
+                clean.Start();
+                await Wait(clean,"available");
+                Status(clean.Download("patch"),202);
+                await Wait(clean,"ready");
+                await CheckHandoff(clean,display,second,home,patch);
+                Console.WriteLine("PASS verified patch, exact installer arguments, single launch and orderly exit");
+            }
+            var transfers=feed.Transfers;
+            // Only the disposable extracted copy is changed. A mismatched model must require full setup.
+            File.AppendAllText(Directory.EnumerateFiles(Path.Combine(home,"Resources","Models"),"*.glb",SearchOption.AllDirectories).First(),"fixture");
+            Status(updates.Download("patch"),202);
+            var fallback=await Wait(updates,"available");
+            Check(fallback.GetProperty("kind").GetString()=="setup"&&feed.Transfers==transfers,"Wrong model fallback");
+            Status(updates.Download("setup"),202);
+            var full=await Wait(updates,"ready");
+            Check(full.GetProperty("received").GetInt64()==setup.Bytes,"Incomplete setup");
+            await CheckHandoff(updates,display,lifetime,home,setup);
+            Console.WriteLine("PASS model mismatch, full installer, launch arguments, single handoff and shutdown after response");
+            AppVersion=feed.Version;
+            using var current=new Updates(false,display,new Receiver(),new Lifetime());
+            current.Start();
+            await Wait(current,"current");
+            Check(feed.Transfers==transfers+1,"Unnecessary download on current version");
+            Console.WriteLine("PASS already up to date, no additional download");
+        }finally{work.Delete(true);}
+    }
+}

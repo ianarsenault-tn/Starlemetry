@@ -10,6 +10,7 @@ Run these checks after packaging. Use the verified public 0.13.1 ZIP for the two
 
 ```powershell
 dotnet run --project installer/tests/UpdateTests.csproj -- .
+dotnet run --project installer/handoff/UpdateHandoff.csproj -- PATH_TO_0_19_ZIP dist/1.0
 python -B checks/installation.py
 python -B checks/upgrade.py PATH_TO_0_13_1_ZIP
 python -B checks/upgrade.py PATH_TO_0_19_ZIP
@@ -23,6 +24,8 @@ python -B checks/direct_upgrade.py PATH_TO_0_13_1_ZIP --wrangler PATH_TO_WRANGLE
 
 The setup window check loads the compiled forms offscreen, checks the current system DPI, exercises scaled geometry and label bounds, then cancels without installing. The display check uses Chrome and Playwright WebKit with simulated touch, reduced motion and a synthetic visibility change. It checks focus, local pairing, controls and four display sizes. Keep real iOS testing separate.
 
+The handoff check links the shipping release feed and update coordinator. It uses a disposable installation extracted from the previous Windows ZIP, the candidate setup and patch, and their adjacent checksum files. Run it with trusted local builds. GitHub responses, flight and recorder state, process launch and app shutdown are simulated. Both downloads stream from local files. No installer runs. The 0.19 build shares the 1.0 updater code and model inventory. The public 0.13.1 build still needs its one-time manual installation.
+
 The setup window check inspects the actual Windows setup and patch prompts, including scaling and cancellation. The lifecycle rehearsal compiles the production setup and launcher sources into a test harness with platform calls redirected at compile time. It reads the packaged resources, clicks Install and Open offscreen, creates real temporary shortcuts, applies the patch, checks each launch target and exercises rollback and removal. It simulates process launches, registry operations, parent exit and confirmation responses. Windows publisher prompts and shell integration still need a separate interactive test.
 
 For **PATH_TO_PREVIOUS_MOBILE**, use the previous release’s [verified mobile build](../pairing/README.md#maintainer-workflow). Build the release client with this directory before running the emulator. The cross-version test keeps the original HTML and JavaScript in a browser tab, then requests the map and thumbnails from the staged service after the simulated switch.
@@ -31,7 +34,7 @@ The backup rehearsal runs against the packaged app using a temporary profile, th
 
 For performance comparisons, use the verified baseline, preceding build and candidate ZIPs on the same Windows PC with the same browser and simulator. Run one simulator at a time. The optional **--resources** flag samples only the launcher subprocess and reads the SDK counters after each five-second polling window. CPU is expressed as a percentage of one logical processor. Memory values are point samples of the working set and private commit. The first sample can include startup costs. Use **--parked-only** with **--resources** in reverse build order to repeat that measurement and record another window after a 12-second wait. Use **--sustained** to include resource samples, a 12-second warm-up, three 15-second parked windows, flight phases and map views. The browser figures measure main-thread work and JavaScript heap usage. Measure graphics and physical device performance separately.
 
-Use **--check-public** instead of the final dot on the dotnet command for an optional read-only GitHub release lookup. Test Start menu shortcuts, Windows Installed apps, cancellation, restart and uninstall in a disposable interactive Windows account before publishing. Run the [website checks](RELEASE-SITE.md) on every stable release.
+Use **--check-public** instead of the final dot in the **UpdateTests.csproj** command for an optional read-only GitHub release lookup. Test Start menu shortcuts, Windows Installed apps, cancellation, restart and uninstall in a disposable interactive Windows account before publishing. Run the [website checks](RELEASE-SITE.md) on every stable release.
 
 ## Restore the models
 

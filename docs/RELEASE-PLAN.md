@@ -287,6 +287,12 @@ Each file has a separate checksum. The Windows executables are unsigned. The upd
 - Windows setup and patch matched all 469 packaged files. A damaged model was rejected. Verified 0.19 → 1.0 → 0.19 → 1.0 with the managed versions, retaining saved layouts, navigation, a flight and a remembered display. Repeated switching exposed a Windows file replacement failure. Setup now keeps a recovery copy and bounds retries for temporary file conflicts. A blocked file, a released lock, 40 rapid replacements and repeated rollback cycles passed on the final packages.
 - Standard and scaled setup checks caught and corrected clipped version text and a crowded shortcut choice. The compiled forms passed the final layout and cancel checks. The separate setup lifecycle test used the shipping package resources with offscreen controls, temporary shortcuts, simulated registry and process calls. Installation, update handoff, launch target, canceled and approved rollback and removal passed.
 
+### Update handoff
+
+The 0.19 and 1.0 feed, coordinator and model inventory were identical. A separate test compiled those sources, extracted the verified 0.19 ZIP into a disposable directory and streamed the actual 1.0 patch and full setup files through simulated release responses. The startup preference, update prompt state, cancellation, duplicate request rejection, delayed shutdown and current-version check passed. An active connection, a recording or a failed save each prevented the launch. Declining launch released the maintenance lock. A modified download was rejected. Changing a model in the disposable copy selected full setup. Both successful paths reached the expected executable digest, source folder and parent process arguments once.
+
+The process and HTTP boundaries were simulated. This test did not run the downloaded executable, change a real profile or publish a release. The first upgrade from public 0.13.1 remains manual.
+
 ### Mobile rollout verification
 
 A 0.13.1 phone tab could pair before rollout and request its map for the first time afterwards. Reproduced a 404 for its original map URL against the initial local candidate. The release build now keeps that exact public map, SHA-256 32002362251827a9a9c83e688da724d3986a0fbd4dfba424caa80b176c42d835, alongside the new map. The thumbnail directory is shared. Verified the original app script, map and thumbnail bytes against the live 0.13.1 site. The seven staged assets contain no profiles or paired device data.
