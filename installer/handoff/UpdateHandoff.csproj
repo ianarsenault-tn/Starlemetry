@@ -9,6 +9,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <Compile Include="../../bridge/ReleaseFeed.cs" Link="ReleaseFeed.cs" />
     <Compile Include="../../bridge/Updates.cs" Link="Updates.cs" />
+    <Compile Include="../../bridge/DesktopLaunch.cs" Link="DesktopLaunch.cs" />
     <EmbeddedResource Include="../../tools/assets.sha256" LogicalName="models.sha256" />
     <!-- Test boundaries only. Neither an HTTP request nor a child process may leave this fixture. -->
     <Using Include="Fixture.FeedClient" Alias="HttpClient" />

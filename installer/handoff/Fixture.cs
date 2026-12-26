@@ -41,11 +41,26 @@ namespace Fixture {
     static class Launch {
         internal static int Calls;
         internal static bool Decline;
+        internal static ManualResetEventSlim? Block;
+        internal static Task<bool>? Confirmation;
+        internal static bool Confirm(string id){
+            if(!OperatingSystem.IsWindows())throw new PlatformNotSupportedException();
+            string name=@"Local\Starlemetry.Update."+id;
+            try{
+                using var go=EventWaitHandle.OpenExisting(name+".go");
+                using var ready=EventWaitHandle.OpenExisting(name+".ready");
+                ready.Set();
+                return go.WaitOne(5000);
+            }catch(WaitHandleCannotBeOpenedException){return false;}
+        }
         internal static ProcessStartInfo? Captured;
         public static IDisposable Start(ProcessStartInfo info){
-            Calls++;
-            if(Decline)throw new OperationCanceledException();
             Captured=info;
+            Interlocked.Increment(ref Calls);
+            if(Decline)throw new OperationCanceledException();
+            var pause=Block;
+            pause?.Wait(TimeSpan.FromSeconds(8));
+            Confirmation=Task.Run(()=>Confirm(info.ArgumentList[3]));
             return Stream.Null;
         }
     }

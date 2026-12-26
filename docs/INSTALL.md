@@ -10,6 +10,8 @@ To use a phone or tablet, open **Flight settings → Pair device** on the PC aft
 
 Already extracted the ZIP? Start with [First launch](#first-launch). To finish a session, see [Close Starlemetry](#close-starlemetry).
 
+**Upgrading from 1.0 or 1.0.1.** If **Preparing update** stays on screen, look for a Windows prompt or an open setup window. If neither appears, save your flight, choose **Exit** in the dashboard and run **Starlemetry-Setup-x64.exe** from the latest release under the same Windows account. Keep the original folder and your saved settings.
+
 ## Install from the Windows setup file
 
 1. Close Starlemetry with **Exit** on the PC, saving any open recording. Use the same Windows account as before when upgrading.
@@ -17,7 +19,7 @@ Already extracted the ZIP? Start with [First launch](#first-launch). To finish a
 3. Run setup, leave **Add a desktop shortcut** checked if you want one, and choose **Install**. Follow your Windows security policy. Starlemetry installs for your account.
 4. Choose **Open Starlemetry**. Next time, open **Starlemetry** from Start. An old portable shortcut will still launch the old copy.
 
-**Already using 1.0?** Open **Flight settings → Updates → Check now** or select **Review** when prompted at startup. Choose **Download patch** if available. Finish recording and disconnect before **Install & restart**. The installer adds Starlemetry to Start. To stay portable, extract the latest ZIP into a new folder instead.
+**Already using 1.0 or 1.0.1?** Open **Flight settings → Updates → Check now** or select **Review** when prompted at startup. Choose **Download patch** if available. Finish recording and disconnect before **Install & restart**. The installer adds Starlemetry to Start. To stay portable, extract the latest ZIP into a new folder instead.
 
 Upgrading from **0.13.1** takes one manual installation. Choose **Starlemetry-Setup-x64.exe** even if you see a smaller patch in the download list. Your saved files stay under the same Windows profile. Leave the old folder in place until you have checked your new installation. Patches are for the in-app updater only.
 
@@ -33,12 +35,11 @@ Keep these files together. To move Starlemetry, move the whole extracted folder.
 
 ## First launch
 
-You can check your installed version in the launcher window, the browser tab or at the top of **Flight settings**.
+You can check your version in the browser tab or at the top of **Flight settings**.
 
 1. Open **Starlemetry** from Start or double-click **Starlemetry.exe** in the portable folder. You can do this before starting the game. **START HERE.html** opens this guide.
-2. Leave the small **launcher window** open. It shows a local address beginning with `http://127.0.0.1:` and a port number. You can minimize this window while playing.
-3. Look for a new **browser tab** showing the microTech atlas. If it does not open, copy the entire address from the launcher window into Edge or Chrome on this PC. The port can change each time you launch.
-4. Drag the tab to your second monitor. With the dashboard focused, press **F** to enter or leave full screen. The sliders icon opens **Flight settings**, where **Open the user guide** brings you back here.
+2. Look for the new **browser tab** showing the microTech atlas. Starlemetry runs in the background without a command window. Open the same app again to return to the dashboard if you close the tab.
+3. Drag the tab to your second monitor. With the dashboard focused, press **F** to enter or leave full screen. The sliders icon opens **Flight settings**, where **Open the user guide** brings you back here.
 
 ![The simulator shows the starting atlas with Get started beside Flyby and Fleet. In normal use the top bar shows Connect.](screenshots/setup-atlas.jpg)
 
@@ -71,13 +72,13 @@ The [official telemetry guide](https://developers.robertsspaceindustries.com/sc/
 
 1. Switch to the Starlemetry tab. Close any open panel with **Esc**. Select **Exit** at the far right of the top bar. On narrow screens it shows just the power symbol.
 2. Choose **Exit Starlemetry** to disconnect every dashboard using this launcher and stop the launcher. If a flight is recording, choose **Save & exit** to finish the file first. **Cancel** keeps the session running.
-3. The launcher window closes. If your browser leaves a **Launcher closed** page open, close that tab with **Ctrl+W**. Star Citizen stays open.
+3. Starlemetry stops. If your browser leaves a **Launcher closed** page open, close that tab with **Ctrl+W**. Star Citizen stays open.
 
 ![Exit confirmation during a recording with Cancel and Save and exit controls](screenshots/save-and-exit.jpg)
 
 **To stay in the atlas**, select **Live → Disconnect and return to atlas** instead. This ends the game connection and keeps Starlemetry open.
 
-**If you already closed the browser tab**, the launcher can still be running. Reopen the address shown in its window and use **Exit**. If the dashboard is unavailable, focus the launcher window and press **Ctrl+C**. If an older version lacks an Exit button, use **Diagnostics → Stop & save** if recording, disconnect, then press **Ctrl+C** in the launcher window.
+**If you already closed the browser tab**, open Starlemetry again from Start or from the same portable folder. The running dashboard opens in a new tab. Choose **Exit** there.
 
 ## Next time you fly
 
@@ -85,10 +86,12 @@ Open **Starlemetry.exe** once, use the new browser tab and reconnect with the cu
 
 ## Troubleshooting
 
+- **Waiting for Windows.** Look for an installer or Windows security prompt. You can cancel while setup is pending. If setup does not open within a minute, the app stays open. Retry or choose **Open release** and follow the full Windows setup steps. Follow your Windows security policy.
+
 - **No executable or missing files.** Check the ZIP name and extract it fully. If only the offline atlas opens, launch **Starlemetry.exe** from the folder beside **Resources**.
 - **Waiting.** Start the game and check that telemetry is enabled. Starlemetry retries automatically.
 - **Check key.** Copy the current game telemetry passphrase and connect again. Regenerating the passphrase disconnects existing telemetry sessions.
-- **Bridge offline.** Check the launcher window. Use its current address or start the launcher again if it has closed.
+- **Bridge offline.** Open Starlemetry again and use the new tab.
 - **Blank planet or ship.** Check that **Resources** is intact and that the browser supports WebGL 2 with hardware acceleration enabled.
 - **No ship instruments.** Check that you are piloting a spacecraft. On foot, the shared layout applies. Drivers and operators get vehicle readings when available. Press **I** to check the selected ship and its pins.
 

@@ -548,7 +548,7 @@ confirmExit.onclick=async()=>{
     else if(response.status===507)exitPrompt('acknowledge');
     else throw Error('Exit failed');
   }catch{
-    if(!launcherClosed)exitPrompt(exitMode,'Could not confirm shutdown. If the launcher is still open, retry or press Ctrl+C in its console.');
+    if(!launcherClosed)exitPrompt(exitMode,'Could not confirm shutdown. Reopen Starlemetry and try Exit again.');
   }
   exitPending=false;
   cancelExit.focus();

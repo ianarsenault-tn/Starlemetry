@@ -23,6 +23,7 @@ def run(browser,exe):
         saved=dict(state='available',kind='patch',size=63320064,full=True,received=0,enabled=True,
                    available=VERSION+'.1',installed=VERSION,simulator=False,error='')
         commands=[]
+        waiting=[]
         def handle(route):
             req=route.request
             if req.method=='GET':return route.fulfill(json=saved)
@@ -30,8 +31,15 @@ def run(browser,exe):
             commands.append(cmd)
             if cmd.startswith('automatic?'):saved.update(enabled=cmd.endswith('true'))
             elif cmd=='download?choice=patch':saved.update(state='models')
+            elif cmd=='cancel' and waiting:
+                saved.update(state='ready',error='Update canceled. Starlemetry is still running.')
+                waiting.pop().fulfill(status=409)
             elif cmd=='cancel':saved.update(state='available')
             elif cmd=='download?choice=setup':saved.update(state='downloading',received=333000000,size=666000000,kind='setup')
+            elif cmd=='install' and commands.count('install')>1:
+                saved.update(state='launching',error='')
+                waiting.append(route)
+                return
             elif cmd=='install':
                 saved.update(error='Finish any recording and disconnect from the game before restarting.')
                 return route.fulfill(status=409)
@@ -67,6 +75,23 @@ def run(browser,exe):
         p.click('#updateAction')
         expect(q('#updateError')).to_contain_text('disconnect')
         assert commands==['automatic?enabled=false','download?choice=patch','cancel','download?choice=setup','install']
+        p.click('#updateAction')
+        expect(q('#updateState')).to_have_text('Waiting for Windows…')
+        expect(q('#updateAction')).to_have_text('Cancel')
+        p.click('#updateAction')
+        expect(q('#updateError')).to_contain_text('Update canceled')
+        expect(q('#updateAction')).to_be_enabled()
+        p.click('#updateAction')
+        expect(q('#updateState')).to_have_text('Waiting for Windows…')
+        saved.update(state='ready',error='Windows did not start setup within a minute. Check for a Windows prompt or open the release page for manual setup.')
+        waiting.pop().fulfill(status=504)
+        expect(q('#updateAction')).to_have_text('Install & restart')
+        expect(q('#updateNotes')).to_have_text('Open release ↗')
+        expect(q('#updateError')).to_contain_text('within a minute')
+        p.set_viewport_size(dict(width=800,height=600))
+        assert q('#updates').evaluate('d=>d.scrollWidth<=d.clientWidth+1')
+        p.screenshot(path=PROOF/'update-timeout.png')
+        print('PASS responsive cancel during a pending launch, timeout notice, retry and manual release link')
         p.click('#updates .close')
         p.keyboard.press('Escape')
         saved.update(state='manual',error='')

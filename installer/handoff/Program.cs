@@ -30,7 +30,10 @@ class Program {
         var start=Launch.Captured!;
         Check(start.UseShellExecute&&start.WorkingDirectory==display.UpdateFolder&&
               Path.GetDirectoryName(start.FileName)==display.UpdateFolder&&
-              start.ArgumentList.SequenceEqual(new[]{"--update",home,Environment.ProcessId.ToString()}),"Wrong setup arguments");
+              start.ErrorDialog&&start.WindowStyle==ProcessWindowStyle.Normal&&
+              start.ArgumentList.Count==4&&Guid.TryParseExact(start.ArgumentList[3],"N",out _)&&
+              start.ArgumentList.Take(3).SequenceEqual(new[]{"--update",home,Environment.ProcessId.ToString()}),"Wrong setup arguments");
+        Check(await Launch.Confirmation!,"Installer was not authorized to proceed");
         using(var file=File.OpenRead(start.FileName)){
             Check(Convert.ToHexStringLower(SHA256.HashData(file))==expected.Hash,"Unexpected package selected");
         }
@@ -41,6 +44,16 @@ class Program {
     }
     static async Task Main(string[] args){
         if(args.Length!=2)throw new ArgumentException("Supply the previous trusted Windows ZIP and candidate release folder.");
+        string instanceName="Starlemetry.Test."+Guid.NewGuid().ToString("N");
+        using(var first=new DesktopLaunch(instanceName)){
+            using var opened=new AutoResetEvent(false);
+            first.Listen(()=>opened.Set());
+            Check(first.Primary&&opened.WaitOne(3000),"Initial dashboard missing");
+            using var next=new DesktopLaunch(instanceName);
+            Check(!next.Primary&&opened.WaitOne(3000),"Second launch did not reopen the original session");
+        }
+        using(var again=new DesktopLaunch(instanceName))Check(again.Primary,"Signal leaked after exit");
+        Console.WriteLine("PASS single dashboard, reopen on second launch and fresh session after exit");
         var origin=Package(Path.GetFullPath(args[0]));
         var candidate=new DirectoryInfo(args[1]);
         var setup=Package(Path.Combine(candidate.FullName,"Starlemetry-Setup-x64.exe"));
@@ -110,9 +123,36 @@ class Program {
             Check(Launch.Calls==1&&lifetime.Stops==0&&live.ReserveMaintenance(),"Declined setup left the app locked");
             live.ReleaseMaintenance();
             Launch.Decline=false;
+            foreach(bool cancel in new[]{false,true}){
+                var idle=new Receiver();
+                using var stalled=new Updates(false,display,idle,lifetime){LaunchTimeout=TimeSpan.FromMilliseconds(cancel?5000:400)};
+                stalled.Start();
+                await Wait(stalled,"available");
+                Status(stalled.Download("patch"),202);
+                await Wait(stalled,"ready");
+                using var block=Launch.Block=new ManualResetEventSlim(false);
+                Launch.Confirmation=null;
+                int count=Launch.Calls;
+                var pending=stalled.Install(ctx);
+                await Wait(stalled,"launching");
+                Check(SpinWait.SpinUntil(()=>Launch.Calls>count,2000),"Missing shell launch");
+                Status(await stalled.Install(ctx),409);
+                Status(stalled.Download("setup"),409);
+                Check(!idle.ReserveMaintenance(),"Lost maintenance reservation");
+                if(cancel)Status(stalled.Cancel(),204);
+                Status(await pending.WaitAsync(TimeSpan.FromSeconds(6)),cancel?409:504);
+                Check(Info(stalled).GetProperty("state").GetString()=="ready"&&idle.ReserveMaintenance(),"Stalled setup locked app");
+                idle.ReleaseMaintenance();
+                block.Set();
+                Check(SpinWait.SpinUntil(()=>Launch.Confirmation!=null,3000),"Simulated late launch did not return");
+                Check(!await Launch.Confirmation!&&lifetime.Stops==0,"Late setup got permission");
+                Launch.Block=null;
+            }
+            Console.WriteLine("PASS stalled shell timeout, cancel, no duplicate start, late installer refused, session usable");
+            var beforeTamper=Launch.Calls;
             File.AppendAllText(file,"modified in test");
             Status(await updates.Install(ctx),400);
-            Check(Launch.Calls==1&&lifetime.Stops==0,"Changed installer reached launch");
+            Check(Launch.Calls==beforeTamper&&lifetime.Stops==0,"Changed installer reached launch");
             Console.WriteLine("PASS download cancellation, patch, connected flight, active and unsaved recordings, declined launch and changed file");
             // A separate session takes the normal patch path to completion.
             var second=new Lifetime();
