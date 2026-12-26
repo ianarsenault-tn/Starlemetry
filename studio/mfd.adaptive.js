@@ -11,14 +11,21 @@ function mobileFlight(){
        frame.role!==1||frame.vehicleType!==1){
       reset();return null;
     }
-    if(last!=null&&(frame.seq<last||t-stamp>1000||t<stamp))reset();
-    if(decision&&last===frame.seq)return decision;
+    // The bridge sends the SDK's unsigned 64-bit counter as decimal text.
+    // Normalize once so ordering and duplicate detection use the same value.
+    const raw=frame.seq;
+    const valid=typeof raw==='string' ? /^\d{1,20}$/.test(raw) : Number.isSafeInteger(raw);
+    if(!valid){reset();return null}
+    const seq=BigInt(raw);
+    if(seq<0n||seq>0xffffffffffffffffn){reset();return null}
+    if(last!=null&&(seq<last||t-stamp>1000||t<stamp))reset();
+    if(decision&&last===seq)return decision;
     const jump=frame.route?.jump;
     const qt=jump?{...jump,dest:{name:jump.name}}:null;
     const d=director.step({...frame,qt},t);
     const page=['align','quantum'].includes(d.mode)?'quantum':
       d.mode==='approach'||d.phase==='touchdown'?'landing':'cruise';
-    last=frame.seq;stamp=t;
+    last=seq;stamp=t;
     return decision={...d,page,jump};
   }
   return {reset,sample};

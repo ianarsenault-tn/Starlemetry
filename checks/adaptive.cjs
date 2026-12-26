@@ -40,6 +40,35 @@ assert.equal(sample(1,{...f,radar:120}).estimate,null);
 assert.equal(mobileWarning(null,f,prefs),'');
 assert.equal(mobileWarning(d,{vsi:-20,gear:1},prefs),'');
 assert.equal(mobileWarning(d,{qfuel:.1},prefs),'Low quantum fuel');
+// The bridge sends decimal strings. Keep elapsed time independent of the counter
+// so a real restart cannot pass just because the test clock went backwards.
+function approach(first){
+  const display=mobileFlight();
+  const tick=(seq,i,flight)=>display.sample({...pilot,seq:String(seq),flight},i*180);
+  let last;
+  for(let i=0;i<6;i++)last=tick(first+BigInt(i),i,{...f,radar:98-i*.9});
+  assert.equal(last.phase,'approach');
+  assert.ok(Math.abs(last.estimate-18.7)<1e-4);
+  assert.equal(tick(first+5n,6,f),last);
+  return seq=>tick(seq,7,{...f,landed:true,gear:3,radar:0});
+}
+const maxSequence=(1n<<64n)-1n;
+for(const first of [94n,95n,994n,maxSequence-6n]){
+  const landed=approach(first)(first+6n);
+  assert.equal(landed.phase,'touchdown');
+  assert.equal(landed.page,'landing');
+  assert.equal(landed.contact.vsi,f.vsi);
+}
+const restarted=approach(100n)(9n);
+assert.equal(restarted.phase,'parked');
+assert.equal(restarted.contact,null);
+const mixed=mobileFlight();
+const firstDecision=mixed.sample({...pilot,flight:f,seq:'99'},0);
+assert.equal(mixed.sample({...pilot,flight:f,seq:99},180),firstDecision);
+for(const seq of [undefined,'','bad','-1',String(maxSequence+1n),Number.MAX_SAFE_INTEGER+1]){
+  assert.equal(mixed.sample({...pilot,flight:f,seq},360),null);
+}
+console.log('PASS string sequences through approach and touchdown, uint64 precision, duplicates and restart');
 async function awake(){
   let visible=true,attempts=0,released=0,report;
   const tick=()=>new Promise(resolve=>setImmediate(resolve));
