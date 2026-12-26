@@ -38,30 +38,33 @@ namespace Fixture {
         public Task Finish()=>completion!();
     }
 
-    static class Launch {
+    sealed class Launch : IDisposable {
+        public bool HasExited {get;init;}
+        public void Dispose(){}
+        internal static bool EarlyExit,WindowsCanceled,NoWindow;
+        internal static string? Selected;
+        internal static bool Sta;
+
         internal static int Calls;
         internal static bool Decline;
         internal static ManualResetEventSlim? Block;
         internal static Task<bool>? Confirmation;
-        internal static bool Confirm(string id){
-            if(!OperatingSystem.IsWindows())throw new PlatformNotSupportedException();
-            string name=@"Local\Starlemetry.Update."+id;
-            try{
-                using var go=EventWaitHandle.OpenExisting(name+".go");
-                using var ready=EventWaitHandle.OpenExisting(name+".ready");
-                ready.Set();
-                return go.WaitOne(5000);
-            }catch(WaitHandleCannotBeOpenedException){return false;}
-        }
         internal static ProcessStartInfo? Captured;
-        public static IDisposable Start(ProcessStartInfo info){
+        public static Launch Start(ProcessStartInfo info){
+            if(Path.GetFileName(info.FileName)=="explorer.exe"){
+                Selected=info.Arguments;
+                return new Launch();
+            }
+            Sta=Thread.CurrentThread.GetApartmentState()==ApartmentState.STA;
             Captured=info;
             Interlocked.Increment(ref Calls);
+            if(EarlyExit||NoWindow)return new Launch{HasExited=EarlyExit};
+            if(WindowsCanceled)throw new System.ComponentModel.Win32Exception(1223);
             if(Decline)throw new OperationCanceledException();
             var pause=Block;
             pause?.Wait(TimeSpan.FromSeconds(8));
-            Confirmation=Task.Run(()=>Confirm(info.ArgumentList[3]));
-            return Stream.Null;
+            Confirmation=Task.Run(()=>SetupTicket.ConfirmLaunch(info.ArgumentList[3]));
+            return new Launch();
         }
     }
 

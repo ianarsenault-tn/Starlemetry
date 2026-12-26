@@ -107,6 +107,7 @@ app.MapPost("/api/updates/automatic",(bool enabled)=>display.AutoUpdates(enabled
 app.MapPost("/api/updates/check",updates.Check);
 app.MapPost("/api/updates/download",(string choice)=>updates.Download(choice));
 app.MapPost("/api/updates/cancel",updates.Cancel);
+app.MapPost("/api/updates/reveal",(Func<HttpContext,Task<IResult>>)updates.Reveal);
 app.MapPost("/api/updates/install",(Func<HttpContext,Task<IResult>>)updates.Install);
 app.MapGet("/api/diagnostics", () => Results.Json(live.Diagnostics()));
 app.MapPost("/api/actions/catalog", live.ActionCatalog);

@@ -21,7 +21,7 @@ Already extracted the ZIP? Start with [First launch](#first-launch). To finish a
 
 **Already using 1.0 or 1.0.1?** Open **Flight settings → Updates → Check now** or select **Review** when prompted at startup. Choose **Download patch** if available. Finish recording and disconnect before **Install & restart**. The installer adds Starlemetry to Start. To stay portable, extract the latest ZIP into a new folder instead.
 
-Upgrading from **0.13.1** takes one manual installation. Choose **Starlemetry-Setup-x64.exe** even if you see a smaller patch in the download list. Your saved files stay under the same Windows profile. Leave the old folder in place until you have checked your new installation. Patches are for the in-app updater only.
+Upgrading from **0.13.1** takes one manual installation. Choose **Starlemetry-Setup-x64.exe** even if you see a smaller patch in the download list. Your saved files stay under the same Windows profile. Leave the old folder in place until you have checked your new installation. Use patches through the in-app updater.
 
 ## Download and extract
 
@@ -106,6 +106,8 @@ The PC stores saved destinations, favorites and advisory stops in `navigation.js
 1. Select **Review** in the update notice or open **Flight settings → Updates** and select **Check now**. Use **Later** to keep flying. **Check at startup** is optional and checks GitHub for a stable release without sending your game or pairing data.
 2. Read **Patch notes**. Choose **Download patch** to reuse matching models, or **Full installer** to replace the complete set. If model files have changed or are missing, download the full setup when offered. You can cancel a download.
 3. Finish recording and disconnect from the game. When ready, select **Install & restart**. The verified installer will close the launcher, install and reopen Starlemetry. Connect to the game again. On a remembered display, reopen the same browser and address. You still need to unlock live controls.
+   - If **Waiting for Windows** stays on screen, check the taskbar or press **Alt+Tab**. Cancel any prompt you cannot verify. Canceling the update keeps the current session open.
+   - If **Show file** appears, dismiss any previous prompt and select it to recheck the download and locate it in File Explorer. Save your flight and choose **Exit** in Starlemetry. Check the selected filename and version before opening the file and choosing **Install**. If the file is missing, changed or blocked, use the [latest full installer](https://github.com/ianarsenault-tn/Starlemetry/releases/latest) and follow your Windows security policy.
 4. To switch back after a managed update, exit Starlemetry and open **Previous version** from the Starlemetry folder in Start. This option needs a previous installed build. It changes application files only.
 
 **Portable use.** The built-in installer creates a Start menu installation. To stay portable, download the new ZIP instead, extract into a fresh folder and launch the new executable. Retain the old folder until you confirm the new copy works.

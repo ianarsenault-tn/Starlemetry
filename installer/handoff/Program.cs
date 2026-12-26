@@ -28,7 +28,7 @@ class Program {
         var before=Launch.Calls;
         Status(await updates.Install(ctx),204);
         var start=Launch.Captured!;
-        Check(start.UseShellExecute&&start.WorkingDirectory==display.UpdateFolder&&
+        Check(Launch.Sta&&start.UseShellExecute&&start.WorkingDirectory==display.UpdateFolder&&
               Path.GetDirectoryName(start.FileName)==display.UpdateFolder&&
               start.ErrorDialog&&start.WindowStyle==ProcessWindowStyle.Normal&&
               start.ArgumentList.Count==4&&Guid.TryParseExact(start.ArgumentList[3],"N",out _)&&
@@ -118,11 +118,38 @@ class Program {
             Status(await updates.Install(ctx),409);
             live.recorder.SaveFailed=false;
             Check(Launch.Calls==0&&lifetime.Stops==0,"Restart while flying or recording");
+            using(var held=File.Open(file,FileMode.Open,FileAccess.ReadWrite,FileShare.None)){
+                Status(await updates.Install(ctx),409);
+                Check(Info(updates).GetProperty("error").GetString()!.Contains("using the download")&&Launch.Calls==0,
+                    "An exclusive lock must stop before launching");
+                var aborted=updates.Install(ctx);
+                Status(updates.Cancel(),204);
+                Status(await aborted,409);
+            }
             Launch.Decline=true;
-            Status(await updates.Install(ctx),503);
+            Task<IResult> resuming;
+            using(var held=File.Open(file,FileMode.Open,FileAccess.ReadWrite,FileShare.None)){
+                resuming=updates.Install(ctx);
+                await Task.Delay(100);
+                Check(!resuming.IsCompleted,"Temporary lock failed immediately");
+            }
+            Status(await resuming,503);
+            Console.WriteLine("PASS exclusive file lock, cancellation, bounded wait and verified retry");
             Check(Launch.Calls==1&&lifetime.Stops==0&&live.ReserveMaintenance(),"Declined setup left the app locked");
             live.ReleaseMaintenance();
             Launch.Decline=false;
+            Status(await updates.Reveal(ctx),409); // A portable app has no managed model source.
+            Launch.WindowsCanceled=true;
+            Status(await updates.Install(ctx),409);
+            Launch.WindowsCanceled=false;
+            Check(Info(updates).GetProperty("error").GetString()!.Contains("Windows canceled"),"Windows refusal was hidden");
+            Launch.EarlyExit=true;
+            Status(await updates.Install(ctx).WaitAsync(TimeSpan.FromSeconds(4)),503);
+            Launch.EarlyExit=false;
+            Check(lifetime.Stops==0&&live.ReserveMaintenance(),"Early exit left app locked");
+            live.ReleaseMaintenance();
+            Check(Path.GetFileName(file).StartsWith("Starlemetry-"+candidate.Name+"-Patch-"),"Update file must identify the release");
+            Console.WriteLine("PASS OS cancellation, early process exit, recognizable filename and no automatic retry");
             foreach(bool cancel in new[]{false,true}){
                 var idle=new Receiver();
                 using var stalled=new Updates(false,display,idle,lifetime){LaunchTimeout=TimeSpan.FromMilliseconds(cancel?5000:400)};
@@ -130,6 +157,16 @@ class Program {
                 await Wait(stalled,"available");
                 Status(stalled.Download("patch"),202);
                 await Wait(stalled,"ready");
+                if(!cancel){
+                    Launch.NoWindow=true;
+                    Status(await stalled.Install(ctx).WaitAsync(TimeSpan.FromSeconds(4)),504);
+                    Launch.NoWindow=false;
+                    Check(Info(stalled).GetProperty("error").GetString()!.Contains("did not confirm")&&
+                          !Info(stalled).GetProperty("waitingForShell").GetBoolean()&&idle.ReserveMaintenance(),
+                          "A running process alone must not stop the app");
+                    idle.ReleaseMaintenance();
+                    Console.WriteLine("PASS process started without setup readiness, timeout and retry");
+                }
                 using var block=Launch.Block=new ManualResetEventSlim(false);
                 Launch.Confirmation=null;
                 int count=Launch.Calls;
@@ -143,6 +180,8 @@ class Program {
                 Status(await pending.WaitAsync(TimeSpan.FromSeconds(6)),cancel?409:504);
                 Check(Info(stalled).GetProperty("state").GetString()=="ready"&&idle.ReserveMaintenance(),"Stalled setup locked app");
                 idle.ReleaseMaintenance();
+                Status(await stalled.Install(ctx),409);
+                Check(Info(stalled).GetProperty("waitingForShell").GetBoolean()&&Launch.Calls==count+1,"Duplicate Windows prompt");
                 block.Set();
                 Check(SpinWait.SpinUntil(()=>Launch.Confirmation!=null,3000),"Simulated late launch did not return");
                 Check(!await Launch.Confirmation!&&lifetime.Stops==0,"Late setup got permission");
@@ -173,13 +212,38 @@ class Program {
             Status(updates.Download("setup"),202);
             var full=await Wait(updates,"ready");
             Check(full.GetProperty("received").GetInt64()==setup.Bytes,"Incomplete setup");
+            Status(await updates.Reveal(ctx),409);
+            Launch.WindowsCanceled=true;
+            Status(await updates.Install(ctx),409);
+            Launch.WindowsCanceled=false;
+            Check(Info(updates).GetProperty("canReveal").GetBoolean(),"Manual setup recovery unavailable");
+            var target=Launch.Captured!.FileName;
+            var calls=Launch.Calls;
+            Status(await updates.Reveal(ctx),204);
+            Check(Launch.Selected=="/select,\""+target+"\""&&calls==Launch.Calls&&lifetime.Stops==0,"Invalid or automatic recovery");
+            Console.WriteLine("PASS verified setup selected in Explorer without starting it");
+            Launch.Selected=null;
+            File.AppendAllText(target,"modified in test");
+            Status(await updates.Reveal(ctx),400);
+            Check(Launch.Selected==null&&Info(updates).GetProperty("state").GetString()=="failed","Changed file was selected");
+            Status(updates.Download("setup"),202);
+            await Wait(updates,"ready");
+            Launch.WindowsCanceled=true;
+            Status(await updates.Install(ctx),409);
+            Launch.WindowsCanceled=false;
+            File.Delete(Launch.Captured!.FileName);
+            Status(await updates.Reveal(ctx),400);
+            Check(Launch.Selected==null&&Info(updates).GetProperty("state").GetString()=="failed","Missing file was selected");
+            Console.WriteLine("PASS Explorer recovery rejects changed or missing downloads");
+            Status(updates.Download("setup"),202);
+            await Wait(updates,"ready");
             await CheckHandoff(updates,display,lifetime,home,setup);
             Console.WriteLine("PASS model mismatch, full installer, launch arguments, single handoff and shutdown after response");
             AppVersion=feed.Version;
             using var current=new Updates(false,display,new Receiver(),new Lifetime());
             current.Start();
             await Wait(current,"current");
-            Check(feed.Transfers==transfers+1,"Unnecessary download on current version");
+            Check(feed.Transfers==transfers+3,"Unnecessary download on current version");
             Console.WriteLine("PASS already up to date, no additional download");
         }finally{work.Delete(true);}
     }

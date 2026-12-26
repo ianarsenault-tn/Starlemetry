@@ -11,6 +11,7 @@ Run these checks after packaging. Use the verified public 1.0.1 ZIP and matching
 ```powershell
 dotnet run --project installer/tests/UpdateTests.csproj -- .
 dotnet run --project installer/handoff/UpdateHandoff.csproj -- PATH_TO_1_0_1_ZIP dist/1.0.2
+dotnet run --project installer/shellcheck/ShellCheck.csproj -c Release
 python -B checks/installation.py
 python -B checks/upgrade.py PATH_TO_0_13_1_ZIP
 python -B checks/upgrade.py PATH_TO_1_0_ZIP
@@ -26,6 +27,10 @@ python -B checks/direct_upgrade.py PATH_TO_1_0_ZIP --wrangler PATH_TO_WRANGLER_J
 The setup window check loads the compiled forms offscreen, checks the current system DPI, exercises scaled geometry and label bounds, then cancels without installing. The display check uses Chrome and Playwright WebKit with simulated touch, reduced motion and a synthetic visibility change. It checks focus, local pairing, controls and four display sizes. Keep real iOS testing separate.
 
 The handoff check links the shipping release feed and update coordinator. It uses a disposable installation extracted from the previous Windows ZIP, the candidate setup and patch, and their adjacent checksum files. Run it with trusted local builds. GitHub responses, flight and recorder state, process launch and app shutdown are simulated. Both downloads stream from local files. No installer runs. Use the original 1.0 mobile files for the paired display check. The 1.0 and 1.0.1 builds share a model inventory, so the upgrade should offer a patch. The public 0.13.1 build still needs its one-time manual installation.
+
+The Windows shell check uses the production launch code to open a second copy of its own local test program while holding the same read lock as the updater. It checks that a child can signal readiness, wait for approval and reject an expired request. It contains no installer and does not reproduce Windows reputation prompts for web downloads.
+
+For a release test in a disposable Windows account, start from the previous installed version. Check that Windows opens the downloaded patch, the previous process exits only after confirmation and the new version reopens with the original profile. Repeat with the full installer. Also try canceling at a Windows prompt and letting the request time out. Confirm that an expired request cannot install, that retry opens at most one prompt and that **Show file**, when offered, selects the verified download without running it. Retain Windows security checks throughout.
 
 The setup window check inspects the actual Windows setup and patch prompts, including scaling and cancellation. The lifecycle rehearsal compiles the production setup and launcher sources into a test harness with platform calls redirected at compile time. It reads the packaged resources, clicks Install and Open offscreen, creates real temporary shortcuts, applies the patch, checks each launch target and exercises rollback and removal. It simulates process launches, registry operations, parent exit and confirmation responses. Windows publisher prompts and shell integration still need a separate interactive test.
 

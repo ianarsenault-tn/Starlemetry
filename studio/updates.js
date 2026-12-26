@@ -56,19 +56,30 @@ function setupUpdates(){
       info('Downloading · '+pct+'%',type+' · '+mib+' MiB. You can close this panel while the download finishes.');
       button(action,'Cancel download','cancel');
     }else if(state==='ready'){
-      info(next+' is ready',data.error?kept:'Download verified. Starlemetry will close, install for this Windows account and reopen. '+kept+' Reconnect to the game after restarting.');
+      const recover=data.canReveal?'Choose Show file to locate this download in File Explorer.':kept;
+      info(next+' is ready',data.error?recover:'Download verified. Starlemetry will close, install for this Windows account and reopen. '+kept+' Reconnect to the game after restarting.');
       if(data.error)text('updateNotes','Open release ↗');
-      button(action,'Install & restart','install');
-      if(patch&&data.full)button(alt,'Full installer','download?choice=setup');
+      if(data.waitingForShell){
+        if(data.canReveal)button(action,'Show file','reveal');
+        else if(patch&&data.full)button(action,'Full installer','download?choice=setup');
+        else button(action,'Waiting for Windows');
+      }else{
+        button(action,'Install & restart','install');
+        if(data.canReveal)button(alt,'Show file','reveal');
+        else if(patch&&data.full)button(alt,'Full installer','download?choice=setup');
+      }
     }else if(state==='verifying'){
-      info('Verifying download…','Checking the saved file against the release before opening setup.');
+      info('Verifying download…','Checking the saved file against the release.');
       button(action,'Cancel','cancel');
     }else if(state==='launching'){
-      info('Waiting for Windows…','Check for a setup or security prompt. If setup does not open within a minute, Starlemetry will stay open.');
+      info('Waiting for Windows…','Check the taskbar or press Alt+Tab for a Windows prompt. Match the filename below. Cancel if you’re unsure.');
       button(action,'Cancel','cancel');
     }else if(state==='starting'){
       info('Setup is open','Starlemetry will restart after the update.');button(action,'Please wait');
     }else info(state==='offline'?'Unable to check':'Check for a newer version','Starlemetry keeps working offline.');
+    const filename=$('updateFilename');
+    filename.hidden=!data.package||!['launching','ready'].includes(state);
+    text('updateFilename',filename.hidden?'':data.package);
     warn(data.error);
     banner();
   }
@@ -78,17 +89,17 @@ function setupUpdates(){
     busy=!!command;
     if(busy)action.disabled=alt.disabled=auto.disabled=true;
     const invoke=path=>fetch('/api/updates'+(path?'/'+path:''),{
-      method:path?'POST':'GET',headers:{'X-Starlemetry':key},signal:AbortSignal.timeout(path==='install'?120000:8000)
+      method:path?'POST':'GET',headers:{'X-Starlemetry':key},signal:AbortSignal.timeout(['install','reveal'].includes(path)?120000:8000)
     });
     try{
       let failed=false;
       if(command){
-        if(command==='install'){
+        if(command==='install'||command==='reveal'){
           // Keep the status and Cancel control responsive during Windows shell prompts.
           render({...current,state:'verifying',error:''});
           timer=setTimeout(()=>refresh(),450);
           const result=await invoke(command);
-          if(result.status===204){finishExit();return}
+          if(command==='install'&&result.status===204){finishExit();return}
           return refresh();
         }
         const response=await invoke(command);
@@ -102,9 +113,9 @@ function setupUpdates(){
       if(data.state==='ready'&&['models','downloading'].includes(current?.state))declined=false;
       render(data);
       if(failed&&!data.error)warn('Could not apply the change. Please try again.');
-      if(['checking','models','downloading','verifying','launching'].includes(data.state))timer=setTimeout(()=>refresh(),data.state==='checking'?850:1100);
+      if((data.waitingForShell&&data.state==='ready'&&dialog.open)||['checking','models','downloading','verifying','launching'].includes(data.state))timer=setTimeout(()=>refresh(),data.state==='checking'?850:1100);
     }catch{
-      if(command==='install')return refresh();
+      if(command==='install'||command==='reveal')return refresh();
       if(call!==epoch)return;
       busy=false;
       if(current)render(current);
