@@ -18,7 +18,7 @@ def inline(line):
     line=re.sub(r'\[([^\]]+)\]\((#[a-z0-9-]+)\)',r'<a href="\2">\1</a>',line)
     return re.sub(r'\[([^\]]+)\]\((https://[^)]+)\)',r'<a href="\2" rel="noreferrer" target="_blank">\1</a>',line)
 
-def render(file):
+def render(file, *, images=True):
     # Only the small Markdown subset used by the bundled guides is needed.
     parts=[]
     listing=None
@@ -37,8 +37,9 @@ def render(file):
             anchor=re.sub('[^a-z0-9]+','-',title.lower()).strip('-')
             parts.append(f'<{tag} id="{anchor}">{inline(title)}</{tag}>')
         elif line.startswith('!['):
-            text,path=re.fullmatch(r'!\[(.+)\]\((screenshots/[\w-]+\.jpg)\)',line).groups()
-            parts.append('<img alt="'+escape(text)+'" src="'+data(DOCS/path,'jpeg')+'">')
+            if not images:continue
+            text,path=re.fullmatch(r'!\[(.+)\]\((screenshots/[\w-]+\.(?:jpg|png))\)',line).groups()
+            parts.append('<img alt="'+escape(text)+'" src="'+data(DOCS/path,'png' if path.endswith('.png') else 'jpeg')+'">')
         else:
             parts.append('<p>'+inline(line)+'</p>')
     return '\n'.join(parts)

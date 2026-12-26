@@ -23,7 +23,7 @@ def replace_one(source,pattern,html):
 
 def refresh_guide(source):
     # Reuse the wording that ships in the app. Never copy embedded screenshot data.
-    body=guide.render('USER-GUIDE.md')
+    body=guide.render('USER-GUIDE.md', images=False)
     sections=[
         ('updates','<h2 id="software-updates">Software updates</h2>','<h2 '),
         ('pages','<h3 id="organize-control-pages">Organize control pages</h3>','<h3 '),

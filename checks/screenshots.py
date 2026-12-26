@@ -211,10 +211,55 @@ def capture(browser, url):
     assert not errors, errors
     page.close()
 
+def companion_gallery(browser,url):
+    """Only use the isolated, unpaired launcher. Never photograph a pairing invite."""
+    page=browser.new_page(viewport={'width':1440,'height':960},device_scale_factor=1.5)
+    page.set_default_timeout(7500)
+    page.goto(url)
+    status=page.locator('#signalText')
+    expect(status).to_have_text('Simulator')
+    def shot(name):
+        page.mouse.move(6,480)
+        page.wait_for_timeout(400)
+        page.screenshot(type='jpeg',quality=94,path=PROOF/('preview-'+name+'.jpg'),animations='disabled')
+        print('Captured',name,flush=True)
+    page.click('#flightSettings')
+    page.click('#quickPair')
+    expect(page.locator('#touchAddress')).to_have_value('127.0.0.1')
+    expect(page.locator('#touchSession')).to_be_hidden()
+    expect(page.locator('#touchQr svg')).to_have_count(0)
+    shot('mfd-pairing')
+    page.keyboard.press('Escape')
+    if not page.locator('#preferences').is_visible():page.click('#flightSettings')
+    page.click('#tabFlight')
+    page.click('#openAssist')
+    expect(page.locator('#assistOptions')).to_be_enabled()
+    shot('flight-assistant')
+    page.keyboard.press('Escape')
+    if page.locator('#preferences').is_visible():page.keyboard.press('Escape')
+    page.click('#openMap')
+    for name,note in [
+        ('Area18','Meet the crew here before the run to Wala.'),
+        ('Wiley Flats','Bring the ROC on our next visit. Check fuel before leaving the outpost.')]:
+        page.fill('#mapSearch',name)
+        page.press('#mapSearch','Enter')
+        expect(page.locator('#mapTitle')).to_have_text(name)
+        page.click('#mapJournal')
+        page.fill('#journalNote',note)
+        page.click('#noteSave')
+        expect(page.locator('#noteResult')).to_contain_text('Saved')
+        if name=='Wiley Flats':
+            expect(page.locator('#mapOverlay')).to_have_attribute('data-loaded','Models/Wala.glb')
+            shot('exploration-journal')
+        page.keyboard.press('Escape')
+    page.close()
+
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=CHROME,headless=True,
             args=['--enable-unsafe-swiftshader','--disable-background-networking','--disable-extensions'])
         with patch.dict(os.environ,TEMP=tmp,TMP=tmp), child(os.environ.get('STARLEMETRY_EXE','Starlemetry.exe'),'--simulator','--no-browser') as proc:
-            capture(browser,bridge_url(proc))
+            url=bridge_url(proc)
+            if not os.environ.get('STARLEMETRY_EXTRAS_ONLY'):capture(browser,url)
+            companion_gallery(browser,url)
         browser.close()

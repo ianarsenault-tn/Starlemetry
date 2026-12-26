@@ -4,7 +4,7 @@ from queue import Queue
 from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlparse
-import hashlib, json, os, socket, ssl, zipfile
+import base64, hashlib, json, os, socket, ssl, zipfile
 from playwright.sync_api import sync_playwright,expect
 from integration import CHROME, PROOF, bridge_url, child
 from installation import digest
@@ -195,9 +195,33 @@ def run(browser,exe,work):
         expect(phone.locator('#planList .planRow')).to_have_count(3)
         expect(p.locator('#planCount')).to_have_text('3')
         route=pc('plan')
+        # Intercept the share sheet and clipboard. Never send a message or
+        # depend on the desktop browser's platform-specific permissions.
+        phone.evaluate('''() => {
+            window.sent = [];
+            Object.defineProperty(navigator,'share',{value:async data => {
+                sent.push(data);
+                if (window.failure) throw new DOMException('Share failed',failure);
+            }});
+            Object.defineProperty(navigator,'clipboard',{value:{writeText:async () => {
+                throw new DOMException('Permission denied','NotAllowedError');
+            }}});
+        }''')
         phone.tap('#planShare')
+        phone.tap('#shareSend')
+        phone.evaluate("window.failure='AbortError'")
+        phone.tap('#shareSend')
+        expect(phone.locator('#routeResult')).to_be_empty()
+        phone.evaluate("window.failure='NotAllowedError'")
+        phone.tap('#shareSend')
+        expect(phone.locator('#routeResult')).to_contain_text('Use Copy route')
         phone.tap('#shareCopy')
+        expect(phone.locator('#routeResult')).to_contain_text('Copy the selected code')
         shared=phone.input_value('#shareCode')
+        assert phone.evaluate('sent')==[{'text':shared}]*3
+        assert shared.startswith('SL1-') and json.loads(base64.urlsafe_b64decode(shared[4:]+'==='))==route['stops']
+        assert pc('plan')==route
+        print('PASS simulated native sharing, cancellation, blocked clipboard fallback and stops-only payload')
         phone.tap('#shareClose')
         planner(p)
         p.click('#planShare')
@@ -287,6 +311,18 @@ def run(browser,exe,work):
         page.click('#openMap')
         planner(page)
         page.click('#planShare')
+        expect(page.locator('#shareCopy')).to_be_disabled()
+        expect(page.locator('#shareSend')).to_be_hidden()
+        def encode(stops):
+            return 'SL1-'+base64.urlsafe_b64encode(json.dumps(stops).encode()).decode().rstrip('=')
+        page.fill('#routeInput',encode(longest[:12]))
+        expect(page.locator('#routePreview li')).to_have_count(12)
+        expect(page.locator('#routeAccept')).to_be_enabled()
+        for invalid in (encode(longest[:13]),encode(route['stops']*2),encode(['missing-id']),
+                        encode({'stops':route['stops']}),shared.replace('SL1-', 'SL2-')):
+            page.fill('#routeInput',invalid)
+            expect(page.locator('#routePreview li')).to_have_count(0)
+            expect(page.locator('#routeAccept')).to_be_disabled()
         page.fill('#routeInput',shared)
         expect(page.locator('#routePreview li')).to_have_count(3)
         expect(page.locator('#routeAccept')).to_have_text('Use this route')

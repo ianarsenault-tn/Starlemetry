@@ -54,10 +54,6 @@ def resolve(source, link, wiki, site, tag, assets):
     require(target.is_file(), "Missing file")
     if url.fragment:
         require(unquote(url.fragment) in anchors(target), "Missing section")
-    if target.parent == ROOT / "docs/screenshots":
-        hosted = site / "media" / target.name
-        if hosted.is_file():
-            require(target.read_bytes() == hosted.read_bytes(), "Screenshot differs from Pages")
     return True
 
 
@@ -65,6 +61,13 @@ def verify(wiki, site, version, data, assets):
     tag = "v" + version
     files = [ROOT / "README.md", *(ROOT / "docs").glob("*.md"), *wiki.glob("*.md")]
     counter, errors = 0, []
+    for capture in (ROOT / "docs/screenshots").iterdir():
+        if capture.suffix.lower() not in {".jpg", ".png"}:
+            continue
+        name = "layout.jpg" if capture.name == "ship-layout.jpg" else capture.name
+        hosted = site / "media" / name
+        require(hosted.is_file(), f"Missing Pages screenshot {name}")
+        require(capture.read_bytes() == hosted.read_bytes(), f"Screenshot differs from Pages {name}")
     for source in files:
         text = source.read_text(encoding="utf-8-sig")
         if source == wiki / "Release-notes.md":

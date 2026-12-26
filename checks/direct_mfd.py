@@ -29,7 +29,12 @@ def run(pc_browser,phone_browser):
     failures=[]
     signals=[]
     desktop=pc_browser.new_page(viewport={'width':1360,'height':900})
-    phone=phone_browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+    gallery=not LIVE and os.getenv('STARLEMETRY_GALLERY')=='1'
+    phone=phone_browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,
+        device_scale_factor=2 if gallery else 1)
+    def public_photo(name):
+        if gallery:
+            phone.screenshot(path=PROOF/('preview-'+name+'.jpg'),quality=94,type='jpeg')
     def watch(ws):
         if '/signal/v1/' not in ws.url:return
         ws.on('framesent',lambda data:signals.append((type(data),len(data))))
@@ -119,6 +124,18 @@ def run(pc_browser,phone_browser):
         assert state()['remembered'] and invite()[0]!=url
         expect(phone.locator('#mfSpeed')).to_have_text('0')
         expect(phone.locator('#mfLink')).to_be_enabled()
+        if gallery:
+            sim.stdin.write('illuminated\n');sim.stdin.flush()
+            expect(phone.locator('#mfShip')).to_have_text('Anvil Carrack')
+            phone.set_viewport_size(dict(width=844,height=390))
+            expect(phone.locator('[data-slot="1"]')).to_have_attribute('data-reading','Down')
+            expect(phone.locator('[data-slot="2"]')).to_have_attribute('data-reading','On')
+            expect(phone.locator('#mfd [data-screen=map]')).to_be_visible()
+            phone.wait_for_timeout(1000)
+            public_photo('mfd-lights')
+            phone.set_viewport_size(dict(width=390,height=844))
+            sim.stdin.write('parked\n');sim.stdin.flush()
+            expect(phone.locator('#mfSpeed')).to_have_text('0')
         assert sent.empty()
         phone.tap('#mfLink')
         expect(phone.locator('#mfBadge')).to_have_text('Simulator')
@@ -133,6 +150,7 @@ def run(pc_browser,phone_browser):
         phone.tap('#mfHelp')
         expect(phone.locator('#mfAccess')).to_contain_text('Allow game controls')
         phone.screenshot(path=PROOF/'paired-help.png')
+        public_photo('mobile-help')
         phone.tap('#mfAccess button')
         busy=[]
         # Measure real request intervals without emitting any frame or credential.
@@ -178,6 +196,7 @@ def run(pc_browser,phone_browser):
         expect(phone.locator('#mapNotice')).to_be_empty()
         phone.wait_for_timeout(750)
         phone.screenshot(path=PROOF/'paired-station.png')
+        public_photo('mobile-station')
         phone.fill('#mapSearch','Wiley Flats')
         expect(phone.locator('#mapResults')).to_be_visible()
         phone.press('#mapSearch','Enter')
@@ -198,6 +217,7 @@ def run(pc_browser,phone_browser):
             phone.set_viewport_size(dict(width=w,height=h))
             phone.wait_for_timeout(250)
             phone.screenshot(path=PROOF/f'paired-map-{w}.png')
+            if w in (390,1024):public_photo('mobile-map' if w==390 else 'mobile-map-wide')
             bounds=phone.evaluate("""()=>['starMap','mapOverlay','mapPin','mapPois','mapSearch'].filter(id=>{
                 const b=document.getElementById(id).getBoundingClientRect()
                 return !(b.top>=0&&b.bottom<=innerHeight+1&&b.right<=innerWidth+1&&b.left>=0&&b.height>=36)
@@ -224,6 +244,7 @@ def run(pc_browser,phone_browser):
         intervals=sorted(b-a for a,b in zip(times,times[1:]))
         print('Map poll intervals (ms) median',round(intervals[len(intervals)//2]),'max',round(intervals[-1]),flush=True)
         phone.screenshot(path=PROOF/'paired-flight.png')
+        public_photo('mobile-flight')
         if not LIVE:
             from adaptive import cockpit
             cockpit(phone,phase)

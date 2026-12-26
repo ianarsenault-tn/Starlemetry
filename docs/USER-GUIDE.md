@@ -63,11 +63,17 @@ The PC saves up to 64 places, favorites and your route. A paired display can vie
 
 **Import a route.** Paste the whole code under **Import a route** on the same screen. Review the names in order. Choose **Use this route** or **Replace current route** to apply it to the PC and its paired display. This keeps your saved places and favorites. Close the window to cancel. If the route is rejected, check that both players have the same map version and the code includes up to 12 different destinations.
 
+![Review Wiley Flats, Area18 and Port Tressler before replacing the current route](screenshots/route-preview.png)
+
 **Exploration journal.** Select a destination on the PC, choose **Journal**, enter a note and select **Save note**. Search for a place or a word, then select a result to return there. Choose **Delete note** and confirm to remove it. The journal holds 256 notes of up to 1,200 characters on this PC. It stays separate from shared routes and settings backups.
+
+![Location notes for Wiley Flats on Wala and a saved entry for Area18](screenshots/exploration-journal.jpg)
 
 ### Find mining areas
 
 Open a planet or moon and switch on **Mineables** below **All POIs**. The area report lists materials by **Mining ship** (Prospector or MOLE), **Ground vehicle** (ROC or ROC-DS) and **Hand tool** (Multi-Tool). You can hide POI pins independently. Selecting a site keeps the report for its whole planet or moon visible. If a world has no report, choose a listed moon to see its own materials.
+
+![Hadanite highlighted on Aberdeen in the hand tool section of the area report](screenshots/local-mineables.png)
 
 1. Open **Star map → Mining** on your PC or paired display. Type a material or an area. Try **Hadanite** with **Hand tool** and **Stanton**, or **Gold** with **Mining ship** and **Pyro**. Choose **Ground vehicle** for ROC mining. Filter by **Worlds** or **Belts** to narrow the list.
 2. Select a result to open its world or system. Choose **Show on map** to highlight matching areas. Opening a matching world turns on **Mineables** and highlights the search results in its report. Green **REF** labels mark matching worlds. An arrow on a parent points you to matching moons in **Nearby**. A belt report opens the system without a pin.
@@ -286,6 +292,8 @@ The flight cue puts an incoming missile first, followed by major equipment or th
 
 On the PC, open **Flight settings → Flight → Flight assistant**. Select a readiness tile to connect telemetry, pair a display, review phone permissions or manage saved flights. The assistant shows PC authorization. Enable Game Telemetry Actions in Star Citizen and unlock the MFD separately to send commands.
 
+![Readiness, automatic recording, voice warnings and privacy options on the PC](screenshots/flight-assistant.jpg)
+
 **Voice warnings** are optional. Choose fuel below 15%, shields below 25%, hull below 50% or gear up during a low approach. Use **Play sample** to test your browser. A local English voice reads the warning or a tone sounds when no voice is available. Gear warnings require a descent below 150 m of reported radar height. Warnings pause during replay and rearm after recovery.
 
 **Context & privacy** lets you turn off mining and MFD suggestions or enable **Streamer mode**. Streamer mode masks the pilot, locations, contracts and pairing information on the PC dashboard and prevents opening the map there. Turn it off to manage paired devices or use the map. It does not anonymize paired displays, recordings, files or other windows.
@@ -356,6 +364,8 @@ In replay, open **Jump to event → Bookmarks** or choose **Diagnostics → Flig
 **Compare recordings.** Open **Saved flights → Compare flights**. Select up to six completed recordings and choose **Compare selected** to review duration, landings, fuel use and combat losses. The comparison uses recorded changes in percentage points. It skips gaps over one second.
 
 **Remove recordings.** In **Saved flights → Manage flights**, select individual entries and choose **Delete selected**, or choose **Delete all flights**. Review the count and size before choosing **Delete permanently**. Make a copy first if you want to keep a flight. Deletion also removes its bookmarks. It skips active, changed or inaccessible files, read-only Downlink archives and external files. It keeps your journal, settings, device pairings and current route.
+
+![Select individual flights or choose Delete all flights before reviewing the confirmation](screenshots/manage-flights.png)
 
 **Gaps** counts pauses of 250 milliseconds to 2 seconds between fresh updates. A longer pause counts as a signal loss. Skips in the game’s sequence numbers are common during normal flight. A **Viewer gap** means this browser tab missed an update the launcher received.
 

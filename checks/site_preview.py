@@ -77,6 +77,19 @@ def run(site,proof):
                             expect(page.locator('#largeImage')).to_have_attribute('src','/media/'+slug+'.png?v='+tag)
                             assert page.locator('#largeImage').evaluate('async e=>{await e.decode();return e.naturalWidth}')==1440
                             page.click('#close')
+                    if tuple(map(int,tag[1:].split('.'))) >= (1,0):
+                        for group,title,file in [
+                            ('map','Route sharing','route-preview.png'),
+                            ('map','Exploration journal','exploration-journal.jpg'),
+                            ('map','Local mineables','local-mineables.png'),
+                            ('setup','Flight assistant','flight-assistant.jpg'),
+                            ('flight','Manage flights','manage-flights.png')
+                        ]:
+                            page.click(f'[data-filter={group}]')
+                            page.locator('.gallery button').filter(has_text=title).click()
+                            expect(page.locator('#largeImage')).to_have_attribute('src','/media/'+file+'?v='+tag)
+                            assert page.locator('#largeImage').evaluate('async e=>{await e.decode();return e.naturalWidth}')>0
+                            page.click('#close')
                 if path=='/guide/':
                     if not page.locator('#query').is_visible():page.click('#topics')
                     page.fill('#query','Organize control pages')

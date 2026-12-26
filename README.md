@@ -36,9 +36,9 @@ Save your flight and exit. Run **Starlemetry-Setup-x64.exe** under the same Wind
 | --- | --- | --- |
 | ![Wiley Flats selected on Wala on a phone](docs/screenshots/mobile-map.jpg) | ![Port Tressler in the mobile Star Map](docs/screenshots/mobile-station.jpg) | ![Steps to enable live controls from View only](docs/screenshots/mobile-help.jpg) |
 
-- **Share a route.** Open **Star map → Plan → Share route** to copy the stops. Other players can paste the code and preview the route before loading it. Journal notes stay on your PC.
+- **Share a route.** Open **Star map → Plan → Share route** to copy the stops. Other players can paste the code and preview the route before loading it. Journal notes stay on your PC. [View route preview](docs/screenshots/route-preview.png)
 - **Check readiness.** Open **Flight settings → Flight assistant** to review telemetry and phone access, enable voice warnings or automatic recording, or hide personal information while streaming.
-- **Review saved flights.** Press **L** to compare up to six flights, delete selected recordings or clear all saved Starlemetry flights after confirmation.
+- **Review saved flights.** Press **L** to compare up to six flights, delete selected recordings or clear all saved Starlemetry flights after confirmation. [View flight management](docs/screenshots/manage-flights.png)
 - **Switch views in one tap.** Go straight from Combat to the map, the MFD or the larger Flight gauges. The PC also has a Deck shortcut. Use the chevron to collapse the bar.
 - **Change permissions without pairing again.** Tap **View only** for help. On the PC, use **Flight settings → Sharing on → Allow game controls**. To send commands, enable **Game Telemetry Actions** in Star Citizen and choose **Unlock live** on the MFD or Combat panel. Turning permission off locks the device immediately.
 - **Already paired through Starlemetry.com?** Run 1.0, keep the PC dashboard tab open and reload [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. Keep your saved site data. The map works in View only.
