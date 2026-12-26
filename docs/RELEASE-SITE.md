@@ -6,6 +6,8 @@ Apply this procedure to **every stable release**, including small patches. Stage
 
 The staging tool runs the app's map resolver with Node. It refreshes the number of sites, pins, facilities and stations in the hosted guide. It checks the mining counts against the packaged guide and updates coverage on Features. If a new resource survey changes the counts, update the scope and game version in the packaged guide first. Review the links and illustrations as well. Old patch notes keep the counts from the day they shipped.
 
+The hosted guide also pulls the warning and replay instructions from the packaged user guide. When the controls or shortcuts change, refresh the matching Features links, the keyboard reference and the replay image in the gallery and guide. Run the browser check against both phone and desktop sizes. Use simulator data in public screenshots.
+
 ## Before publication
 
 1. Start with a clean, separate checkout of the current **gh-pages** branch. Confirm the remote head. Keep **CNAME** set to **starlemetry.com**. Preserve the star field, page transitions, reduced motion behavior and icon assets.

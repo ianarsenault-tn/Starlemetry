@@ -51,15 +51,27 @@ def run(browser):
         expect(item('recordButton')).to_be_hidden()
         click('diagConnect');click('submit')
         mode('standby')
+        phase('minor');mode('flight')
+        check('sceneNote','Cooling warning')
+        click('flightSettings');click('tabFlight')
+        item('minorAlerts').uncheck()
+        pg.keyboard.press('Escape')
+        expect(item('sceneNote')).not_to_have_text('Cooling warning')
+        phase('incoming');mode('approach');check('cue','Incoming missile')
         phase('cruise');mode('flight')
         pg.keyboard.press('d')
         check('meterShip','Fixture • Light freighter')
         expect(item('meterRate')).to_have_text(re.compile(r'^[1-9][0-9].*Hz$'))
         assert not folder.exists(), 'Unrequested recording'
         pg.keyboard.press('Escape')
+        assert pg.request.post(url+'api/record/bookmark').status==403
+        expect(item('quickBookmark')).to_be_hidden()
         click('quickRecord')
         check('quickRecText','Stop & save')
         expect(item('diagnostics')).to_be_hidden()
+        expect(item('quickBookmark')).to_be_enabled()
+        pg.keyboard.press('Shift+B')
+        expect(item('recNotice')).to_contain_text('Moment marked')
         header(pg)
         pg.set_viewport_size({'width':1440,'height':900})
         pg.keyboard.press('d')
@@ -70,6 +82,8 @@ def run(browser):
         phase('align');mode('align')
         phase('station');mode('quantum')
         check('meterTarget','Port Tressler')
+        click('diagMark')
+        expect(item('recStatus')).to_contain_text('Moment marked')
         check('meterMatch','Port Tressler · Stanton')
         check('meterId','Port_Tressler')
         check('meterETA','01:34 / 1,540,039.0 km')
@@ -92,6 +106,9 @@ def run(browser):
         pg.goto(url,wait_until='domcontentloaded')
         mode('quantum')
         expect(item('diagnoseText')).to_contain_text('REC')
+        click('flightSettings');click('tabFlight')
+        expect(item('minorAlerts')).not_to_be_checked()
+        pg.keyboard.press('Escape')
         click('diagnose')
         phase('unknown');check('unmatchedOnly','Unmatched (1)')
         click('unmatchedOnly')
@@ -141,6 +158,8 @@ def run(browser):
         rows=[json.loads(line) for line in raw.splitlines()]
         assert rows[0]['format']=='starlemetry-flight'
         assert rows[0]['source']=='simulator' and rows[-1]['finish']=='stopped'
+        marks=[r['bookmark'] for r in rows if 'bookmark' in r]
+        assert len(marks)==2 and 0<=marks[0]<marks[1]<=rows[-1]['t'],marks
         records=rows[1:-1]
         assert all(a['t']<=b['t'] for a,b in zip(records,records[1:]))
         frames=[r['sample'] for r in records if r['sample']['status']=='online']
@@ -162,6 +181,29 @@ def run(browser):
         expect(item('actionControls')).to_be_hidden()
         pg.keyboard.press('Escape')
         expect(item('transport')).to_be_visible()
+        expect(item('quickBookmark')).to_be_hidden()
+        expect(pg.locator('#flightTicks i')).to_have_count(2)
+        jump('Bookmark 2')
+        expect(item('playFlight')).to_have_attribute('aria-label','Play replay')
+        assert int(item('seekFlight').input_value())==marks[1]
+        check('title','Port Tressler')
+        click('diagnose')
+        item('debrief').locator('summary').click()
+        expect(item('debriefFacts')).to_contain_text('Top speed outside QT')
+        expect(item('bookmarkLinks').locator('button')).to_have_count(2)
+        for width,height in [(390,844),(1024,768),(1440,960)]:
+            pg.set_viewport_size({'width':width,'height':height})
+            item('debrief' if width>=1024 else 'flightMoments').evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
+            pg.wait_for_timeout(220)
+            fits()
+            pg.screenshot(path=PROOF/f'moments-{width}.png',animations='disabled')
+        item('momentLinks').get_by_text('Steepest touchdown').click()
+        mode('landed')
+        expect(item('playFlight')).to_have_attribute('aria-label','Play replay')
+        click('diagnose')
+        item('bookmarkLinks').locator('button').first.click()
+        assert int(item('seekFlight').input_value())==marks[0]
+        mode('flight')
         jump('Combat');check('vessel','Anvil Carrack')
         pg.keyboard.press('c')
         expect(item('mfBadge')).to_have_text('Replay')

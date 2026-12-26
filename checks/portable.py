@@ -1,5 +1,5 @@
 """Check every asset, then run a sample extraction with no game or shared runtime."""
-import hashlib, json, os, subprocess, tempfile, zipfile
+import hashlib, json, os, re, subprocess, tempfile, zipfile
 from pathlib import Path
 import argparse, time
 from contextlib import contextmanager
@@ -34,7 +34,9 @@ def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False,version=VERSION):
             if full and file.startswith(prefix) and raw!=(ROOT/'Starlemetry.html').read_bytes():
                 raise ValueError('Dashboard differs from the build used by the offline flight checks')
             content=raw.lower()
-            for obsolete in (b'compare models', b'station review', b'test flight', b'end test',
+            # Check the retired label without flagging "fastest flight" or "latest flight".
+            assert not re.search(rb'\btest flight',content),(file,'Test flight')
+            for obsolete in (b'compare models', b'station review', b'end test',
                              b'test this ship', b'test vehicle', b'next phase', b'rehearsalsample', b'advancedemo', b'mfpractice', b'actionpractice'):
                 assert obsolete not in content,(file,obsolete)
         scans=set(ref['classes'].values())-set(ref['sharedScans'])

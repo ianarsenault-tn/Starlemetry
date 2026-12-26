@@ -114,8 +114,14 @@ def validate(get,version,assets,*,preview=False):
                       'Your device waypoint belongs to this session' not in src,'check saved route instructions')
                 check('id="find-mining-areas"' in src and 'Clear layer' in src and 'SCMINER' in src and
                       'Levski' in src and 'Interior' in src,'check mining and station directions')
+            if tuple(map(int,version.split('.'))) >= (0,17):
+                check(all(s in src for s in ['id="bookmark-and-review-a-flight"', 'Shift+B',
+                      'id="choose-flight-warnings"', 'flight-moments.png']), 'check replay and warning instructions')
         elif route=='/features/' and tuple(map(int,version.split('.'))) >= (0,16):
             check('/guide/#find-mining-areas' in src,'missing mining reference link')
+            if tuple(map(int,version.split('.'))) >= (0,17):
+                check('/guide/#choose-flight-warnings' in src and '/guide/#bookmark-and-review-a-flight' in src,
+                      'missing replay and warning links')
         if route not in ('/patch-notes/','/guide/'):
             labels=re.findall(r'>Version ('+VERSION+r')<',src)
             check(labels and all(label==version for label in labels),'version labels')

@@ -3,7 +3,10 @@
     <svg viewBox="0 0 24 24"><path id="transportMark" stroke-width="3" d="M8 5v14M16 5v14"/></svg>
   </button>
   <span id="elapsedFlight"></span>
-  <input type="range" id="seekFlight" min="0" step="1" aria-label="Flight position">
+  <div class="flightTimeline">
+    <input type="range" id="seekFlight" min="0" step="1" aria-label="Flight position">
+    <div id="flightTicks" aria-hidden="true"></div>
+  </div>
   <span id="lengthFlight"></span>
   <select id="flightSpeed" aria-label="Replay speed">
     <option value="0.5">0.5×</option><option value="1" selected>1×</option>
@@ -28,6 +31,7 @@
     </div>
     <div class="diagRecord">
       <span id="recordTimer" hidden></span>
+      <button id="diagMark" class="plain" hidden title="Add a replay bookmark to this recording">Mark</button>
       <button class="primary" id="recordButton"><i></i><span id="recAction">Start recording</span></button>
       <button class="primary" id="diagConnect" hidden>Connect to game</button>
     </div>
@@ -39,7 +43,13 @@
       <div><h3 id="welcomeTitle"></h3><p id="welcomeText"></p></div>
     </div>
     <div id="diagnosticData">
-      <details id="debrief"><summary>Flight debrief</summary><p id="debriefScope"></p><dl id="debriefFacts"></dl></details>
+      <details id="debrief"><summary>Flight debrief</summary><p id="debriefScope"></p><dl id="debriefFacts"></dl>
+        <div id="flightMoments" hidden>
+          <div class="label">Review a moment</div>
+          <div id="momentLinks"></div>
+          <div id="bookmarkLinks" aria-label="Bookmarks" role="group"></div>
+        </div>
+      </details>
       <div class="streamHead">
         <span class="label" id="meterStatus"></span>
         <span id="meterInfo"></span>

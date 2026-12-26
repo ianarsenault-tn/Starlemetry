@@ -128,6 +128,7 @@ app.MapGet("/api/display", display.Read);
 app.MapPost("/api/display", (Func<HttpContext,Task<IResult>>)display.Save);
 app.MapPost("/api/record/start", live.StartRecording);
 app.MapPost("/api/record/stop", live.StopRecording);
+app.MapPost("/api/record/bookmark", live.MarkRecording);
 app.MapGet("/api/flights", recorder.Library);
 app.MapGet("/api/flights/{id}", (string id) => recorder.Read(id));
 app.MapGet("/api/stream", async (HttpContext c) => {
@@ -221,6 +222,13 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
             var now=Environment.TickCount64;
             if(!streaming||now-last>2000||recorder.Active)return Results.Conflict();
             return recorder.Start(now,json)?Results.NoContent():Results.StatusCode(507);
+        }
+    }
+    public IResult MarkRecording() {
+        lock(sync) {
+            var now=Environment.TickCount64;
+            if(!streaming||now-last>2000||!recorder.Bookmark(now))return Results.Conflict();
+            return Results.NoContent();
         }
     }
     public IResult StopRecording() {

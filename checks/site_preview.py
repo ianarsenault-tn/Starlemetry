@@ -86,6 +86,15 @@ def run(site,proof):
                             i.width<=i.getAttribute('width')||+i.getAttribute('width')>=+i.getAttribute('height'))''')
                         assert img.evaluate('async e=>{await e.decode();return e.naturalWidth}')==390
                         if proof:page.screenshot(path=proof/f'site-mining-{width}.png',animations='disabled')
+                    if tuple(map(int,tag[1:].split('.'))) >= (0,17):
+                        checked(page,'/guide/#choose-flight-warnings')
+                        expect(page.locator('#choose-flight-warnings')).to_be_visible()
+                        checked(page,'/guide/#bookmark-and-review-a-flight')
+                        expect(page.locator('#bookmark-and-review-a-flight')).to_be_visible()
+                        img=page.locator('img[src*="flight-moments"]')
+                        img.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                        assert img.evaluate('async e=>{await e.decode();return e.naturalWidth}')==1440
+                        if proof:page.screenshot(path=proof/f'site-moments-{width}.png',animations='disabled')
             assert not errors,errors
             print('PASS six routes with offline release API, gallery, guide search, links and width',width)
             if width==1440:

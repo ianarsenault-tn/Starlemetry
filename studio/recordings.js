@@ -4,22 +4,35 @@
 // a refuel, a missing channel or a stream outage with an inferred reading.
 function flightSummary(){
   const stats={h2:null,qfuel:null,loss:null,lowest:null,peak:null,landings:0,descent:null,
-    flying:0,quantum:0,combat:0,combatHealth:null,combatShields:null,mining:0,salvage:0,driving:0};
+    maxSpeed:null,steepest:null,at:{},flying:0,quantum:0,combat:0,combatHealth:null,combatShields:null,mining:0,salvage:0,driving:0};
   let prior=null,lastContact=null;
   const finite=Number.isFinite;
   function push(s,d,t){
     if(s.status!=='online'||d.mode==='standby'){prior=null;return;}
     const f=s.flight||{},x=s.systems||{},id=[s.shipClass||s.ship,s.vehicleType,s.role].join('|');
-    const now={id,t,h2:f.h2,qfuel:f.qfuel,loss:x.health,shield:x.shield,activity:d.activity,
+    const now={id,t,seq:s.seq,h2:f.h2,qfuel:f.qfuel,loss:x.health,shield:x.shield,activity:d.activity,
       flying:s.vehicleType===1&&f.landed===false,quantum:d.mode==='quantum',combat:d.phase==='combat',
       driving:[2,3].includes(s.vehicleType)&&f.speed>.1};
-    if(finite(x.shield))stats.lowest=Math.min(stats.lowest??1,x.shield);
-    if(finite(f.g))stats.peak=Math.max(stats.peak??0,Math.abs(f.g));
+    if(finite(x.shield)&&x.shield>=0&&x.shield<=1&&(stats.lowest===null||x.shield<stats.lowest)){
+      stats.lowest=x.shield;stats.at.lowest=t;
+    }
+    if(finite(f.g)&&(stats.peak===null||Math.abs(f.g)>stats.peak)){
+      stats.peak=Math.abs(f.g);stats.at.peak=t;
+    }
+    if(now.flying&&!now.quantum&&d.mode!=='align'&&finite(f.speed)&&f.speed>=0&&
+        (stats.maxSpeed===null||f.speed>stats.maxSpeed)){
+      stats.maxSpeed=f.speed;stats.at.maxSpeed=t;
+    }
     if(d.phase==='touchdown'&&d.contact&&lastContact!==d.contact){
       lastContact=d.contact;stats.landings++;
       stats.descent=d.contact.vsi;
+      stats.at.descent=t;
+      if(finite(stats.descent)&&stats.descent<0&&(stats.steepest===null||stats.descent<stats.steepest)){
+        stats.steepest=stats.descent;stats.at.steepest=t;
+      }
     }
-    if(prior&&id===prior.id&&t>=prior.t&&t-prior.t<=1000&&!(s.intervalMs>1000)){
+    const restart=prior?.seq!=null&&s.seq!=null&&BigInt(s.seq)<BigInt(prior.seq);
+    if(!restart&&prior&&id===prior.id&&t>=prior.t&&t-prior.t<=1000&&!(s.intervalMs>1000)){
       const ms=t-prior.t;
       for(const key of ['flying','quantum','combat','driving'])if(prior[key])stats[key]+=ms;
       if(prior.activity)stats[prior.activity]+=ms;
@@ -41,7 +54,7 @@ function flightEvents(index,limit=300,fromViewer=false){
   const summary=flightSummary();
   const entries=[],unmatched=new Map(),touchdowns=[];
   let previous='',lastSequence=null,lastFrame=null,lastTime=null,lost=false,issue='';
-  let gaps=0,interruptions=0,revision=0;
+  let gaps=0,interruptions=0,revision=0,lastAlert='';
   function add(t,label,detail='',warning=false){
     entries.push({t,label,detail,warning});
     if(entries.length>limit)entries.shift();
@@ -54,12 +67,12 @@ function flightEvents(index,limit=300,fromViewer=false){
         interruptions++;lost=true;
         add(t,'Signal lost',s.status==='stale'?'No new frames for 2 seconds':'Stream interrupted',true);
       }
-      previous=issue='';lastFrame=lastTime=null;return;
+      previous=issue=lastAlert='';lastFrame=lastTime=null;return;
     }
     if(lost){lost=false;add(t,'Signal restored');}
     if(lastSequence!==null&&s.seq!==lastSequence){
       const restarted=BigInt(s.seq)<BigInt(lastSequence);
-      if(restarted)add(t,'Sequence restarted',s.seq);
+      if(restarted){lastAlert=previous='';add(t,'Sequence restarted',s.seq);}
       else if(lastTime!==null){
         // A bridge frame is a distinct delivery, not a frame built by the game.
         // Old flight files have only their monotonic recording timestamps.
@@ -89,6 +102,11 @@ function flightEvents(index,limit=300,fromViewer=false){
       }else add(t,title,qt?target:loc);
       previous=tag;
     }
+    // Record changes to the leading alert, never a count of projectiles or damage.
+    const alarm=vehicleWarning(s.systems?.alerts,false);
+    const key=alarm?alarm.id+'|'+alarm.level:'';
+    if(key&&key!==lastAlert)add(t,alarm.text,s.ship||loc,true);
+    lastAlert=key;
     const warnings=[];
     if(qt&&!target)warnings.push('No named target');
     else if(qt&&!index.resolve(q.dest,d.at.system)){
@@ -155,7 +173,7 @@ function validateSample(s){
 }
 async function readFlight(stream,index,progress=()=>{}){
   const reader=stream.getReader(), decoder=new TextDecoder('utf-8',{fatal:true});
-  const events=flightEvents(index,2000),logic=flightDirector(index),points=[];
+  const events=flightEvents(index,2000),logic=flightDirector(index),points=[],bookmarks=[];
   let meta=null,end=null,bytes=0,buffer='',count=0,then=performance.now();
   function line(raw){
     if(!raw.trim())return;
@@ -169,12 +187,19 @@ async function readFlight(stream,index,progress=()=>{}){
     }
     const t=row.t;
     if(!Number.isSafeInteger(t)||t<0||t>86400000||t<(points.at(-1)?.t??0))invalidFlight();
+    if(row.bookmark!==undefined){
+      const mark=row.bookmark;
+      if(!points.length||!Number.isSafeInteger(mark)||mark<points.at(-1).t||mark>t||bookmarks.length>=64)invalidFlight();
+      bookmarks.push({t:mark,label:'Bookmark '+(bookmarks.length+1)});
+    }
     if(row.finish){
       if(typeof row.finish!=='string'||row.frames!==count)invalidFlight();
       end=row;return;
     }
     if(points.length>=200000)invalidFlight();
-    const s=validateSample(row.sample),d=logic.step(s,t);
+    const s=validateSample(row.sample),prior=points.at(-1)?.s;
+    if(s.seq!=null&&prior?.seq!=null&&BigInt(s.seq)<BigInt(prior.seq))logic.reset();
+    const d=logic.step(s,t);
     events.push(s,d,t);
     if(s.status==='online')count++;
     points.push({t,s,d,count,gaps:events.gaps,interruptions:events.interruptions,issue:events.issue});
@@ -211,5 +236,5 @@ async function readFlight(stream,index,progress=()=>{}){
     }
     return lo;
   }
-  return {points,events,meta,duration,count,at,complete:!!end};
+  return {points,events,bookmarks,meta,duration,count,at,complete:!!end};
 }

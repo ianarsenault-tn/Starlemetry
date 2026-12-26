@@ -66,6 +66,18 @@ async function refreshMeter(){
   updateRecorder();
   if(diag.open)renderDiagnostics();
 }
+let marking=false;
+$('quickBookmark').onclick=$('diagMark').onclick=async()=>{
+  if(marking||!key||playback||recordBusy||loadingFlight||!meter?.recording?.active)return;
+  const report=(text,ok)=>diag.open?message(text,ok):notifyFlight(text,!ok);
+  marking=true;updateRecorder();
+  try{
+    await post('record/bookmark');
+    report('Moment marked · Find it under Bookmarks in replay.',true);
+    await refreshMeter();
+  }catch{report('Bookmark unconfirmed. Check the signal and recording.',false)}
+  finally{marking=false;updateRecorder()}
+};
 function updateRecorder(){
   if(libraryOpen&&diag.open)syncLibraryControls();
   const r=meter?.recording,active=!!r?.active&&!playback;
@@ -73,6 +85,12 @@ function updateRecorder(){
   $('diagnose').classList.toggle('recording',active);
   write('diagnoseText',active?'REC '+clockText(r.durationMs):'Diagnostics');
   $('diagnose').title=active?'Recording · '+num(r.frames)+' frames. Open diagnostics to stop.':'Diagnostics and flight recorder (D)';
+  for(const id of ['quickBookmark','diagMark']){
+    visible(id,active);
+    $(id).disabled=marking||recordBusy||!active||online!=='online'||r.bookmarks>=64;
+    if(active)$(id).title=r.bookmarks>=64?'64 bookmarks in this recording':online!=='online'?
+      'Waiting for live telemetry':'Add a replay bookmark (Shift+B) · '+(r.bookmarks||0)+' of 64';
+  }
   visible('recordTimer',active);
   write('recordTimer',active?clockText(r.durationMs)+' · '+sizeText(r.bytes):'');
   const canRecord=!!key&&!playback&&(active||online==='online');
@@ -108,7 +126,7 @@ function paintEvents(log){
     row.className='logEvent'+(event.warning?' warn':'');
     if(playback){
       row.title='Jump to '+clockText(event.t);
-      row.onclick=()=>{resumeAfterDialog=false;seekRecording(event.t);diag.close();};
+      row.onclick=()=>reviewMoment(event.t);
     }else row.setAttribute('role','listitem');
     for(const [tag,text] of [['time',clockText(event.t)],['span',event.label],['span',event.detail]]){
       const child=document.createElement(tag);child.textContent=text;row.append(child);
@@ -117,6 +135,49 @@ function paintEvents(log){
   });
   events.replaceChildren(...rows);
   if(!rows.length)events.textContent='Waiting for the first frame…';
+}
+function reviewMoment(t){
+  if(!playback)return;
+  resumeAfterDialog=false;
+  setRunning(false);
+  seekRecording(t);
+  if(diag.open)diag.close();
+}
+function replayMoments(recording){
+  const stats=recording.events.stats;
+  const links=$('momentLinks'),marks=$('bookmarkLinks'),ticks=$('flightTicks');
+  const moments=[];
+  function add(key,name,value){
+    const t=stats.at[key];
+    if(!valid(t))return;
+    const b=document.createElement('button');
+    b.onclick=()=>reviewMoment(t);
+    for(const text of [name,value,clockText(t)]){
+      const item=document.createElement('span');item.textContent=text;b.append(item);
+    }
+    links.append(b);
+    moments.push({label:name,t});
+  }
+  add('maxSpeed','Fastest flight',measure(stats.maxSpeed,'m/s',1));
+  add('peak','Peak load',measure(stats.peak,'G',1));
+  add('lowest','Lowest shields',percent(stats.lowest));
+  add('steepest','Steepest touchdown',measure(stats.steepest,'m/s',1));
+  for(const mark of recording.bookmarks){
+    const b=document.createElement('button');
+    b.textContent=mark.label+' · '+clockText(mark.t);
+    b.onclick=()=>reviewMoment(mark.t);marks.append(b);
+    const tick=document.createElement('i');
+    tick.style.left=100*mark.t/Math.max(1,recording.duration)+'%';ticks.append(tick);
+  }
+  visible('flightMoments',!!(marks.childElementCount||moments.length));
+  const jump=$('jumpEvent');
+  jump.replaceChildren(new Option('Jump to event',''));
+  for(const [label,events] of [['Bookmarks',recording.bookmarks],['Highlights',moments],['Flight log',recording.events.entries]]){
+    if(!events.length)continue;
+    const group=document.createElement('optgroup');group.label=label;
+    for(const e of events)group.append(new Option(clockText(e.t)+' · '+e.label+(e.detail?' · '+e.detail:''),String(e.t)));
+    jump.append(group);
+  }
 }
 function renderDebrief(stats,replay){
   if(!$('debrief').open)return;
@@ -127,7 +188,7 @@ function renderDebrief(stats,replay){
     ['Combat mode',clockText(stats.combat)],['Combat shield loss',pts(stats.combatShields)],
     ['Combat health loss',pts(stats.combatHealth)],['Total health loss',pts(stats.loss)],['Lowest shields',percent(stats.lowest)],
     ['Hydrogen used',pts(stats.h2)],['QT fuel used',pts(stats.qfuel)],['Peak load',measure(stats.peak,'G',1)],
-    ['Landings',stats.landings],['Last touchdown',measure(stats.descent,'m/s',1)]];
+    ['Top speed outside QT',measure(stats.maxSpeed,'m/s',1)],['Landings',stats.landings],['Last touchdown',measure(stats.descent,'m/s',1)]];
   for(const [key,title] of [['driving','Driving'],['mining','Mining mode'],['salvage','Salvage mode']])
     if(stats[key])facts.push([title,clockText(stats[key])]);
   const list=$('debriefFacts');
@@ -366,10 +427,7 @@ function startReplay(flight){
   body.classList.add('reviewing');telemetryLabel();
   $('flightSpeed').value='1';
   $('seekFlight').max=String(flight.duration);
-  $('jumpEvent').replaceChildren(new Option('Jump to event',''));
-  for(const e of flight.events.entries){
-    $('jumpEvent').add(new Option(clockText(e.t)+' · '+e.label+(e.detail?' · '+e.detail:''),String(e.t)));
-  }
+  replayMoments(flight);
   write('lengthFlight',clockText(flight.duration));visible('transport',true);
   seekRecording(0);setRunning(flight.duration>0);
   if(!flight.complete)notifyFlight('Recovered recording. Replay ends at the last complete sample.',true);
@@ -397,7 +455,9 @@ function seekRecording(ms){
 function paintPlayback(seek){
   const p=playback,cur=p.at(p.position);
   $('seekFlight').value=String(Math.floor(p.position));
-  write('elapsedFlight',clockText(p.position));
+  const elapsed=clockText(p.position);
+  write('elapsedFlight',elapsed);
+  writeAttr($('seekFlight'),'aria-valuetext',elapsed+' of '+clockText(p.duration));
   if(cur===p.cursor)return;
   const point=p.points[cur];
   // Rebuild the preceding 20 seconds when seeking or skipping samples. The
@@ -434,7 +494,8 @@ function exitRecording(){
   playback=null;resumeAfterDialog=false;
   mfdDisplay.observe({status:'off'});
   visible('transport',false);visible('recNotice',false);body.classList.remove('reviewing');
-  $('jumpEvent').replaceChildren();$('eventLog').replaceChildren();renderedLog=null;
+  for(const id of ['jumpEvent','eventLog','momentLinks','bookmarkLinks','flightTicks'])$(id).replaceChildren();
+  visible('flightMoments',false);renderedLog=null;
   director.reset();manual=false;recent=null;lastFlight=null;historyV.length=0;
   pause(!resume);telemetryLabel();
   if(online==='off')choose(selected);
@@ -446,7 +507,7 @@ $('exitFlight').onclick=exitRecording;
 $('seekFlight').oninput=e=>seekRecording(Number(e.target.value));
 $('jumpEvent').onchange=e=>{
   if(e.target.value==='')return;
-  setRunning(false);seekRecording(Number(e.target.value));e.target.value='';
+  reviewMoment(Number(e.target.value));e.target.value='';
 };
 setInterval(()=>{
   if(diag.open||(!playback&&key&&(online!=='off'||meter?.recording?.active))){

@@ -29,7 +29,8 @@ def verify(browser,previous):
         return page,session(page,base)
     def before(work):
         trusted={'f1ce79fe64edcd37d376a80ba0c22f4236f74cb60d8e981d420015cc62b5b225':'0.13.1',
-                 '3d3ce29af4b0dbb17cbddec1ac9d63ac3d4927b09d5da1cc99c3d9a9978de833':'0.15'}
+                 '3d3ce29af4b0dbb17cbddec1ac9d63ac3d4927b09d5da1cc99c3d9a9978de833':'0.15',
+                 'fda8d99b2dfef158e6712a1e6f26ad8c1fcd4c51b21390b510aa24ed9c4a8e4b':'0.16'}
         source=trusted[digest(previous)]
         with zipfile.ZipFile(previous) as z:z.extractall(work)
         old=work/'Starlemetry'
@@ -45,7 +46,11 @@ def verify(browser,previous):
             else:raise AssertionError('No simulator signal')
             pc('record/start','POST')
             pc('mfd','POST',dict(ship=ship,slots=slots))
-            if source=='0.15':
+            if source=='0.16':
+                route=['m/0','m/0/marker/om1']
+                prev['plan']=pc('plan/save','POST',dict(pc('plan'),saved=route,favorites=route[:1],stops=route[::-1]))
+                assert prev['plan']['stops']==route[::-1]
+            if source in ('0.15','0.16'):
                 snap=pc('workspace/read','POST',dict(ship=ship))
                 pages=[dict(title='Docking',slots=slots),dict(title='Cruise',slots=list(reversed(slots)))]
                 pc('workspace/save','POST',dict(ship=ship,revision=snap['revision'],pages=pages))
@@ -94,6 +99,9 @@ def verify(browser,previous):
             with child(exe,'--no-browser','--simulator') as app:
                 p,pc=desktop(app,VERSION)
                 for route in routes:assert pc(route)==prev[route],route
+                if 'plan' in prev:
+                    assert pc('plan')==prev['plan']
+                    print('PASS saved destinations, favorites and stop order unchanged')
                 if 'workspace' in prev:
                     assert pc('workspace/read','POST',dict(ship=ship))==prev['workspace']
                     print('PASS saved multi-page vehicle layout unchanged')
@@ -109,6 +117,8 @@ def verify(browser,previous):
                 pc('updates/check','POST',status=409)
                 if not repeat:
                     p.click('#flightSettings')
+                    expect(p.locator('#minorAlerts')).to_be_checked()
+                    p.uncheck('#minorAlerts')
                     p.locator('#sinkLimit').press('ArrowRight')
                     p.uncheck('#autoCombat')
                     p.select_option('#voiceType','tone')
@@ -119,9 +129,10 @@ def verify(browser,previous):
                     p.locator('.viewFold:visible').first.click()
                     p.wait_for_timeout(400)
                     prev['choices']=pc('flight-settings')
-                    assert prev['choices']==dict(sink=4.5,combat=False,sound='tone',calls=True,motion='cinematic',compact=True),prev['choices']
+                    assert prev['choices']==dict(sink=4.5,combat=False,sound='tone',calls=True,motion='cinematic',compact=True,hideMinor=True),prev['choices']
                     pc('updates/automatic?enabled=false','POST')
                 else:
+                    expect(p.locator('#minorAlerts')).not_to_be_checked()
                     expect(p.locator('#sinkLimit')).to_have_value('4.5')
                     expect(p.locator('#calls')).to_be_checked()
                     expect(p.locator('#autoCombat')).not_to_be_checked()

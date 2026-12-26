@@ -653,6 +653,10 @@ function bind(){
     }
     if(e.key.toLowerCase()==='d'){openDiagnostics();return;}
     if(e.key.toLowerCase()==='l'&&!e.repeat){$('quickFlights').click();return}
+    if(e.key.toLowerCase()==='b'&&e.shiftKey){
+      if(!e.repeat&&!$('quickBookmark').hidden)$('quickBookmark').click();
+      return;
+    }
     if(e.key.toLowerCase()==='r'&&e.shiftKey){
       if(!e.repeat&&!$('quickRecord').hidden)$('quickRecord').click();
       return;

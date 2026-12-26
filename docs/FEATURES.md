@@ -72,6 +72,8 @@
 - **Fleet** includes 175 spacecraft holograms for 178 configurations and 40 ground, suit and gravlev designs for 53 entries. Inspect the ROC-DS operator seat, Centurion turret, Cyclone equipment and gravlev profiles in 3D. Some editions share a body.
 - **Edit layout** opens the instrument settings for the selected ship or vehicle directly from Fleet, even before you connect.
 - **Diagnostics** shows frame age, update rate, gaps, repeated frames and flight events.
+- **Flight warnings** prioritize missiles and major alerts. Hide minor system advisories separately on the PC and paired Flight display without hiding power panel faults.
+- **Bookmarks** mark up to 64 moments per recording with **Shift+B**. In replay, jump directly to a mark, peak load, lowest shields, top speed outside quantum travel or the steepest observed touchdown.
 - **Flight debrief** summarizes time by activity, fuel use, combat losses, peak load and landings for the current session or a full recording.
 - **Flight recorder** stores selected telemetry locally on request. **Shift+R** starts or stops recording. **L** opens **Saved flights**. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.
 - **Exit** disconnects all dashboards using the launcher and shuts it down. **Save & exit** finishes an active recording first.

@@ -149,10 +149,15 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
             frame.Weapons.Countermeasures.Add(new Countermeasures{Type=(Countermeasures.Types.CountermeasureType)1,Amount=10});
             frame.Weapons.Countermeasures.Add(new Countermeasures{Type=(Countermeasures.Types.CountermeasureType)1,Amount=6});
             if(phase=="parked"){s.IsLanded=true;s.Gear=(VehicleComponentDeploymentState)3;i.Speed=0;}
+        }else if(phase=="minor"){
+            frame.Vehicle.State.Annunciators=new(){Cool=(VehicleAnnunciator.Types.AnnunciatorState)4};
         }else if(phase=="no-instruments"){
             frame.Vehicle.State.Flight.Instruments=null;
             s.Gear=(VehicleComponentDeploymentState)3;
-        }else if(phase is "gear" or "descent" or "landed" or "climb" or "low"){
+        }else if(phase is "gear" or "descent" or "landed" or "climb" or "low" or "incoming"){
+            if(phase=="incoming")frame.Vehicle.State.Annunciators=new(){
+                Misl=(VehicleAnnunciator.Types.AnnunciatorState)3,
+                Wpn=(VehicleAnnunciator.Types.AnnunciatorState)6};
             if(phase!="gear"){i.Altitude=450;i.RadarAltitude=phase=="landed"?0:phase=="climb"?2700:126;i.AtmosphericDensity=.84f;}
             i.VerticalSpeedIndicator=phase=="landed"?0:phase=="climb"?42:-6.5f;
             i.Speed=phase=="landed"?0:46;s.IsLanded=phase=="landed";

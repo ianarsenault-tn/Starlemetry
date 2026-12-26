@@ -23,13 +23,15 @@ function mobileFlight(){
   }
   return {reset,sample};
 }
-function mobileWarning(d,f,prefs){
-  if(!d||!f)return '';
+function mobileWarning(d,f,prefs,issue=null){
+  if(!d)return '';
+  if(issue?.level==='danger'||!f)return issue?.text||'';
   if(d.phase==='approach'){
     const r=radarOf(f);
     if(prefs.gear&&(f.gear===1||f.gear===4)&&r!==null&&r<=500&&f.vsi<-.6)return 'Gear up on approach';
     if(prefs.sink&&r!==null&&r<=150&&Number.isFinite(f.vsi)&&f.vsi<=-prefs.sink)return 'High descent rate';
   }
+  if(issue)return issue.text;
   if(prefs.fuel){
     const low=v=>Number.isFinite(v)&&v>=0&&v<=prefs.fuel/100;
     if(low(f.h2))return 'Low hydrogen fuel';
@@ -74,10 +76,10 @@ function setupMobileFlight({panel,el,set,loadAtlas,redraw}){
   const options=el('Options'),form=options.querySelector('form'),fields=form.elements;
   const storage='starlemetry.flight-display.v1';
   const phases={auto:'Auto',cruise:'Cruise',landing:'Landing',quantum:'Quantum'};
-  const prefs={mode:'auto',gear:true,sink:5,fuel:15,awake:false};
+  const prefs={mode:'auto',minor:true,gear:true,sink:5,fuel:15,awake:false};
   try{
     const saved=JSON.parse(localStorage.getItem(storage));
-    for(const k of ['gear','awake'])if(typeof saved?.[k]==='boolean')prefs[k]=saved[k];
+    for(const k of ['gear','minor','awake'])if(typeof saved?.[k]==='boolean')prefs[k]=saved[k];
     if(Object.hasOwn(phases,saved?.mode))prefs.mode=saved.mode;
     for(const k of ['fuel','sink'])if([...fields[k].options].some(o=>+o.value===saved?.[k]))prefs[k]=saved[k];
   }catch{el('PrefsStatus').hidden=false}
@@ -104,7 +106,7 @@ function setupMobileFlight({panel,el,set,loadAtlas,redraw}){
   mode.onclick=()=>options.showModal();
   form.onchange=()=>{
     prefs.mode=fields.mode.value;
-    for(const k of ['gear','awake'])prefs[k]=fields[k].checked;
+    for(const k of ['gear','minor','awake'])prefs[k]=fields[k].checked;
     for(const k of ['sink','fuel'])prefs[k]=+fields[k].value;
     try{localStorage.setItem(storage,JSON.stringify(prefs))}
     catch{el('PrefsStatus').hidden=false}
@@ -143,7 +145,10 @@ function setupMobileFlight({panel,el,set,loadAtlas,redraw}){
     if(!active){active=true;mode.hidden=false}
     const d=director.sample(s,performance.now()),f=d?s.flight:null,jump=d?.jump;
     const next=prefs.mode==='auto'?d?.page||'cruise':prefs.mode;
-    const alert=mobileWarning(d,f,prefs);
+    const issue=d?vehicleWarning(s.systems?.alerts,prefs.minor):null;
+    const alert=mobileWarning(d,f,prefs,issue);
+    const tone=issue?.level==='danger'?'danger':'caution';
+    if(warning.dataset.tone!==tone)warning.dataset.tone=tone;
     metric('Advisory',alert);warning.hidden=!alert;
     if(next!==page){
       page=next;

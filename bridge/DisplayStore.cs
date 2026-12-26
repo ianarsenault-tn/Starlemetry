@@ -16,7 +16,9 @@ sealed partial class DisplayStore(bool simulator)
 
     // Keep desktop preferences independent from the browser's random localhost
     // port and from older builds that rewrite display.json on portrait changes.
-    public record FlightChoices(double Sink, bool Calls, string Sound, bool Combat, string Motion, bool Compact);
+    public record FlightChoices(double Sink, bool Calls, string Sound, bool Combat, string Motion, bool Compact,
+        [property:System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+        bool HideMinor=false);
     const string FlightFile="flight-settings.json";
     static bool Valid(FlightChoices value) => value.Sink is >=1 and <=10 && value.Sink*2%1==0 &&
         value.Sound is "tone" or "speech" && value.Motion is "minimal" or "immersive" or "cinematic";

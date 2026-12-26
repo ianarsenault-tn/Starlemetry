@@ -17,7 +17,7 @@ Refresh [Starlemetry.com](https://starlemetry.com/) with each stable release, in
 | 0.14 · Locally verified | Adaptive Flight on a phone or tablet, manual lock, precision landing, quantum destination models, warning preferences, optional screen wake and keyboard help | [Cockpit verification](#cockpit-verification) |
 | 0.15 · Locally verified | Windows setup and updates brought forward, multiple MFD pages, touch editing, presets by vehicle and layout exchange | [MFD workspace verification](#mfd-workspace-verification) and [installation and website checks](#installation-and-website-checks) |
 | 0.16 · Locally verified | Save favorites, plan advisory multi-stop routes and sync personal waypoints. Expand the [POI directory and mining overlay](MAP-EXPANSION.md) | [Navigation verification](#navigation-verification) and [mining and station revision](#mining-and-station-revision) |
-| 0.17 | Prioritize alerts, review flight analytics, record and replay | Check alert timing, legacy recordings, interrupt recovery, time seeking and silent read-only playback |
+| 0.17 · Locally verified | Prioritize alerts, review flight analytics, record and replay | Check alert timing, legacy recordings, interrupt recovery, time seeking and silent read-only playback |
 | 0.18 | Guided setup, settings backup, restore and packaging refinements | Test clean install, upgrade, rollback, export and restore with disposable profiles containing existing settings, pairings and recordings |
 | 0.19 | Resolve release blockers, improve accessibility and performance | Repeat the pairing and gameplay matrix, review privacy and compatibility, measure CPU, memory and telemetry cadence and document open issues |
 | 1.0 | Release candidate, approved publication and live verification | Freeze candidate and hashes, check packages and public copy, secure release approval, publish matching mobile client, packages, screenshots, notes, README, wiki, website and guide, then verify live links and pairing |
@@ -147,3 +147,36 @@ Both upgrade rehearsals from 0.13.1 and 0.15 passed with this ZIP and the matchi
 Local Pages preview **e3c77e647bfd2b7ead9c55f7fb6932f5997b9861** includes two simulator images, mining instructions, station totals, features and notes. All six routes passed at widths 320, 390 and 1440 with the release API offline. Tested newer, incomplete, unexpected URL and prerelease responses separately. The staging test corrected stale station totals in a temporary copy and preserved archived release text. Phone captures now use the portrait style throughout the guide.
 
 Publication, real game and physical display verification remain outstanding. No Windows user installation, public release or hosted client was changed.
+
+## Alerts and replay verification
+
+0.17 development build. Tested with isolated profiles, the SDK simulator and browser automation.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows ZIP | 666,687,830 | 09f00971285c1e5d236db0358b882f64bac45008ab9f76655054eb058c2180af |
+| Setup | 666,811,904 | 5731df5e683782cab563cc656ede6de387d1b07dc11db0bcff3d4fe00186ba16 |
+| Patch | 63,371,264 | 373e320ed06f5863425fe5bfde6296327568fc33e08e4461a424eeaf4b7082b4 |
+
+- The Windows package suite verified all 452 models and exercised both pairing methods, cockpit transitions and control permissions. Tested concurrent incoming missile and equipment warnings, suppression of minor advisories and persistence of warning preferences. Replay events describe changes in the leading alert. They cannot establish the number of hits.
+- Recorded from the simulator and replayed by timestamp, bookmark and debrief highlight. Checked the keyboard shortcut and narrow header layouts, interrupt recovery, older recordings, invalid bookmarks and the 64 bookmark limit. The one-hour fixture contained 72,000 samples in 78.4 MiB. The index built in 0.5 seconds and supported seeking in both directions. A bookmark is written with the next sample or on clean stop. A sudden process loss may lose the most recent unflushed data.
+- Compared median time between paired browser requests in milliseconds over five seconds per state in **checks/paired_cadence.py**. Used the same computer, a foreground browser, simulated flight and loopback HTTPS. These numbers measure polling only. They do not measure frame rate, Wi-Fi latency or game input delay.
+
+| State | 0.13.1 | 0.16 | 0.17 |
+| --- | ---: | ---: | ---: |
+| Parked MFD | 183.0 | 183.0 | 182.8 |
+| Cruise | 182.5 | 182.6 | 183.0 |
+| Approach | 182.5 | 182.6 | 182.5 |
+| Quantum | 182.5 | 182.5 | 182.5 |
+| Wala on map | 182.6 | 182.6 | 182.5 |
+| Wala with mining layer | — | 182.5 | 182.4 |
+| Mining sheet open | — | 182.5 | 182.5 |
+| Planner open | — | 182.6 | 182.5 |
+
+The largest observed interval in the 0.17 run was 184.1 ms. Each window contributed 26 or 27 intervals.
+
+Both Windows upgrade rehearsals, from 0.13.1 and 0.16, passed in isolated verification mode. The ZIP, setup and patch matched across all 469 files. Verified rejection of missing and damaged model sources, rollback and preservation of unrelated files. The simulated HTTPS phone rejoined locked without a code in both cases. The recording digest, pins, layouts and display choices survived. After a second restart the new warning and startup preferences persisted. The 0.16 run also retained a two-page vehicle preset, favorites, saved destinations and stop order. The alternative WebRTC path through the local Worker emulator also resumed a remembered 0.13.1 display locked without pairing again.
+
+The local **Starlemetry.com** preview at **858a7fa0f2c04237668c1831a19505ce9defef4a** includes the packaged replay and alert instructions, simulator screenshot, current patch notes, links and file sizes. All six pages passed at 320, 390 and 1440 pixels with an offline release API. Tested complete and incomplete newer releases, unexpected asset URLs and prerelease responses. The site history test rejects outdated shortcut text and checks that published notes survive future releases.
+
+OS integration, physical phone and in-game checks, publication and live validation remain outstanding. The installed app and public services were left unchanged.

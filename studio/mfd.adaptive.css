@@ -5,6 +5,8 @@
 #mfAdvisory{align-self:center;flex:none;color:#ffcb87;border-bottom:1px solid #825835;background:#331f12a6;
  width:100%;padding:8px 12px;text-align:center;font:700 14px/1.25 'Segoe UI',system-ui,sans-serif}
 #mfAdvisory:before{content:'';display:inline-block;width:7px;height:7px;background:#ffb554;transform:rotate(45deg);margin:0 12px 2px 0}
+#mfAdvisory[data-tone=danger]{color:#ffbdb5;background:#431925;border-color:#a74b54}
+#mfAdvisory[data-tone=danger]:before{background:#ff837c}
 #mfOptions{width:min(94vw,490px);max-width:none;max-height:92dvh;margin:auto;padding:0 22px 18px;overflow:auto;
  overscroll-behavior:contain;color:#ebf8ff;background:linear-gradient(140deg,#102b40,#071623 62%);border:1px solid #31546e;border-radius:16px}
 #mfOptions::backdrop{background:#010911d9}

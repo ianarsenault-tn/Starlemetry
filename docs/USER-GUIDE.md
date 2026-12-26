@@ -251,6 +251,12 @@ At 100 m of radar height the dial enlarges and shows your margin to the descent 
 
 ![Hover over the touchdown dial to see how the last airborne speed is measured](screenshots/touchdown.jpg)
 
+### Choose flight warnings
+
+Open **Flight settings → Flight** on the PC. On a paired display, open **Flight** and tap **Auto** or the locked view name. Turn off **Minor system warnings** to quiet equipment advisories on that display. Fault indicators remain visible on the power panel. The paired browser remembers its own choices.
+
+The flight cue puts an incoming missile first, followed by major equipment or threat alerts. Approach warnings about gear and descent come before lower-priority advisories. Flashing and steady indicators of the same severity have equal priority. A reported hit does not identify the weapon.
+
 ## Drive, mine and salvage
 
 Open **Fleet**, filter by **Ground** or **Gravlev** and choose a vehicle. Select **Edit layout** to open its instrument settings. The vehicle readings appear when you take the appropriate seat in the game.
@@ -303,6 +309,14 @@ Open **Diagnostics → Flight debrief** while connected to see time airborne, ju
 1. Connect to your character. In the dashboard header choose **Record** or press **Shift+R**. Look for the red recording indicator. Keep the launcher running. **D** opens detailed recorder statistics.
 2. Choose **Stop & save** or press **Shift+R** again. Open **Saved flights** with the play icon or **L**. Choose **Replay** beside a flight. While connected, **Disconnect & replay** ends the live connection before playback.
 3. Pause, scrub or change playback speed. Use **Jump to event** to inspect a landing or signal interruption. **Exit replay** returns to the atlas. Reconnect to resume live telemetry.
+
+### Bookmark and review a flight
+
+During recording, select **Mark** beside the red recording button or press **Shift+B** with the dashboard focused. You can also choose **Mark** in Diagnostics. Each flight can have up to 64 bookmarks. Wait for fresh telemetry before marking another moment. Stop and save before closing the launcher.
+
+In replay, open **Jump to event → Bookmarks** or choose **Diagnostics → Flight debrief**. Select a bookmark to pause at that point. Gold ticks on the timeline show where you marked the flight. Bookmarks stay in the local flight file.
+
+**Review a moment** opens the highest recorded speed outside alignment and quantum travel, the peak measured load, the lowest recorded shield level or the steepest observed touchdown. Only highlights with readings appear. Touchdown rate uses the last airborne sample before contact. The log records changes in the leading threat or major alert. A single warning can cover multiple impacts.
 
 **Gaps** counts pauses of 250 milliseconds to 2 seconds between fresh updates. A longer pause counts as a signal loss. Skips in the game’s sequence numbers are common during normal flight. A **Viewer gap** means this browser tab missed an update the launcher received.
 

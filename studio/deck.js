@@ -81,11 +81,7 @@ function paintVertical(v){
   write('vsi',signedRate(v));
 }
 function alertName(alerts){
-  const labels={missile:'Incoming missile',hit:'Projectile hit',proximity:'Proximity alert',plant:'Power warning',
-    engines:'Thruster warning',shields:'Shield warning',cooling:'Cooling warning',drive:'Drive warning',
-    weapons:'Weapon warning',sensors:'Sensor warning'};
-  const item=Object.keys(labels).filter(k=>hasAlert(alerts?.[k])).sort((a,b)=>alerts[b]-alerts[a])[0];
-  return item?{text:labels[item],level:alerts[item]>=5?'danger':'caution'}:null;
+  return vehicleWarning(alerts,$('minorAlerts').checked);
 }
 function landingDisplay(s,d){
   const f=s.flight||{},r=radarOf(f),summary=d.phase==='touchdown'?d.contact:null;
@@ -292,7 +288,7 @@ function setupDeck(){
   };
   $('tryCall').onclick=()=>{enableAudio();playCue(50);};
   window.speechSynthesis?.addEventListener('voiceschanged',updateVoices);updateVoices();
-  $('autoCombat').onchange=redrawDeck;
+  $('autoCombat').onchange=$('minorAlerts').onchange=redrawDeck;
   $('panelToggle').onclick=()=>{systemsPinned=!systemsPinned;manual=false;redrawDeck();};
 }
 function redrawDeck(){

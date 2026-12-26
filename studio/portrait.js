@@ -8,7 +8,7 @@ async function setupFlightChoices(bars,motion){
   async function save(){
     edited=true;
     pending=JSON.stringify({sink:+$('sinkLimit').value,calls:$('calls').checked,
-      sound:$('voiceType').value,combat:$('autoCombat').checked,motion:motion.choice,compact:bars.compact});
+      sound:$('voiceType').value,combat:$('autoCombat').checked,motion:motion.choice,compact:bars.compact,hideMinor:!$('minorAlerts').checked});
     if(saving)return;
     saving=true;
     try{
@@ -19,7 +19,7 @@ async function setupFlightChoices(bars,motion){
       }
     }finally{saving=false}
   }
-  for(const id of ['sinkLimit','calls','voiceType','autoCombat','motionLevel'])$(id).addEventListener('change',save);
+  for(const id of ['sinkLimit','calls','voiceType','autoCombat','minorAlerts','motionLevel'])$(id).addEventListener('change',save);
   document.addEventListener('navchoice',save);
   try{
     const result=await fetch(path,{headers,signal:AbortSignal.timeout(5000)});
@@ -31,6 +31,7 @@ async function setupFlightChoices(bars,motion){
     $('calls').checked=value.calls;
     $('voiceType').value=value.sound;
     $('autoCombat').checked=value.combat;
+    $('minorAlerts').checked=!value.hideMinor;
     motion.restore(value.motion);bars.restore(value.compact);
     setLimit();updateVoices();redrawDeck();
     if(value.calls)document.addEventListener('click',()=>{

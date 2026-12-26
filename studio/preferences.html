@@ -30,6 +30,8 @@
     <p id="callNote" role="status"></p>
     <div class="prefLine" data-help="Show shields and damage when you select gunnery or missiles, take a hit or receive a missile warning. Landing and quantum views take priority."><label for="autoCombat">Show defenses in combat</label><input type="checkbox" id="autoCombat" checked></div>
     <p>Switch on hits, missile alerts or weapon selection. Landing and quantum travel take priority.</p>
+    <div class="prefLine" data-help="Hide minor equipment warnings from the main flight cue. The power panel still shows individual faults."><label for="minorAlerts">Minor system warnings</label><input type="checkbox" id="minorAlerts" checked></div>
+    <p>Missiles, hits, proximity and major faults always remain eligible for the flight cue.</p>
     <section id="touchPanel">
       <div class="label" id="historyTitle" tabindex="0" data-help="Review up to five recent landings, newest first. Each value comes from the last airborne reading before contact.">Recent touchdowns</div>
       <div id="touchHistory"></div>
@@ -129,6 +131,7 @@
       <div><dt>Reset camera</dt><dd><kbd>R</kbd></dd></div>
       <div><dt>Rotate</dt><dd><kbd>← ↑ ↓ →</kbd></dd></div>
       <div><dt>Zoom</dt><dd><kbd>+</kbd> <kbd>−</kbd></dd></div>
+      <div><dt>Mark a replay moment</dt><dd><kbd>Shift</kbd> <kbd>B</kbd></dd></div>
       <div><dt>Start or save recording</dt><dd><kbd>Shift</kbd> <kbd>R</kbd></dd></div>
       <div><dt>Saved flights</dt><dd><kbd>L</kbd></dd></div>
       <div><dt>Pause motion or replay</dt><dd><kbd>Space</kbd></dd></div>
