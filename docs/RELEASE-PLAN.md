@@ -313,7 +313,7 @@ The 1.0 bridge started at 25.3% and used 2.0%, 1.7% and 1.8% of one core in succ
 
 ## 1.0 flight assistant and route sharing candidate
 
-The [published Windows packages](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v1.0) include the illustrated offline guide. The Windows executables are unsigned. The patch uses the same model inventory as above.
+The published 1.0 Windows packages include the illustrated offline guide. The Windows executables are unsigned. The patch uses the same model inventory as above.
 
 | Windows x64 file | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -347,8 +347,14 @@ The illustrated ZIP sustained 19.5–19.8 simulated SDK updates per second in al
 
 Starlemetry 1.0 was published on 26 December 2026. The earlier milestone notes describe tests during development.
 
-- **Windows.** GitHub marked [v1.0](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v1.0) as the latest stable release at commit `76bba088255c86fbfe9ad9a2c9d9cc93dde1fdbe`. The installer, patch, ZIP and all three checksum files downloaded from the public links matched the reviewed artifacts byte for byte. The three packages also matched their published SHA-256 values.
+- **Windows.** GitHub marked `v1.0` as the latest stable release at commit `76bba088255c86fbfe9ad9a2c9d9cc93dde1fdbe`. The installer, patch, ZIP and all three checksum files downloaded from the public links matched the reviewed artifacts byte for byte. The three packages also matched their published SHA-256 values.
 - **Upgrade.** In an isolated Windows profile, the public packages passed clean setup, upgrade from 0.13.1, patch and rollback checks. The 469 installed files matched the portable ZIP. The saved flight, profile, display and instrument settings survived. The remembered browser rejoined locked without a new code. The setup harness used temporary shortcuts. Interactive Windows registration, a physical phone or tablet and in-game flight remain separate hands-on checks.
 - **Mobile.** All seven files on [mfd.starlemetry.com](https://mfd.starlemetry.com/) matched the release, including the map retained for existing tabs. The production pairing service connected two test browsers using a simulated flight. Checks covered a wrong code, a view-only session, an explicitly authorized command, map navigation, saved pairing, locked reconnect, permission changes and unpairing.
 - **Website.** [Pages deployed](https://github.com/ianarsenault-tn/Starlemetry/actions/runs/51985182557) revision `8bf53d9ffb73819d0b8b52c4bf9c73cb9f606d3e`. The [release check](https://github.com/ianarsenault-tn/Starlemetry/actions/runs/51985173955) passed. All six pages and 117 section links passed the live check. Desktop and phone layouts loaded the installer link, guide search results and route preview on the public site.
 - **Documentation.** The [wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) reached revision `fc508bdccea44a411c6d6113f42a3191dcce9998`. The published README, wiki chapters for routes, flight settings and recordings, [user guide](https://starlemetry.com/guide/) and [patch notes](https://starlemetry.com/patch-notes/) were checked against 1.0.
+
+## 1.0.1 mobile landing and update checks
+
+The mobile Flight view compares decimal frame counters numerically across digit boundaries. Verify approach, touchdown, duplicate frames, a genuine counter restart and values beyond the JavaScript safe integer range with **node checks/adaptive.cjs**. Reload a paired display in its existing browser to receive the change.
+
+Use the [build guide](BUILD.md) with the public 1.0 ZIP, setup and corresponding mobile files. Check the smaller patch, fallback to full setup, cancellation, saved data, locked reconnect and the first map request from both versions of the mobile client. Keep a physical phone and in-game flight separate from browser and simulated telemetry checks.

@@ -1,0 +1,30 @@
+{
+  "title": "Starlemetry 1.0.1 — Mobile landing fix",
+  "changes": [
+    [
+      "Keep the approach in view",
+      "A paired display could lose its descent estimate or switch to Cruise just as you touched down. Flight now keeps the approach history and touchdown summary when the telemetry counter gains a digit."
+    ],
+    [
+      "Handle reconnects",
+      "A genuine counter restart clears stale readings, and duplicate frames leave the current instruments unchanged."
+    ]
+  ],
+  "upgrade": "From 1.0, select Review at startup or open Flight settings → Updates → Check now. Choose Download patch when offered. Stop recording and disconnect before Install & restart. Reload your paired display in the same browser and keep its site data. To stay portable, extract the new ZIP to a fresh folder. From 0.13.1, run Windows setup once.",
+  "image": "mobile-landing",
+  "caption": "Precision landing on a paired display using simulated flight data.",
+  "links": [
+    [
+      "Update Starlemetry",
+      "update-or-uninstall"
+    ],
+    [
+      "Landing setup",
+      "landing-setup"
+    ],
+    [
+      "Phone controls",
+      "phone-controls"
+    ]
+  ]
+}

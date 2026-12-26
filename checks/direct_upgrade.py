@@ -42,7 +42,7 @@ def exercise_map(phone, client, host):
         phone.remove_listener('response',remember)
 
 
-def verify(engine,old,new,previous_mobile=None):
+def verify(engine,old,new,source,previous_mobile=None):
     with engine.chromium.launch(headless=True) as desktop,engine.chromium.launch(headless=True) as mobile:
         phone=mobile.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
         def initial(route):
@@ -56,7 +56,7 @@ def verify(engine,old,new,previous_mobile=None):
         phone.route(LOCAL+'/app.js',initial)
         errors=[]
         phone.on('pageerror',lambda err:errors.append(type(err).__name__))
-        for version,exe in [('0.13.1',old),(VERSION,new)]:
+        for version,exe in [(source,old),(VERSION,new)]:
             with child(exe,'--no-browser','--simulator') as app:
                 previous_tab=previous_mobile is not None
                 base=bridge_url(app,version)
@@ -64,7 +64,7 @@ def verify(engine,old,new,previous_mobile=None):
                 p.route(base,local)
                 p.goto(base)
                 pc=session(p,base)
-                if version=='0.13.1':
+                if version==source:
                     p.click('#flightSettings')
                     p.click('#quickPair')
                     p.check('#touchRemember')
@@ -84,7 +84,7 @@ def verify(engine,old,new,previous_mobile=None):
                 assert pc('touch')['remembered'] and pc('touch')['session']['device']
                 assert phone.evaluate('!location.hash && isSecureContext')
                 if previous_mobile is not None:
-                    exercise_map(phone,'0.13.1',version)
+                    exercise_map(phone,source,version)
                     previous_tab=False
                     phone.goto('about:blank')
                     phone.goto(LOCAL+'/')
@@ -109,7 +109,7 @@ def verify(engine,old,new,previous_mobile=None):
                 pc('exit?confirm=exit','POST')
                 app.wait(10)
                 p.close()
-        print('PASS local WebRTC service, 0.13.1 remembered mobile display reopened on',VERSION,'locked, no repeated pairing')
+        print('PASS local WebRTC service,',source,'remembered mobile display reopened on',VERSION,'locked, no repeated pairing')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
@@ -117,14 +117,22 @@ if __name__=='__main__':
     parser.add_argument('--previous-mobile',type=Path,help='Test first map load on both sides of the mobile rollout')
     parser.add_argument('--wrangler',type=Path,required=True)
     args=parser.parse_args()
+    baselines={
+        'f1ce79fe64edcd37d376a80ba0c22f4236f74cb60d8e981d420015cc62b5b225':(
+            '0.13.1','b67e03a7369c67a60d4659f764744b399047fdb51daa664bd192fb33afbaeb99',
+            'a3b743c1a5ad631fb593f649d1d3de8d62d5493b64425e93ec907c20af36a54c'),
+        '20d7e7860115303b4c64350e7c694b24984f1eaad1d90e3a6acaa3ee4e477b8b':(
+            '1.0','aef53dedb9bc97a918ad049f83edf8611a46551dfc5362c6476e5dc4331fd13d',
+            '7966ed264c68407ee25907cdbc5b59eb09696993a42998c368be5253a32e7379'),
+    }
+    source,script,document=baselines[digest(args.previous)]
     if args.previous_mobile:
-        assert digest(args.previous_mobile/'app.js')=='b67e03a7369c67a60d4659f764744b399047fdb51daa664bd192fb33afbaeb99'
-        assert digest(args.previous_mobile/'index.html')=='a3b743c1a5ad631fb593f649d1d3de8d62d5493b64425e93ec907c20af36a54c'
-    assert digest(args.previous)=='f1ce79fe64edcd37d376a80ba0c22f4236f74cb60d8e981d420015cc62b5b225'
+        assert digest(args.previous_mobile/'app.js')==script
+        assert digest(args.previous_mobile/'index.html')==document
     assert digest(DEFAULT_ARCHIVE)==DEFAULT_ARCHIVE.with_suffix('.zip.sha256').read_text().split()[0]
     with extracted_build() as tmp,patch.dict(os.environ,TEMP=tmp,TMP=tmp,DOTNET_BUNDLE_EXTRACT_BASE_DIR=tmp+'/runtime'):
         work=Path(tmp)
         for folder,archive in [('before',args.previous),('after',DEFAULT_ARCHIVE)]:
             with zipfile.ZipFile(archive) as z:z.extractall(work/folder)
         with emulator(args.wrangler.resolve(),work,dict(os.environ)),sync_playwright() as engine:
-            verify(engine,work/'before/Starlemetry/Starlemetry.exe',work/'after/Starlemetry/Starlemetry.exe',args.previous_mobile)
+            verify(engine,work/'before/Starlemetry/Starlemetry.exe',work/'after/Starlemetry/Starlemetry.exe',source,args.previous_mobile)
