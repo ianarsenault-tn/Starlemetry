@@ -244,6 +244,20 @@ const shots=[
     "Saved places on the desktop with Wiley Flats starred as a favorite.",
     "map",
     "png"
+  ],
+  [
+    "mining-mobile",
+    "Mining reference",
+    "A search for hand mining areas with reports of Hadanite in Stanton on a paired display.",
+    "map",
+    "png"
+  ],
+  [
+    "mining-desktop",
+    "Mining by ship",
+    "The desktop map lists Gold reports across systems, filtered for ships.",
+    "map",
+    "png"
   ]
 ];
 const one=q=>document.querySelector(q);
