@@ -20,7 +20,7 @@ Refresh [Starlemetry.com](https://starlemetry.com/) with each stable release, in
 | 0.17 · Locally verified | Prioritize alerts, review flight analytics, record and replay | [Alerts and replay verification](#alerts-and-replay-verification) |
 | 0.18 · Locally verified | Guided setup, settings backup, restore and packaging refinements | [First launch and recovery verification](#first-launch-and-recovery-verification). Windows shell integration still needs an interactive test. |
 | 0.19 · Local checks passed | Faster return to a paired display, keyboard focus and compatibility checks | [Paired display and upgrade verification](#paired-display-and-upgrade-verification). Windows integration and physical devices remain separate. |
-| 1.0 · Staged locally | Installer, portable build, mobile client, guides and publication | [Candidate checks and remaining work](#10-release-candidate) |
+| 1.0 · Published | Installer, portable build, mobile client and guides | [Publication and verification](#publication-and-verification) |
 
 ## Cockpit verification
 
@@ -313,7 +313,7 @@ The 1.0 bridge started at 25.3% and used 2.0%, 1.7% and 1.8% of one core in succ
 
 ## 1.0 flight assistant and route sharing candidate
 
-The illustrated local candidate supersedes the first flight assistant build. It contains the updated offline guide. The Windows executables are unsigned. The patch uses the same model inventory as above. Publication is pending approval.
+The [published Windows packages](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v1.0) include the illustrated offline guide. The Windows executables are unsigned. The patch uses the same model inventory as above.
 
 | Windows x64 file | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -321,7 +321,7 @@ The illustrated local candidate supersedes the first flight assistant build. It 
 | Starlemetry-Windows-x64.zip | 667,297,526 | `20d7e7860115303b4c64350e7c694b24984f1eaad1d90e3a6acaa3ee4e477b8b` |
 | Matching patch | 63,977,984 | `87f9fd905821e1192b36bec699379c7ca12d0780ef2573582cf61ff837cd6e54` |
 
-The staged mobile client has index SHA-256 7966ed264c68407ee25907cdbc5b59eb09696993a42998c368be5253a32e7379 and app script SHA-256 aef53dedb9bc97a918ad049f83edf8611a46551dfc5362c6476e5dc4331fd13d. Recreate it with the prior public map retained. The mobile interface uses the same route code as the PC.
+The published mobile client has index SHA-256 7966ed264c68407ee25907cdbc5b59eb09696993a42998c368be5253a32e7379 and app script SHA-256 aef53dedb9bc97a918ad049f83edf8611a46551dfc5362c6476e5dc4331fd13d. Recreate it with the prior public map retained. The mobile interface uses the same route code as the PC.
 
 ### Verification of the follow-up changes
 
@@ -338,8 +338,17 @@ The earlier flight assistant ZIP passed all 11 sustained loopback samples at 19.
 
 The illustrated ZIP sustained 19.5–19.8 simulated SDK updates per second in all 11 samples with no gaps or interruptions. Median request intervals were 182.6 ms parked and in cruise, 182.5 ms on approach, in quantum travel and at Wala, and 182.4 ms in the route planner. The longest interval measured 184.5 ms. The last parked sample used 2.8% of one logical processor and 175.4 MiB working / 124.0 MiB private. Browser and simulator ran on the same PC.
 
-### Publication checklist
+### Preview checks
 
 - Local Pages preview `8137ddf317b9839423097b1463852cf4f5518d11` and wiki preview `fc508bdccea44a411c6d6113f42a3191dcce9998` are based on public revisions `9be27c6` and `62928b2`. All six website pages, 117 section links, download fallbacks, gallery and guide search passed at 320, 390 and 1440 pixels. The release history rehearsal covered later versions, small patches, stale content and incorrect checksums. The documentation check compares the README, wiki, guide and release assets. Follow the [site procedure](RELEASE-SITE.md) for every release.
 - Keep the real Windows publisher prompt, Installed Apps integration, restart and removal on an isolated interactive Windows account separate from the test harness. Physical iPhone and tablet resume and in-game verification remain deferred.
-- After approval, recheck upstream commits, use the protected repository process, confirm package and mobile hashes and publish the matching release. Stage Pages with the actual publication date, update the wiki and verify the live downloads, pairing site, guide, release history and release-check workflow. Record the published revisions and any outstanding issues.
+
+## Publication and verification
+
+Starlemetry 1.0 was published on 26 December 2026. The earlier milestone notes describe tests during development.
+
+- **Windows.** GitHub marked [v1.0](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v1.0) as the latest stable release at commit `76bba088255c86fbfe9ad9a2c9d9cc93dde1fdbe`. The installer, patch, ZIP and all three checksum files downloaded from the public links matched the reviewed artifacts byte for byte. The three packages also matched their published SHA-256 values.
+- **Upgrade.** In an isolated Windows profile, the public packages passed clean setup, upgrade from 0.13.1, patch and rollback checks. The 469 installed files matched the portable ZIP. The saved flight, profile, display and instrument settings survived. The remembered browser rejoined locked without a new code. The setup harness used temporary shortcuts. Interactive Windows registration, a physical phone or tablet and in-game flight remain separate hands-on checks.
+- **Mobile.** All seven files on [mfd.starlemetry.com](https://mfd.starlemetry.com/) matched the release, including the map retained for existing tabs. The production pairing service connected two test browsers using a simulated flight. Checks covered a wrong code, a view-only session, an explicitly authorized command, map navigation, saved pairing, locked reconnect, permission changes and unpairing.
+- **Website.** [Pages deployed](https://github.com/ianarsenault-tn/Starlemetry/actions/runs/51985182557) revision `8bf53d9ffb73819d0b8b52c4bf9c73cb9f606d3e`. The [release check](https://github.com/ianarsenault-tn/Starlemetry/actions/runs/51985173955) passed. All six pages and 117 section links passed the live check. Desktop and phone layouts loaded the installer link, guide search results and route preview on the public site.
+- **Documentation.** The [wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) reached revision `fc508bdccea44a411c6d6113f42a3191dcce9998`. The published README, wiki chapters for routes, flight settings and recordings, [user guide](https://starlemetry.com/guide/) and [patch notes](https://starlemetry.com/patch-notes/) were checked against 1.0.
