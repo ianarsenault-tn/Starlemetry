@@ -191,7 +191,7 @@ function poiInfo(pick){
 
 function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,planRequest}={}){
   const dialog=$('starMap'),search=$('mapSearch'),list=$('mapResults'),scope=$('mapFilters');
-  const state={system:null,focus:null,pick:null,points:false,here:null,jump:null,plan:null,filter:'',showPois:true};
+  const state={system:null,focus:null,pick:null,points:false,here:null,jump:null,plan:null,filter:'',showPois:true,showMineables:false};
   let directory,scene,decision,rows=[],limit,following=false,planner;
   // One public image directory keeps map selections off the hosting service.
   // The PC and the offline client already carry their thumbnails inline.
@@ -288,7 +288,9 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,planRequest}
   function updateLayer(){
     const {focus,points,showPois}=state,layer=$('mapPois');
     const world=focus?.type==='world'&&!points;
+    visible('mapLayers',world);
     visible('mapPois',world);
+    showAreaReport(state,world?focus:null,visit);
     if(!world)return;
     const total=focus.sites.length,mapped=focus.mapped.length;
     layer.disabled=!mapped;
@@ -414,6 +416,7 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,planRequest}
   function open(){
     if(dialog.open)return;
     directory??=mapDirectory(catalog,index);
+    state.miningAreas??=miningIndex(directory);
     scene??=createMapScene(state,visit);
     dialog.showModal();
     if(planRequest){
@@ -432,6 +435,10 @@ function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl,planRequest}
     show();
   };
   $('mapBack').onclick=up;
+  $('mapMineables').onclick=()=>{
+    state.showMineables=!state.showMineables;
+    updateLayer();scene.refresh();
+  };
   $('mapPois').onclick=()=>{
     state.showPois=!state.showPois;
     updateLayer();scene.refresh();

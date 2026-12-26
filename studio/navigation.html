@@ -37,10 +37,16 @@
       </button>
       <div id="mapNotice" role="status"></div>
       <div id="planNotice" role="status" hidden></div>
-      <button id="mapPois" role="switch" aria-label="All POIs" aria-checked="true" aria-describedby="mapCoverage" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span>All POIs<small id="mapCoverage"></small></span><i aria-hidden="true"></i>
-      </button>
+      <div id="mapLayers" hidden>
+        <button id="mapPois" role="switch" aria-label="All POIs" aria-checked="true" aria-describedby="mapCoverage" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>All POIs<small id="mapCoverage"></small></span><i aria-hidden="true"></i>
+        </button>
+        <button id="mapMineables" role="switch" aria-label="Mineables" aria-checked="false" aria-describedby="mapMineCount" aria-controls="mapMinerals">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l5-5h8l5 5-9 13L3 8Zm0 0h18M8 3l4 18 4-18"/></svg>
+          <span>Mineables<small id="mapMineCount"></small></span><i aria-hidden="true"></i>
+        </button>
+      </div>
       <div class="mapTools">
         <button id="mapPlus" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
         <button id="mapMinus" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
@@ -49,6 +55,7 @@
       <div class="mapHint">Drag to rotate <i></i> Scroll to zoom</div>
       <div class="mapScale">Schematic · Not to scale</div>
     </div>
+    <div id="mapMinerals" aria-live="polite" aria-atomic="true" hidden></div>
     <div class="mapSelection">
       <div><span id="mapKind"></span><h3 id="mapTitle"></h3><p id="mapInfo" hidden></p></div>
       <button id="mapPin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 21V3m0 1c6-5 7 5 15 0v10c-8 5-9-5-15 0"/></svg><span id="mapPinText">Set waypoint</span></button>
@@ -81,7 +88,10 @@
     <div id="mineFilters">
       <input id="mineSearch" type="search" placeholder="Material or area" aria-label="Find material or area" maxlength="64" autocomplete="off" autocorrect="off" spellcheck="false">
       <select id="mineGear" aria-label="Mining equipment">
-        <option value="">All gear</option><option>Ship</option><option>Vehicle</option><option>Hand</option>
+        <option value="">All mining equipment</option>
+        <option value="Ship">Mining ship · Prospector, MOLE</option>
+        <option value="Vehicle">Ground vehicle · ROC, ROC-DS</option>
+        <option value="Hand">Hand tool · Multi-Tool</option>
       </select>
       <select id="mineRegion" aria-label="Environment">
         <option value="">All areas</option><option value="World">Worlds</option><option value="Belt">Belts</option>

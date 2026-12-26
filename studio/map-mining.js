@@ -80,9 +80,27 @@ function miningMatches(areas,{gear,system,region,search}){
   return matches;
 }
 
+// Stable catalogue keys keep the equipment filters independent of display text.
+const miningGear={
+  Ship:['Mining ship','Prospector or MOLE','M12 2 8 10 2 15v4l8-3 2 4 2-4 8 3v-4l-6-5zM9 20v2m6-2v2'],
+  Vehicle:['Ground vehicle','ROC or ROC-DS','M2 15V9h8l3-4h4l2 7h3v4h-2m-6 0H9M7 9 4 3H2m14 6h2M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm11 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z'],
+  Hand:['Hand tool','Multi-Tool','M3 6h13v7h-6l-2 8H4l2-8H3zM16 8h4v3h-4m-6 5h3l1-3M7 9h4']
+};
+function gearLabel(gear){
+  const [name,example,d]=miningGear[gear],ns='http://www.w3.org/2000/svg';
+  const label=document.createElement('b'),icon=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+  label.className='mineMethod';
+  label.title=name+' · '+example;
+  icon.setAttribute('viewBox','0 0 24 24');
+  icon.setAttribute('aria-hidden','true');
+  path.setAttribute('d',d);icon.append(path);
+  label.append(icon,name);
+  return label;
+}
+
 function miningLayer(directory,state,visit,render){
   const modal=$('mineDialog'),open=$('mineOpen'),list=$('mineList'),query=$('mineSearch');
-  const areas=miningIndex(directory);
+  const areas=state.miningAreas;
   let applied=null;
   const filters=()=>({search:query.value,gear:$('mineGear').value,region:$('mineRegion').value,system:$('mineSystem').value});
   function restore(filter){
@@ -99,6 +117,7 @@ function miningLayer(directory,state,visit,render){
     }
     const names=new Set(matches.flatMap(area=>area.records.map(r=>r.material)));
     const title=names.size===1?[...names][0]:'Mining';
+    state.showMineables=!!applied;
     state.mining=applied?{worlds,parents,matches,selection}:null;
     write('mineLabel',applied?title+' · '+matches.length:'Mining');
     writeAttr(open,'aria-label',applied?'Mining reference, '+title+', '+matches.length+' areas':'Mining reference');
@@ -108,7 +127,8 @@ function miningLayer(directory,state,visit,render){
     else if(applied){
       // Start on the current matching body or the nearest relevant system overview.
       const inSystem=matches.some(area=>area.system===state.system.name);
-      visit(worlds.has(state.focus)?state.focus:inSystem?state.system:directory.systems.get(matches[0].system));
+      if(worlds.has(state.focus)&&!state.points)render();
+      else visit(inSystem?state.system:directory.systems.get(matches[0].system));
     }else render();
   }
   function update(){
@@ -133,9 +153,8 @@ function miningLayer(directory,state,visit,render){
       for(const gear of ['Ship','Vehicle','Hand']){
         const materials=area.records.filter(r=>r.gear===gear).map(r=>r.material);
         if(!materials.length)continue;
-        const line=document.createElement('span'),label=document.createElement('b');
-        label.textContent=gear;
-        line.append(label,materials.join(' · '));info.append(line);
+        const line=document.createElement('span');
+        line.append(gearLabel(gear),materials.join(' · '));info.append(line);
       }
       row.append(info,arrow);
       row.onclick=()=>apply(matches,area);
@@ -169,8 +188,62 @@ function miningNote(layer,node){
     return (count?count+(count===1?' matching world':' matching worlds')+'. ':'')+
       (belts.length?'Belt reports · '+belts.map(area=>area.name).join(', ')+'. ':'')+'Reference only.';
   }
-  if(node.type!=='world')return '';
-  const area=matches.find(a=>a.target===node);
-  if(area)return 'Mining reference · '+area.records.map(r=>r.material).join(', ')+'. Area only.';
-  return layer.parents.has(node)?'Mining reference · Look for highlighted moons in Nearby.':'';
+  return '';
+}
+
+// The reference covers whole worlds. A selected site keeps its own description
+// and coordinates while this strip continues to describe its parent body.
+function showAreaReport(state,world,visit){
+  const panel=$('mapMinerals'),toggle=$('mapMineables');
+  const on=!!world&&state.showMineables;
+  visible('mapMinerals',on);
+  writeAttr(toggle,'aria-checked',on);
+  panel.replaceChildren();
+  state.reportWorld=null;
+  if(!world)return;
+  const areas=state.miningAreas;
+  const area=areas.find(a=>a.target===world);
+  const matches=state.mining?.matches.find(a=>a.target===world)?.records;
+  const count=area?.records.length||0;
+  const summary=!count?'No reports':!state.mining?count+' materials':
+    (matches?.length||0)+' of '+count+' matched';
+  write('mapMineCount',summary);
+  toggle.title='Show or hide area reports for '+world.name+'. Scan in game for deposits.';
+  if(!on)return;
+
+  const title=document.createElement('div'),heading=document.createElement('b');
+  heading.textContent='Area report';
+  title.append(heading,world.name);
+  panel.append(title);
+  if(!area){
+    const moons=areas.filter(a=>a.target.parent===world);
+    const empty=document.createElement('div');
+    empty.className='mineEmpty';
+    empty.append(moons.length?'No local reports. Explore nearby moons':'No area reports. Scan in game for deposits.');
+    panel.append(empty);
+    for(const moon of moons){
+      const link=document.createElement('button');
+      link.textContent=moon.name;
+      link.title='View mineables on '+moon.name;
+      link.onclick=()=>visit(moon.target);
+      empty.append(link);
+    }
+    return;
+  }
+  state.reportWorld=world;
+  for(const gear of ['Ship','Vehicle','Hand']){
+    const records=area.records.filter(r=>r.gear===gear);
+    if(!records.length)continue;
+    const section=document.createElement('div'),row=document.createElement('span');
+    section.append(gearLabel(gear),row);
+    panel.append(section);
+    for(const [i,record] of records.entries()){
+      if(i)row.append(' · ');
+      if(matches?.includes(record)){
+        const hit=document.createElement('mark');
+        hit.textContent=record.material;
+        row.append(hit);
+      }else row.append(record.material);
+    }
+  }
 }

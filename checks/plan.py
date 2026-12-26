@@ -114,16 +114,29 @@ def run(browser,exe,work):
         phone.set_viewport_size({'width':390,'height':844})
         phone.locator('#mineList').get_by_text('Aberdeen').tap()
         expect(phone.locator('#mapTitle')).to_have_text('Aberdeen')
-        expect(phone.locator('#mapInfo')).to_contain_text('Hadanite')
+        expect(phone.locator('#mapMinerals mark')).to_have_text('Hadanite')
+        expect(phone.locator('#mapMinerals .mineMethod')).to_have_text(['Mining ship','Ground vehicle','Hand tool'])
         expect(phone.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
         assert pc('plan')==before and not outside
         for w,h in [(320,640),(667,375),(390,844)]:
             phone.set_viewport_size({'width':w,'height':h})
             phone.wait_for_timeout(300)
-            assert phone.evaluate('''()=>['mineOpen','planOpen','mapPois'].every(id=>{
+            assert phone.evaluate('''()=>['mineOpen','planOpen','mapPois','mapMineables'].every(id=>{
               const el=document.getElementById(id),r=el.getBoundingClientRect();
               return r.height>=40&&el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
             })'''),(w,h)
+            assert phone.evaluate('''()=>{
+              const layers=document.getElementById('mapLayers').getBoundingClientRect();
+              const stage=document.getElementById('mapStage').getBoundingClientRect();
+              const report=document.getElementById('mapMinerals');
+              return layers.bottom<=stage.bottom&&report.scrollWidth<=report.clientWidth+1&&
+                report.scrollHeight<=report.clientHeight+1;
+            }'''),(w,h)
+            phone.screenshot(path=PROOF/f'mineables-{w}.png')
+            phone.tap('#mapMineables')
+            expect(phone.locator('#mapMinerals')).to_be_hidden()
+            phone.tap('#mapMineables')
+            expect(phone.locator('#mapMinerals mark')).to_have_text('Hadanite')
         phone.tap('#mineOpen')
         phone.tap('#mineReset')
         phone.select_option('#mineSystem','Pyro')

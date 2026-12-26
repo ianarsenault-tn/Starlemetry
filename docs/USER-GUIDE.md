@@ -61,8 +61,10 @@ The PC saves up to 64 places, favorites and your route. A paired display can vie
 
 ### Find mining areas
 
-1. Open **Star map → Mining** on your PC or paired display. Type a material or an area. Try **Hadanite** with **Hand** and **Stanton**, or **Gold** with **Ship** and **Pyro**. Choose **Vehicle** for ROC mining. Filter by **Worlds** or **Belts** to narrow the list.
-2. Select a result to open its world or system. Choose **Show on map** for an overview. Green **REF** labels mark matching worlds. An arrow on a parent points you to matching moons in **Nearby**. A belt report opens the system without a pin.
+Open a planet or moon and switch on **Mineables** below **All POIs**. The area report lists materials by **Mining ship** (Prospector or MOLE), **Ground vehicle** (ROC or ROC-DS) and **Hand tool** (Multi-Tool). You can hide POI pins independently. Selecting a site keeps the report for its whole planet or moon visible. If a world has no report, choose a listed moon to see its own materials.
+
+1. Open **Star map → Mining** on your PC or paired display. Type a material or an area. Try **Hadanite** with **Hand tool** and **Stanton**, or **Gold** with **Mining ship** and **Pyro**. Choose **Ground vehicle** for ROC mining. Filter by **Worlds** or **Belts** to narrow the list.
+2. Select a result to open its world or system. Choose **Show on map** to highlight matching areas. Opening a matching world turns on **Mineables** and highlights the search results in its report. Green **REF** labels mark matching worlds. An arrow on a parent points you to matching moons in **Nearby**. A belt report opens the system without a pin.
 3. To save a world, select it and choose **Plan → Save place**. Browsing reports leaves your route alone. Open **Mining** again and select **Clear layer** to hide the highlights.
 
 This offline selection covers 22 materials across 25 worlds and five belts in the SCMINER Alpha 5.0 directory. Coverage varies by system. An empty result means no matching report in this selection. Scan in Star Citizen for actual deposits. Resource locations can change with a patch.
