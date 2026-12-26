@@ -12,6 +12,9 @@ LOCAL = 'http://127.0.0.1:52789'
 launcher = os.environ.get('STARLEMETRY_EXE','Starlemetry.exe')
 
 def local(route):
+    serve_local(route)
+
+def serve_local(route,source=None):
     # Keep the actual Worker, WebSocket and WebRTC exchange. Only change the
     # service origin for Wrangler's local HTTP emulator.
     res=route.fetch()
@@ -19,7 +22,8 @@ def local(route):
     for name in ('content-encoding','content-length'):headers.pop(name,None)
     host='ws://127.0.0.1:52789'
     headers['content-security-policy']=headers['content-security-policy'].replace('wss://mfd.starlemetry.com',host)
-    route.fulfill(response=res,headers=headers,body=res.body().replace(b'wss://mfd.starlemetry.com',host.encode()))
+    body=res.body() if source is None else source.read_bytes()
+    route.fulfill(response=res,headers=headers,body=body.replace(b'wss://mfd.starlemetry.com',host.encode()))
 
 def run(pc_browser,phone_browser):
     failures=[]

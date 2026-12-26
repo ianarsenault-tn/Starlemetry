@@ -18,12 +18,14 @@ python -B checks/setup_lifecycle.py
 python -B checks/display_access.py
 python -B checks/settings_transfer.py
 python -B checks/paired_cadence.py --sustained PATH_TO_0_13_1_ZIP PATH_TO_0_19_ZIP dist/1.0/Starlemetry-Windows-x64.zip
-python -B checks/direct_upgrade.py PATH_TO_0_13_1_ZIP --wrangler PATH_TO_WRANGLER_JS
+python -B checks/direct_upgrade.py PATH_TO_0_13_1_ZIP --wrangler PATH_TO_WRANGLER_JS --previous-mobile PATH_TO_PREVIOUS_MOBILE
 ```
 
 The setup window check loads the compiled forms offscreen, checks the current system DPI, exercises scaled geometry and label bounds, then cancels without installing. The display check uses Chrome and Playwright WebKit with simulated touch, reduced motion and a synthetic visibility change. It checks focus, local pairing, controls and four display sizes. Keep real iOS testing separate.
 
 The setup window check inspects the actual Windows setup and patch prompts, including scaling and cancellation. The lifecycle rehearsal compiles the production setup and launcher sources into a test harness with platform calls redirected at compile time. It reads the packaged resources, clicks Install and Open offscreen, creates real temporary shortcuts, applies the patch, checks each launch target and exercises rollback and removal. It simulates process launches, registry operations, parent exit and confirmation responses. Windows publisher prompts and shell integration still need a separate interactive test.
+
+For **PATH_TO_PREVIOUS_MOBILE**, use the previous release’s [verified mobile build](../pairing/README.md#maintainer-workflow). Build the release client with this directory before running the emulator. The cross-version test keeps the original HTML and JavaScript in a browser tab, then requests the map and thumbnails from the staged service after the simulated switch.
 
 The backup rehearsal runs against the packaged app using a temporary profile, the local simulator and Chrome. It includes an interrupted restore, a locked file, older settings, a changed preview, portrait and recording preservation, and undo. The upgrade checks also exercise a restore with a remembered display. Keep the list of prior ZIP digests in **checks/upgrade.py** aligned with the builds being compared.
 
@@ -76,7 +78,7 @@ Build the Windows package, offline assets and simulator first. Install Python Pl
 ```powershell
 python -m playwright install chromium webkit
 npm install --prefix .build/verification --no-save --no-package-lock wrangler@4.150.0
-python -B pairing/build.py
+python -B pairing/build.py --previous-mobile PATH_TO_PREVIOUS_MOBILE
 python -B checks/verify_windows.py --wrangler .build/verification/node_modules/wrangler/bin/wrangler.js
 ```
 

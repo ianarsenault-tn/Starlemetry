@@ -1,5 +1,5 @@
 """Check a trusted local Windows release and its staged phone bundle. Never contacts a live MFD."""
-import argparse, gzip, os, shutil, socket, subprocess, sys, time, urllib.request
+import argparse, gzip, hashlib, os, shutil, socket, subprocess, sys, time, urllib.request
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -31,8 +31,10 @@ def emulator(wrangler,folder,env):
                 time.sleep(.3)
             else:raise RuntimeError('Timed out waiting for local Wrangler')
             for pattern in ('atlas-*.js','thumbs-*.json'):
-                asset,=(ROOT/'pairing/public').glob(pattern)
-                verify_asset(local,origin,asset)
+                assets=sorted((ROOT/'pairing/public').glob(pattern))
+                require(assets,'Missing '+pattern)
+                for asset in assets:
+                    verify_asset(local,origin,asset)
             yield
         finally:
             if proc.poll() is None:
@@ -44,7 +46,9 @@ def verify_asset(local,origin,asset):
     with local.open(req,timeout=10) as r:
         data=r.read()
         assert 'immutable' in r.headers['Cache-Control'] and r.headers['Content-Encoding']=='gzip'
-        assert gzip.decompress(data)==asset.read_bytes()
+        body=gzip.decompress(data)
+        assert body==asset.read_bytes()
+        assert asset.stem.split('-')[-1]==hashlib.sha256(body).hexdigest()
         print('PASS emulator compressed',asset.suffix,len(data),'bytes from',asset.stat().st_size,flush=True)
 
 
