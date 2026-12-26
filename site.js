@@ -221,7 +221,7 @@ function reveal(image){
     image.animate([{opacity:.34,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
 }
 for(const img of all('#heroImage,#featureImage,#largeImage'))img.addEventListener('load',()=>reveal(img));
-const bundled='v0.13';
+const bundled='v0.13.1';
 const url=i=>'/media/'+shots[i][0]+'.jpg?v='+bundled;
 const hero=one('#heroImage');
 const gallery=one('.gallery');
