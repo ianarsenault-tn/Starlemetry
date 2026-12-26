@@ -13,11 +13,11 @@ Already extracted the ZIP? Start with [First launch](#first-launch). To finish a
 ## Install from the Windows setup file
 
 1. Close Starlemetry with **Exit** on the PC, saving any open recording. Use the same Windows account as before when upgrading.
-2. Go to the [latest release](https://github.com/ianarsenault-tn/Starlemetry/releases/latest). Under **Assets**, choose **Starlemetry-Setup-x64.exe** for Windows x64. If that release only includes a ZIP, use the portable instructions below.
+2. Go to the [latest release](https://github.com/ianarsenault-tn/Starlemetry/releases/latest). Under **Assets**, choose **Starlemetry-Setup-x64.exe** for Windows x64. For a portable copy, use the ZIP instructions below.
 3. Run setup, leave **Add a desktop shortcut** checked if you want one, and choose **Install**. Follow your Windows security policy. Starlemetry installs for your account.
 4. Choose **Open Starlemetry**. Next time, open **Starlemetry** from Start. An old portable shortcut will still launch the old copy.
 
-Upgrading from **0.13.1** takes this one manual installation. Your saved files stay under the same Windows profile. Leave the old folder in place until you have checked your new installation. Patches are for the in-app updater only.
+Upgrading from **0.13.1** takes one manual installation. Choose **Starlemetry-Setup-x64.exe** even if you see a smaller patch in the download list. Your saved files stay under the same Windows profile. Leave the old folder in place until you have checked your new installation. Patches are for the in-app updater only.
 
 ## Download and extract
 
@@ -92,7 +92,7 @@ Open **Starlemetry.exe** once, use the new browser tab and reconnect with the cu
 
 ## Check the download
 
-The Windows launcher and setup are unsigned. Windows may ask you to verify the publisher. Use the matching **.sha256** file for your download. Download it from the project release page and follow your Windows security policy if it is blocked. To check the ZIP, open PowerShell in the download folder and run `(Get-FileHash .\Starlemetry-Windows-x64.zip -Algorithm SHA256).Hash`. Compare all 64 characters with the checksum on the same release. If they differ, discard the download and get a fresh copy.
+The Windows launcher and setup are unsigned. Windows may ask you to verify the publisher. Use the matching **.sha256** file for your download. Download it from the project release page and follow your Windows security policy if it is blocked. Open PowerShell in the download folder and run `(Get-FileHash .\Starlemetry-Setup-x64.exe -Algorithm SHA256).Hash`. For the portable ZIP, run `(Get-FileHash .\Starlemetry-Windows-x64.zip -Algorithm SHA256).Hash`. Compare all 64 characters with the checksum on the same release. If they differ, discard the download and get a fresh copy.
 
 ## Update or remove
 

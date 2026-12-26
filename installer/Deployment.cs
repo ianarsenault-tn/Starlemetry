@@ -64,9 +64,30 @@ internal static class Deployment {
         return ids;
     }
     internal static void Replace(string source,string target) {
-        NoLink(target);
-        if(File.Exists(target))File.Replace(source,target,null);
-        else File.Move(source,target);
+        NoLink(source);NoLink(target);
+        if(!File.Exists(target)){File.Move(source,target);return;}
+        // Keep the old file recoverable if Windows fails partway through ReplaceFile.
+        var backup=SafePath(Path.GetDirectoryName(target),Guid.NewGuid().ToString("N")+".previous");
+        for(int attempt=0;;attempt++){
+            NoLink(source);NoLink(target);NoLink(backup);
+            try{
+                File.Replace(source,target,backup);
+                break;
+            }catch(IOException error){
+                if(File.Exists(backup)){
+                    if(!File.Exists(target)){NoLink(backup);File.Move(backup,target);}
+                    throw;
+                }
+                // A short sharing/lock conflict or ERROR_UNABLE_TO_REMOVE_REPLACED
+                // can leave both originals intact. Only retry this local file operation.
+                int code=error.HResult & 0xffff;
+                if(attempt>=5 || (code!=32 && code!=33 && code!=1175) ||
+                   !File.Exists(source) || !File.Exists(target))throw;
+                System.Threading.Thread.Sleep(50 << attempt);
+            }
+        }
+        // The new index may already be active. A cleanup failure must not undo activation.
+        try{File.Delete(backup);}catch(IOException){}catch(UnauthorizedAccessException){}
     }
     internal static void Activate(string root,string id,string previous) {
         Require(File.Exists(SafePath(Folder(root,id),App)),"Missing launcher.");

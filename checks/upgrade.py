@@ -32,8 +32,10 @@ def verify(browser,previous):
                  '3d3ce29af4b0dbb17cbddec1ac9d63ac3d4927b09d5da1cc99c3d9a9978de833':'0.15',
                  'fda8d99b2dfef158e6712a1e6f26ad8c1fcd4c51b21390b510aa24ed9c4a8e4b':'0.16',
                  '09f00971285c1e5d236db0358b882f64bac45008ab9f76655054eb058c2180af':'0.17',
-                 'ce78dc412f3713645921e5d36250c5e521e5afa7fc5cb384b03bad2eb8d9002a':'0.18'}
+                 'ce78dc412f3713645921e5d36250c5e521e5afa7fc5cb384b03bad2eb8d9002a':'0.18',
+                 'dc3d22e86ccd56f1fbfd3c9442c94e12a627bce40082c3ad305135b822f84451':'0.19'}
         source=trusted[digest(previous)]
+        version=tuple(map(int,source.split('.')))
         with zipfile.ZipFile(previous) as z:z.extractall(work)
         old=work/'Starlemetry'
         with child('checks/bin/Release/net10.0/win-x64/Simulator.exe') as sim,child(old/'Starlemetry.exe','--no-browser','--simulator') as app:
@@ -47,13 +49,13 @@ def verify(browser,previous):
                 p.wait_for_timeout(100)
             else:raise AssertionError('No simulator signal')
             pc('record/start','POST')
-            if source in ('0.17','0.18'):pc('record/bookmark','POST')
+            if version>=(0,17):pc('record/bookmark','POST')
             pc('mfd','POST',dict(ship=ship,slots=slots))
-            if source in ('0.16','0.17','0.18'):
+            if version>=(0,16):
                 route=['m/0','m/0/marker/om1']
                 prev['plan']=pc('plan/save','POST',dict(pc('plan'),saved=route,favorites=route[:1],stops=route[::-1]))
                 assert prev['plan']['stops']==route[::-1]
-            if source in ('0.15','0.16','0.17','0.18'):
+            if version>=(0,15):
                 snap=pc('workspace/read','POST',dict(ship=ship))
                 pages=[dict(title='Docking',slots=slots),dict(title='Cruise',slots=list(reversed(slots)))]
                 pc('workspace/save','POST',dict(ship=ship,revision=snap['revision'],pages=pages))
@@ -93,7 +95,7 @@ def verify(browser,previous):
             p.close()
             phone.goto('about:blank')
         flight,=(work/'Starlemetry-simulator/Flights').glob('flight-*.ndjson')
-        if source in ('0.17','0.18'):assert b'"bookmark":' in flight.read_bytes()
+        if version>=(0,17):assert b'"bookmark":' in flight.read_bytes()
         prev['log']=(flight,digest(flight))
         print('PASS paired simulated phone and saved flight, MFD, instruments, action pins and display on',source)
         return old
@@ -174,7 +176,31 @@ def verify(browser,previous):
                 p.close();phone.goto('about:blank')
         assert not errors,errors
         print('PASS original device rejoined locked without a code, profile and flight retained, startup preference and choices persisted')
-    run(before,after)
+    managed=None
+    if digest(previous)=='dc3d22e86ccd56f1fbfd3c9442c94e12a627bce40082c3ad305135b822f84451':
+        old_setup=previous.parent/'Starlemetry-Setup-x64.exe'
+        assert digest(old_setup)=='bae4b68d1a77a1ec6214c6d75d2b123c97bc6ce1b1c404edab46105531bcfe1f'
+        def verify_switch(exe,rollback):
+            version='0.19' if rollback else VERSION
+            with child(exe,'--no-browser','--simulator') as app:
+                p,pc=desktop(app,version)
+                for route in routes:assert pc(route)==prev[route],route
+                assert pc('plan')==prev['plan']
+                assert pc('workspace/read','POST',dict(ship=ship))==prev['workspace']
+                recording,original=prev['log']
+                assert digest(recording)==original
+                session=pc('touch')['session']
+                assert session['code'] is None and session['fingerprint']==prev['fingerprint']
+                phone=prev['phone']
+                phone.goto(prev['url'])
+                expect(phone.locator('#mfBadge')).to_have_text('Locked')
+                assert pc('touch')['session']['device']
+                pc('exit?confirm=exit','POST')
+                app.wait(10)
+                p.close();phone.goto('about:blank')
+            print('PASS managed build',version,'launched, paired locked and retained preferences, plan, pages and flight')
+        managed=old_setup,verify_switch
+    run(before,after,managed=managed)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

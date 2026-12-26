@@ -132,6 +132,9 @@ def validate(get,version,assets,*,preview=False):
             if tuple(map(int,version.split('.'))) >= (0,19):
                 check('the display requests fresh readings' in src and 'link controls again' in src and
                       'id="navigate-on-a-phone-or-tablet"' in src,'check paired display recovery')
+            if tuple(map(int,version.split('.'))) >= (1,0):
+                check('windows-setup.png?v='+tag in src and 'Starlemetry-Setup-x64.exe' in src
+                      and 'Open Starlemetry' in src,'missing Windows installation guidance')
         elif route=='/features/' and tuple(map(int,version.split('.'))) >= (0,16):
             check('/guide/#find-mining-areas' in src,'missing mining reference link')
             if tuple(map(int,version.split('.'))) >= (0,17):

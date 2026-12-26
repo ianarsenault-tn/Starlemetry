@@ -69,6 +69,7 @@ def test(base,tmp):
     rejected(lambda:validate(lambda r:read(r).replace('Review previous settings','outdated text'),c,assets),'check backup')
     rejected(lambda:validate(lambda r:read(r).replace('the display requests fresh readings','outdated text'),c,assets),'check paired display recovery')
     rejected(lambda:validate(lambda r:read(r).replace('/guide/#navigate-on-a-phone-or-tablet','/guide/'),c,assets),'missing paired recovery link')
+    rejected(lambda:validate(lambda r:read(r).replace('windows-setup.png','missing.png'),c,assets),'missing Windows installation guidance')
     # Simulate a renamed anchor even when the chapter, guide and version still exist.
     rejected(lambda:validate(lambda r:read(r).replace('id="organize-control-pages"','id="renamed"'),c,assets),
              'missing or ambiguous section /guide/#organize-control-pages')

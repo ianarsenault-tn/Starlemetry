@@ -117,6 +117,15 @@ def run(site,proof):
                             img=page.locator('img[src*="'+slug+'"]')
                             check_image(img,390)
                         if proof:page.screenshot(path=proof/f'site-backup-{width}.png',animations='disabled')
+                    if tuple(map(int,tag[1:].split('.'))) >= (1,0):
+                        checked(page,'/guide/#windows-setup')
+                        img=page.locator('img[src*="windows-setup.png"]')
+                        check_image(img,int(img.get_attribute('width')))
+                        img.click()
+                        expect(page.locator('#example-view')).to_be_visible()
+                        page.keyboard.press('Escape')
+                        expect(page.locator('#example-view')).to_be_hidden()
+                        if proof:page.screenshot(path=proof/f'site-setup-{width}.png',animations='disabled')
                     if tuple(map(int,tag[1:].split('.'))) >= (0,19):
                         checked(page,'/guide/#navigate-on-a-phone-or-tablet')
                         expect(page.locator('#navigate-on-a-phone-or-tablet')).to_be_visible()

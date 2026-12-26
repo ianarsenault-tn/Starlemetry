@@ -8,7 +8,7 @@ The staging tool runs the app's map resolver with Node. It refreshes the number 
 
 The hosted guide also pulls the paired display, warning and replay instructions from the packaged user guide. When the controls or shortcuts change, refresh the matching Features links, the keyboard reference and the replay image in the gallery and guide. Run the browser check against both phone and desktop sizes. Use simulator data in public screenshots.
 
-The setup checklist and restore steps in the hosted guide are also generated from the packaged guide. Capture the PC flow at a narrow width for the guide and at full desktop size for the gallery. Use a fresh simulator profile for the atlas screenshot, then compare two synthetic profiles for the restore illustration. Keep the guide, screenshots and current release notes together when checking the preview.
+The setup checklist and restore steps in the hosted guide are also generated from the packaged guide. Capture the PC flow at a narrow width for the guide and at full desktop size for the gallery. Use a fresh simulator profile for the atlas screenshot, then compare two synthetic profiles for the restore illustration. Keep the guide, screenshots and current release notes together when checking the preview. Run the setup window check against the final installer. Compare its standard and scaled images for legibility and copy the standard image to both **docs/screenshots/windows-setup.png** and **media/windows-setup.png** in the Pages checkout. Use the same screenshot wherever a filename is shared.
 
 ## Before publication
 
@@ -25,7 +25,10 @@ python -B tools/stage_site.py --site PATH_TO_GH_PAGES_PREVIEW
 python -B checks/release_site.py --site PATH_TO_GH_PAGES_PREVIEW --preview
 python -B checks/site_history.py --site PATH_TO_GH_PAGES_PREVIEW
 python -B checks/site_preview.py --site PATH_TO_GH_PAGES_PREVIEW --proof .build/verified
+python -B checks/release_docs.py --site PATH_TO_GH_PAGES_PREVIEW --wiki PATH_TO_WIKI_PREVIEW --notes .build/verified/RELEASE.md
 ```
+
+Review the resulting GitHub release draft alongside the matching wiki release notes. The documentation check uses the current release JSON, the three final packages and checksums, GitHub links to the prospective tag, local section links and the separate wiki and site trees. It skips historical notes and external URLs. Keep the draft outside the public asset folder. Recreate it after rebuilding. Review the signing notice if the Windows signing process changes.
 
 An undated preview fails the publication check. After approval, set the actual publication date in ISO format, repeat the checks and verify the deployment branch and package checksums. These commands do not publish.
 
@@ -39,7 +42,7 @@ python -B checks/release_site.py --site PATH_TO_GH_PAGES_PREVIEW
 After release approval, publish the verified packages with their checksums, the corresponding mobile client and guides, and the reviewed website. Confirm the tag is the latest stable GitHub release and the Pages deployment serves the intended revision. Run the live check with the exact published tag, replacing the example.
 
 ```powershell
-python -B checks/release_site.py --live --expected-tag v0.13.1 --wait 900
+python -B checks/release_site.py --live --expected-tag v1.0 --wait 900
 ```
 
 The read-only **Check Starlemetry.com against the published release** workflow runs on stable release publication once present on GitHub. It allows up to 15 minutes for Pages propagation. A weekly check also catches drift between releases. Run it manually against the current stable release when needed. The check compares the published checksum files with GitHub’s asset digests. Keep release hashes out of the guide and link to the matching checksums instead. The check also follows section references across the six pages so a guide heading change cannot silently break an old link. Check the public downloads against the release checksums separately, including a clean installation and upgrade. Confirm navigation, on-site guide search, screenshots, notes, pairing and download links on phone and desktop. Record the app and Pages commits in the release log.

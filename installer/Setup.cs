@@ -41,25 +41,25 @@ internal sealed class Setup : Form {
         return 0;
     }
     Setup(string from,int pid) {
+        SuspendLayout();
         source=from;parent=pid;
         Text="Starlemetry "+Build.Release+" • Setup";
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition=FormStartPosition.CenterScreen;FormBorderStyle=FormBorderStyle.FixedDialog;
         MaximizeBox=false;BackColor=ink;ForeColor=Color.White;
-        AutoScaleDimensions=new SizeF(96,96);AutoScaleMode=AutoScaleMode.Dpi;
         ClientSize=new Size(560,340);
         Font=new Font("Segoe UI",11);
         var mark=new PictureBox{Image=Icon.ToBitmap(),SizeMode=PictureBoxSizeMode.Zoom};
         Add(mark,30,26,36,36);
-        var brand=new Label{Text="S T A R L E M E T R Y     /     "+Build.Release,
+        var brand=new Label{Text="S T A R L E M E T R Y   /   "+Build.Release,
             ForeColor=ice,Font=new Font("Consolas",11,FontStyle.Bold)};
         Add(brand,75,35,435,28);
         heading.Font=new Font("Segoe UI",20,FontStyle.Bold);
         heading.Text=Build.Patch||parent>0?"Update Starlemetry":"Install Starlemetry";
         Add(heading,27,76,504,51);
         message.ForeColor=muted;
-        message.Text="Install for your Windows account and launch from Start. Your paired devices, settings and saved flights stay on this PC.";
-        Add(message,31,141,493,78);
+        message.Text="Install for your Windows account and open Starlemetry from Start. Your pairings, settings and flights stay on this PC.";
+        Add(message,31,135,493,73);
         shortcut.Text="Add a desktop shortcut";shortcut.Checked=parent==0;
         Add(shortcut,32,211,460,32);
         Add(progress,32,224,496,8);progress.Visible=false;
@@ -70,13 +70,17 @@ internal sealed class Setup : Form {
             if(done){Launch();return;}
             await RunSetup();
         };
-        Add(later,208,266,130,46);Add(install,350,266,178,46);
+        Add(later,184,266,120,46);Add(install,316,266,212,46);
         AcceptButton=install;CancelButton=later;
+        // Set the design DPI after every control is in place, before the first layout.
+        AutoScaleDimensions=new SizeF(96,96);
+        AutoScaleMode=AutoScaleMode.Dpi;
+        ResumeLayout(true);
         FormClosing+=delegate(object o,FormClosingEventArgs e){if(busy)e.Cancel=true;};
         Shown+=async delegate{
             if(Build.Patch&&source==null){
                 install.Enabled=false;
-                message.Text="To use a patch, open Flight settings and choose Updates. For a new installation, download the full setup file.";
+                message.Text="Open Flight settings and choose Updates to use a patch. For a new installation, download the full setup file.";
                 shortcut.Visible=false;later.Text="Close";
             }else if(parent>0)await RunSetup();
         };
@@ -112,11 +116,11 @@ internal sealed class Setup : Form {
             });
             done=true;heading.Text="Ready to fly";progress.Visible=false;
             install.Text="Open Starlemetry";later.Text="Close";
-            message.Text="You can now open Starlemetry from the Start menu. Your display settings and saved flights are kept separately.";
+            message.Text="Open Starlemetry now or from the Start menu. Your settings and saved flights stay on this PC.";
         }catch(Exception error){
             heading.Text="Setup paused";progress.Visible=false;install.Text="Retry";
             message.Text=error is InvalidDataException?error.Message:
-                "Could not finish setup. Check free disk space, close Starlemetry and try again. Your saved data stays on this PC.";
+                "Check free disk space, close Starlemetry and retry. Your saved data stays on this PC.";
         }finally{busy=false;install.Enabled=later.Enabled=true;}
         if(done&&parent>0)Launch();
     }

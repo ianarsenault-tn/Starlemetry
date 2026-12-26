@@ -6,9 +6,9 @@ For your first session, open **Starlemetry** from Start or **Starlemetry.exe** i
 
 On the PC, use **Flight settings → Updates** to check for a stable release, read its notes, or turn **Check at startup** on or off. If you see an update notice, select **Review** or **Later**. Checking does not download an installer. You can continue using the installed version offline.
 
-Choose the smaller patch when offered. A full setup download includes all the models. Finish recording and disconnect before **Install & restart**. Launch the new version from Start and reconnect to the game. A remembered display uses the same browser and reconnects with controls locked. Keep its saved site data. To stay portable, update with a fresh ZIP.
+If you used 0.13.1, run **Starlemetry-Setup-x64.exe** once under the same Windows account. For later releases, choose the smaller patch in **Updates** when offered. A full setup download includes all the models. Finish recording and disconnect before **Install & restart**. Launch the new version from Start and reconnect to the game. A remembered display uses the same browser and reconnects with controls locked. Keep its saved site data. To stay portable, update with a fresh ZIP.
 
-Saved instrument layouts, paired device access and recordings stay in your Windows profile. The desktop now remembers the descent warning threshold, callout settings, automatic combat view, animation preference and collapsed navigation. Set those choices once on the new build if your older version reset them at launch.
+Saved instrument layouts, paired device access and recordings stay in your Windows profile. The desktop remembers the descent warning threshold, callout settings, automatic combat view, animation preference and collapsed navigation. Set those choices once on the new build if your older version reset them at launch.
 
 ## Set up your first flight
 

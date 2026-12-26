@@ -11,7 +11,7 @@ def digest(file):
     with file.open('rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
 
-def run(before=None, after=None, rollback=True):
+def run(before=None, after=None, rollback=True, managed=None):
     dist=DEFAULT_ARCHIVE.parent
     setup=dist/'Starlemetry-Setup-x64.exe'
     fingerprint=hashlib.sha256((ROOT/'tools/assets.sha256').read_text('utf8').encode()).hexdigest()
@@ -37,7 +37,22 @@ def run(before=None, after=None, rollback=True):
             return pointer.read_text().splitlines() if pointer.exists() else []
         original_build=before(work) if before else None
         assert not invoke(update,work/'missing',failed=True)
-        first,=invoke(setup)
+        if managed:
+            old_setup,verify=managed
+            old,=invoke(old_setup)
+            assert digest(root/old/'Starlemetry.exe')==digest(original_build/'Starlemetry.exe')
+            new,prior=invoke(update,root/old)
+            assert prior==old and old!=new
+            assert digest(root/new/'Starlemetry.exe')!=digest(root/old/'Starlemetry.exe')
+            verify(root/new/'Starlemetry.exe',False)
+            assert invoke(setup,mode='--verify-rollback')==[old,new]
+            verify(root/old/'Starlemetry.exe',True)
+            assert invoke(setup,mode='--verify-rollback')==[new,old]
+            verify(root/new/'Starlemetry.exe',False)
+            first,previous=invoke(setup)
+            assert previous==new
+        else:
+            first,=invoke(setup)
         assert (root/'Start Starlemetry.exe').is_file()
         csc=Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
         probe=work/'CheckLinks.exe'

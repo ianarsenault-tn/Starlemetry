@@ -4,7 +4,6 @@
 
 - **First flight** walks through local telemetry, the passphrase and optional mobile pairing.
 - **Back up & restore** moves flight and display settings, saved layouts, action pins and personal navigation between Windows profiles. Check the comparison, cancel or restore, and undo the last restore. Pairings and recordings stay on the original PC.
-
 - **Windows setup** adds a Start menu launcher, optional desktop shortcut and Windows uninstall entry. A portable ZIP remains available.
 - **Software updates** offers a startup notification, manual checks, patch notes and a choice of when to download and restart. Compatible patches reuse verified 3D models.
 - **Previous version** switches back to the last managed installation. Personal settings and flights stay in the Windows profile.

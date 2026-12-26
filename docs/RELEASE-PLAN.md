@@ -20,7 +20,7 @@ Refresh [Starlemetry.com](https://starlemetry.com/) with each stable release, in
 | 0.17 · Locally verified | Prioritize alerts, review flight analytics, record and replay | [Alerts and replay verification](#alerts-and-replay-verification) |
 | 0.18 · Locally verified | Guided setup, settings backup, restore and packaging refinements | [First launch and recovery verification](#first-launch-and-recovery-verification). Windows shell integration still needs an interactive test. |
 | 0.19 · Local checks passed | Faster return to a paired display, keyboard focus and compatibility checks | [Paired display and upgrade verification](#paired-display-and-upgrade-verification). Windows integration and physical devices remain separate. |
-| 1.0 | Release candidate, approved publication and live verification | Freeze candidate and hashes, check packages and public copy, secure release approval, publish matching mobile client, packages, screenshots, notes, README, wiki, website and guide, then verify live links and pairing |
+| 1.0 · Staged locally | Installer, portable build, mobile client, guides and publication | [Candidate checks and remaining work](#10-release-candidate) |
 
 ## Cockpit verification
 
@@ -266,8 +266,41 @@ CPU measures the bridge as a percentage of a single logical processor. Browser m
 
 The four phase columns show median milliseconds between mobile telemetry requests. No SDK gaps or interruptions occurred in these loopback runs. The simulated 0.19 SDK rates were 19.3–20.0 Hz. Its last three medians were 182.3, 182.1 and 182.2 ms for mining, search results and planner. The 0.13.1 Flight page lacks the adaptive landing and quantum views. The paired page spent 1.3% of main-thread time running tasks while showing Wala in quantum on both newer builds, versus 0.4% on the baseline's simpler Flight view. The Wala map measured 2.1% on both newer builds and 2.3% on the baseline. These results address polling stability and resource use under simulated load. They cannot measure game latency, graphics performance or iPhone battery use.
 
-### Remaining release checks
+## 1.0 release candidate
 
-- Exercise the complete publisher prompt, installation, Start menu, Windows app list, update handoff, restart and uninstall in an isolated interactive Windows environment. The temporary shortcut test covers the link helper only.
-- Keep real iPhone and tablet resume, device battery behavior, actual GPU load and in-game verification separate from simulations. Hands-on testing remains deferred.
-- Prepare the 1.0 candidate and corresponding wiki, README, screenshots, user guide, patch notes and Pages preview. Confirm the latest remote revisions before publishing. Leave production untouched until approval, then verify downloads, the pairing service, checksums and documentation.
+The public baseline is still v0.13.1. These results apply to the local Windows candidate and its matching mobile client. Public release requires approval. The PC installation and live services were untouched.
+
+### Frozen downloads
+
+| Windows x64 file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Starlemetry-Setup-x64.exe | 666,886,144 | `6bb107cee96fff39c3c15367cde2b5d5696fa906e9626f4037643f8b1fade0e4` |
+| Starlemetry-Windows-x64.zip | 666,761,261 | `deec98925cd6e4eb67c2366e0686f96c8a60e520c7a6c5723000de969d251462` |
+| Patch for model set `1b3f4391b707747ef13731b9e58033c72da2571e45c5ef2a75b86d4f7856c958` | 63,446,016 | `e05a6ba78c8c6e760c1514cafff69eb038aa4d67afaefcac0a8c7d179b1c68c0` |
+
+Each file has a separate checksum. The Windows executables are unsigned. The updater selects a patch only for a matching model inventory. Use full setup or a fresh portable folder for the one-time transition from 0.13.1.
+
+### Packaged and simulated checks
+
+- The Windows suite verified the ZIP, 452 models, 237 mobile map assets, 32 control animations and 205 station comparisons. The app ran with temporary profiles and the official SDK simulator. Checks covered desktop, phone and tablet layouts, changing flight modes, deliberate commands, stale data, locked reconnection, recording, indexed replay, settings recovery and simulated update choices.
+- A remembered 0.13.1 display reconnected with controls locked and no new code over local HTTPS and separately over direct WebRTC with a local Worker. The mobile build produced six public files. Wrangler dry-run succeeded. No Worker was deployed.
+- Windows setup and patch matched all 469 packaged files. A damaged model was rejected. Verified 0.19 → 1.0 → 0.19 → 1.0 with the managed versions, retaining saved layouts, navigation, a flight and a remembered display. Repeated switching exposed a Windows file replacement failure. Setup now keeps a recovery copy and bounds retries for temporary file conflicts. A blocked file, a released lock, 40 rapid replacements and repeated rollback cycles passed on the final packages.
+- Standard and scaled setup checks caught and corrected clipped version text and a crowded shortcut choice. The compiled forms passed the final layout and cancel checks. The separate setup lifecycle test used the shipping package resources with offscreen controls, temporary shortcuts, simulated registry and process calls. Installation, update handoff, launch target, canceled and approved rollback and removal passed.
+
+### Performance against earlier builds
+
+Same sustained loopback test as 0.19. The intervals are medians in milliseconds between local HTTPS requests. The CPU column measures one logical processor in the final 15-second parked window.
+
+| ZIP | Parked | Cruise | Approach | Quantum | Wala | Maximum | CPU | Working / private MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.13.1 | 182.3 | 182.3 | 182.3 | 182.3 | 182.2 | 185.8 | 0.7% | 172.7 / 121.4 |
+| 0.19 | 182.3 | 182.4 | 182.5 | 182.2 | 182.1 | 183.8 | 0.5% | 174.7 / 122.9 |
+| 1.0 | 182.5 | 183.0 | 182.6 | 182.6 | 182.5 | 185.0 | 1.8% | 174.0 / 123.1 |
+
+The 1.0 bridge started at 25.3% and used 2.0%, 1.7% and 1.8% of one core in successive parked windows. PC and paired browser main-thread activity in the third window was 2.4% and 0.4%. The paired page used 2.1% while showing Wala in quantum and 3.3% on its map. These samples were higher than 0.19. SDK readings stayed at 19.3–19.8 Hz without gaps or interruptions. The mining layer, search and planner medians were 182.5, 182.5 and 182.4 ms. The baseline had simpler mobile views. Direct WebRTC rendering and network latency are separate from this local poll interval. No physical GPU, battery or in-game results are implied.
+
+### Publication checklist
+
+- Local Pages preview `a20e8dd50e657f8775afda9209819fb3eb9bba1c` and wiki preview `c581c9d095a607a474023e4f23d8c458f222b72e` are based on public revisions `9be27c6` and `62928b2`. All six website pages, 117 section links, download fallbacks, gallery and guide search passed at 320, 390 and 1440 pixels. The release history rehearsal covered later versions, small patches, stale content and incorrect checksums. The documentation check compares the README, wiki, guide and release assets. Follow the [site procedure](RELEASE-SITE.md) for every release.
+- Keep the real Windows publisher prompt, Installed Apps integration, restart and removal on an isolated interactive Windows account separate from the test harness. Physical iPhone and tablet resume and in-game verification remain deferred.
+- After approval, recheck upstream commits, use the protected repository process, confirm package and mobile hashes and publish the matching release. Stage Pages with the actual publication date, update the wiki and verify the live downloads, pairing site, guide, release history and release-check workflow. Record the published revisions and any outstanding issues.
