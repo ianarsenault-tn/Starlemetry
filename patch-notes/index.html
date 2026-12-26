@@ -11,15 +11,15 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://starlemetry.com/patch-notes/">
 <meta property="og:url" content="https://starlemetry.com/patch-notes/">
-<meta property="og:image" content="https://starlemetry.com/media/mobile-map-wide.jpg?v=v1.0.2">
+<meta property="og:image" content="https://starlemetry.com/media/mobile-map-wide.jpg?v=v1.0.3">
 <meta property="og:image:alt" content="Wiley Flats on Wala, with nearby sites, a selected waypoint and an active quantum target on a paired tablet.">
-<link rel="icon" href="/favicon.ico?v=v1.0.2" type="image/x-icon" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
-<link rel="icon" href="/favicon-16.png?v=v1.0.2" type="image/png" sizes="16x16">
-<link rel="icon" href="/favicon-32.png?v=v1.0.2" type="image/png" sizes="32x32">
-<link rel="icon" href="/favicon.svg?v=v1.0.2" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=v1.0.2" sizes="256x256">
-<link rel="stylesheet" href="/style.css?v=1.0.2-guide1">
-<script src="/site.js?v=1.0.2-pages1" defer></script>
+<link rel="icon" href="/favicon.ico?v=v1.0.3" type="image/x-icon" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/favicon-16.png?v=v1.0.3" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon-32.png?v=v1.0.3" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=v1.0.3" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=v1.0.3" sizes="256x256">
+<link rel="stylesheet" href="/style.css?v=1.0.3-guide1">
+<script src="/site.js?v=1.0.3-pages1" defer></script>
 </head>
 <body id="top" class="subpage">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,9 +41,36 @@
 <section id="patch-notes" aria-labelledby="patch-heading">
   <p class="kicker">Release history</p>
   <h1 id="patch-heading">Patch notes</h1>
-  <article data-tag="v1.0.2" aria-labelledby="patch-title">
+  <article data-tag="v1.0.3" aria-labelledby="patch-title">
     <div class="patch-meta">
-      <h2 id="patch-title">Version 1.0.2</h2>
+      <h2 id="patch-title">Version 1.0.3</h2>
+      <time datetime="2026-12-26">26 Dec 2026</time>
+      <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v1.0.3">GitHub release</a>
+    </div>
+    <div class="patch-body">
+      <div class="changes">
+        <h3>Starlemetry 1.0.3 — More reliable Windows updates</h3>
+        <p><strong>Wait for setup to open.</strong> The installer creates its window before asking Starlemetry to close. Starting with updates launched from 1.0.3, the dashboard checks that Windows started setup and that the installer is ready. If setup exits early, Starlemetry stays open.</p>
+        <p><strong>Keep control while Windows checks the file.</strong> The dashboard shows the filename, retries a briefly locked file and prevents duplicate launches while Windows is still processing a request. You can cancel the wait. A late response cannot install a canceled or expired update.</p>
+        <p><strong>Reuse a verified download.</strong> If Show file is offered, it checks the download again and selects it in File Explorer. Dismiss any old prompt and exit Starlemetry before opening the file. A patch opened this way needs an existing managed installation and a separate Install click. Portable users can choose the full installer.</p>
+      </div>
+      <div class="map-preview">
+        <button type="button" data-enlarge="43" aria-haspopup="dialog" aria-label="Enlarge Your first flight"><img src="/media/setup-guide.png?v=v1.0.3" loading="lazy" alt="The checklist for connecting local telemetry, restoring settings or pairing a display."></button>
+        <p>The first-flight checklist in the PC dashboard.</p>
+        <a href="/guide/#update-or-uninstall">Update Starlemetry</a> &middot; <a href="/guide/#start">Get started</a> &middot; <a href="/guide/#troubleshooting">Troubleshooting</a>
+      </div>
+    </div>
+    <details class="upgrade">
+      <summary>How to update to 1.0.3</summary>
+      <p>From 1.0.2, open Flight settings → Updates → Check now and choose Download patch if offered. Finish recording and disconnect before Install &amp; restart. If setup does not open within a minute, dismiss any old prompt and use Open release for the full installer. Exit Starlemetry before running it under the same account. Show file is available for updates started in 1.0.3 or later. From 1.0 or 1.0.1, use the full installer if Preparing update stalls. To stay portable, extract the ZIP to a new folder.</p>
+      <p><a href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v1.0.3/Starlemetry-Setup-x64.exe">Download Windows setup</a> &middot; <a href="/guide/#update-or-uninstall">Update instructions</a></p>
+    </details>
+  </article>
+  <details class="previous-patch">
+    <summary>Version 1.0.2 &middot; Starlemetry 1.0.2 — A quieter Windows launch and clearer updates</summary>
+  <article data-tag="v1.0.2" aria-labelledby="patch-title-1-0-2">
+    <div class="patch-meta">
+      <h2 id="patch-title-1-0-2">Version 1.0.2</h2>
       <time datetime="2026-12-26">26 Dec 2026</time>
       <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v1.0.2">GitHub release</a>
     </div>
@@ -66,6 +93,7 @@
       <p><a href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v1.0.2/Starlemetry-Setup-x64.exe">Download Windows setup</a> &middot; <a href="/guide/#update-or-uninstall">Update instructions</a></p>
     </details>
   </article>
+  </details>
   <details class="previous-patch">
     <summary>Version 1.0.1 &middot; Starlemetry 1.0.1 — Mobile landing fix</summary>
   <article data-tag="v1.0.1" aria-labelledby="patch-title-1-0-1">
@@ -427,11 +455,11 @@
   <p>Starlemetry is an unofficial, independent companion for Star Citizen. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.</p>
 </footer>
 <dialog id="viewer" aria-label="Full-size screenshot">
-  <div class="fullscreen"><div class="lightHead"><span data-gallery-version>Version 1.0.2</span><button aria-label="Close gallery" id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="fullscreen"><div class="lightHead"><span data-gallery-version>Version 1.0.3</span><button aria-label="Close gallery" id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <img id="largeImage" alt="">
   <div class="controls"><button type="button" data-move="-1" aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <span class="counter" aria-live="polite" aria-atomic="true"><b data-count>01 / 50</b><span data-title>Combat &amp; power</span></span>
-<button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a id="original" aria-label="Open original screenshot" target="_blank" rel="noopener" href="/media/combat-power.jpg?v=v1.0.2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></svg></a></div></div>
+<button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a id="original" aria-label="Open original screenshot" target="_blank" rel="noopener" href="/media/combat-power.jpg?v=v1.0.3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></svg></a></div></div>
 </dialog>
 </body>
 </html>
