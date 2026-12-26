@@ -209,6 +209,27 @@ const shots=[
     "View only help",
     "Setup steps for enabling game controls from a paired phone.",
     "setup"
+  ],
+  [
+    "mobile-quantum",
+    "Quantum approach",
+    "Wala and the remaining travel time to Wiley Flats in landscape Flight view.",
+    "flight",
+    "png"
+  ],
+  [
+    "mobile-landing",
+    "Precision landing",
+    "Radar altitude and an advisory high descent rate warning on a phone.",
+    "flight",
+    "png"
+  ],
+  [
+    "control-pages",
+    "Control pages",
+    "Organizing Main, Docking and Industry pages for all vehicles on a phone.",
+    "controls",
+    "png"
   ]
 ];
 const one=q=>document.querySelector(q);
@@ -221,8 +242,8 @@ function reveal(image){
     image.animate([{opacity:.34,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
 }
 for(const img of all('#heroImage,#featureImage,#largeImage'))img.addEventListener('load',()=>reveal(img));
-const bundled='v0.13.1';
-const url=i=>'/media/'+shots[i][0]+'.jpg?v='+bundled;
+const bundled='v0.15';
+const url=i=>'/media/'+shots[i][0]+'.'+(shots[i][4]||'jpg')+'?v='+bundled;
 const hero=one('#heroImage');
 const gallery=one('.gallery');
 let current=0,feature=1;
@@ -362,7 +383,7 @@ window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout
 async function latest(){
   const repo='ianarsenault-tn/Starlemetry';
   const root='https://github.com/'+repo+'/releases/';
-  const filename='Starlemetry-Windows-x64.zip';
+  const setup='Starlemetry-Setup-x64.exe',portable='Starlemetry-Windows-x64.zip';
   const r=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',
     {credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5500)});
   if(!r.ok)return;
@@ -370,14 +391,20 @@ async function latest(){
   if(entry.draft||entry.prerelease||!entry.published_at||!/^v[0-9]+[.][0-9]+([.][0-9]+)?$/.test(tag))return;
   if(tag.localeCompare(bundled,'en',{numeric:true})<0)return;
   const asset=name=>entry.assets.find(x=>x.name===name&&x.state==='uploaded'&&x.size>0);
-  const win=asset(filename),checksum=asset(filename+'.sha256');
-  const path=root+'download/'+tag+'/'+filename;
-  if(win?.browser_download_url!==path || checksum?.browser_download_url!==path+'.sha256')return;
-  all('[data-zip]').forEach(a=>a.href=path);
+  // Switch only when both installation methods and both checksums belong to this release.
+  const path=root+'download/'+tag+'/';
+  for(const name of [setup,portable]){
+    if(asset(name)?.browser_download_url!==path+name||
+       asset(name+'.sha256')?.browser_download_url!==path+name+'.sha256')return;
+  }
+  for(const [selector,name] of [['setup',setup],['zip',portable]]){
+    all('[data-'+selector+']').forEach(a=>a.href=path+name);
+    all('[data-'+selector+'-checksum]').forEach(a=>a.href=path+name+'.sha256');
+  }
   // Link newer releases to GitHub until the local patch notes catch up.
   all('[data-release]').forEach(a=>a.href=tag===bundled?'/patch-notes/':root+'tag/'+tag);
   all('[data-version]').forEach(x=>x.textContent='Version '+tag.slice(1));
-  all('[data-size]').forEach(x=>x.textContent=Math.round(win.size/1048576)+' MiB');
-  all('[data-checksum]').forEach(a=>a.href=path+'.sha256');
+  all('[data-size]').forEach(x=>x.textContent=Math.round(asset(setup).size/1048576)+' MiB');
+  all('[data-zip-size]').forEach(x=>x.textContent=Math.round(asset(portable).size/1048576)+' MiB');
 }
-if(one('[data-zip]') && location.protocol==='https:')latest().catch(()=>{});
+if(one('[data-setup]') && location.protocol==='https:')latest().catch(()=>{});

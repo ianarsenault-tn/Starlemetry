@@ -11,15 +11,15 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://starlemetry.com/patch-notes/">
 <meta property="og:url" content="https://starlemetry.com/patch-notes/">
-<meta property="og:image" content="https://starlemetry.com/media/mobile-map-wide.jpg?v=v0.13.1">
+<meta property="og:image" content="https://starlemetry.com/media/mobile-map-wide.jpg?v=v0.15">
 <meta property="og:image:alt" content="Wiley Flats on Wala, with nearby sites, a selected waypoint and an active quantum target on a paired tablet.">
-<link rel="icon" href="/favicon.ico?v=v0.13.1" type="image/x-icon" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
-<link rel="icon" href="/favicon-16.png?v=v0.13.1" type="image/png" sizes="16x16">
-<link rel="icon" href="/favicon-32.png?v=v0.13.1" type="image/png" sizes="32x32">
-<link rel="icon" href="/favicon.svg?v=v0.13.1" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=v0.13.1" sizes="256x256">
-<link rel="stylesheet" href="/style.css?v=0.13.1-guide1">
-<script src="/site.js?v=0.13.1-pages1" defer></script>
+<link rel="icon" href="/favicon.ico?v=v0.15" type="image/x-icon" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/favicon-16.png?v=v0.15" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon-32.png?v=v0.15" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=v0.15" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=v0.15" sizes="256x256">
+<link rel="stylesheet" href="/style.css?v=0.15-guide1">
+<script src="/site.js?v=0.15-pages1" defer></script>
 </head>
 <body id="top" class="subpage">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,9 +41,36 @@
 <section id="patch-notes" aria-labelledby="patch-heading">
   <p class="kicker">Release history</p>
   <h1 id="patch-heading">Patch notes</h1>
-  <article data-tag="v0.13.1" aria-labelledby="patch-title">
+  <article data-tag="v0.15" aria-labelledby="patch-title">
     <div class="patch-meta">
-      <h2 id="patch-title">Version 0.13.1</h2>
+      <h2 id="patch-title">Version 0.15</h2>
+      <span data-release-preview>Unpublished preview</span>
+      <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.15">GitHub release</a>
+    </div>
+    <div class="patch-body">
+      <div class="changes">
+        <h3>Build your own cockpit</h3>
+        <p><strong>Organize your controls.</strong> Keep up to six pages per vehicle. Move a button between pages, start with a template or import a layout from a friend. Review the assignments before saving. Updates from another display lock your controls.</p>
+        <p><strong>Follow your flight.</strong> On a paired phone or tablet, Flight can show a 3D destination during quantum travel and switch to precision landing on approach. Tap Auto to lock a view, adjust warnings or keep a supported screen awake.</p>
+        <p><strong>Install once.</strong> Windows setup adds a Start menu entry. Review a new release at startup or check Flight settings → Updates. Choose a smaller patch when your installed models match. The portable ZIP is still available.</p>
+      </div>
+      <div class="map-preview">
+        <button type="button" data-enlarge="35" aria-haspopup="dialog" aria-label="Enlarge Quantum approach"><img src="/media/mobile-quantum.png?v=v0.15" loading="lazy" alt="Wala and the remaining travel time to Wiley Flats in landscape Flight view."></button>
+        <p>A jump to Wiley Flats shows its parent moon, Wala. This example uses simulated telemetry.</p>
+        <a href="/guide/#organize-control-pages">Organize pages</a> &middot; <a href="/guide/#navigate-on-a-phone-or-tablet">Mobile Flight</a>
+      </div>
+    </div>
+    <details class="upgrade">
+      <summary>How to update to 0.15</summary>
+      <p>Save your flight, choose Exit and run setup once with the same Windows account. Launch Starlemetry from Start. Check your settings and flights before retiring the old folder. Reload the paired display in its original browser and keep its site data. Controls reconnect locked.</p>
+      <p><a href="https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.15/Starlemetry-Setup-x64.exe">Download Windows setup</a> &middot; <a href="/guide/#update-or-uninstall">Update instructions</a></p>
+    </details>
+  </article>
+  <details class="previous-patch">
+    <summary>Version 0.13.1 &middot; Reconnect your phone and load maps faster</summary>
+  <article data-tag="v0.13.1" aria-labelledby="patch-title-0-13-1">
+    <div class="patch-meta">
+      <h2 id="patch-title-0-13-1">Version 0.13.1</h2>
       <time datetime="2026-12-26">26 Dec 2026</time>
       <a href="https://github.com/ianarsenault-tn/Starlemetry/releases">All releases <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
     </div>
@@ -66,6 +93,7 @@
       <p>Keep the dashboard open and reload <a href="https://mfd.starlemetry.com/">mfd.starlemetry.com</a> in the same browser on your phone. Keep your site data. <a href="https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.13.1">Release and checksum</a></p>
     </details>
   </article>
+  </details>
   <details class="previous-patch">
     <summary>Version 0.13 &middot; Mobile Star Map</summary>
   <article data-tag="v0.13" aria-labelledby="patch-title-013">
@@ -339,11 +367,11 @@
   <p>Starlemetry is an unofficial, independent companion for Star Citizen. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.</p>
 </footer>
 <dialog id="viewer" aria-label="Full-size screenshot">
-  <div class="fullscreen"><div class="lightHead"><span data-gallery-version>Version 0.13.1</span><button aria-label="Close gallery" id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="fullscreen"><div class="lightHead"><span data-gallery-version>Version 0.15</span><button aria-label="Close gallery" id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <img id="largeImage" alt="">
   <div class="controls"><button type="button" data-move="-1" aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<span class="counter" aria-live="polite" aria-atomic="true"><b data-count>01 / 35</b><span data-title>Combat &amp; power</span></span>
-<button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a id="original" aria-label="Open original screenshot" target="_blank" rel="noopener" href="/media/combat-power.jpg?v=v0.13.1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></svg></a></div></div>
+<span class="counter" aria-live="polite" aria-atomic="true"><b data-count>01 / 38</b><span data-title>Combat &amp; power</span></span>
+<button type="button" data-move="1" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a id="original" aria-label="Open original screenshot" target="_blank" rel="noopener" href="/media/combat-power.jpg?v=v0.15"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></svg></a></div></div>
 </dialog>
 </body>
 </html>
