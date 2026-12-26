@@ -19,7 +19,7 @@ Refresh [Starlemetry.com](https://starlemetry.com/) with each stable release, in
 | 0.16 · Locally verified | Save favorites, plan advisory multi-stop routes and sync personal waypoints. Expand the [POI directory and mining overlay](MAP-EXPANSION.md) | [Navigation verification](#navigation-verification) and [mining and station revision](#mining-and-station-revision) |
 | 0.17 · Locally verified | Prioritize alerts, review flight analytics, record and replay | [Alerts and replay verification](#alerts-and-replay-verification) |
 | 0.18 · Locally verified | Guided setup, settings backup, restore and packaging refinements | [First launch and recovery verification](#first-launch-and-recovery-verification). Windows shell integration still needs an interactive test. |
-| 0.19 | Resolve release blockers, improve accessibility and performance | Repeat the pairing and gameplay matrix, review privacy and compatibility, measure CPU, memory and telemetry cadence and document open issues |
+| 0.19 · Local checks passed | Faster return to a paired display, keyboard focus and compatibility checks | [Paired display and upgrade verification](#paired-display-and-upgrade-verification). Windows integration and physical devices remain separate. |
 | 1.0 | Release candidate, approved publication and live verification | Freeze candidate and hashes, check packages and public copy, secure release approval, publish matching mobile client, packages, screenshots, notes, README, wiki, website and guide, then verify live links and pairing |
 
 ## Cockpit verification
@@ -229,3 +229,45 @@ A second run used **--parked-only --resources** in reverse order. It sampled the
 | 0.13.1 | 20.9% | 0.3% | 182.3 ms | 169.7 MiB |
 
 The installer verification path leaves the registry and Start menu untouched. Actual Windows integration, browser and GPU profiling under sustained load, physical devices and in-game behavior remain open. No app restart, live deployment or public release was performed.
+
+## Paired display and upgrade verification
+
+**0.19** is a local development package. The installed copy, Windows settings and public services stayed unchanged.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows ZIP | 666,761,302 | dc3d22e86ccd56f1fbfd3c9442c94e12a627bce40082c3ad305135b822f84451 |
+| Setup | 666,885,632 | bae4b68d1a77a1ec6214c6d75d2b123c97bc6ce1b1c404edab46105531bcfe1f |
+| Patch | 63,445,504 | efb6d7c1f942fb514941c8dc138939683c855cdaf34d556fd9f33ddee14b371c |
+
+- **Returning to a paired display.** Both phone transports cancel the five-second background wait on foregrounding. If a read is in flight, the display discards that reading and asks again after completion. The delayed-response fixture verified one outstanding read and a single polling loop. The trigger test verified one send on a busy response. Chrome and Playwright WebKit both requested a fresh local sample within the 1.2-second test window, with controls locked and no action sent. This used a synthetic visibility event and a responsive simulator. A suspended browser, a connection timeout or rejoining the PC can still take longer.
+- **Controls and privacy.** The desktop opens Edit layout at the layout selector. Saving or cancelling moves focus to the MFD dialog. With reduced motion enabled, the simulated vehicle, combat and flight panels passed horizontal overflow and basic control label checks at 320 × 640, 390 × 844, 844 × 390 and 768 × 1024. The offline phone requested only local resources. The paired interface denied access to settings, export, restore, updater, recordings and diagnostics. The direct pairing test used a local Worker emulator and checked invitation rotation, permissions, link loss, reconnect and legacy compatibility.
+- **Packaged application.** The Windows suite passed all 452 model checks, 237 mobile map assets, 32 globe animation tracks, 205 station transfers, flight transitions, layout edits, warning settings, backup recovery, updater prompts and recording tests. The 72,000-sample replay indexed in 0.5 seconds in this run. The separate updater suite covered version selection, asset URLs, patch fallback and file integrity.
+- **Upgrades.** From 0.13.1 and 0.18, verify-only setup and patch, rollback, reactivation and cleanup preserved unrelated files. All 469 installed files matched the ZIP. Both upgrades retained a remembered local HTTPS display, recording, instruments, pins and preferences across relaunch. The 0.18 fixture also preserved a bookmark, multi-page preset, favorites and route order. The separate local WebRTC upgrade from 0.13.1 rejoined locked without a code after a settings restore. The actual Windows shortcut helper created and removed temporary links with the correct target, working folder and rollback argument, leaving unrelated shortcuts intact.
+- **Website.** Local Pages preview **a3d2bea980a69ff701fa3896cbf2467cd94738d9** includes the new recovery guidance and cumulative notes. All six routes passed at 1440, 390 and 320 pixels. The site check validated 117 section links. A renamed guide heading, stale instructions, broken download targets and incomplete releases were covered by negative tests. All 45 guide images decoded at the declared resolution. The browser check now waits for the visible chapter's lazy image before decoding it.
+
+### Sustained performance comparison
+
+Measured each verified Windows ZIP on the same PC with Chrome, simulated SDK data and a foreground HTTPS display. The 0.13.1 and 0.18 runs preceded the 0.19 run. The setup dialogs were closed on both displays. After an initial five seconds and another twelve seconds of warm-up, each run sampled three parked windows, cruise, approach, quantum and the Wala map for 15 seconds each. The final three mining and trip views ran for five seconds each on the builds that support them.
+
+| ZIP | Initial CPU | Parked CPU, three windows | Parked working set, MiB | Parked median intervals, ms | PC / phone main thread, third window |
+| --- | ---: | --- | --- | --- | --- |
+| 0.13.1 | 24.4% | 2.2%, 1.6%, 0.7% | 171.8, 173.1, 172.7 | 182.3, 182.3, 182.3 | 1.7% / 0.4% |
+| 0.18 | 22.2% | 3.0%, 2.1%, 1.2% | 176.2, 173.2, 173.7 | 183.0, 182.6, 182.6 | 2.4% / 0.4% |
+| 0.19 | 25.0% | 1.7%, 1.5%, 0.5% | 173.0, 174.8, 174.7 | 182.3, 182.3, 182.3 | 1.4% / 0.3% |
+
+CPU measures the bridge as a percentage of a single logical processor. Browser main-thread figures are the share of elapsed time spent running tasks in each Chrome page. The initial CPU spike settled in all three builds. The third 0.19 window used 2.0 MiB more working memory than the baseline and 1.0 MiB more than 0.18. Its private memory was 122.9 MiB, compared with 121.4 and 122.1 MiB respectively. Run order, background load and runtime warm-up can affect these small differences.
+
+| ZIP | Cruise | Approach | Quantum | Wala | Largest interval across all views |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.13.1 | 182.3 | 182.3 | 182.3 | 182.2 | 185.8 |
+| 0.18 | 182.6 | 182.5 | 182.2 | 182.1 | 186.5 |
+| 0.19 | 182.4 | 182.5 | 182.2 | 182.1 | 183.8 |
+
+The four phase columns show median milliseconds between mobile telemetry requests. No SDK gaps or interruptions occurred in these loopback runs. The simulated 0.19 SDK rates were 19.3–20.0 Hz. Its last three medians were 182.3, 182.1 and 182.2 ms for mining, search results and planner. The 0.13.1 Flight page lacks the adaptive landing and quantum views. The paired page spent 1.3% of main-thread time running tasks while showing Wala in quantum on both newer builds, versus 0.4% on the baseline's simpler Flight view. The Wala map measured 2.1% on both newer builds and 2.3% on the baseline. These results address polling stability and resource use under simulated load. They cannot measure game latency, graphics performance or iPhone battery use.
+
+### Remaining release checks
+
+- Exercise the complete publisher prompt, installation, Start menu, Windows app list, update handoff, restart and uninstall in an isolated interactive Windows environment. The temporary shortcut test covers the link helper only.
+- Keep real iPhone and tablet resume, device battery behavior, actual GPU load and in-game verification separate from simulations. Hands-on testing remains deferred.
+- Prepare the 1.0 candidate and corresponding wiki, README, screenshots, user guide, patch notes and Pages preview. Confirm the latest remote revisions before publishing. Leave production untouched until approval, then verify downloads, the pairing service, checksums and documentation.

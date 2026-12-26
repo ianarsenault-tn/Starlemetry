@@ -67,6 +67,11 @@ def test(base,tmp):
     rejected(lambda:validate(lambda r:read(r).replace('Clear layer','outdated text'),c,assets),'check mining')
     rejected(lambda:validate(lambda r:read(r).replace('Shift+B','outdated text'),c,assets),'check replay')
     rejected(lambda:validate(lambda r:read(r).replace('Review previous settings','outdated text'),c,assets),'check backup')
+    rejected(lambda:validate(lambda r:read(r).replace('the display requests fresh readings','outdated text'),c,assets),'check paired display recovery')
+    rejected(lambda:validate(lambda r:read(r).replace('/guide/#navigate-on-a-phone-or-tablet','/guide/'),c,assets),'missing paired recovery link')
+    # Simulate a renamed anchor even when the chapter, guide and version still exist.
+    rejected(lambda:validate(lambda r:read(r).replace('id="organize-control-pages"','id="renamed"'),c,assets),
+             'missing or ambiguous section /guide/#organize-control-pages')
     rejected(lambda:check_digest(ZIP,'sha256:'+'a'*64,'a'*64+'  '+SETUP),'filename')
     rejected(lambda:check_digest(ZIP,'sha256:'+'b'*64,'a'*64+'  '+ZIP),'digest')
     print('PASS replacement of unpublished preview, stable and patch archives, repeated builds, rollback, stale guide and checksum failures')

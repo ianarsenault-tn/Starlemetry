@@ -169,7 +169,8 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
   }
   const active=()=>edit?.slots??pagesOf(model)[position(model)].slots;
   const idOf=s=>/^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/.test(s?.shipClass||'')?s.shipClass:shared;
-  const freshFrame=()=>frame?.status==='online'&&(replaying()||performance.now()-fresh<=2000);
+  let waitingForDisplay=false;
+  const freshFrame=()=>!waitingForDisplay&&frame?.status==='online'&&(replaying()||performance.now()-fresh<=2000);
   function state(){
     if(document.hidden||replaying()||!controls||!token||flight||api.mapOpen||opening)return 'locked';
     if(!freshFrame())return 'offline';
@@ -509,7 +510,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
   }
   function sync(force=false){
     if(!panel.open||api.mapOpen||opening)return;
-    const next=state(),ship=freshFrame()?idOf(frame):shared;
+    const next=state(),ship=waitingForDisplay?model:freshFrame()?idOf(frame):shared;
     if(!force&&next===context&&ship===model)return;
     context=next;model=ship;lock();
     if(edit){paint('Editing the selected layout. Save or cancel before controlling the vehicle.');return}
@@ -522,6 +523,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
     if(linked())discover(false);
   }
   function observe(s){
+    if(remote&&!document.hidden)waitingForDisplay=false;
     const changedAccess=remote&&typeof s.controls==='boolean'&&
       (s.controls!==controls||accessVersion!==undefined&&accessVersion!==s.accessVersion);
     if(remote&&typeof s.controls==='boolean'){
@@ -636,6 +638,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
       options.push(new Option(ship.replaceAll('_',' '),ship));
     el('Scope').replaceChildren(...options);
     draft(layouts[model]?model:shared,position(model));
+    el('Scope').focus();
   };
   el('Default').onclick=()=>{
     edit.pages=structuredClone(edit.ship===shared?baseline():layouts[shared]??baseline());
@@ -661,6 +664,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
       presetsSaved=Array.from(new Set([...presetsSaved,ship])).filter(s=>s!==shared&&(s!==ship||!inherit)).sort();
       if(ship===model||ship===shared&&!layouts[model])memory.set(model,page);
       sync(true);
+      panel.focus();
       const message=inherit?'Layout reset.':'Layout saved · '+(ship===shared?'All vehicles':ship.replaceAll('_',' '));
       savedMessage=message;say(message,'accepted');
       feedback=setTimeout(()=>{
@@ -690,6 +694,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
   function cancel(){
     if(saving)return;
     edit=null;moving=null;owner=null;sync(true);
+    panel.focus();
   }
   el('Cancel').onclick=cancel;
   panel.oncancel=e=>{
@@ -706,7 +711,11 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
     if(el('Pages').open)el('Pages').close();
     edit=null;moving=null;ready=false;owner=null;reading++;
   });
-  document.addEventListener('visibilitychange',()=>{if(panel.open)sync(true)});
+  document.addEventListener('visibilitychange',()=>{
+    if(!panel.open)return;
+    if(remote&&document.hidden)waitingForDisplay=true;
+    sync(true);
+  });
   window.addEventListener('pagehide',lock);
   if(remote)show('Close',false);
   async function open(view){
@@ -716,7 +725,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,plans=false
     sync(true);
     panel.scrollTop=0;
     clearInterval(monitor);
-    monitor=setInterval(()=>{if(!api.mapOpen){sync();checkLayout();if(!freshFrame())readings()}},400);
+    monitor=setInterval(()=>{if(!document.hidden&&!api.mapOpen){sync();checkLayout();if(!freshFrame())readings()}},400);
     await readingTask;
   }
   let readingTask;

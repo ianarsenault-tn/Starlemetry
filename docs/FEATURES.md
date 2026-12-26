@@ -18,6 +18,7 @@
 ## Touch controls and identity
 
 - **Instrument bar** switches between Flight, MFD, Combat, Star map and the PC Action Deck. Collapse it with the chevron. The phone's Flight view enlarges speed, heading, altitude and vehicle gauges.
+- **Paired display recovery** requests fresh telemetry when you return to the browser. Controls stay locked until you deliberately link them again.
 - **MFD workspaces** support up to six named pages with 12 controls each. Start with a template, drag to rearrange or move buttons between pages by touch. Save a preset by vehicle or use a shared default.
 - **Layout sharing** exports a JSON file of button and page settings. Preview the actual actions before applying an import. Conflicting saves keep your draft open.
 - **Device permissions** can change without unpairing. Tap **View only** for help or open **Flight settings → Sharing on** on the PC to manage controls. Turning access off immediately locks the paired device.

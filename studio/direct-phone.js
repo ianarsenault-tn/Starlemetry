@@ -30,7 +30,8 @@
     note.textContent='Open the QR code in an up-to-date Safari or Chrome browser with WebRTC enabled.';
     return;
   }
-  let display,channel,session,stop,again,pollTimer,turn=0,failures=0,serial=0,finished=false;
+  const polling=mobilePolling();
+  let display,channel,session,stop,again,turn=0,failures=0,serial=0,finished=false;
   const calls=new Map();
   const recovery=$('Recovery');
   function forgetSaved(){
@@ -75,7 +76,7 @@
     return result.value;
   }
   function drop(){
-    turn++;clearTimeout(again);clearTimeout(pollTimer);
+    turn++;clearTimeout(again);polling.stop();
     stop?.();stop=null;channel=null;session=null;
     for(const call of calls.values()){clearTimeout(call.timer);call.reject(Error())}
     calls.clear();
@@ -87,15 +88,15 @@
     progress('Waiting for your PC','Open Starlemetry on the PC. Keep both devices on the same Wi-Fi and allow local network access.');
     if(!document.hidden)again=setTimeout(connect,Math.min(20000,1500*2**Math.min(4,failures++)));
   }
-  async function poll(epoch){
-    if(epoch!==turn)return;
+  async function poll(epoch,current){
+    if(epoch!==turn)return null;
     try{
       const result=await request(display.wantsNavigation?'navigation':'vehicle',null,session.token);
-      if(epoch!==turn)return;
-      if(result.status!==200){offline();return}
-      display.observe(result.value);
-      pollTimer=setTimeout(()=>poll(epoch),document.hidden?5000:180);
-    }catch{if(epoch===turn)offline()}
+      if(epoch!==turn)return null;
+      if(result.status!==200){offline();return null}
+      if(current())display.observe(result.value);
+      return 180;
+    }catch{if(epoch===turn)offline();return null}
   }
   async function login(){
     const epoch=turn,resuming=!!device.credential;
@@ -127,7 +128,7 @@
       failures=0;code.value='';recovery.hidden=true;$('Pairing').hidden=true;
       if(display)await display.reconnect(session);
       else{display=setupMfd({...session,remote:true,transport});display.open()}
-      poll(epoch);
+      if(epoch===turn)polling.start(current=>poll(epoch,current));
     }catch{if(epoch===turn)offline()}
     finally{join.disabled=false}
   }

@@ -22,7 +22,7 @@ html = html.replace('</main>', '<div hidden id="mfRecovery"><button class="mfPri
 html = html.replace('<title>', '<link rel="icon" href="/mark.svg"><meta name="robots" content="noindex"><title>')
 html = html.replace('<small>Starlemetry / Touch MFD</small>', '<header><img width="42" height="42" src="/mark.svg" alt=""><small>Starlemetry / Touch MFD</small></header>')
 js = '\n;\n'.join(read(name+'.js') for name in
-    ('action-info', 'mfd.icons', 'mfd.combat', 'switcher', 'flight', 'mfd.adaptive', 'mfd.workspace', 'mfd', 'direct', 'direct-phone'))
+    ('action-info', 'mfd.icons', 'mfd.combat', 'switcher', 'flight', 'mfd.adaptive', 'mfd.workspace', 'mfd', 'mfd.poll', 'direct', 'direct-phone'))
 assert '<script src="/app.js">' in html and 'id="mfd"' in html
 (out/'index.html').write_text(html, encoding='utf8')
 generated=set()

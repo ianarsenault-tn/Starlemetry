@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
 import hashlib, json, re, sys, time
+from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -82,9 +83,16 @@ def validate(get,version,assets,*,preview=False):
     for name in files:
         require(assets.get(name) and assets.get(name+'.sha256'),'Missing download or checksum for '+name)
     errors=[]
+    targets={}
+    anchors=set()
     for route in ROUTES:
         src=get(route)
         page=Page(src)
+        targets[route]=[node['id'] for node in page.where('id')]
+        for node in page.where('href'):
+            dest=urlsplit(urljoin(SITE+route,node['href']))
+            if dest.netloc==urlsplit(SITE).netloc and dest.fragment and dest.path in ROUTES:
+                anchors.add((route,dest.path,unquote(dest.fragment)))
         require(preview or 'data-release-preview' not in src,'Preview has no approved release date')
         def check(condition,message):
             if not condition:errors.append(route+' '+message)
@@ -121,6 +129,9 @@ def validate(get,version,assets,*,preview=False):
                 check(all(s in src for s in ['id="set-up-your-first-flight"', 'id="back-up-and-restore-settings"',
                       'Review previous settings','Restore &amp; reload','settings-backup-narrow.png','setup-guide-narrow.png','setup-atlas.jpg']),
                       'check backup and first flight instructions')
+            if tuple(map(int,version.split('.'))) >= (0,19):
+                check('the display requests fresh readings' in src and 'link controls again' in src and
+                      'id="navigate-on-a-phone-or-tablet"' in src,'check paired display recovery')
         elif route=='/features/' and tuple(map(int,version.split('.'))) >= (0,16):
             check('/guide/#find-mining-areas' in src,'missing mining reference link')
             if tuple(map(int,version.split('.'))) >= (0,17):
@@ -129,6 +140,8 @@ def validate(get,version,assets,*,preview=False):
             if tuple(map(int,version.split('.'))) >= (0,18):
                 check('/guide/#set-up-your-first-flight' in src and '/guide/#back-up-and-restore-settings' in src,
                       'missing setup and backup links')
+            if tuple(map(int,version.split('.'))) >= (0,19):
+                check('/guide/#navigate-on-a-phone-or-tablet' in src,'missing paired recovery link')
         if route not in ('/patch-notes/','/guide/'):
             labels=re.findall(r'>Version ('+VERSION+r')<',src)
             check(labels and all(label==version for label in labels),'version labels')
@@ -156,11 +169,16 @@ def validate(get,version,assets,*,preview=False):
                     check(base+name in links and base+name+'.sha256' in links,'download or checksum missing for '+name)
         if route in ('/','/screenshots/','/features/','/patch-notes/'):
             check(f'data-gallery-version>{expected}<' in src,'gallery release')
+    # A valid download does not guarantee that its setup instructions still open.
+    for origin,path,anchor in sorted(anchors):
+        if targets[path].count(anchor)!=1:
+            errors.append(f'{origin} missing or ambiguous section {path}#{anchor}')
     js=get('/site.js')
     if "const bundled='"+tag+"'" not in js:errors.append('/site.js stale offline download or gallery version')
     if SETUP in files and SETUP not in js:errors.append('/site.js update the dynamic download to support setup')
     require(not errors,'\n'.join(errors))
-    print('PASS',tag,'all six pages, static downloads, checksums, guide, gallery, latest notes and cache versions')
+    print('PASS',tag,'all six pages, static downloads, checksums, guide, gallery, latest notes and cache versions,',
+          len(anchors),'section links')
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

@@ -1,0 +1,62 @@
+{
+  "title": "Return to your cockpit",
+  "changes": [
+    [
+      "Resume on a phone or tablet",
+      "Returning from another app requests fresh telemetry and discards delayed readings. Controls stay locked until you link them again. Keyboard focus now follows the layout editor as you enter and leave it."
+    ],
+    [
+      "Get ready for flight",
+      "Choose Get started on a new PC profile to connect Star Citizen and pair a display. Reopen the checklist from Flight settings → Devices."
+    ],
+    [
+      "Keep your layouts",
+      "Save your settings, control pages, pins and trip plan in a file. Compare before restoring and undo the last restore. Credentials and recordings stay on the original PC."
+    ],
+    [
+      "Mark a moment",
+      "Press Shift+B or choose Mark during recording. Save up to 64 bookmarks per flight. Open Flight debrief in replay to select a bookmark, a peak reading or a touchdown."
+    ],
+    [
+      "Prioritize flight warnings",
+      "Incoming missiles appear first. Choose whether to show minor system warnings on the PC and each paired Flight display."
+    ],
+    [
+      "Keep a personal flight plan",
+      "Save up to 64 places, star favorites and order up to 12 stops. Set a waypoint on the PC or a paired display. You decide when to move to the next stop and set your actual course in Star Citizen."
+    ],
+    [
+      "Find mining areas",
+      "Filter selected reports for 22 materials across 25 worlds and five belts. Scan in game to confirm deposits. At Levski, find floor and service notes for 11 destinations, including the refinery."
+    ],
+    [
+      "Use your phone in flight",
+      "Follow your approach or jump on a paired display. Lock a view, adjust warnings and build up to six control pages for each vehicle."
+    ],
+    [
+      "Install once",
+      "Windows setup adds a Start menu entry. Review a new release at startup or check Flight settings → Updates. Choose a smaller patch when your installed models match. The portable ZIP is still available."
+    ]
+  ],
+  "image": "settings-backup",
+  "caption": "Compare settings before replacing your cockpit layouts and saved destinations. This example uses an isolated simulator profile.",
+  "links": [
+    [
+      "Set up a flight",
+      "set-up-your-first-flight"
+    ],
+    [
+      "Move settings",
+      "back-up-and-restore-settings"
+    ],
+    [
+      "Review a flight",
+      "bookmark-and-review-a-flight"
+    ],
+    [
+      "Flight warnings",
+      "choose-flight-warnings"
+    ]
+  ],
+  "upgrade": "Save your flight, choose Exit and run setup once with the same Windows account. Launch Starlemetry from Start. Check your settings and flights before retiring the old folder. Reload the paired display in its original browser and keep its site data. Controls reconnect locked."
+}

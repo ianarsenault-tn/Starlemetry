@@ -37,7 +37,17 @@ def bridge_cost(app):
         raise ctypes.WinError(ctypes.get_last_error())
     return time.perf_counter(),(times[2].value+times[3].value)/1e7,info.working/2**20,info.private/2**20
 
-def measure(browser,archive,resources=False,parked=False):
+def browser_metrics(client):
+    # TaskDuration is main-thread time for this target, not total browser CPU.
+    return {item['name']:item['value'] for item in client.send('Performance.getMetrics')['metrics']}
+
+def renderer_summary(before,after):
+    elapsed=after['Timestamp']-before['Timestamp']
+    tasks=100*(after['TaskDuration']-before['TaskDuration'])/elapsed
+    heap=after['JSHeapUsedSize']/2**20
+    return f'{tasks:.1f}% busy {heap:.1f} MiB JS'
+
+def measure(browser,archive,resources=False,parked=False,sustained=False):
     version=archive.parent.name
     with extracted_build() as tmp,patch.dict(os.environ,TEMP=tmp,TMP=tmp,
             DOTNET_BUNDLE_EXTRACT_BASE_DIR=str(Path(tmp)/'runtime')):
@@ -87,12 +97,27 @@ def measure(browser,archive,resources=False,parked=False):
             phone.tap('#mfJoin')
             expect(phone.locator('#mfShip')).to_contain_text('Light freighter')
             assert not phone.evaluate('document.hidden')
-            def sample(mode):
+            renderers=[]
+            if sustained:
+                resources=True
+                # Return to the normal cockpit rather than leaving the pairing
+                # dialogs covering the flight display during extended profiling.
+                for _ in range(3):
+                    if not desktop.locator('dialog[open]').count():break
+                    desktop.keyboard.press('Escape')
+                expect(desktop.locator('dialog[open]')).to_have_count(0)
+                for page in (desktop,phone):
+                    assert not page.evaluate("document.hidden")
+                    c=page.context.new_cdp_session(page)
+                    c.send('Performance.enable')
+                    renderers.append(c)
+            def sample(mode,duration=5000):
                 phone.wait_for_timeout(850)
+                before=[browser_metrics(c) for c in renderers]
                 if resources:
                     start,cpu,_,_=bridge_cost(app)
                 phone.evaluate('samples.length=0')
-                phone.wait_for_timeout(5000)
+                phone.wait_for_timeout(duration)
                 times=phone.evaluate('samples.slice()')
                 spans=sorted(b-a for a,b in zip(times,times[1:]))
                 assert len(spans)>=3 and not errors,(mode,errors,len(spans))
@@ -105,9 +130,15 @@ def measure(browser,archive,resources=False,parked=False):
                         return {hz,interruptions,gaps};
                     }''')
                     detail=f'bridge CPU {100*(now-cpu)/(end-start):.1f}% of one core, working {working:.1f} MiB, private {private:.1f} MiB, SDK {reading}'
+                    if sustained:
+                        assert reading['hz'] and reading['gaps']==0 and reading['interruptions']==0,reading
+                        detail+=' PC / MFD '+' / '.join(renderer_summary(b,browser_metrics(c)) for b,c in zip(before,renderers))
                 print(version,mode,'n',len(spans),'median',round(statistics.median(spans),1),
                       'ms, max',round(max(spans),1),'ms',detail,flush=True)
             sample('MFD parked')
+            if sustained:
+                phone.wait_for_timeout(12000)
+                for i in range(3):sample('Parked '+str(i+1),15000)
             if parked:
                 phone.wait_for_timeout(12000)
                 sample('MFD settled')
@@ -115,19 +146,19 @@ def measure(browser,archive,resources=False,parked=False):
                 return
             phone.tap('#mfd [data-screen=flight]')
             phase('cruise')
-            sample('Flight cruise')
+            sample('Flight cruise',15000 if sustained else 5000)
             phase('low')
             if phone.locator('#mfMode').count():expect(phone.locator('#mfLanding')).to_be_visible()
-            sample('Flight approach')
+            sample('Flight approach',15000 if sustained else 5000)
             phase('wiley')
             if phone.locator('#mfMode').count():
                 expect(phone.locator('#mfVista')).to_have_attribute('data-model','Wala',timeout=18000)
-            sample('Flight quantum')
+            sample('Flight quantum',15000 if sustained else 5000)
             phone.tap('#mfd [data-screen=map]')
             phone.fill('#mapSearch','Wiley Flats')
             phone.press('#mapSearch','Enter')
             expect(phone.locator('#mapOverlay')).to_have_attribute('data-loaded','Models/Wala.glb',timeout=18000)
-            sample('Map Wala')
+            sample('Map Wala',15000 if sustained else 5000)
             if phone.locator('#mineOpen').count():
                 phone.tap('#mineOpen')
                 phone.fill('#mineSearch','Laranite')
@@ -150,8 +181,9 @@ if __name__=='__main__':
     parser.add_argument('archives',type=Path,nargs='+')
     parser.add_argument('--resources',action='store_true',help='Also sample the Windows bridge process and SDK diagnostics.')
     parser.add_argument('--parked-only',action='store_true',help='Compare startup and steady parked MFD costs without a flight.')
+    parser.add_argument('--sustained',action='store_true',help='Close the setup panels, repeat warm measurements and profile both renderers.')
     args=parser.parse_args()
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=['--disable-background-networking'])
-        for path in args.archives:measure(browser,path.resolve(),args.resources,args.parked_only)
+        for path in args.archives:measure(browser,path.resolve(),args.resources,args.parked_only,args.sustained)
         browser.close()

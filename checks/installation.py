@@ -39,6 +39,12 @@ def run(before=None, after=None, rollback=True):
         assert not invoke(update,work/'missing',failed=True)
         first,=invoke(setup)
         assert (root/'Start Starlemetry.exe').is_file()
+        csc=Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+        probe=work/'CheckLinks.exe'
+        for command in ([csc,'/nologo','/platform:x64','/out:'+str(probe),ROOT/'installer/Deployment.cs',
+                         ROOT/'installer/CheckLinks.cs'],[probe]):
+            subprocess.run(command,cwd=work,creationflags=subprocess.CREATE_NO_WINDOW,timeout=30,check=True)
+        print('PASS temporary Windows shortcuts, rollback arguments, unrelated targets and removal')
         if original_build:
             upgrade,previous=invoke(update,original_build)
             assert previous==first

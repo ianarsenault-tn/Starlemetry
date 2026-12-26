@@ -66,7 +66,8 @@ def main():
     require(archive.is_file() and archive.with_suffix('.zip.sha256').is_file(),'Missing ZIP or checksum for '+str(archive))
     require(Path(CHROME).is_file(),'Set CHROME to a Chrome executable.')
     with sync_playwright() as pw:
-        require(Path(pw.chromium.executable_path).is_file(),'Run python -m playwright install chromium.')
+        for engine in (pw.chromium,pw.webkit):
+            require(Path(engine.executable_path).is_file(),'Run python -m playwright install chromium webkit.')
     require((ROOT/'checks/bin/Release/net10.0/win-x64/Simulator.exe').is_file(),'Build the Windows simulator first.')
     require((ROOT/'Starlemetry.html').is_file() and (ROOT/'Offline').is_dir(),'Build the dashboard and offline assets first.')
     require((ROOT/'pairing/public/app.js').is_file(),'Run python -B pairing/build.py first.')
@@ -83,7 +84,7 @@ def main():
         check(*PY,'checks/mobile_catalog.py')
         with emulator(args.wrangler.resolve(),folder,env):
             check(*PY,'checks/direct_mfd.py')
-        for name in ['mfd','mfd_motion','operations','flight_deck','workspaces','plan','settings_transfer','update_ui','recorder']:
+        for name in ['mfd','mfd_motion','operations','flight_deck','workspaces','plan','display_access','settings_transfer','update_ui','recorder']:
             check(*PY,'checks/'+name+'.py')
     portable.run(archive,after=suite)
     print('PASS Starlemetry',VERSION,'isolated Windows release checks',flush=True)

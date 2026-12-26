@@ -41,7 +41,10 @@ def run(browser):
         desktop.click('#signal')
         desktop.get_by_role('button',name='Start simulator').click()
         phase('parked')
-        desktop.wait_for_function("online==='online' && recent?.game===3")
+        for _ in range(65):
+            if desktop.evaluate("online==='online' && recent?.game===3"):break
+            desktop.wait_for_timeout(100)
+        else:raise AssertionError('No parked frame')
         desktop.click('#flightSettings');desktop.click('#tabPersonalization');desktop.click('#openPilot');desktop.click('#pilotCurrent')
         expect(desktop.locator('#pilotInput')).to_have_value('FixturePilot')
         assert desktop.evaluate("!JSON.stringify(recent).includes('FixturePilot')")
@@ -159,7 +162,8 @@ def run(browser):
             auth={'X-Starlemetry':pair_reply.value.json()['token']}
             expect(page.locator('#mfShip')).to_contain_text('Light freighter')
             assert page.request.post(url+'pair',data={'code':session['code']}).status==403
-            for path in ['pilot','touch','flights','diagnostics','display','stream','exit','connect']:
+            for path in ['pilot','touch','flights','diagnostics','display','stream','exit','connect',
+                         'settings','settings/export','updates']:
                 assert page.request.get(url+'api/'+path,headers=auth).status==404
             frame=page.request.get(url+'api/vehicle',headers=auth).json()
             assert set(frame).isdisjoint({'mission','places','vitals','performance','handle'})

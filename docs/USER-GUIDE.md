@@ -168,7 +168,7 @@ Tap **View only** on the phone for instructions. Pairing gives you instruments, 
 
 ![Wiley Flats on the paired Star Map with the device waypoint highlighted](screenshots/mobile-map-wide.jpg)
 
-Choose **Flight** for adaptive instruments. Tap **Auto** at the top to open **Flight display**. Pick **Cruise**, **Landing** or **Quantum** to keep that view on this device. Tap the view name and choose **Auto** to resume following the flight. Switching tabs stays manual. Flight is read-only and leaving the controls locks them.
+Choose **Flight** for adaptive instruments. Tap **Auto** at the top to open **Flight display**. Pick **Cruise**, **Landing** or **Quantum** to keep that view on this device. Tap the view name and choose **Auto** to resume following the flight. Switching tabs stays manual. Flight is read-only and leaving the controls locks them. When you return from another app, the display requests fresh readings. Check the vehicle and link controls again when ready.
 
 - **Landing** shows radar altitude, vertical speed, gear and speed. The marker moves left as you descend. **To terrain · est.** appears only during a steady descent with consistent radar and vertical speed. It estimates time to zero radar altitude at the current rate, which may differ from time to the landing pad. At touchdown the display briefly shows the last vertical speed before contact and the age of that sample at contact.
 - **Quantum** shows the destination, available travel time and distance, fuel and a 3D preview when a model matches. A surface target uses its parent world. An unknown destination can still show travel readings.

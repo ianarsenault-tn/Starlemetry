@@ -32,6 +32,12 @@ def run(site,proof):
                 return route.fulfill(path=path)
         errors.append(req)
         return route.abort()
+    def check_image(img,width):
+        # Wait for the visible chapter's lazy image to actually arrive before decoding.
+        img.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        expect(img).to_be_in_viewport()
+        expect(img).to_have_js_property('naturalWidth',width)
+        assert img.evaluate('async e=>{await e.decode();return e.naturalWidth}')==width
     def checked(page,url):
         page.goto(SITE+url,wait_until='load')
         page.wait_for_function('document.fonts.status==="loaded"')
@@ -88,10 +94,9 @@ def run(site,proof):
                         expect(page.locator('#find-mining-areas')).to_be_visible()
                         expect(page.locator('#star-map')).to_contain_text('Clear layer')
                         img=page.locator('#star-map img[src*="mining-mobile"]')
-                        img.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
                         assert page.locator('#star-map .example img').evaluate_all('''images=>images.every(i=>
                             i.width<=i.getAttribute('width')||+i.getAttribute('width')>=+i.getAttribute('height'))''')
-                        assert img.evaluate('async e=>{await e.decode();return e.naturalWidth}')==390
+                        check_image(img,390)
                         if proof:page.screenshot(path=proof/f'site-mining-{width}.png',animations='disabled')
                     if tuple(map(int,tag[1:].split('.'))) >= (0,17):
                         checked(page,'/guide/#choose-flight-warnings')
@@ -99,8 +104,7 @@ def run(site,proof):
                         checked(page,'/guide/#bookmark-and-review-a-flight')
                         expect(page.locator('#bookmark-and-review-a-flight')).to_be_visible()
                         img=page.locator('img[src*="flight-moments"]')
-                        img.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
-                        assert img.evaluate('async e=>{await e.decode();return e.naturalWidth}')==1440
+                        check_image(img,1440)
                         if proof:page.screenshot(path=proof/f'site-moments-{width}.png',animations='disabled')
                     if tuple(map(int,tag[1:].split('.'))) >= (0,18):
                         checked(page,'/guide/#set-up-your-first-flight')
@@ -111,9 +115,12 @@ def run(site,proof):
                         expect(page.locator('#install')).to_contain_text('Review previous settings')
                         for slug in ('setup-guide-narrow','settings-backup-narrow'):
                             img=page.locator('img[src*="'+slug+'"]')
-                            img.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
-                            assert img.evaluate('async e=>{await e.decode();return e.naturalWidth}')==390
+                            check_image(img,390)
                         if proof:page.screenshot(path=proof/f'site-backup-{width}.png',animations='disabled')
+                    if tuple(map(int,tag[1:].split('.'))) >= (0,19):
+                        checked(page,'/guide/#navigate-on-a-phone-or-tablet')
+                        expect(page.locator('#navigate-on-a-phone-or-tablet')).to_be_visible()
+                        expect(page.get_by_text('the display requests fresh readings')).to_be_visible()
             assert not errors,errors
             print('PASS six routes with offline release API, gallery, guide search, links and width',width)
             if width==1440:
