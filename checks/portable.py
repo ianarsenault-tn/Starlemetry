@@ -58,7 +58,7 @@ def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False,version=VERSION):
 
 @contextmanager
 def extracted_build():
-    folder=tempfile.TemporaryDirectory(dir=ROOT/'.build')
+    folder=tempfile.TemporaryDirectory(prefix='starlemetry-',dir=os.environ.get('STARLEMETRY_TEST_TEMP') or ROOT/'.build')
     try:
         yield folder.name
     finally:
