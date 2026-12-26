@@ -78,7 +78,7 @@ def main():
         def check(*args):
             print('Checking',args[-1],flush=True)
             subprocess.run(args,cwd=ROOT,env=env,check=True)
-        for name in ['flight_modes.js','instrument_rates.js','operations.js','worker.mjs','mobile_recovery.mjs']:
+        for name in ['flight_modes.js','adaptive.cjs','instrument_rates.js','operations.js','worker.mjs','mobile_recovery.mjs']:
             check('node','checks/'+name)
         check(*PY,'checks/mobile_catalog.py')
         with emulator(args.wrangler.resolve(),folder,env):

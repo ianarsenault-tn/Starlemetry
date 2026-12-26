@@ -195,6 +195,12 @@ def run(pc_browser,phone_browser):
         expect(phone.locator('#mapPois')).to_have_attribute('aria-checked','false')
         phone.tap('#starMap [data-screen=flight]')
         expect(phone.locator('#mfGrid')).to_be_hidden()
+        def phase(name):
+            sim.stdin.write(name+'\n');sim.stdin.flush()
+            phone.wait_for_timeout(260)
+        expect(phone.locator('#mfDestination')).to_have_text('Port Tressler')
+        phase('parked')
+        expect(phone.locator('#mfFlight')).to_be_visible()
         phone.wait_for_timeout(400)
         assert phone.locator('.mfDial').evaluate('e=>e.clientHeight>160 && e.clientWidth>240')
         times=desktop.evaluate('mapPolls')
@@ -202,6 +208,9 @@ def run(pc_browser,phone_browser):
         intervals=sorted(b-a for a,b in zip(times,times[1:]))
         print('Map poll intervals (ms) median',round(intervals[len(intervals)//2]),'max',round(intervals[-1]),flush=True)
         phone.screenshot(path=PROOF/'paired-flight.png')
+        if not LIVE:
+            from adaptive import cockpit
+            cockpit(phone,phase)
         phone.tap('#mfd [data-screen=map]')
         expect(phone.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
         phone.tap('#starMap [data-screen=combat]')

@@ -28,9 +28,12 @@ sealed class TouchAtlas(IReadOnlyDictionary<string,string> files)
         var here=root.TryGetProperty("places",out var p) && p.ValueKind==JsonValueKind.Array
             ?p.EnumerateArray().Select(Name).OfType<string>().Take(16).ToArray():[];
         if(root.TryGetProperty("qt",out var q) && q.ValueKind==JsonValueKind.Object &&
-            q.TryGetProperty("state",out var mode) && mode.GetInt32() is 3 or 4 &&
-            q.TryGetProperty("dest",out var dest) && Name(dest) is {} name)
+            q.TryGetProperty("state",out var mode) && mode.GetInt32() is 3 or 4){
+            // Unknown names may contain private text. The phase and instruments
+            // are still useful to the mobile cockpit without a destination.
+            var name=q.TryGetProperty("dest",out var dest)?Name(dest):null;
             return new {here,jump=new {name,state=mode.GetInt32(),eta=q.GetProperty("eta").Clone(),meters=q.GetProperty("meters").Clone()}};
+        }
         return new {here};
     }
     public async Task<IResult> Model(HttpContext ctx){

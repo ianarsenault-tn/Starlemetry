@@ -59,6 +59,7 @@
     <h3>Cockpit controls</h3>
       <button class="settingLink" data-help="Open the vehicle display with V." id="openMfd" aria-haspopup="dialog" aria-keyshortcuts="V" title="Vehicle MFD (V)"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM7 21h10M12 17v4M6 11h3l2-4 3 7 2-3h2"/></svg><span>Vehicle MFD<small>Edit buttons and save layouts by vehicle</small></span><i aria-hidden="true">›</i></button>
       <button class="settingLink" data-help="Open combat and power with C." id="openCombat" aria-haspopup="dialog" aria-keyshortcuts="C" title="Combat and power MFD (C)"><svg viewBox="0 0 24 24"><path d="m12 2 9 4v6q0 5-9 10-9-5-9-10V6zM7 12h3l2-4 2 8 1-4h2"/></svg><span>Combat &amp; power<small>Check shields, weapons and power switches</small></span><i aria-hidden="true">›</i></button>
+    <button class="settingLink" id="openShortcuts" aria-haspopup="dialog" aria-keyshortcuts="?" data-help="Press ? on the dashboard to see keyboard shortcuts."><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg><span>Keyboard shortcuts<small>Press ? from the dashboard</small></span><i aria-hidden="true">›</i></button>
     <button class="settingLink" id="prefsActions" aria-haspopup="dialog" data-help="Browse the controls available to your seat. Unlock to send commands."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 18h7m-3.5-3.5v7"/></svg><span>Action Deck<small>Browse actions and pin favorites</small></span><i aria-hidden="true">›</i></button>
   </section>
   <section id="prefsDevices" role="tabpanel" aria-labelledby="tabDevices" hidden>
@@ -108,4 +109,29 @@
     </div>
     <p role="status" id="shareResult"></p>
   </section>
+</dialog>
+<dialog id="shortcutHelp" aria-labelledby="shortcutTitle">
+  <header><div><div class="label">Dashboard</div><h2 id="shortcutTitle">Keyboard shortcuts</h2></div>
+    <button class="icon close" aria-label="Close keyboard shortcuts"></button></header>
+  <div class="shortcutGroups">
+    <section><h3>Instruments</h3><dl>
+      <div><dt>Star map</dt><dd><kbd>M</kbd></dd></div>
+      <div><dt>Vehicle MFD</dt><dd><kbd>V</kbd></dd></div>
+      <div><dt>Combat &amp; power</dt><dd><kbd>C</kbd></dd></div>
+      <div><dt>Action Deck</dt><dd><kbd>A</kbd></dd></div>
+      <div><dt>Instrument layout</dt><dd><kbd>I</kbd></dd></div>
+      <div><dt>Diagnostics</dt><dd><kbd>D</kbd></dd></div>
+      <div><dt>Shortcut help</dt><dd><kbd>?</kbd></dd></div>
+    </dl></section>
+    <section><h3>Display &amp; recordings</h3><dl>
+      <div><dt>Full screen</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>Reset camera</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Rotate</dt><dd><kbd>← ↑ ↓ →</kbd></dd></div>
+      <div><dt>Zoom</dt><dd><kbd>+</kbd> <kbd>−</kbd></dd></div>
+      <div><dt>Start or save recording</dt><dd><kbd>Shift</kbd> <kbd>R</kbd></dd></div>
+      <div><dt>Saved flights</dt><dd><kbd>L</kbd></dd></div>
+      <div><dt>Pause motion or replay</dt><dd><kbd>Space</kbd></dd></div>
+    </dl></section>
+  </div>
+  <p>Use these keys while the Starlemetry dashboard has focus. Press Esc to close this window.</p>
 </dialog>

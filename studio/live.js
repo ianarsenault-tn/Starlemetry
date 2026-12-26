@@ -645,8 +645,12 @@ function bind(){
   };
   canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{points.delete(e.pointerId);dragging=!!points.size};
   canvas.addEventListener('wheel',e=>{e.preventDefault();interact();zoom=bounded(zoom*Math.exp(-e.deltaY*.0011),.62,2.5)},{passive:false});
+  $('openShortcuts').onclick=()=>$('shortcutHelp').showModal();
   window.addEventListener('keydown',e=>{
     if(document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+    if(e.key==='?'&&!e.repeat&&!e.target.closest('textarea,[contenteditable]')){
+      e.preventDefault();$('shortcutHelp').showModal();return;
+    }
     if(e.key.toLowerCase()==='d'){openDiagnostics();return;}
     if(e.key.toLowerCase()==='l'&&!e.repeat){$('quickFlights').click();return}
     if(e.key.toLowerCase()==='r'&&e.shiftKey){

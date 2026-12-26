@@ -17,7 +17,7 @@ async function start(response){
 async function poll(){
   let delay=180;
   try{
-    const response=await fetch(display.mapOpen?'/api/navigation':'/api/vehicle',{headers:{'X-Starlemetry':session.token},signal:AbortSignal.timeout(2500)});
+    const response=await fetch(display.wantsNavigation?'/api/navigation':'/api/vehicle',{headers:{'X-Starlemetry':session.token},signal:AbortSignal.timeout(2500)});
     if(response.status===403){
       display.observe({status:'lost'});
       const next=session.remember?await resume():null;

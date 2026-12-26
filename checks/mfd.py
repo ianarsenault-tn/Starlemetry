@@ -29,6 +29,15 @@ def run(browser):
             return response.json() if response.status!=204 else None
         assert pc('touch')['session'] is None
         assert desktop.request.get(base+'api/touch').status==403
+        desktop.keyboard.press('Shift+Slash')
+        expect(desktop.locator('#shortcutHelp')).to_be_visible()
+        desktop.screenshot(path=PROOF/'shortcut-help.png')
+        desktop.keyboard.press('Escape')
+        desktop.click('#flightSettings');desktop.click('#tabControls');desktop.click('#openShortcuts')
+        expect(desktop.locator('#shortcutHelp')).to_be_visible()
+        desktop.click('#shortcutHelp .close')
+        expect(desktop.locator('#preferences')).to_be_visible()
+        desktop.keyboard.press('Escape')
         desktop.click('#signal')
         desktop.get_by_role('button',name='Start simulator').click()
         phase('parked')
@@ -221,7 +230,10 @@ def run(browser):
         phase('unknown')
         assert 'Prospect' not in str(page.request.get(url+'api/navigation',headers=auth).json())
         phase('parked')
-        page.tap('#starMap [data-screen=vehicle]')
+        page.tap('#starMap [data-screen=flight]')
+        from adaptive import cockpit
+        cockpit(page,phase,photos=True)
+        page.tap('#mfd [data-screen=vehicle]')
         expect(page.locator('#mfBadge')).to_have_text('View only')
         assert sent.empty()
         print('PASS offline map, view only help, grant, revoke, stale dashboard and expired ticket')

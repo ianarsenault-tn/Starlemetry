@@ -39,7 +39,11 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
   let combat=false,savedMessage='';
   let flight=false,accessVersion,atlas,opening=false,mapNotice;
   const map=document.getElementById('starMap'),bars=instrumentBars(remote);
-  const api={observe,open,reconnect,bars,leave,get mapOpen(){return !!(remote&&navigation&&map?.open)}};
+  const adaptive=remote&&navigation?setupMobileFlight({panel,el,set,loadAtlas,redraw:readings}):null;
+  const api={observe,open,reconnect,bars,leave,
+    get mapOpen(){return !!(remote&&navigation&&map?.open)},
+    get wantsNavigation(){return api.mapOpen||!!(adaptive&&flight&&panel.open&&!document.hidden)}
+  };
   const bar=bars.mount(panel.querySelector('.mfTop'),'vehicle',navigate,{map:!remote||navigation});
   if(remote&&navigation)bars.mount(map.querySelector('.mapBar'),'map',key=>{
     combat=key==='combat';flight=key==='flight';
@@ -54,6 +58,39 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
     if(edit||pending||guarded||opening)return false;
     lock();return true;
   }
+  let atlasLoading;
+  function loadAtlas(){
+    if(atlas)return Promise.resolve(atlas);
+    // A quantum preview and a tap on Map can overlap while the bundle loads.
+    // Both share one WebGL context, renderer and bounded model cache.
+    if(!atlasLoading)atlasLoading=createAtlas().finally(()=>{atlasLoading=null});
+    return atlasLoading;
+  }
+  async function createAtlas(){
+    if(!window.createTouchMap&&!transport){
+      // The offline viewer is an embedded resource on the paired PC.
+      // Use the existing session header without putting a token in a URL.
+      const result=await fetch('/atlas.js',{headers:{'X-Starlemetry':token},
+        redirect:'error',signal:AbortSignal.timeout(9000)});
+      if(!result.ok||!result.headers.get('Content-Type')?.startsWith('text/javascript'))throw Error();
+      const script=document.createElement('script');
+      script.textContent=await result.text();
+      document.head.append(script);script.remove();
+    }else if(!window.createTouchMap)await new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      const timer=setTimeout(()=>finish(false),9000);
+      function finish(ok){
+        clearTimeout(timer);
+        script.onload=script.onerror=null;
+        script.remove();
+        if(ok)resolve();else reject(Error('Map script unavailable'));
+      }
+      script.src='/atlas.js';script.onload=()=>finish(true);script.onerror=()=>finish(false);
+      document.head.append(script);
+    });
+    atlas=createTouchMap(request,simulator,()=>{panel.scrollTop=0;sync(true)});
+    return atlas;
+  }
   async function navigate(view){
     if(edit||pending||guarded||opening)return;
     if(view==='map'&&remote&&navigation){
@@ -61,32 +98,9 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
       clearTimeout(mapNotice);
       status.dataset.tone='';
       set(status,'Opening star map…');status.hidden=false;
-      lock();opening=true;paint();
+      lock();opening=true;adaptive?.suspend();paint();
       try{
-        if(!atlas){
-          if(!window.createTouchMap&&!transport){
-            // The offline viewer is an embedded resource on the paired PC.
-            // Use the existing session header without putting a token in a URL.
-            const result=await fetch('/atlas.js',{headers:{'X-Starlemetry':token},
-              redirect:'error',signal:AbortSignal.timeout(9000)});
-            if(!result.ok||!result.headers.get('Content-Type')?.startsWith('text/javascript'))throw Error();
-            const script=document.createElement('script');
-            script.textContent=await result.text();
-            document.head.append(script);script.remove();
-          }else if(!window.createTouchMap)await new Promise((resolve,reject)=>{
-            const script=document.createElement('script');
-            const timer=setTimeout(()=>finish(false),9000);
-            function finish(ok){
-              clearTimeout(timer);
-              script.onload=script.onerror=null;
-              script.remove();
-              if(ok)resolve();else reject(Error('Map script unavailable'));
-            }
-            script.src='/atlas.js';script.onload=()=>finish(true);script.onerror=()=>finish(false);
-            document.head.append(script);
-          });
-          atlas=createTouchMap(request,simulator,()=>{panel.scrollTop=0;sync(true)});
-        }
+        await loadAtlas();
         const location=await request('navigation').catch(()=>frame||{});
         atlas.open(location);
         status.hidden=true;
@@ -204,6 +218,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
     panel.classList.toggle('mfHot',!!ticket);
     const lost=remote&&frame?.status==='lost';
     panel.classList.toggle('flightOnly',flight);
+    if(!flight||opening)adaptive?.suspend();
     bar.nav.hidden=!!edit;
     bar.update(flight?'flight':combat?'combat':'vehicle',pending||opening);
     // Keep the alternate panel shortcut reachable in either direction.
@@ -227,7 +242,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
     const messages=combat?document.getElementById('cpBar'):el('Save').parentNode;
     if(el('Message').parentNode!==messages)messages.prepend(el('Message'));
     if(combat)combatPanel.actions(rows,!!ticket&&!pending);
-    show('Cancel',!!edit);show('Save',!!edit);show('Flight',!edit);show('Editor',!!edit);
+    show('Cancel',!!edit);show('Save',!!edit);if(!adaptive||!flight)show('Flight',!edit);show('Editor',!!edit);
     el('Link').disabled=loading||(remote&&!linked());
     el('Edit').disabled=lost||!ready||pending||loading||opening;
     set(el('Link'),ticket?'Lock':!linked()&&!remote&&!freshFrame()?'Connect':
@@ -288,10 +303,13 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
     const s=freshFrame()?frame:null,f=s?.flight||{},x=s?.systems||{};
     const ground=[2,3].includes(s?.vehicleType);
     const source=!s?'Telemetry offline':(replaying()?'Replay':simulator?'Simulator':'Telemetry')+' / '+(ground?'Ground':s.seated?'In vehicle':'On foot');
+    if(adaptive&&flight&&!opening&&!api.mapOpen){
+      if(adaptive.render(s))return;
+    }
     if(combat){combatPanel.render(s,source);return}
     const values=mfdIcons.readings(f,x),gear=values[toggle];
     const slots=active();
-    buttons.forEach((b,i)=>{
+    if(!flight)buttons.forEach((b,i)=>{
       const k=slots[i],a=k&&info(k);
       const state=k&&Object.hasOwn(values,k.name)?values[k.name]:'';
       if(!edit&&(!controls||replaying()||!freshFrame())){
@@ -527,7 +545,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
   async function open(view){
     if(panel.open||saving)return;
     combat=view==='combat';
-    panel.showModal();ready=false;layouts={};context='';
+    panel.showModal();adaptive?.start();ready=false;layouts={};context='';
     sync(true);
     panel.scrollTop=0;
     clearInterval(monitor);
@@ -544,6 +562,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
   async function reconnect(session){
     if(!remote)return;
     lock();
+    adaptive?.suspend();frame=null;
     token=session.token;controls=session.controls;accessVersion=undefined;
     if(!edit)await loadLayouts();
     sync(true);

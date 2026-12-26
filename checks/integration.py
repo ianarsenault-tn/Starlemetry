@@ -30,13 +30,13 @@ def child(path,*args):
             p.terminate()
             p.wait(timeout=5)
 
-def bridge_url(proc):
+def bridge_url(proc,expected=VERSION):
     found=None
     for line in proc.stdout:
         if line.startswith('Starlemetry '):found=line.split()[1]
         if line.startswith('http://127.0.0.1:'):
-            if found!=VERSION:
-                raise RuntimeError(f'Expected Starlemetry {VERSION}, got {found} from {proc.args[0]}. Check STARLEMETRY_EXE.')
+            if found!=expected:
+                raise RuntimeError(f'Expected Starlemetry {expected}, got {found} from {proc.args[0]}. Check STARLEMETRY_EXE.')
             return line.strip()
     raise RuntimeError("Bridge stopped unexpectedly")
 def check_denied(url,path,headers):

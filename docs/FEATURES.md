@@ -20,6 +20,8 @@
 
 ## Personal navigation
 
+- **Adaptive mobile Flight** follows cruise, approach, touchdown and quantum travel in the pilot seat. Lock a view, customize gear, descent and fuel warnings, or request an awake screen. Matched destinations reuse the Star map models.
+- **Shortcut help** opens with **?** on the dashboard or from **Flight settings → Controls**.
 - **Mobile Star map** uses the same searchable directory and POI notes. Explore 3D worlds and stations, browse the location list, follow a recognized quantum target or set a waypoint on this device. The PC sends compressed models on demand.
 
 - **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls. Matching category icons and highlighted selections connect the directory to the map. Zoom in for more labels.

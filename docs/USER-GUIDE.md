@@ -114,7 +114,14 @@ Tap **View only** on the phone for instructions. Pairing gives you instruments, 
 
 ![Wiley Flats on the paired Star Map with the device waypoint highlighted](screenshots/mobile-map-wide.jpg)
 
-Choose **Flight** for larger instruments or **Star map** for the interactive map. Drag to rotate, pinch to zoom and tap a world or station to inspect it. In portrait orientation, use **Browse** or tap the search field to open the directory. Select **POIs** to read about a site. **Set waypoint** places a pin on this device until you clear it or reload. It does not change the PC waypoint or your in-game route. Use the arrow icon to follow a recognized location or quantum target.
+Choose **Flight** for adaptive instruments. Tap **Auto** at the top to open **Flight display**. Pick **Cruise**, **Landing** or **Quantum** to keep that view on this device. Tap the view name and choose **Auto** to resume following the flight. Switching tabs stays manual. Flight is read-only and leaving the controls locks them.
+
+- **Landing** shows radar altitude, vertical speed, gear and speed. The marker moves left as you descend. **To terrain · est.** appears only during a steady descent with consistent radar and vertical speed. It estimates time to zero radar altitude at the current rate, which may differ from time to the landing pad. At touchdown the display briefly shows the last vertical speed before contact and the age of that sample at contact.
+- **Quantum** shows the destination, available travel time and distance, fuel and a 3D preview when a model matches. A surface target uses its parent world. An unknown destination can still show travel readings.
+- **Flight warnings** can flag gear up during a low approach, high descent rate below 150 m and low hydrogen or quantum fuel. Adjust each warning in **Flight display**. These messages are advisory and never send commands.
+- **Keep screen awake** is optional and applies across tabs while the page is visible. Check its status in **Flight display**. Device power settings may override it. Preferences stay in this browser when storage is available.
+
+Choose **Star map** for the interactive map. Drag to rotate, pinch to zoom and tap a world or station to inspect it. In portrait orientation, use **Browse** or tap the search field to open the directory. Select **POIs** to read about a site. **Set waypoint** places a pin on this device until you clear it or reload. It does not change the PC waypoint or your in-game route. Use the arrow icon to follow a recognized location or quantum target.
 
 **How it connects.** Starting or reconnecting needs internet access. Cloudflare serves the interface and passes encrypted connection details between browsers. It can see connection metadata such as IP addresses, timing and a random room identifier. The pairing code, vehicle readings, layouts, models and commands travel directly over the encrypted WebRTC connection. While the map is open, the PC shares recognized map locations and quantum targets with available travel estimates. The first time you open the web map it downloads the viewer and directory. Reloading the page requires internet access again.
 
@@ -229,6 +236,8 @@ Press **I** and select **Vehicle** to pin speed in km/h, seat mode, mode time, d
 Closing a browser tab alone leaves the launcher running. Use its address to reopen the dashboard, or press **Ctrl+C** in the launcher window to shut it down. On your next launch, use the new tab and connect with your current game telemetry passphrase.
 
 ## Tune the display
+
+Press **?** on the PC dashboard or choose **Flight settings → Controls → Keyboard shortcuts** for the key reference.
 
 Open **Flight settings** with the sliders icon. Select a section or focus its tab and use the arrow keys. Pairing, sharing and the guide are reachable from any section.
 

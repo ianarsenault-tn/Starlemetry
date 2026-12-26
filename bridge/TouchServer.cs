@@ -385,9 +385,9 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
                 k.Listen(host.Address,saved?.Port??0,o=>o.UseHttps(certificate));
             });
             server=builder.Build();
-            var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html")+Resource("navigation.html"))
-                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.icons.css")+Resource("mfd.display.css")+Resource("navigation.css")+Resource("switcher.css"))
-                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.icons.js")+Resource("mfd.combat.js")+Resource("switcher.js")+Resource("mfd.js")+Resource("touch.js"));
+            var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html")+Resource("navigation.html")+Resource("mfd.adaptive.html"))
+                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.icons.css")+Resource("mfd.display.css")+Resource("navigation.css")+Resource("switcher.css")+Resource("mfd.adaptive.css"))
+                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.icons.js")+Resource("mfd.combat.js")+Resource("switcher.js")+Resource("flight.js")+Resource("mfd.adaptive.js")+Resource("mfd.js")+Resource("touch.js"));
             server.Use(async(ctx,next)=>{
                 var req=ctx.Request;
                 ctx.Response.Headers["Cache-Control"]="no-store";

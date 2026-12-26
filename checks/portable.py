@@ -8,12 +8,12 @@ from integration import ROOT, PROOF, CHROME, VERSION, bridge_url
 
 DEFAULT_ARCHIVE=ROOT/'dist'/VERSION/'Starlemetry-Windows-x64.zip'
 prefix='Starlemetry/Resources/'
-def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False):
+def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False,version=VERSION):
     with archive.open('rb') as f:
         digest=hashlib.file_digest(f,'sha256').hexdigest()
     if digest!=archive.with_suffix('.zip.sha256').read_text().split()[0]:
         raise ValueError('Archive checksum mismatch')
-    print(f'Checking against Starlemetry {VERSION} | {archive} | SHA-256 {digest}',flush=True)
+    print(f'Checking against Starlemetry {version} | {archive} | SHA-256 {digest}',flush=True)
     expected={prefix+name:sha for sha,name in (row.split('  ',1) for row in
         (ROOT/'tools/assets.sha256').read_text('utf8').splitlines())}
     ref=json.loads((ROOT/'studio/ship-references.json').read_text('utf8'))
@@ -28,9 +28,9 @@ def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False):
         assert prefix+'Station-review.html' not in z.namelist()
         for file in (prefix+'Starlemetry.html','Starlemetry/START HERE.html'):
             raw=z.read(file)
-            marker=(f'<title>Starlemetry {VERSION} ' if file.startswith(prefix) else
-                    f'<meta name="starlemetry-version" content="{VERSION}">')
-            if marker.encode() not in raw:raise ValueError(f'Expected version {VERSION} in {file}')
+            marker=(f'<title>Starlemetry {version} ' if file.startswith(prefix) else
+                    f'<meta name="starlemetry-version" content="{version}">')
+            if marker.encode() not in raw:raise ValueError(f'Expected version {version} in {file}')
             if full and file.startswith(prefix) and raw!=(ROOT/'Starlemetry.html').read_bytes():
                 raise ValueError('Dashboard differs from the build used by the offline flight checks')
             content=raw.lower()

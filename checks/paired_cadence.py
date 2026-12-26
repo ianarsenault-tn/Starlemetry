@@ -1,0 +1,99 @@
+"""Compare portable ZIPs on the same machine using the SDK simulator and loopback HTTPS.
+Pass paths to dist/<version>/Starlemetry-Windows-x64.zip. No game or public network.
+Measures inter-request times on a foreground browser, not input or in-game latency.
+"""
+import argparse
+import hashlib
+import os
+import socket
+import ssl
+import statistics
+from pathlib import Path
+from unittest.mock import patch
+from urllib.parse import urlparse
+
+from playwright.sync_api import sync_playwright, expect
+from integration import CHROME, child, bridge_url
+from portable import check_files, extracted_build
+
+def measure(browser,archive):
+    version=archive.parent.name
+    with extracted_build() as tmp,patch.dict(os.environ,TEMP=tmp,TMP=tmp,
+            DOTNET_BUNDLE_EXTRACT_BASE_DIR=str(Path(tmp)/'runtime')):
+        check_files(tmp,archive,version=version)
+        with child('checks/bin/Release/net10.0/win-x64/Simulator.exe') as sim,child(
+                Path(tmp)/'Starlemetry/Starlemetry.exe','--simulator','--no-browser') as app:
+            assert 'ready' in sim.stdout.readline()
+            desktop=browser.new_page(viewport={'width':1360,'height':900})
+            desktop.goto(bridge_url(app,expected=version))
+            desktop.click('#signal')
+            desktop.get_by_role('button',name='Start simulator').click()
+            def phase(name):
+                sim.stdin.write(name+chr(10))
+                sim.stdin.flush()
+            phase('parked')
+            for _ in range(60):
+                if desktop.evaluate("online==='online' && recent?.game===3"):break
+                desktop.wait_for_timeout(100)
+            else:raise AssertionError('Missing simulator data')
+            desktop.click('#flightSettings')
+            desktop.click('#quickPair')
+            desktop.select_option('#touchTransport','local')
+            desktop.uncheck('#touchRemember')
+            desktop.click('#touchStart')
+            expect(desktop.locator('#touchQr svg')).to_be_visible()
+            info=desktop.evaluate("""async()=> (await (await fetch('/api/touch',
+                {headers:{'X-Starlemetry':key}})).json()).session""")
+            url=info['url']
+            assert url.startswith('https://127.0.0.1:')
+            with socket.create_connection(('127.0.0.1',urlparse(url).port),timeout=5) as sock:
+                with ssl._create_unverified_context().wrap_socket(sock,server_hostname='127.0.0.1') as tls:
+                    assert hashlib.sha256(tls.getpeercert(True)).hexdigest().upper()==info['fingerprint']
+            phone=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,ignore_https_errors=True)
+            errors=[]
+            phone.on('pageerror',lambda e:errors.append(str(e)))
+            phone.add_init_script("""{
+                const original=window.fetch;
+                window.samples=[];
+                window.fetch=function(path,init){
+                  if(path==='/api/vehicle'||path==='/api/navigation')samples.push(performance.now());
+                  if(path==='/api/actions/trigger')throw Error('Unexpected command');
+                  return original(path,init);
+                };
+            }""")
+            phone.goto(url)
+            phone.fill('#mfCode',info['code'])
+            phone.tap('#mfJoin')
+            expect(phone.locator('#mfShip')).to_contain_text('Light freighter')
+            assert not phone.evaluate('document.hidden')
+            def sample(mode):
+                phone.wait_for_timeout(850)
+                phone.evaluate('samples.length=0')
+                phone.wait_for_timeout(5000)
+                times=phone.evaluate('samples.slice()')
+                spans=sorted(b-a for a,b in zip(times,times[1:]))
+                assert len(spans)>=3 and not errors,(mode,errors,len(spans))
+                print(version,mode,'n',len(spans),'median',round(statistics.median(spans),1),
+                      'ms, max',round(max(spans),1),'ms',flush=True)
+            sample('MFD parked')
+            phone.tap('#mfd [data-screen=flight]')
+            phase('cruise')
+            sample('Flight cruise')
+            phase('low')
+            if phone.locator('#mfMode').count():expect(phone.locator('#mfLanding')).to_be_visible()
+            sample('Flight approach')
+            phase('wiley')
+            if phone.locator('#mfMode').count():
+                expect(phone.locator('#mfVista')).to_have_attribute('data-model','Wala',timeout=18000)
+            sample('Flight quantum')
+            phone.close()
+            desktop.close()
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('archives',type=Path,nargs='+')
+    args=parser.parse_args()
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=['--disable-background-networking'])
+        for path in args.archives:measure(browser,path.resolve())
+        browser.close()
