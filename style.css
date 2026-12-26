@@ -24,7 +24,14 @@ header,footer>div,.annotation,.lightHead{justify-content:space-between}
 header{padding-block:clamp(16px,1.65vw,32px);gap:clamp(20px,2.7vw,50px);border-bottom:1px solid var(--border)}
 header nav{margin-left:auto;gap:clamp(19px,2.5vw,48px)}
 header nav,.git{font:600 clamp(13px,1.025vw,18px)/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase}
-header nav a{position:relative;display:grid;align-items:center;min-height:44px;white-space:nowrap}
+header nav a{position:relative;display:flex;align-items:center;min-height:44px;white-space:nowrap}
+header nav .long-label{white-space:pre}
+@media(max-width:1120px){
+  header nav a[href="/"]{display:none}
+}
+@media(max-width:860px){
+  header nav .long-label{display:none}
+}
 header nav a[aria-current]{color:var(--cyan)}
 header nav a[aria-current]:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:currentColor;box-shadow:0 0 10px #27def866}
 main{flex:1}
@@ -149,7 +156,7 @@ body:has(dialog[open]){overflow:hidden}
  header .git{padding:0;border:0;min-height:42px;width:36px;justify-content:flex-end}
  header .git svg{width:23px;height:23px}
 }
-@media(max-width:780px){
+@media(max-width:860px){
  header{display:grid;grid-template-columns:1fr auto;gap:6px;padding-block:12px 0}
  header nav{grid-area:2/1/3/3;width:100%;justify-content:space-between;font-size:13px}
  header .git{grid-area:1/2}
@@ -159,9 +166,8 @@ body:has(dialog[open]){overflow:hidden}
  #total{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 }
 @media(max-width:600px){
- header nav a[href="/"]{display:none}
  .scintillation{opacity:.5}
- header nav{gap:0;font-size:clamp(10px,3.2vw,13px);letter-spacing:.01em}
+ header nav{gap:0;font-size:clamp(10px,2.9vw,13px);letter-spacing:.01em}
  .subpage h1{font-size:clamp(34px,8.4vw,46px)}
  .subpage .kicker{font-size:clamp(10px,2.7vw,12px)}
  .gallery{grid-template-columns:minmax(0,1fr)}

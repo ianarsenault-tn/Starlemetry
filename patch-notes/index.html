@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon-32.png?v=v0.13" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=v0.13" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=v0.13" sizes="256x256">
-<link rel="stylesheet" href="/style.css?v=0.13-pages1">
+<link rel="stylesheet" href="/style.css?v=0.13-guide1">
 <script src="/site.js?v=0.13-pages1" defer></script>
 </head>
 <body id="top" class="subpage">
@@ -31,6 +31,7 @@
     <a href="/">Home</a>
     <a href="/features/">Features</a>
     <a href="/screenshots/">Screenshots</a>
+    <a href="/guide/" aria-label="User guide"><span class="long-label">User </span>guide</a>
     <a href="/patch-notes/" aria-current="page">Patch notes</a>
     <a href="/download/">Download</a>
   </nav>
@@ -57,7 +58,7 @@
       <div class="map-preview">
         <button type="button" data-enlarge="30" aria-haspopup="dialog" aria-label="Enlarge the tablet Star Map"><img src="/media/mobile-map-wide.jpg?v=v0.13" width="2048" height="1536" loading="lazy" alt="Wiley Flats on the moon Wala, selected on a paired tablet using simulated telemetry."></button>
         <p><strong>Already paired?</strong> Start 0.13 on the PC and reload <a href="https://mfd.starlemetry.com/">mfd.starlemetry.com</a> in the same browser. Keep the dashboard tab open and your saved site data intact.</p>
-        <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Vehicle-MFD-and-device-pairing#enable-or-disable-phone-controls">Enable phone controls</a> &middot; <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Star-map-and-navigation#use-the-map-on-a-phone-or-tablet">Mobile map guide</a>
+        <a href="/guide/#phone-controls">Enable phone controls</a> &middot; <a href="/guide/#use-the-map-on-a-phone-or-tablet">Mobile map guide</a>
       </div>
     </div>
     <details class="upgrade">
@@ -84,7 +85,7 @@
       <div class="map-preview">
         <button type="button" data-enlarge="29" aria-haspopup="dialog" aria-label="Enlarge the device pairing settings"><img src="/media/mfd-pairing.jpg?v=v0.12" width="2160" height="1440" loading="lazy" alt="Starlemetry.com selected in the pairing settings with optional controls off in the simulator."></button>
         <p><strong>Switching from an IP address?</strong> Choose Unpair on your PC, then scan the new invitation. Your button layouts stay saved. Stop if Safari warns about the certificate on mfd.starlemetry.com.</p>
-        <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Vehicle-MFD-and-device-pairing#safari-on-iphone">iPhone pairing guide</a>
+        <a href="/guide/#safari-on-iphone">iPhone pairing guide</a>
       </div>
     </div>
     <details class="upgrade">
@@ -112,7 +113,7 @@
       <div class="map-preview">
         <button type="button" data-enlarge="28" aria-haspopup="dialog" aria-label="Enlarge the animated MFD controls"><img src="/media/mfd-lights.jpg?v=v0.11" width="1688" height="780" loading="lazy" alt="Vehicle MFD with landing gear down and exterior lights on in simulated flight."></button>
         <p><strong>Safari on iPhone.</strong> In 0.11 the gaming PC hosts the MFD with its own certificate. Safari may warn that the connection is not private. Check the address and certificate fingerprint on your PC before entering a code.</p>
-        <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Vehicle-MFD-and-device-pairing#safari-on-iphone">How to verify the local connection</a>
+        <a href="/guide/#offline-pairing">How to verify the local connection</a>
       </div>
     </div>
     <details class="upgrade">
@@ -135,13 +136,13 @@
         <h3>Pick up where you left off</h3>
         <p><strong>Remember your display.</strong> Pair a phone or tablet once, then open its bookmark in the same browser. Pause sharing keeps the pairing. Unpair removes it.</p>
         <p><strong>Landing gear.</strong> Tap to lower the gear and tap again to raise it. The control waits for the gear to finish moving. Separate deploy and retract buttons are available on supported seats.</p>
-        <p><strong>Record from the dashboard.</strong> Press Shift+R to record or stop and save. Press L for Saved flights, then choose Replay. Disconnect &amp; replay ends the live connection first. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Recording-and-replay">Replay guide</a></p>
+        <p><strong>Record from the dashboard.</strong> Press Shift+R to record or stop and save. Press L for Saved flights, then choose Replay. Disconnect &amp; replay ends the live connection first. <a href="/guide/#recording">Replay guide</a></p>
         <p><strong>Live controls only.</strong> Practice has been removed from the app. Controls start locked and replay is read-only.</p>
       </div>
       <div class="map-preview">
         <button type="button" data-enlarge="10" aria-haspopup="dialog" aria-label="Enlarge the landing gear controls"><img src="/media/action-deck.jpg?v=v0.12" width="1600" height="900" loading="lazy" alt="The locked Action Deck with landing gear selected and separate deploy and retract controls."></button>
         <p>Upgrading from 0.9? Pair again with Remember this device checked. To send commands, select Allow game controls before pairing. Stop if your browser cannot verify the local HTTPS certificate.</p>
-        <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Vehicle-MFD-and-device-pairing">Phone and tablet setup</a>
+        <a href="/guide/#pair">Phone and tablet setup</a>
       </div>
     </div>
     <details class="upgrade">
@@ -164,13 +165,13 @@
         <h3>See which shield took the hit</h3>
         <p><strong>Combat &amp; power.</strong> Press C to see the shield ring around your ship, check weapon readiness and spot system faults. A compact strip shows the power switches for weapons, shields and engines during flight.</p>
         <p><strong>Touchscreen cockpit.</strong> Select the corners icon for larger buttons and full screen in supported browsers. The command lock stays visible. Switch between combat and your custom vehicle controls with a tap.</p>
-        <p><strong>Flight settings.</strong> Five sections organize your instruments, displays, controls, devices and profile. Save separate day and night brightness under Display. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Flight-settings">Settings guide</a></p>
+        <p><strong>Flight settings.</strong> Five sections organize your instruments, displays, controls, devices and profile. Save separate day and night brightness under Display. <a href="/guide/#settings">Settings guide</a></p>
         <p><strong>Map and instruments.</strong> Selected destinations take priority on the globe. Zoom in for more names and match icons to the directory. Shield and heading changes move smoothly. Brief confirmations clear automatically.</p>
       </div>
       <div class="map-preview">
         <button type="button" data-enlarge="3" aria-haspopup="dialog" aria-label="Enlarge the Combat and power phone layout"><img src="/media/combat-power-phone.jpg?v=v0.12" width="844" height="390" loading="lazy" alt="Shield faces and power switches in landscape on a paired display."></button>
         <p>On a paired phone, tap the shield icon and turn the phone sideways to see the shield ring beside the power panel. Tap the sun to dim the screen independently.</p>
-        <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Combat-and-power">Read the Combat &amp; power guide</a>
+        <a href="/guide/#combat">Read the Combat &amp; power guide</a>
       </div>
     </div>
     <details class="upgrade">
@@ -199,7 +200,7 @@
       <div class="map-preview phone-preview">
         <button type="button" data-enlarge="27" aria-haspopup="dialog" aria-label="Enlarge the MFD phone layout"><img src="/media/mfd-phone.jpg?v=v0.12" width="390" height="844" loading="lazy" alt="Phone layout with simulated Carrack readings."></button>
         <p>In Flight settings on the PC, choose Pair device, select your network adapter and start pairing. Scan the QR code and enter the eight-digit code within five minutes. Keep the game passphrase on your PC.</p>
-        <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Vehicle-MFD-and-device-pairing">Pairing guide and certificate checks</a>
+        <a href="/guide/#pair">Pairing guide and certificate checks</a>
       </div>
     </div>
     <details class="upgrade">
@@ -227,7 +228,7 @@
       <div class="map-preview">
         <button type="button" data-enlarge="24" aria-haspopup="dialog" aria-label="Enlarge the Action Deck setup screen"><img src="/media/action-setup.jpg?v=v0.12" width="1600" height="900" loading="lazy" alt="The Action Deck explains how to enable live controls."></button>
         <p>Enable Game Telemetry and Game Telemetry Actions in Star Citizen. Return to your character, then choose Connect locally. Browsing the list sends no game commands.</p>
-        <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Action-Deck-and-sharing">Action Deck guide</a>
+        <a href="/guide/#action-deck">Action Deck guide</a>
       </div>
     </div>
     <details class="upgrade">
@@ -256,7 +257,7 @@
       <div class="map-preview">
         <button type="button" data-enlarge="7" aria-haspopup="dialog" aria-label="Enlarge the microTech Lagrange diagram"><img src="/media/lagrange.jpg?v=v0.12" width="1600" height="900" loading="lazy" alt="L1 through L5 and their stations around microTech."></button>
         <p>Simulated flight. Orbit spacing and route lines are schematic. The SDK reports named areas, so each pin marks a catalog location.</p>
-        <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Star-map-and-navigation">Star map guide</a>
+        <a href="/guide/#star-map">Star map guide</a>
       </div>
     </div>
     <details class="upgrade">
@@ -296,7 +297,8 @@
           <dd><span>Preview 4</span>74.4 ms</dd>
           <dd style="--ratio:21.1/74.4"><span>Version 0.5</span>21.1 ms</dd>
         </dl>
-        <p>Texture memory is estimated. Dashboard times are the median of 11 simulated descents. Each pair of bars uses its own scale. <a href="https://github.com/ianarsenault-tn/Starlemetry/wiki/Release-notes#how-we-measured-performance">How we measured</a></p>
+        <p>Texture memory is estimated. Dashboard times are the median of 11 simulated descents. Each pair of bars uses its own scale.</p>
+        <p>Texture estimates include mipmaps and exclude other application memory. Across 32 worlds the average saving was 52 MiB per loaded world. We compared 96 frames on an RTX 5080. The largest difference was one color level out of 255 per channel. Each timing run used 400 simulated descent samples. The readings and graph paths matched in both versions.</p>
       </div>
     </div>
   </article>
@@ -305,7 +307,7 @@
 </main>
 <footer class="wrap">
   <div><a class="brand" href="/" aria-label="Starlemetry home"><img src="/media/Starlemetry-horizontal.svg" width="419" height="64" alt="Starlemetry"></a>
-    <nav aria-label="More"><a href="https://github.com/ianarsenault-tn/Starlemetry/wiki">Wiki</a><a href="https://github.com/ianarsenault-tn/Starlemetry/discussions/3">Discussions</a><a href="https://github.com/ianarsenault-tn/Starlemetry/issues">Issues</a><a href="https://github.com/cig-oss/starcitizen-sdk/releases">Official SDK</a></nav></div>
+    <nav aria-label="More"><a href="/guide/">User guide</a><a href="https://github.com/ianarsenault-tn/Starlemetry/discussions/3">Discussions</a><a href="https://github.com/ianarsenault-tn/Starlemetry/issues">Issues</a><a href="https://github.com/cig-oss/starcitizen-sdk/releases">Official SDK</a></nav></div>
   <p>Starlemetry is an unofficial, independent companion for Star Citizen. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.</p>
 </footer>
 <dialog id="viewer" aria-label="Full-size screenshot">

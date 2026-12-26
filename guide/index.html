@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030c16">
+<title>User guide | Starlemetry</title>
+<meta name="description" content="Learn to use Starlemetry for Star Citizen. Connect live telemetry, pair a phone or tablet, enable game controls, customize your cockpit and replay flights.">
+<meta property="og:title" content="User guide | Starlemetry">
+<meta property="og:description" content="Learn to use Starlemetry for Star Citizen. Connect live telemetry, pair a phone or tablet, enable game controls, customize your cockpit and replay flights.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://starlemetry.com/guide/">
+<meta property="og:url" content="https://starlemetry.com/guide/">
+<meta property="og:image" content="https://starlemetry.com/media/first-launch.jpg?v=v0.13">
+<meta property="og:image:alt" content="The Starlemetry dashboard before connecting to Star Citizen.">
+<link rel="icon" href="/favicon.ico?v=v0.13" type="image/x-icon" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/favicon-16.png?v=v0.13" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon-32.png?v=v0.13" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=v0.13" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=v0.13" sizes="256x256">
+<link rel="stylesheet" href="/style.css?v=0.13-guide1">
+<script src="/site.js?v=0.13-pages1" defer></script>
+<link rel="stylesheet" href="/guide/guide.css?v=0.13-1">
+<script src="/guide/guide.js?v=0.13-1" defer></script>
+</head>
+<body id="top" class="subpage">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="scintillation" aria-hidden="true"></div>
+<header class="wrap">
+  <a class="brand" href="/" aria-label="Starlemetry home"><img src="/media/Starlemetry-horizontal.svg" width="419" height="64" alt="Starlemetry"></a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/features/">Features</a>
+    <a href="/screenshots/">Screenshots</a>
+    <a href="/guide/" aria-label="User guide" aria-current="page"><span class="long-label">User </span>guide</a>
+    <a href="/patch-notes/">Patch notes</a>
+    <a href="/download/">Download</a>
+  </nav>
+  <a class="git" aria-label="GitHub" href="https://github.com/ianarsenault-tn/Starlemetry"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7C5.55.7.3 5.95.3 12.4c0 5.16 3.36 9.54 8 11.09.59.1.8-.26.8-.56v-2.16c-3.25.71-3.94-1.38-3.94-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.21 1.79 1.21 1.04 1.79 2.74 1.27 3.41.97.11-.76.41-1.28.74-1.57-2.59-.3-5.32-1.3-5.32-5.79 0-1.28.46-2.32 1.21-3.14-.12-.3-.52-1.49.12-3.1 0 0 .99-.31 3.23 1.2a11.17 11.17 0 0 1 5.87 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.76.82 1.21 1.86 1.21 3.14 0 4.5-2.73 5.49-5.34 5.78.42.36.8 1.08.8 2.18v3.19c0 .31.21.67.8.56a11.7 11.7 0 0 0 8-11.09C23.7 5.95 18.45.7 12 .7Z"/></svg><span>GitHub</span></a>
+</header>
+<main id="main" class="wrap manual">
+  <aside class="directory" aria-label="Guide navigation">
+    <div class="guide-head">
+      <h1>User guide</h1>
+      <span class="guide-version">0.13</span>
+      <button type="button" id="topics" aria-expanded="false" aria-controls="topic-list">Topics <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    </div>
+    <label class="guide-search">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="query" placeholder="Search the guide" aria-label="Search the guide" aria-controls="matches" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <div class="directory-scroll" id="topic-list">
+      <div id="chapters" role="navigation" aria-label="Guide topics">
+        <p>Getting started</p>
+        <a href="#start">Quick start</a>
+        <a href="#install">Install and update</a>
+        <a href="#connect">Connect to Star Citizen</a>
+        <a href="#pair">Pair a phone or tablet</a>
+        <a href="#phone-controls">Enable phone controls</a>
+        <p>In flight</p>
+        <a href="#flight">Flight and landing</a>
+        <a href="#star-map">Star Map and waypoints</a>
+        <a href="#combat">Combat and power</a>
+        <a href="#vehicles">Driving, mining and salvage</a>
+        <a href="#recording">Recording and replay</a>
+        <p>Touch controls</p>
+        <a href="#mfd">Vehicle MFD and buttons</a>
+        <a href="#action-deck">Action Deck and sharing</a>
+        <p>Personalization</p>
+        <a href="#settings">Flight settings</a>
+        <a href="#layouts">Instruments and layouts</a>
+        <a href="#profile">RSI profile and portrait</a>
+        <a href="#fleet">Atlas and fleet</a>
+        <p>Reference</p>
+        <a href="#shortcuts">Keyboard shortcuts</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#privacy">Privacy and local files</a>
+      </div>
+      <div id="matches" hidden>
+        <p role="status" id="match-count"></p>
+        <div id="results" role="navigation" aria-label="Search results"></div>
+      </div>
+    </div>
+  </aside>
+  <div class="reader">
+    <article class="chapter" id="start" aria-labelledby="title-start" tabindex="-1">
+      <p class="kicker">Getting started</p>
+      <h2 id="title-start">Quick start</h2>
+      <div class="within"><a href="#use-a-phone-or-tablet">Use a phone or tablet</a> <a href="#end-your-session">End your session</a></div>
+      <div class="instructions">
+        <p>Run Starlemetry on the same Windows PC as Star Citizen. You can use the dashboard on a second monitor, pair a touchscreen, or explore the fleet and Star Map before you launch the game.</p>
+        <ol class="first-steps">
+        <li><strong><a href="#install">Install and launch</a></strong><br />
+        <a href="/download/">Download the Windows ZIP</a>, extract the whole folder and open <strong>Starlemetry.exe</strong>. Keep the launcher running. The dashboard opens in a browser tab.</li>
+        <li><strong><a href="#connect">Connect to Star Citizen</a></strong><br />
+        In <strong>Options → Comms, FOIP, VR &amp; Head Tracking</strong>, select <strong>Local Only</strong> for Local Services Access and <strong>Yes</strong> for Game Telemetry. In Starlemetry, select <strong>Connect</strong>, paste the game telemetry passphrase and choose <strong>Connect locally</strong>.</li>
+        <li><strong>Check the live instruments</strong><br />
+        Look for <strong>Live</strong> and enter the game world. On foot, check your surroundings. Take a pilot seat to see vehicle readings. Press <strong>M</strong> for the <a href="#star-map">Star Map</a> or <strong>V</strong> for the <a href="#mfd">Vehicle MFD</a>.</li>
+        </ol>
+        <figure class="example"><a href="/media/first-launch.jpg?v=v0.13" aria-label="Enlarge screenshot. The Starlemetry dashboard before connecting to the game"><img src="/media/first-launch.jpg?v=v0.13" width="1380" height="776" loading="lazy" decoding="async" alt="The Starlemetry dashboard before connecting to the game"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="use-a-phone-or-tablet">Use a phone or tablet</h3>
+        <p>Open <strong>Flight settings → Pair device</strong> on the PC. Follow the <a href="#pair">pairing steps</a> to put the instruments and map on your device. Already paired but seeing <strong>View only</strong>? <a href="#phone-controls">Enable phone controls</a> to send game commands.</p>
+        <h3 id="end-your-session">End your session</h3>
+        <p>Choose <strong>Exit</strong> in the dashboard and confirm <strong>Exit Starlemetry</strong> or <strong>Save &amp; exit</strong>. Closing the browser alone can leave the launcher running. <a href="#finish-a-session">See all exit options</a>.</p>
+        <p>The screenshots in this guide use simulated telemetry. Your readings depend on your vehicle, seat and game settings.</p>
+      </div>
+      <div class="pager"><a href="#install" rel="next"><span><small>Next</small>Install and update</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="install" aria-labelledby="title-install" tabindex="-1">
+      <p class="kicker">Getting started</p>
+      <h2 id="title-install">Install and update</h2>
+      <div class="within"><a href="#extract-and-launch">Extract and launch</a> <a href="#verify-your-download">Verify your download</a> <a href="#update-or-uninstall">Update or uninstall</a></div>
+      <div class="instructions">
+        <p>On the <a href="/download/">download page</a>, select <strong>Download for Windows</strong> to save <strong>Starlemetry-Windows-x64.zip</strong>. The ZIP includes the launcher, runtime, model library and offline guide. You can <a href="#verify-your-download">verify your download</a> before opening it.</p>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">Requirement</th>
+        <th scope="col">What to use</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Computer</td>
+        <td>The same Windows x64 PC running Star Citizen</td>
+        </tr>
+        <tr>
+        <td>Browser</td>
+        <td>A current version of Edge or Chrome with WebGL 2</td>
+        </tr>
+        <tr>
+        <td>Storage</td>
+        <td>Allow about 2 GB for the ZIP and extracted files.</td>
+        </tr>
+        <tr>
+        <td>Display</td>
+        <td>One monitor works. A second monitor keeps instruments visible while you play.</td>
+        </tr>
+        <tr>
+        <td>Game</td>
+        <td>Star Citizen Alpha 5.0.0 for live data. The atlas, Fleet and saved replays work offline.</td>
+        </tr>
+        </tbody>
+        </table>
+        <h3 id="extract-and-launch">Extract and launch</h3>
+        <ol>
+        <li>Open <strong>Downloads</strong> in File Explorer, right-click the ZIP and choose <strong>Extract All</strong>. Pick a writable location such as Documents.</li>
+        <li>Open the extracted <strong>Starlemetry</strong> directory. Keep <strong>Starlemetry.exe</strong>, <strong>START HERE.html</strong>, <strong>Resources</strong> and <strong>Notices</strong> together. Windows may show the launcher as <strong>Starlemetry</strong> with type <strong>Application</strong>.</li>
+        <li>Double-click <strong>Starlemetry.exe</strong>. Minimize the launcher window and leave it running. If a tab does not open, paste the complete address from the window into your browser. The port changes on launch.</li>
+        <li>Move the dashboard to your chosen screen and press <strong>F</strong> for full screen. Select <strong>Fleet</strong> to browse ships and vehicles. Choose <strong>Edit layout</strong> to pin readings for the selected model, or go straight to <strong>Connect</strong>.</li>
+        <li>Follow <a href="#connect">Connecting to Star Citizen</a> for live data. <strong>Flight settings → Open the user guide</strong> works offline too.</li>
+        </ol>
+        <figure class="example"><a href="/media/first-launch.jpg?v=v0.13" aria-label="Enlarge screenshot. The atlas at first launch"><img src="/media/first-launch.jpg?v=v0.13" width="1380" height="776" loading="lazy" decoding="async" alt="The atlas at first launch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="verify-your-download">Verify your download</h3>
+        <p>The Windows launcher is unsigned. Follow your Windows security policy. To check the download, open PowerShell in the download folder and run</p>
+        <pre><code class="language-powershell">(Get-FileHash .\Starlemetry-Windows-x64.zip -Algorithm SHA256).Hash
+        </code></pre>
+        <p>Compare all 64 characters with the <a href="/download/">checksum on the download page</a> for the same release. If they differ, discard the ZIP and download a fresh copy. For <strong>Starlemetry 0.13 only</strong>, the SHA-256 is <code>7a19283a117fe92af14fc273ccdb14a68805c96a8035d4534d67baef0ad35f15</code>.</p>
+        <h3 id="update-or-uninstall">Update or uninstall</h3>
+        <p>Stop any recording and exit the old launcher. If an earlier build has no Exit button, use <strong>Ctrl+C</strong> in its window after saving. Extract the new ZIP into a <strong>fresh folder</strong>. Launch it and check the number at the top of <strong>Flight settings</strong>. Confirm that your layouts load before retiring the old copy. Mixing Resources from different releases can break models.</p>
+        <p>If you paired through Starlemetry.com with 0.12, keep the PC dashboard open and reload <a href="https://mfd.starlemetry.com/">mfd.starlemetry.com</a> in your paired browser. Keep website data so your device remembers the connection. See <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a>.</p>
+        <p>To uninstall, exit the launcher and remove the application directory. Layouts and recordings remain in the separate <a href="#privacy">local data folder</a>.</p>
+      </div>
+      <div class="pager"><a href="#start" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Quick start</span></a><a href="#connect" rel="next"><span><small>Next</small>Connect to Star Citizen</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="connect" aria-labelledby="title-connect" tabindex="-1">
+      <p class="kicker">Getting started</p>
+      <h2 id="title-connect">Connect to Star Citizen</h2>
+      <div class="within"><a href="#enable-read-only-telemetry">Enable read-only telemetry</a> <a href="#optional-controls">Optional controls</a> <a href="#performance-data">Performance data</a> <a href="#paired-instruments">Paired instruments</a> <a href="#finish-a-session">Finish a session</a></div>
+      <div class="instructions">
+        <h3 id="enable-read-only-telemetry">Enable read-only telemetry</h3>
+        <ol>
+        <li>Start Star Citizen. Open <strong>Options → Comms, FOIP, VR &amp; Head Tracking</strong>.</li>
+        <li>Set <strong>Local Services Access</strong> to <strong>Local Only</strong> and <strong>Game Telemetry</strong> to <strong>Yes</strong>. Leave <strong>Game Telemetry Actions</strong> off for instruments alone. Debug statistics are optional.</li>
+        <li>Copy the <strong>Game Telemetry Passphrase</strong>. Keep it private. Never enter your RSI account password.</li>
+        <li>Run <strong>Starlemetry.exe</strong> on the gaming PC. Choose <strong>Connect</strong>, paste the passphrase into <strong>Game telemetry passphrase</strong> and choose <strong>Connect locally</strong>.</li>
+        <li>Look for <strong>Live</strong>. Press <strong>D</strong> to open Diagnostics and confirm <strong>Fresh frames</strong> increases. A connection can be healthy while the game is in a menu or loading.</li>
+        <li>Enter the game world. Check local conditions on foot, then take a pilot seat to see flight instruments. Use <a href="#troubleshooting">Diagnostics and troubleshooting</a> if the display stays on standby.</li>
+        </ol>
+        <figure class="example"><a href="/media/connect-locally.jpg?v=v0.13" aria-label="Enlarge screenshot. The local connection dialog with the passphrase field empty"><img src="/media/connect-locally.jpg?v=v0.13" width="1040" height="690" loading="lazy" decoding="async" alt="The local connection dialog with the passphrase field empty"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>The <a href="https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/">official telemetry guide</a> describes the game settings. Starlemetry needs no inbound firewall rule, public port or game controls.</p>
+        <h3 id="optional-controls">Optional controls</h3>
+        <p>To use live actions, enable <strong>Game Telemetry Actions</strong> in the same settings, return to your character and open Starlemetry. Press <strong>A</strong>, connect from the deck if needed and choose <strong>Unlock live</strong> once the action list appears. The game decides which actions your seat can use. See <a href="#action-deck">Action Deck and sharing</a> for confirmations and automatic locking.</p>
+        <h3 id="performance-data">Performance data</h3>
+        <p>If <strong>Server FPS</strong> and <strong>Ping</strong> are blank, enable <strong>Game Telemetry Debug Info</strong> in <strong>Options → Comms, FOIP, VR &amp; Head Tracking</strong>. <strong>Game Telemetry Actions</strong> can stay off. When the whole performance feed is missing, the live dashboard shows a setup reminder outside landing and combat. It clears when the data arrives. Hover over a blank performance reading or press <strong>I → Performance</strong> to see the instructions again.</p>
+        <h3 id="paired-instruments">Paired instruments</h3>
+        <p>Press <strong>V</strong> for the Vehicle MFD. See <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a> to pair a phone or tablet, change button positions and troubleshoot connections. Sharing is optional. Keep Star Citizen on <strong>Local Only</strong>.</p>
+        <h3 id="finish-a-session">Finish a session</h3>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">Goal</th>
+        <th scope="col">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Finish the flight file and keep playing</td>
+        <td><strong>D → Stop &amp; save</strong> and wait for <strong>Flight saved</strong></td>
+        </tr>
+        <tr>
+        <td>Disconnect and leave the dashboard available</td>
+        <td><strong>Live → Disconnect and return to atlas</strong></td>
+        </tr>
+        <tr>
+        <td>Shut down Starlemetry completely</td>
+        <td>Choose the <strong>Exit</strong> power button and confirm <strong>Exit Starlemetry</strong> or <strong>Save &amp; exit</strong></td>
+        </tr>
+        <tr>
+        <td>Recover a closed tab</td>
+        <td>Copy the address from the still-running launcher window</td>
+        </tr>
+        <tr>
+        <td>Stop the launcher from its window</td>
+        <td>Save your flight first, then press <strong>Ctrl+C</strong> in the launcher</td>
+        </tr>
+        </tbody>
+        </table>
+        <figure class="example"><a href="/media/save-and-exit.jpg?v=v0.13" aria-label="Enlarge screenshot. Exit with a recording in progress"><img src="/media/save-and-exit.jpg?v=v0.13" width="960" height="580" loading="lazy" decoding="async" alt="Exit with a recording in progress"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Exiting disconnects all tabs using that launcher. The game stays open. If you see <strong>Launcher closed</strong>, close the remaining tab. Closing only a tab can leave the launcher and recorder running. If a save fails, choose <strong>Cancel</strong> and check Saved flights before deciding whether to exit.</p>
+        <p>Next time, run the launcher again, use the new tab and enter the current telemetry passphrase.</p>
+      </div>
+      <div class="pager"><a href="#install" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Install and update</span></a><a href="#pair" rel="next"><span><small>Next</small>Pair a phone or tablet</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="pair" aria-labelledby="title-pair" tabindex="-1">
+      <p class="kicker">Getting started</p>
+      <h2 id="title-pair">Pair a phone or tablet</h2>
+      <div class="within"><a href="#reconnect-a-device">Reconnect a device</a> <a href="#safari-on-iphone">Safari on iPhone</a> <a href="#if-the-device-cannot-connect">If the device cannot connect</a> <a href="#offline-pairing">Offline pairing</a></div>
+      <div class="instructions">
+        <p>Keep the launcher and PC dashboard tab open while using the paired display. For the recommended connection, use <strong>Starlemetry.com</strong>. You do not need an extra app or certificate.</p>
+        <ol>
+        <li>Leave Starlemetry running on the gaming PC. Connect both devices to the same trusted home network. Leave Star Citizen on <strong>Local Only</strong>. Keep the game passphrase on the PC.</li>
+        <li>Open <strong>Flight settings → Pair device</strong> on the PC. Choose <strong>Starlemetry.com</strong> and the PC adapter connected to your home router. Leave <strong>Remember this device</strong> checked to reconnect later. <strong>Allow game controls</strong> is optional and off by default. If you already paired with an IP address, select <strong>Sharing on → Unpair</strong> first. Your button layouts stay on the PC.</li>
+        <li>Choose <strong>Start pairing</strong>. Scan the QR code directly from the PC with your phone camera. It contains a private invitation. Keep the code and any screenshots private.</li>
+        <li>Open <a href="https://mfd.starlemetry.com/">mfd.starlemetry.com</a> in a regular browser tab. On an iPhone, use Safari outside Private Browsing. Keep the PC dashboard tab open. Allow local network access if prompted. No extra software or certificate profiles are required. <strong>Stop if you see a certificate warning on this domain.</strong></li>
+        <li>Enter the eight-digit code within five minutes. Bookmark the page in your regular browser. One browser can pair at a time. Open the bookmark to reconnect. Controls start locked. Choose <strong>Unlock live</strong> only when ready to send commands.</li>
+        <li>On the PC, use <strong>Flight settings → Sharing on → Pause sharing</strong> to stop access without forgetting the device. <strong>Resume</strong> restores access. <strong>Unpair</strong> removes access and requires a new code next time.</li>
+        </ol>
+        <figure class="example"><a href="/media/mfd-pairing.jpg?v=v0.13" aria-label="Enlarge screenshot. New pairing settings in the simulator. Select your own Ethernet or Wi-Fi adapter."><img src="/media/mfd-pairing.jpg?v=v0.13" width="2160" height="1440" loading="lazy" decoding="async" alt="New pairing settings in the simulator. Select your own Ethernet or Wi-Fi adapter."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Seeing <strong>View only</strong>? <a href="#phone-controls">Enable phone controls</a> on the PC. You can use instruments and the <a href="#navigate-on-a-phone-or-tablet">mobile Star Map</a> while controls are locked.</p>
+        <h3 id="reconnect-a-device">Reconnect a device</h3>
+        <p>Starting or reconnecting needs internet access. Cloudflare serves the interface and passes encrypted connection details between browsers. It can see connection metadata such as IP addresses, timing and a random room identifier. The pairing code, vehicle readings, layouts, models and commands travel directly over the encrypted WebRTC connection. While the map is open, the PC shares recognized map locations and quantum targets with available travel estimates. The first time you open the web map it downloads the viewer and directory. Reloading the page requires internet access again.</p>
+        <p><strong>Reconnecting.</strong> Open <a href="https://mfd.starlemetry.com/">mfd.starlemetry.com</a> in the same browser. The PC stores the pairing under your Windows account and the phone uses site storage. Clearing website data, using Private Browsing or changing the PC address can require pairing again. If the phone waits for the PC, check that the dashboard is open, sharing is enabled and both devices are on the same home network. Guest networks, VPNs and firewalls can block direct connections. Never forward ports.</p>
+        <h3 id="safari-on-iphone">Safari on iPhone</h3>
+        <p><strong>Starlemetry.com</strong> uses trusted HTTPS. A local network permission prompt allows a direct connection to your PC. It does not ask you to install or trust a certificate. If Safari displays a certificate warning at mfd.starlemetry.com, stop and check the address, network and device clock. Only enter the eight-digit pairing code on the MFD.</p>
+        <p><strong>Switching from 0.11 or earlier?</strong> Your existing IP-address bookmark still uses the offline method. To switch, choose <strong>Unpair</strong> on the PC and scan the new invitation once. Leave <strong>Remember this device</strong> selected and bookmark the new MFD address in the same browser. Your button layouts stay saved.</p>
+        <h3 id="if-the-device-cannot-connect">If the device cannot connect</h3>
+        <ul>
+        <li><strong>The phone cannot open the page.</strong> Choose the physical Ethernet or Wi-Fi adapter on the PC. Avoid virtual machine adapters. Confirm that the PC and the phone share a subnet. If Windows flags a network as Public, use a trusted private network for this feature. Do not disable the firewall.</li>
+        <li><strong>You cannot verify the offline certificate.</strong> Stop pairing and press <strong>V</strong> on the PC to use the MFD without sharing. See <a href="#safari-on-iphone">Safari on iPhone</a> for what to check.</li>
+        <li><strong>The code has expired.</strong> Start a fresh pairing after five minutes or five incorrect attempts.</li>
+        <li><strong>The keys are unavailable.</strong> Check the permission on the PC, enable Game Telemetry Actions in the game and return to your character. Choose Unlock live on the intended control surface.</li>
+        <li><strong>The phone has disconnected.</strong> Check that the dashboard tab and the PC launcher are open. Internet access is required to reconnect. If sharing is paused, choose <strong>Resume</strong> on the PC. Reopen the bookmark in the paired browser. If the address changed or site data was cleared, unpair and pair again.</li>
+        </ul>
+        <h3 id="offline-pairing">Offline pairing</h3>
+        <p>Select <strong>Offline · Local certificate</strong> before starting pairing to use the original PC-hosted page without internet access. Only this option uses the local IP address and PC certificate. Safari may warn that it cannot verify the certificate.</p>
+        <ol>
+        <li>Start pairing yourself on the PC. Keep both devices on your trusted home network. Scan the QR code directly from your PC.</li>
+        <li>Check the full HTTPS address on the iPhone against the one beside the QR code, including the numbers after the colon.</li>
+        <li>On the PC, expand <strong>Local HTTPS certificate</strong>. If Safari offers certificate details, compare its full <strong>SHA-256 fingerprint</strong> with the one on the PC. Ignore spaces, colons and letter case. Every digit and letter must match.</li>
+        <li>If the only warning is about trust and both the address and fingerprint match, you have verified the PC's certificate. You can continue to that page if Safari offers the option. Enter only the eight-digit pairing code. Keep the game passphrase on the PC.</li>
+        <li>If the fingerprint is missing, anything differs, or Safari blocks access, stop and use <strong>V</strong> on the PC. A local address alone cannot verify the server. Leave Safari's security settings enabled and never install a certificate profile to pair.</li>
+        </ol>
+        <p><a href="https://support.apple.com/guide/iphone/iph1b914c6d4/ios">How Safari checks certificates</a></p>
+        <p><strong>Offline bookmarks</strong> depend on the same PC address, port and browser cookie. The PC renews the cookie for a year on each successful reconnection. Your browser can clear it sooner. For either method, turning off <strong>Remember this device</strong> makes the pairing temporary. It ends on exit, after two minutes without contact or after 12 hours at most. A disconnected temporary display can require a new scan.</p>
+        <p>If the page cannot load, check that the PC address is for your home network, both devices share the same subnet and the router allows devices to reach one another. Guest Wi-Fi often isolates devices. Keep the port private. Do not enable router port forwarding.</p>
+        <figure class="example portrait"><a href="/media/mfd-phone.jpg?v=v0.13" aria-label="Enlarge screenshot. Anvil Carrack touchscreen MFD with simulated readings on a phone"><img src="/media/mfd-phone.jpg?v=v0.13" width="390" height="844" loading="lazy" decoding="async" alt="Anvil Carrack touchscreen MFD with simulated readings on a phone"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+      </div>
+      <div class="pager"><a href="#connect" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Connect to Star Citizen</span></a><a href="#phone-controls" rel="next"><span><small>Next</small>Enable phone controls</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="phone-controls" aria-labelledby="title-phone-controls" tabindex="-1">
+      <p class="kicker">Getting started</p>
+      <h2 id="title-phone-controls">Enable phone controls</h2>
+      <div class="instructions">
+        <p>Tap <strong>View only</strong> on the phone for instructions. Pairing gives you instruments, layout editing and map access. The PC decides whether the phone can send commands.</p>
+        <ol>
+        <li>On the PC, choose <strong>Flight settings → Sharing on</strong>. Turn on <strong>Allow game controls</strong>. If sharing is paused, open <strong>Paired device</strong> and choose <strong>Resume</strong>. No new pairing code is needed.</li>
+        <li>In Star Citizen, go to <strong>Options → Comms, FOIP, VR &amp; Head Tracking</strong> and set <strong>Game Telemetry Actions</strong> to <strong>Yes</strong>. Close the game menu and return to your seat.</li>
+        <li>On the phone, choose <strong>MFD</strong> or <strong>Combat</strong>. Tap <strong>Refresh</strong> if shown, then <strong>Unlock live</strong>. Unlocking transfers command access from the previous display. Opening Flight or the map locks phone controls again.</li>
+        <li>To stop commands, turn off <strong>Allow game controls</strong> on the PC. A remembered device keeps this permission setting between sessions. It always reconnects locked.</li>
+        </ol>
+        <figure class="example portrait"><a href="/media/mobile-help.jpg?v=v0.13" aria-label="Enlarge screenshot. The View only help screen on a paired phone"><img src="/media/mobile-help.jpg?v=v0.13" width="780" height="1688" loading="lazy" decoding="async" alt="The View only help screen on a paired phone"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="if-unlock-live-is-missing">If Unlock live is missing</h3>
+        <p>Check <a href="#unlock-live-is-unavailable">Diagnostics</a> and confirm you are in a seat that offers game actions. See <a href="#mfd">Vehicle MFD</a> to change your buttons or <a href="#action-deck">Action Deck</a> for command confirmations.</p>
+      </div>
+      <div class="pager"><a href="#pair" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Pair a phone or tablet</span></a><a href="#flight" rel="next"><span><small>Next</small>Flight and landing</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="flight" aria-labelledby="title-flight" tabindex="-1">
+      <p class="kicker">In flight</p>
+      <h2 id="title-flight">Flight and landing</h2>
+      <div class="within"><a href="#what-changes-while-you-play">What changes while you play</a> <a href="#landing-setup">Landing setup</a> <a href="#instrument-help">Instrument help</a></div>
+      <div class="instructions">
+        <p>Press <strong>M</strong> for <a href="#star-map">Star map and navigation</a>. Select <strong>Follow</strong> to track your current jump. Press <strong>Escape</strong> to return to the flight deck.</p>
+        <h3 id="what-changes-while-you-play">What changes while you play</h3>
+        <p>Starlemetry chooses a view from the signals the game reports. Live data and saved recordings use the same display logic.</p>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">Situation</th>
+        <th scope="col">What to look for</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Walking or EVA</td>
+        <td>Local temperature, gravity, atmosphere, pressure and character vitals, as available</td>
+        </tr>
+        <tr>
+        <td>On the pad</td>
+        <td>Preflight checks for doors, locks, lights, power, gear and fuel</td>
+        </tr>
+        <tr>
+        <td>Climbing or cruising</td>
+        <td>Current location, speed, radar height, fuel and the adaptive instrument strip</td>
+        </tr>
+        <tr>
+        <td>Gunnery, missile mode or threat</td>
+        <td>Two-second shield and health changes with shield faces where available. Hit and missile alerts hold the view briefly.</td>
+        </tr>
+        <tr>
+        <td>Quantum alignment</td>
+        <td>Target, drive spool and calibration</td>
+        </tr>
+        <tr>
+        <td>Quantum travel</td>
+        <td>Destination, model, ETA, distance and estimated contract time at arrival when available</td>
+        </tr>
+        <tr>
+        <td>Arrival</td>
+        <td>A location change confirms arrival. An aborted jump can also trigger cooldown.</td>
+        </tr>
+        <tr>
+        <td>Gear deploying or sustained low descent</td>
+        <td>Radar height, descent rate, trend, gear and estimated time to terrain</td>
+        </tr>
+        <tr>
+        <td>At or below 100 m on approach</td>
+        <td>Enlarged descent dial, gear and margin to the configured descent alert. The graph returns above 115 m.</td>
+        </tr>
+        <tr>
+        <td>Driving, mining or salvaging</td>
+        <td>Vehicle condition and speed or time in the reported work mode. See <a href="/patch-notes/">Patch notes</a>.</td>
+        </tr>
+        <tr>
+        <td>Touchdown</td>
+        <td>The final airborne sample stays visible for 12 seconds before on-pad instruments return.</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>On desktop, move the pointer to the top edge for Diagnostics and display controls. The connection status, settings and Exit stay in view. <strong>Live</strong> indicates a game connection. <strong>Replay</strong> indicates a saved flight. Screenshots marked <strong>Simulator</strong> use sample readings. Move the pointer over the row above the six readings for manual views. Keyboard focus reveals controls too.</p>
+        <figure class="example"><a href="/media/preflight.jpg?v=v0.13" aria-label="Enlarge screenshot. Origin M60 preflight checks on the pad"><img src="/media/preflight.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Origin M60 preflight checks on the pad"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Use <strong>Ship systems</strong> or <strong>Landing instruments</strong> to select a panel and <strong>Auto view</strong> to release it. Landing and quantum transitions take priority over the systems view. Select <strong>Inspect</strong> to rotate a known ship model. A single shield bubble cannot show which side was hit.</p>
+        <figure class="example"><a href="/media/combat.jpg?v=v0.13" aria-label="Enlarge screenshot. A projectile hit on an RSI Perseus with separate shield and health changes"><img src="/media/combat.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="A projectile hit on an RSI Perseus with separate shield and health changes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Select the compact power strip during takeoff, cruise or arrival to open <a href="#combat">Combat and power</a>. Connection notices clear automatically. Choose <a href="#settings">Flight settings</a> to adjust the display.</p>
+        <h3 id="landing-setup">Landing setup</h3>
+        <figure class="example"><a href="/media/approach.jpg?v=v0.13" aria-label="Enlarge screenshot. Origin M60 approaching Wiley Flats with gear down at 86 m"><img src="/media/approach.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Origin M60 approaching Wiley Flats with gear down at 86 m"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Set <strong>Descent alert</strong> between 1 and 10 m/s in <strong>Flight settings</strong>. The default is 4 m/s. The alert uses radar height and descent rate. It cannot predict damage or identify an assigned hangar. <strong>Est. to surface</strong> needs consistent radar and vertical speed samples. No radar return is common in space.</p>
+        <p>Optional voice or tone callouts sound at 500, 200, 100, 50, 20, 10 and 5 m during descent. Choose <strong>Play sample</strong> in Flight settings to hear the selected tone or voice. Replays stay silent.</p>
+        <h3 id="instrument-help">Instrument help</h3>
+        <p>Hover over a reading or focus it with <strong>Tab</strong> to see how to interpret it. Try the approach dial, the touchdown summary, recent landings or a control in <strong>Flight settings</strong>.</p>
+        <figure class="example"><a href="/media/touchdown.jpg?v=v0.13" aria-label="Enlarge screenshot. Last airborne sample in the touchdown summary"><img src="/media/touchdown.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Last airborne sample in the touchdown summary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p><a href="#shortcuts">See all keyboard shortcuts</a>.</p>
+      </div>
+      <div class="pager"><a href="#phone-controls" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Enable phone controls</span></a><a href="#star-map" rel="next"><span><small>Next</small>Star Map and waypoints</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="star-map" aria-labelledby="title-star-map" tabindex="-1">
+      <p class="kicker">In flight</p>
+      <h2 id="title-star-map">Star Map and waypoints</h2>
+      <div class="within"><a href="#plan-a-stop-while-you-fly">Plan a stop while you fly</a> <a href="#search-for-a-surface-site">Search for a surface site</a> <a href="#explore-an-orbit">Explore an orbit</a> <a href="#find-a-station-facility">Find a station facility</a> <a href="#use-the-map-on-a-phone-or-tablet">Use the map on a phone or tablet</a> <a href="#controls-and-accuracy">Controls and accuracy</a></div>
+      <div class="instructions">
+        <p>Press <strong>M</strong> in Starlemetry or click the orbit icon next to the Action Deck. The map works offline. Connect to Star Citizen to use <strong>Follow</strong>. Screenshots here use simulated readings.</p>
+        <figure class="example"><a href="/media/star-map.jpg?v=v0.13" aria-label="Enlarge screenshot. Simulated flight from microTech to Wiley Flats with a separate waypoint at Lorville"><img src="/media/star-map.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Simulated flight from microTech to Wiley Flats with a separate waypoint at Lorville"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="plan-a-stop-while-you-fly">Plan a stop while you fly</h3>
+        <ol>
+        <li>Press <strong>/</strong> and enter <strong>Lorville</strong>. Select the city, then <strong>Set waypoint</strong>. Its gold route is a reminder for your next stop. Select the actual destination in Star Citizen.</li>
+        <li>Choose <strong>Stanton</strong> to zoom out. In the example above, the cyan arc shows the current jump toward Wiley Flats on Wala, a moon of ArcCorp. The gold arc points toward Hurston, where Lorville is located.</li>
+        <li>Select <strong>Follow</strong> to open the reported quantum destination during flight and return to the reported area afterwards. Browsing, searching or leaving the map turns Follow off. Select the location, quantum target or waypoint at the bottom to revisit it.</li>
+        <li>Press <strong>Escape</strong> to return to your instruments. Reopen the map with <strong>M</strong>. Your personal waypoint stays until you clear it, reload or close the tab.</li>
+        </ol>
+        <h3 id="search-for-a-surface-site">Search for a surface site</h3>
+        <p>The directory and globe use matching icons for locations such as mines, clinics and security sites. These categories come from location names. Check the game for current services. Selecting a site prioritizes its label and highlights the directory entry. Zoom in to reveal more names. The pins stay at their mapped coordinates.</p>
+        <p>Open a planet or moon and use <strong>All POIs</strong> in the top right. The counter shows the number of mapped locations on that body. Switch pins off for a clear view. The POI list, selection and personal waypoint stay available. The switch applies to other worlds until you reload or close this tab.</p>
+        <p>Select a pin or choose <strong>POIs</strong> and select a name. The panel below the globe shows details about the location. <strong>Mapped</strong> sites rotate into view. When available, the map shows approximate latitude, longitude and surface distance to a nearby landmark. This distance is measured between sites, independently of your ship. Rotate for the far side and zoom in to separate nearby labels.</p>
+        <p>Try <strong>Area18</strong> on ArcCorp, then <strong>Wiley Flats</strong> on its moon Wala. Choose <strong>All POIs</strong> to compare each view with the pins hidden. For shared names, check the parent world and system.</p>
+        <figure class="example"><a href="/media/area18.jpg?v=v0.13" aria-label="Enlarge screenshot. ArcCorp showing Area18 and the All POIs switch"><img src="/media/area18.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="ArcCorp showing Area18 and the All POIs switch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>The surface directory contains <strong>531 sites</strong> across 25 bodies. <strong>489</strong> have approximate positions. The remaining 42 are <strong>Area only</strong>. Some locations are hidden on the in-game map and may be unavailable for travel. In 0.7, twelve security centers moved from Calliope to microTech after checking their positions against each body's radius.</p>
+        <figure class="example"><a href="/media/surface-map.jpg?v=v0.13" aria-label="Enlarge screenshot. Follow mode centered on Wiley Flats on Wala"><img src="/media/surface-map.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Follow mode centered on Wiley Flats on Wala"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="explore-an-orbit">Explore an orbit</h3>
+        <p>Use <strong>Nearby</strong> for moons and stations. Select <strong>Markers</strong> for OM-1 through OM-6. OM-1 and OM-2 mark the poles, while OM-3 through OM-6 surround the equator.</p>
+        <p>Choose <strong>Lagrange</strong> to inspect L1 through L5. Select a point, then its station in the list. The map links 27 indexed stations. <strong>Reference only</strong> means there is no station linked to that point. The diagrams, including those for moons, illustrate geometry. A reference point may be unavailable as an in-game jump target.</p>
+        <figure class="example"><a href="/media/lagrange.jpg?v=v0.13" aria-label="Enlarge screenshot. Lagrange diagram and named stations around microTech"><img src="/media/lagrange.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Lagrange diagram and named stations around microTech"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="find-a-station-facility">Find a station facility</h3>
+        <p>Search for <strong>Port Tressler</strong> and select <strong>POIs</strong>. Pick the clinic, Cargo Center or another facility to set a reminder. The directory covers 50 facilities across 41 stations. <strong>Area only</strong> opens the station or world without assigning a room or a surface coordinate.</p>
+        <figure class="example"><a href="/media/station-map.jpg?v=v0.13" aria-label="Enlarge screenshot. Port Tressler model with its facility directory"><img src="/media/station-map.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Port Tressler model with its facility directory"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="use-the-map-on-a-phone-or-tablet">Use the map on a phone or tablet</h3>
+        <figure class="example"><a href="/media/mobile-map-wide.jpg?v=v0.13" aria-label="Enlarge screenshot. Wiley Flats on the paired Star Map with a gold device waypoint and simulated telemetry"><img src="/media/mobile-map-wide.jpg?v=v0.13" width="2048" height="1536" loading="lazy" decoding="async" alt="Wiley Flats on the paired Star Map with a gold device waypoint and simulated telemetry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <ol>
+        <li>Launch Starlemetry 0.13 on your PC and keep the dashboard open. If the device is new, follow <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a>. You can leave game commands disabled.</li>
+        <li>Tap <strong>Star map</strong> in the instrument bar. If the bar is collapsed, tap the chevron first. Use <strong>Browse</strong> or the search field. Choose a system, world or station. Drag to rotate and pinch to zoom.</li>
+        <li>Search for <strong>Wiley Flats</strong> and choose the result on Wala. Tap <strong>All POIs</strong> to switch the surface pins on or off. Select a pin to see location notes. A site without mapped coordinates opens its parent world.</li>
+        <li>Tap <strong>Set waypoint</strong> to pin the site on this display. The waypoint stays until you clear it or reload the page. It leaves the PC waypoint and your in-game route unchanged.</li>
+        <li>Use the follow arrow to return to a recognized location or quantum target. Switch back to <strong>MFD</strong> or <strong>Combat</strong> from the bar. Tap <strong>Unlock live</strong> again before sending a command.</li>
+        </ol>
+        <p>The first visit downloads the map viewer and directory. Your PC supplies the models on demand. If a download fails, check the network connection and tap Star map again.</p>
+        <h3 id="controls-and-accuracy">Controls and accuracy</h3>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">Control</th>
+        <th scope="col">Result</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Drag or arrow keys</td>
+        <td>Rotate the view</td>
+        </tr>
+        <tr>
+        <td>Scroll, pinch, <strong>+</strong> or <strong>−</strong></td>
+        <td>Zoom</td>
+        </tr>
+        <tr>
+        <td><strong>All POIs</strong></td>
+        <td>Show or hide surface pins</td>
+        </tr>
+        <tr>
+        <td><strong>R</strong></td>
+        <td>Reset the camera</td>
+        </tr>
+        <tr>
+        <td>Path at the top or back arrow</td>
+        <td>Return to a wider view</td>
+        </tr>
+        <tr>
+        <td><strong>M</strong> or <strong>Escape</strong></td>
+        <td>Return to the dashboard</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>The <a href="https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorlocation/">SDK location hierarchy</a> identifies an area. Orbit spacing and route lines are schematic. Times and remaining distances come from the <a href="https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclequantumtravel/">quantum travel stream</a> when available. The map does not calculate a precise player position or share it with other players.</p>
+        <p>See <a href="#connect">Connecting to Star Citizen</a>, <a href="#troubleshooting">Diagnostics and troubleshooting</a> and <a href="https://github.com/ianarsenault-tn/Starlemetry/blob/v0.13/SOURCES.md#star-map-data">map sources</a>.</p>
+      </div>
+      <div class="pager"><a href="#flight" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Flight and landing</span></a><a href="#combat" rel="next"><span><small>Next</small>Combat and power</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="combat" aria-labelledby="title-combat" tabindex="-1">
+      <p class="kicker">In flight</p>
+      <h2 id="title-combat">Combat and power</h2>
+      <div class="within"><a href="#read-the-displays">Read the displays</a> <a href="#using-the-touch-display">Using the touch display</a></div>
+      <div class="instructions">
+        <p>During takeoff, cruise and arrival, the <strong>Combat &amp; power</strong> strip shows the power switches for weapons, shield generators and engines. Select the strip to open the full display.</p>
+        <figure class="example"><a href="/media/compact-power.jpg?v=v0.13" aria-label="Enlarge screenshot. Compact power switches and weapon readiness in free flight over ArcCorp"><img src="/media/compact-power.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Compact power switches and weapon readiness in free flight over ArcCorp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>You can also press <strong>C</strong> on the PC, choose <strong>Flight settings → Controls → Combat &amp; power</strong> or select <strong>Combat &amp; power</strong> in the Vehicle MFD. Choose <strong>Vehicle MFD</strong> to return to your custom buttons.</p>
+        <figure class="example"><a href="/media/combat-power.jpg?v=v0.13" aria-label="Enlarge screenshot. Combat and power with simulated RSI Perseus telemetry and a missile warning"><img src="/media/combat-power.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Combat and power with simulated RSI Perseus telemetry and a missile warning"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="read-the-displays">Read the displays</h3>
+        <ul>
+        <li><strong>Power switches.</strong> A cyan light and <strong>On</strong> mean the system has power. <strong>Off</strong> means the switch is off. A dash means the game supplied no reading. A fault can appear alongside either switch state. For allocated power PIP counts, use the in-game power panel. The <a href="https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/vehiclepowerstate/">official SDK</a> only reports switch states.</li>
+        <li><strong>Defenses.</strong> The shield ring follows the reported layout. A single bubble has no direction. Two faces show front and back. Four add left and right. The percentages measure shield strength and hull health. Watch the top of the panel for incoming missile, hit and proximity alerts.</li>
+        <li><strong>Weapons.</strong> Cyan slot numbers mark the active preset. The ready count applies to that group. The targeting section shows aiming preferences when available. Targeting PIPs refer to aiming indicators.</li>
+        <li><strong>Power controls.</strong> Available commands depend on your seat and the game. Choose <strong>Unlock live</strong>, select a command and check the confirmation before sending. The switch indicators follow telemetry. Replay is read-only.</li>
+        </ul>
+        <h3 id="using-the-touch-display">Using the touch display</h3>
+        <p>On a paired display, tap the sun to cycle through 100%, 70% and 50% brightness for that session. On a phone, tap <strong>Power</strong>, <strong>Weapons</strong> or <strong>Controls</strong> below or beside the shield ring. Turn the phone sideways to keep the shield ring beside the selected tab. Controls appear only when actions are available. Tap <strong>View only</strong> for setup help. On the PC, use <strong>Flight settings → Sharing on → Allow game controls</strong>. You can change this at any time. Open <strong>Star map</strong> directly from Combat and return using the instrument bar. After a map visit, tap <strong>Unlock live</strong> again to send commands.</p>
+        <figure class="example"><a href="/media/combat-power-phone.jpg?v=v0.13" aria-label="Enlarge screenshot. Paired phone in landscape with simulated Anvil Carrack shield readings"><img src="/media/combat-power-phone.jpg?v=v0.13" width="844" height="390" loading="lazy" decoding="async" alt="Paired phone in landscape with simulated Anvil Carrack shield readings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>See <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a> for setup. Live controls are optional. For eligibility, confirmation and automatic locking, see <a href="#action-deck">Action Deck and sharing</a>. Screenshots use simulated readings.</p>
+      </div>
+      <div class="pager"><a href="#star-map" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Star Map and waypoints</span></a><a href="#vehicles" rel="next"><span><small>Next</small>Driving, mining and salvage</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="vehicles" aria-labelledby="title-vehicles" tabindex="-1">
+      <p class="kicker">In flight</p>
+      <h2 id="title-vehicles">Driving, mining and salvage</h2>
+      <div class="instructions">
+        <p>Open <strong>Fleet</strong>, filter by <strong>Ground</strong> or <strong>Gravlev</strong> and choose a vehicle. Select <strong>Edit layout</strong> to open its instrument settings. The vehicle readings appear when you take the appropriate seat in the game.</p>
+        <p>Select <strong>3D</strong> to see the vehicle from the front at an angle. Drag to inspect equipment, or choose <strong>Top</strong> or <strong>Side</strong>. Variants with the same exterior can share a hologram and still have separate instrument layouts.</p>
+        <figure class="example"><a href="/media/ground.jpg?v=v0.13" aria-label="Enlarge screenshot. Anvil HM6 Centurion in the Ground filter"><img src="/media/ground.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Anvil HM6 Centurion in the Ground filter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="mining-and-salvage-timers">Mining and salvage timers</h3>
+        <figure class="example"><a href="/media/mining.jpg?v=v0.13" aria-label="Enlarge screenshot. MISC Prospector with the mining mode timer and vehicle systems"><img src="/media/mining.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="MISC Prospector with the mining mode timer and vehicle systems"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>While connected, selecting a supported mining or salvage mode starts a timer. It counts time in that mode, including idle time. Leaving the mode, switching vehicles or losing the signal resets the timer. You may see the mode in a crew seat without vehicle instruments. The game controls which readings arrive. The SDK does not supply rock charge, laser intensity, ore yield or recovered material totals.</p>
+        <p>Press <strong>I</strong> and select <strong>Vehicle</strong> to pin speed in km/h, seat mode, mode time, doors, locks or lights. Vehicle layouts work like ship layouts. Select <strong>Combat</strong> for two-second shield and health changes.</p>
+      </div>
+      <div class="pager"><a href="#combat" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Combat and power</span></a><a href="#recording" rel="next"><span><small>Next</small>Recording and replay</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="recording" aria-labelledby="title-recording" tabindex="-1">
+      <p class="kicker">In flight</p>
+      <h2 id="title-recording">Recording and replay</h2>
+      <div class="within"><a href="#record-a-flight">Record a flight</a> <a href="#replay-a-session">Replay a session</a> <a href="#review-a-flight">Review a flight</a> <a href="#limits-and-recovery">Limits and recovery</a></div>
+      <div class="instructions">
+        <h3 id="record-a-flight">Record a flight</h3>
+        <ol>
+        <li>Connect to your character and look for <strong>Live</strong>.</li>
+        <li>Choose <strong>Record</strong> in the dashboard header or press <strong>Shift+R</strong>. Look for the red recording indicator. Keep the launcher open. The recorder works independently of the dashboard tab.</li>
+        <li>Try a short route such as New Babbage to Port Tressler. Let alignment and quantum travel complete, deploy gear and wait a few seconds after touchdown.</li>
+        <li>Choose <strong>Stop &amp; save</strong> or press <strong>Shift+R</strong> again. Look for <strong>Flight saved</strong>. Press <strong>D</strong> for recorder statistics.</li>
+        </ol>
+        <h3 id="replay-a-session">Replay a session</h3>
+        <p>Choose the play icon in the header or press <strong>L</strong> to open <strong>Saved flights</strong>. Choose <strong>Replay</strong> beside a flight or use <strong>Open file</strong> for an existing <code>.ndjson</code> flight. <strong>Disconnect &amp; replay</strong> ends the current live connection. Pause, drag the timeline or select a speed from <strong>0.5× to 8×</strong>. <strong>Jump to event</strong> pauses at a sample so you can inspect an approach, touchdown or stream interruption. <strong>Exit replay</strong> returns to the atlas. Reconnect to see live data again.</p>
+        <p>The player rebuilds views and events from samples, so you can inspect a flight with different pins. Camera movements and previous layout choices stay separate. Altitude callouts stay silent during replay. The recorder saves telemetry samples.</p>
+        <h3 id="review-a-flight">Review a flight</h3>
+        <p>Open <strong>Diagnostics → Flight debrief</strong>. A live session summarizes its observed samples. A replay covers the whole recording. The panel shows airborne time, quantum travel, combat, fuel, landings and any driving, mining or salvage time observed. Shield and health totals count drops in percentage points, including losses after repairs or recharges. Gaps over one second are excluded.</p>
+        <figure class="example"><a href="/media/debrief.jpg?v=v0.13" aria-label="Enlarge screenshot. Flight debrief with fuel use, combat losses, peak load and touchdown speed"><img src="/media/debrief.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Flight debrief with fuel use, combat losses, peak load and touchdown speed"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="limits-and-recovery">Limits and recovery</h3>
+        <p>Recording ends at the first of <strong>180,000 fresh frames</strong>, approximately <strong>128 MiB</strong> or <strong>four hours</strong>. At 20 Hz the frame limit is about 2½ hours. Detailed samples can reach the size limit sooner. Start a new recording to continue.</p>
+        <p>If a session closes unexpectedly, use <strong>Open file</strong> on a copy of the partial file. A recording with valid complete samples can play through the last readable sample. Keep the original file intact while investigating. Check <a href="#privacy">Privacy and storage</a> before sharing anything.</p>
+      </div>
+      <div class="pager"><a href="#vehicles" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Driving, mining and salvage</span></a><a href="#mfd" rel="next"><span><small>Next</small>Vehicle MFD and buttons</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="mfd" aria-labelledby="title-mfd" tabindex="-1">
+      <p class="kicker">Touch controls</p>
+      <h2 id="title-mfd">Vehicle MFD and buttons</h2>
+      <div class="within"><a href="#reading-the-animated-controls">Reading the animated controls</a> <a href="#cockpit-mode-and-button-layout">Cockpit mode and button layout</a> <a href="#navigate-on-a-phone-or-tablet">Navigate on a phone or tablet</a></div>
+      <div class="instructions">
+        <p>Press <strong>V</strong> or choose <strong>Flight settings → Controls → Vehicle MFD</strong>. The Action Deck also has a Vehicle MFD button. The display shows heading, speed, radar altitude, vertical speed, shields, hull and fuel when available. On ground vehicles it shows km/h, door and lock states and boost. A dash means the game has not supplied that reading.</p>
+        <figure class="example"><a href="/media/touch-mfd.jpg?v=v0.13" aria-label="Enlarge screenshot. Vehicle MFD with an Anvil Carrack and simulated readings"><img src="/media/touch-mfd.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Vehicle MFD with an Anvil Carrack and simulated readings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="reading-the-animated-controls">Reading the animated controls</h3>
+        <figure class="example"><a href="/media/mfd-lights.jpg?v=v0.13" aria-label="Enlarge screenshot. Landscape MFD with the gear down and lights on, using simulated telemetry"><img src="/media/mfd-lights.jpg?v=v0.13" width="1688" height="780" loading="lazy" decoding="async" alt="Landscape MFD with the gear down and lights on, using simulated telemetry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>The gear and lights follow the game while the MFD is locked. You can check them with the in-game controls before enabling commands on your phone.</p>
+        <ul>
+        <li><strong>Watch the landing gear move.</strong> The strut folds and extends as the game reports gear travel. The button waits for movement to finish before accepting another tap.</li>
+        <li><strong>Check the lights at a glance.</strong> The icon glows when the exterior lights are on. The door panels, lock and speed limiter also follow telemetry, including changes made from the cockpit.</li>
+        <li><strong>See when a command is accepted.</strong> A radar sweep, docking clamps or a radio pulse acknowledge the request. Check the game for the outcome.</li>
+        <li><strong>Keep your layout.</strong> The 26 built-in actions have distinct icons that follow your button assignments on the PC and paired displays. For static indicators, choose <strong>Minimal</strong> on the PC or turn on reduced motion on your phone.</li>
+        </ul>
+        <p>If the icons still look like the previous version, check that Flight settings shows <strong>0.13</strong> on the PC. Reload the MFD in the paired browser and check your motion settings. Keep the browser's site data so it remembers your pairing.</p>
+        <h3 id="cockpit-mode-and-button-layout">Cockpit mode and button layout</h3>
+        <p>For larger touch targets, press the four corners icon in the MFD header. <strong>Cockpit mode</strong> hides layout editing and uses full screen when the browser permits it. The lock indicator remains visible. Tap the inward corners to leave cockpit mode before editing. Use the top bar to move between Flight, MFD, Combat and Star map. Tap the chevron to collapse it.</p>
+        <figure class="example"><a href="/media/cockpit-mode.jpg?v=v0.13" aria-label="Enlarge screenshot. Cockpit mode on a paired display with simulated readings"><img src="/media/cockpit-mode.jpg?v=v0.13" width="844" height="390" loading="lazy" decoding="async" alt="Cockpit mode on a paired display with simulated readings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <ol>
+        <li>Check the vehicle name and lock indicator. <strong>Landing gear</strong> toggles up and down. For separate buttons, assign <strong>Deploy gear</strong> and <strong>Retract gear</strong> when the seat offers them. The gear control waits for movement to finish.</li>
+        <li>Choose <strong>Edit layout</strong>. Editing locks live commands. <strong>All vehicles</strong> sets your default. When Star Citizen identifies your vehicle, choose its class under <strong>Save layout for</strong> to make an override for that model.</li>
+        <li>Tap a position. Search by action name or ID, then choose <strong>Assigned action</strong>. Change the label and accent color. For actions supporting a hold, choose a press duration up to 10 seconds. Connect to the game to see its full list.</li>
+        <li>To rearrange buttons, tap one, choose <strong>Move button</strong> and tap another position. They swap. <strong>Clear</strong> leaves a spare position. <strong>Reset layout</strong> restores defaults or returns the selected vehicle to the shared layout.</li>
+        <li>Choose <strong>Save layout</strong>. Reopen the MFD on another display to pick up changes saved there. The 12 positions wrap into three columns on narrower phones.</li>
+        </ol>
+        <p>For live input, follow the <a href="#action-deck">Action Deck setup</a>. Check the active vehicle, choose <strong>Unlock live</strong>, then tap a button once. <strong>A tap sends the command immediately.</strong> Some commands, including eject and power off, require confirmation. Unavailable buttons cannot send anything. Only one control panel can have permission at a time. A menu, seat change or lost signal invalidates live controls. Check the game before repeating a command.</p>
+        <figure class="example"><a href="/media/mfd-layout.jpg?v=v0.13" aria-label="Enlarge screenshot. Customizing the Carrack sensor ping button in the MFD editor"><img src="/media/mfd-layout.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Customizing the Carrack sensor ping button in the MFD editor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Press <strong>C</strong> or choose the shield icon for <a href="#combat">Combat and power</a>. Select the sun on a paired device to cycle through 100%, 70% and 50% brightness during this session.</p>
+        <h3 id="navigate-on-a-phone-or-tablet">Navigate on a phone or tablet</h3>
+        <figure class="example"><a href="/media/mobile-map-wide.jpg?v=v0.13" aria-label="Enlarge screenshot. Wiley Flats on the paired Star Map with the device waypoint highlighted"><img src="/media/mobile-map-wide.jpg?v=v0.13" width="2048" height="1536" loading="lazy" decoding="async" alt="Wiley Flats on the paired Star Map with the device waypoint highlighted"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Choose <strong>Flight</strong> for larger instruments or <strong>Star map</strong> for the interactive map. Drag to rotate, pinch to zoom and tap a world or station to inspect it. In portrait orientation, use <strong>Browse</strong> or tap the search field to open the directory. Select <strong>POIs</strong> to read about a site. <strong>Set waypoint</strong> places a pin on this device until you clear it or reload. It does not change the PC waypoint or your in-game route. Use the arrow icon to follow a recognized location or quantum target.</p>
+        <p><a href="#pair">Pair a device</a> or <a href="#phone-controls">enable phone controls</a>.</p>
+      </div>
+      <div class="pager"><a href="#recording" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Recording and replay</span></a><a href="#action-deck" rel="next"><span><small>Next</small>Action Deck and sharing</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="action-deck" aria-labelledby="title-action-deck" tabindex="-1">
+      <p class="kicker">Touch controls</p>
+      <h2 id="title-action-deck">Action Deck and sharing</h2>
+      <div class="within"><a href="#share-starlemetry">Share Starlemetry</a> <a href="#quick-checks">Quick checks</a> <a href="#touchscreen-controls">Touchscreen controls</a></div>
+      <div class="instructions">
+        <ol>
+        <li>In Star Citizen, open <strong>Options → Comms, FOIP, VR &amp; Head Tracking</strong>. Set <strong>Local Services Access</strong> to <strong>Local Only</strong> and both <strong>Game Telemetry</strong> and <strong>Game Telemetry Actions</strong> to <strong>Yes</strong>. Close the game menu and return to your character.</li>
+        <li>Press <strong>A</strong> in Starlemetry or select the four-square icon. If prompted, choose <strong>Connect locally</strong> and enter the game telemetry passphrase. Use <strong>Check again</strong> after correcting a setting. When connected, the locked deck shows the non-combat actions reported by the <a href="https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/#game-actions">official SDK</a>. Opening it sends no command.</li>
+        <li>Search by name or action ID, or filter by category. Select the star to save up to nine <strong>Favorites</strong> on this PC. Favorites missing from the current list appear under <strong>Unavailable favorites</strong>, where you can remove them.</li>
+        <li>Choose <strong>Unlock live</strong>. The deck refreshes the list and clears your selection. Select a tile to see its name, ID and available readings. The slider appears only for actions that support a hold. The left end sends a tap. A timed press lasts up to 10 seconds and the game handles release.</li>
+        <li>Choose <strong>Send to game</strong> once. For actions such as ejecting or switching off power, check the warning and choose <strong>Confirm</strong> or <strong>Cancel</strong>. An unanswered confirmation expires. <strong>Accepted</strong> means the game received the request. Check the reported state or the game to verify the result. If a request is blocked, check your seat and mode. There is no automatic retry.</li>
+        </ol>
+        <figure class="example"><a href="/media/action-setup.jpg?v=v0.13" aria-label="Enlarge screenshot. The Action Deck shows how to connect to Star Citizen before your first command"><img src="/media/action-setup.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="The Action Deck shows how to connect to Star Citizen before your first command"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p><strong>Lock deck</strong> stops live input and lets you keep browsing. Closing the deck, hiding the tab, changing seats, opening a game menu or losing telemetry also locks control. A command already sent may still take effect. To disable actions for all telemetry clients, turn off <strong>Game Telemetry Actions</strong> in Star Citizen.</p>
+        <p><strong>Landing gear</strong> toggles up and down on supported seats. If your seat reports separate actions, you can also assign <strong>Deploy gear</strong> and <strong>Retract gear</strong>. Wait for the gear to finish moving. Live actions are disabled during replay.</p>
+        <figure class="example"><a href="/media/action-deck.jpg?v=v0.13" aria-label="Enlarge screenshot. Landing gear selected in the locked Action Deck"><img src="/media/action-deck.jpg?v=v0.13" width="1440" height="900" loading="lazy" decoding="async" alt="Landing gear selected in the locked Action Deck"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="share-starlemetry">Share Starlemetry</h3>
+        <figure class="example"><a href="/media/share.jpg?v=v0.13" aria-label="Enlarge screenshot. The sharing panel in Flight settings with the public download link"><img src="/media/share.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="The sharing panel in Flight settings with the public download link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Open <strong>Flight settings → Share Starlemetry</strong> beside the user guide. Choose <strong>Preview</strong> to see the Starlemetry homepage, <strong>Copy link</strong> to paste it into a chat, or <strong>Share via…</strong> to choose a sharing app if your browser supports it. If clipboard access is blocked, press <strong>Ctrl+C</strong> on the selected link. Sharing uses the public website. Your local dashboard address, passphrase, portrait, layouts and recordings stay private.</p>
+        <h3 id="quick-checks">Quick checks</h3>
+        <ul>
+        <li>Exit any replay and reconnect to your character. If the deck stays locked, see <a href="#troubleshooting">Diagnostics and troubleshooting</a>.</li>
+        <li>If a favorite disappears, check <strong>Unavailable favorites</strong>. The list changes with the game version and available actions.</li>
+        <li><strong>Game Telemetry Debug Info</strong> supplies performance readings independently of the Action Deck.</li>
+        <li>If a friend needs help getting started, send the <a href="/">download and setup page</a> or point them to <a href="#install">Installation and updates</a>.</li>
+        </ul>
+        <h3 id="touchscreen-controls">Touchscreen controls</h3>
+        <p>Press <strong>V</strong> for the Vehicle MFD. See <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a> to pair a phone or tablet, change button positions and troubleshoot connections. Sharing is optional. Keep Star Citizen on <strong>Local Only</strong>.</p>
+      </div>
+      <div class="pager"><a href="#mfd" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Vehicle MFD and buttons</span></a><a href="#settings" rel="next"><span><small>Next</small>Flight settings</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="settings" aria-labelledby="title-settings" tabindex="-1">
+      <p class="kicker">Personalization</p>
+      <h2 id="title-settings">Flight settings</h2>
+      <div class="instructions">
+        <p>The instrument bar switches directly between <strong>Flight</strong>, <strong>MFD</strong>, <strong>Combat</strong>, <strong>Star map</strong> and <strong>Deck</strong>. The chevron collapses or expands it. When a display is paired, choose <strong>Sharing on</strong> to change its control permission. See <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a>.</p>
+        <p>Open <strong>Flight settings</strong> with the sliders icon. Select a section or focus its tab and use the arrow keys. Pairing, sharing and the guide are reachable from any section.</p>
+        <ul>
+        <li><strong>Flight</strong> includes instrument layouts, descent alerts, altitude callouts, automatic combat view and recent touchdowns. Select <strong>Play sample</strong> to check the local voice or tone.</li>
+        <li><strong>Display</strong> includes animation, rendering quality and brightness. Choose <strong>Minimal</strong>, <strong>Immersive</strong> (default) or <strong>Cinematic</strong>. System reduced motion takes priority.</li>
+        <li><strong>Controls</strong> opens the Vehicle MFD, Combat &amp; power or Action Deck.</li>
+        <li><strong>Devices</strong> manages the game connection and your paired display.</li>
+        <li><strong>Personalization</strong> manages your public RSI profile and optional local portrait.</li>
+        </ul>
+        <figure class="example"><a href="/media/settings.jpg?v=v0.13" aria-label="Enlarge screenshot. Flight settings and touchdown controls"><img src="/media/settings.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Flight settings and touchdown controls"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="display-and-performance">Display and performance</h3>
+        <p><strong>Night mode</strong> starts at 65% brightness, with a darker palette. Day starts at 100%. Set either brightness between 40% and 100%. Starlemetry remembers both levels and which mode you used on this PC. Monitor settings stay unchanged.</p>
+        <p><strong>Rendering quality</strong> controls the 3D display. <strong>Economy</strong> reduces GPU use, <strong>Balanced</strong> is the default and <strong>High</strong> allows more detail on larger screens. This setting leaves telemetry and recording rates unchanged.</p>
+        <figure class="example"><a href="/media/display-settings.jpg?v=v0.13" aria-label="Enlarge screenshot. Display settings with brightness, animation and rendering quality"><img src="/media/display-settings.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Display settings with brightness, animation and rendering quality"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p><a href="#shortcuts">View all keyboard shortcuts</a>. With Starlemetry focused, <strong>F</strong> toggles full screen, <strong>R</strong> resets the camera, <strong>Space</strong> pauses animation, <strong>I</strong> opens instruments, <strong>V</strong> opens the Vehicle MFD, <strong>C</strong> opens Combat &amp; power and <strong>D</strong> opens diagnostics. <strong>Escape</strong> closes a panel. Pausing motion leaves live telemetry running. Drag a model to rotate and scroll to zoom.</p>
+      </div>
+      <div class="pager"><a href="#action-deck" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Action Deck and sharing</span></a><a href="#layouts" rel="next"><span><small>Next</small>Instruments and layouts</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="layouts" aria-labelledby="title-layouts" tabindex="-1">
+      <p class="kicker">Personalization</p>
+      <h2 id="title-layouts">Instruments and layouts</h2>
+      <div class="within"><a href="#set-up-a-ship-or-vehicle-before-connecting">Set up a ship or vehicle before connecting</a> <a href="#change-a-layout-while-flying">Change a layout while flying</a> <a href="#reading-groups">Reading groups in Starlemetry 0.13</a> <a href="#customize-touchscreen-controls">Customize touchscreen controls</a></div>
+      <div class="instructions">
+        <h3 id="set-up-a-ship-or-vehicle-before-connecting">Set up a ship or vehicle before connecting</h3>
+        <ol>
+        <li>Open <strong>Fleet</strong> in the atlas. Search by name or choose the <strong>Ships</strong>, <strong>Ground</strong> or <strong>Gravlev</strong> filter.</li>
+        <li>Select the model and choose <strong>Edit layout</strong>. Confirm the name under <strong>Layout</strong>. Ground vehicles open on the <strong>Vehicle</strong> readings.</li>
+        <li>Pin readings in the order you want them. Choose <strong>Save layout</strong> to make a separate copy of the shared layout without changing any pins.</li>
+        <li>Wait for the saved message and choose <strong>Done</strong>. Starlemetry loads your layout automatically when you pilot that class.</li>
+        </ol>
+        <h3 id="change-a-layout-while-flying">Change a layout while flying</h3>
+        <ol>
+        <li>Take the pilot seat and press <strong>I</strong>, select a bottom reading or choose <strong>Flight settings → Flight → Customize instruments</strong>.</li>
+        <li>Use <strong>Shared layout</strong> for your defaults. Choose <strong>Save for this ship</strong> to copy the defaults into a separate profile before editing.</li>
+        <li>Select readings in the order you want them. Pinned readings start on the left. Unpinned slots adapt to the activity. All six slots can be pinned.</li>
+        <li>Remove a pin with <strong>×</strong>. Pin it again to put it last. Choose <strong>Done</strong> after the saved message appears.</li>
+        <li>Fly the ship again to restore its layout. To prepare another class in advance, choose it under <strong>Layout</strong> and use <strong>Save layout</strong>.</li>
+        </ol>
+        <figure class="example"><a href="/media/layout.jpg?v=v0.13" aria-label="Enlarge screenshot. Cutlass Black layout with four fixed and two adaptive slots"><img src="/media/layout.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Cutlass Black layout with four fixed and two adaptive slots"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p><strong>Reset to auto</strong> clears the selected pins. <strong>Use shared layout → Remove layout?</strong> removes just that ship’s override. Variants can have separate layouts even when the hologram is shared. The reported class and aliases select the profile. Personal ship names do not create separate profiles.</p>
+        <h3 id="reading-groups">Reading groups in Starlemetry 0.13</h3>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">Group</th>
+        <th scope="col">Available information</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Flight</td>
+        <td>Speed, G load and peak, boost, cruise, limiter, G-Safe, coupled state, hydrogen, estimated burn and endurance, quantum fuel, gear, VTOL, heading, radar, vertical speed, estimated closure and air density</td>
+        </tr>
+        <tr>
+        <td>Combat</td>
+        <td>Shields, weakest face, estimated recharge and time to full, ship health, two-second shield and health changes, ready weapons, individual slots, decoys and noise</td>
+        </tr>
+        <tr>
+        <td>Vehicle</td>
+        <td>Speed in km/h, door and lock state, exterior lights, seat mode and time in mode</td>
+        </tr>
+        <tr>
+        <td>Mission</td>
+        <td>Tracked contract, objective, progress, deadline, estimated time remaining after a jump, ETA and range</td>
+        </tr>
+        <tr>
+        <td>Vitals</td>
+        <td>Health, blood oxygen, pulse, temperature, hunger, hydration, radiation, atmosphere, exterior temperature, gravity and pressure</td>
+        </tr>
+        <tr>
+        <td>Performance</td>
+        <td>Client and server FPS, ping, packet loss, GPU frame time and VRAM use and budget. Enable optional debug statistics in the game.</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>Try <strong>Speed</strong>, <strong>Weakest face</strong>, <strong>Guns ready</strong> and <strong>Decoys</strong> for a fighter. For hauling, try <strong>Hydrogen</strong>, <strong>Est. H₂ time</strong>, <strong>Quantum fuel</strong> and <strong>Deadline in</strong>. Leave two slots automatic in each layout.</p>
+        <p>A dash means a value is unavailable or an estimate needs more samples. Endurance assumes the current consumption rate. Weapon pins follow slot order, which can change with the loadout. Low countermeasure warnings remain available even with six pins.</p>
+        <h3 id="customize-touchscreen-controls">Customize touchscreen controls</h3>
+        <p>Press <strong>V</strong> for the Vehicle MFD. See <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a> to pair a phone or tablet, change button positions and troubleshoot connections. Sharing is optional. Keep Star Citizen on <strong>Local Only</strong>.</p>
+      </div>
+      <div class="pager"><a href="#settings" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Flight settings</span></a><a href="#profile" rel="next"><span><small>Next</small>RSI profile and portrait</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="profile" aria-labelledby="title-profile" tabindex="-1">
+      <p class="kicker">Personalization</p>
+      <h2 id="title-profile">RSI profile and portrait</h2>
+      <div class="within"><a href="#load-an-rsi-profile">Load an RSI profile</a> <a href="#add-a-character-portrait">Add a character portrait</a></div>
+      <div class="instructions">
+        <h3 id="load-an-rsi-profile">Load an RSI profile</h3>
+        <p>Open <strong>Flight settings → Personalization → RSI profile</strong>. Enter a public citizen handle or choose <strong>Use my handle</strong> while connected to your character. Check the name before selecting <strong>Load profile</strong>. Only this last step contacts the RSI website. You never need to enter your RSI password.</p>
+        <p>The PC saves a snapshot of the public display name, handle, citizen record, title, enlistment date and main organization when available. Load it again to refresh. <strong>Remove profile</strong> deletes the local copy. The saved identity appears on the PC MFD and stays separate from your portrait. It does not establish account ownership, access a private hangar or identify other players. The paired MFD and flight recorder receive no profile fields.</p>
+        <h3 id="add-a-character-portrait">Add a character portrait</h3>
+        <ol>
+        <li>In the game, frame your character’s face. Use <strong>Windows+Shift+S</strong> to capture a snip or use a screenshot you already have.</li>
+        <li>Open <strong>Flight settings → Personalization</strong> (labeled <strong>Profile</strong> on narrow screens). Press <strong>Ctrl+V</strong> or select <strong>Choose image</strong>. Choose a JPG, PNG or WebP up to 32 MB and 40 megapixels.</li>
+        <li>Drag the image or use the arrow keys to center the face. Adjust <strong>Zoom</strong> and select <strong>Save portrait</strong>. <strong>Cancel</strong> discards the preview.</li>
+        <li>Check the larger portrait beside <strong>On foot</strong> and the small image in the vehicle header. <strong>Show character portrait</strong> hides or restores both. <strong>Replace image</strong> changes the crop. <strong>Remove portrait</strong> deletes the saved image and leaves the original screenshot alone.</li>
+        </ol>
+        <p>The launcher stores the 320 × 320 crop, visibility, rendering quality and final approach preference in <code>%LOCALAPPDATA%\Starlemetry\display.json</code>. The original screenshot stays in the browser during editing. Portraits stay out of flight recordings. The offline HTML preview has its own browser storage. A saved game character preset (<code>.chf</code>) contains customization settings and requires a separate renderer. Starlemetry accepts a picture of your character.</p>
+        <p>See <a href="#layouts">Instruments and ship layouts</a> to pin readings or <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a> to customize buttons and load a public RSI profile.</p>
+      </div>
+      <div class="pager"><a href="#layouts" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Instruments and layouts</span></a><a href="#fleet" rel="next"><span><small>Next</small>Atlas and fleet</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="fleet" aria-labelledby="title-fleet" tabindex="-1">
+      <p class="kicker">Personalization</p>
+      <h2 id="title-fleet">Atlas and fleet</h2>
+      <div class="within"><a href="#explore-without-the-game">Explore without the game</a> <a href="#follow-a-quantum-jump">Follow a quantum jump</a> <a href="#explore-ships-and-vehicles">Explore ships and vehicles</a></div>
+      <div class="instructions">
+        <h3 id="explore-without-the-game">Explore without the game</h3>
+        <p>Press <strong>M</strong> in the Starlemetry tab to open the interactive map described in <a href="#star-map">Star map and navigation</a>. Select a world or station to focus its 3D model. Press <strong>Escape</strong> to return to the atlas.</p>
+        <p>Open the launcher and select <strong>Destinations</strong>. Search by name or filter by system. Drag to rotate, scroll to zoom and press <strong>R</strong> to reset. <strong>Flyby</strong> runs a camera pass. Press <strong>Escape</strong> to return to the atlas.</p>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">System</th>
+        <th style="text-align: right;">Worlds</th>
+        <th style="text-align: right;">Moons and asteroids</th>
+        <th style="text-align: right;">Stations and ports</th>
+        <th style="text-align: right;">Other sites</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Stanton</td>
+        <td style="text-align: right;">4</td>
+        <td style="text-align: right;">12</td>
+        <td style="text-align: right;">37</td>
+        <td style="text-align: right;">77</td>
+        </tr>
+        <tr>
+        <td>Pyro</td>
+        <td style="text-align: right;">6</td>
+        <td style="text-align: right;">6</td>
+        <td style="text-align: right;">25</td>
+        <td style="text-align: right;">30</td>
+        </tr>
+        <tr>
+        <td>Nyx</td>
+        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">33</td>
+        <td style="text-align: right;">3</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>The 237 entries include shared designs, previews and retired locations. A model does not imply current access or docking services. The atlas uses illustrative artwork. Atmospheric profiles suppress clouds on airless bodies.</p>
+        <h3 id="follow-a-quantum-jump">Follow a quantum jump</h3>
+        <p>The <strong>reported target</strong> and <strong>displayed model</strong> can differ. For example, <strong>Wiley Flats</strong> stays on the display while the model shows <strong>Wala</strong>. The offline index associates 527 surface locations with parent bodies and retains dedicated models for four orbital platforms. Named stations such as Port Tressler have their own models.</p>
+        <p>If the target is missing or ambiguous, Starlemetry can clear the model. Use <strong>Diagnostics → Unmatched</strong> to compare destination name, record ID and atlas match. Include the system and exact destination in an <a href="https://github.com/ianarsenault-tn/Starlemetry/issues">issue</a> if you know the right match.</p>
+        <figure class="example"><a href="/media/surface.jpg?v=v0.13" aria-label="Enlarge screenshot. Wiley Flats uses the Wala moon model during travel"><img src="/media/surface.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Wiley Flats uses the Wala moon model during travel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <h3 id="explore-ships-and-vehicles">Explore ships and vehicles</h3>
+        <p>Open <strong>Fleet</strong> and search by model name or class ID. Choose <strong>3D</strong>, <strong>Top</strong> or <strong>Side</strong> to inspect the model. Choose <strong>Edit layout</strong> to set up its instruments before boarding. See <a href="#layouts">Instruments and ship layouts</a>. During a flight, use <strong>Ship systems → Inspect</strong> to view your current ship.</p>
+        <figure class="example"><a href="/media/fleet.jpg?v=v0.13" aria-label="Enlarge screenshot. Origin M60 in the Fleet browser"><img src="/media/fleet.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Origin M60 in the Fleet browser"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Use the <strong>Ground</strong> or <strong>Gravlev</strong> filter to pick a vehicle and choose <strong>Edit layout</strong> to customize its instruments. There are 175 unique spacecraft holograms for 178 configurations and 40 additional ground, suit and gravlev designs. Some variants share artwork. A generic outline indicates an unknown class. <strong>Diagram only</strong> means a class matched but the renderer could not show its model. Shield arcs follow the available face layout. The SDK reports overall health without identifying individual impact points.</p>
+        <figure class="example"><a href="/media/ground.jpg?v=v0.13" aria-label="Enlarge screenshot. Anvil HM6 Centurion in the Fleet browser"><img src="/media/ground.jpg?v=v0.13" width="1600" height="900" loading="lazy" decoding="async" alt="Anvil HM6 Centurion in the Fleet browser"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a></figure>
+        <p>Check the mining boom on the Greycat ROC, paired launchers on the Cyclone MT, or the extended section between the tail fins on the X1 Force. The models are original, static illustrations based on reference views. The game still determines which vehicle is active. Three pairs of spacecraft variants share identical geometry, with separate class names and instrument layouts.</p>
+        <p>For specific model references, see <a href="https://github.com/ianarsenault-tn/Starlemetry/blob/v0.13/SOURCES.md">sources and coverage</a>. The expanded <strong>Fleet</strong> browser is covered in <a href="/patch-notes/">Patch notes</a>.</p>
+      </div>
+      <div class="pager"><a href="#profile" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>RSI profile and portrait</span></a><a href="#shortcuts" rel="next"><span><small>Next</small>Keyboard shortcuts</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="shortcuts" aria-labelledby="title-shortcuts" tabindex="-1">
+      <p class="kicker">Reference</p>
+      <h2 id="title-shortcuts">Keyboard shortcuts</h2>
+      <div class="instructions">
+        <p>Use these controls while the Starlemetry tab has focus.</p>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">Key or gesture</th>
+        <th scope="col">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><kbd>M</kbd></td>
+        <td>Open the <a href="#star-map">Star Map</a></td>
+        </tr>
+        <tr>
+        <td><kbd>F</kbd></td>
+        <td>Toggle full screen</td>
+        </tr>
+        <tr>
+        <td><kbd>C</kbd></td>
+        <td>Open <a href="#combat">Combat and power</a></td>
+        </tr>
+        <tr>
+        <td><kbd>V</kbd></td>
+        <td>Open the vehicle MFD</td>
+        </tr>
+        <tr>
+        <td><kbd>A</kbd></td>
+        <td>Open the Action Deck</td>
+        </tr>
+        <tr>
+        <td><kbd>I</kbd></td>
+        <td>Configure the six instrument slots</td>
+        </tr>
+        <tr>
+        <td><kbd>D</kbd></td>
+        <td>Open Diagnostics</td>
+        </tr>
+        <tr>
+        <td><kbd>Shift+R</kbd></td>
+        <td>Start recording or stop and save</td>
+        </tr>
+        <tr>
+        <td><kbd>L</kbd></td>
+        <td>Open Saved flights</td>
+        </tr>
+        <tr>
+        <td><kbd>Space</kbd></td>
+        <td>Pause or resume motion or playback</td>
+        </tr>
+        <tr>
+        <td><kbd>R</kbd></td>
+        <td>Reset the camera</td>
+        </tr>
+        <tr>
+        <td><kbd>Esc</kbd></td>
+        <td>Close a panel or leave a flyby</td>
+        </tr>
+        <tr>
+        <td>Drag or arrow keys</td>
+        <td>Rotate a model</td>
+        </tr>
+        <tr>
+        <td>Wheel, pinch or + / −</td>
+        <td>Zoom</td>
+        </tr>
+        </tbody>
+        </table>
+        <p><strong>Minimal</strong>, <strong>Immersive</strong> (default) and <strong>Cinematic</strong> control motion. Reduced motion takes priority. Pausing animation leaves live telemetry running.</p>
+      </div>
+      <div class="pager"><a href="#fleet" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Atlas and fleet</span></a><a href="#troubleshooting" rel="next"><span><small>Next</small>Troubleshooting</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="troubleshooting" aria-labelledby="title-troubleshooting" tabindex="-1">
+      <p class="kicker">Reference</p>
+      <h2 id="title-troubleshooting">Troubleshooting</h2>
+      <div class="within"><a href="#paired-display">Paired display</a> <a href="#is-the-connection-working">Is the connection working?</a> <a href="#common-fixes">Common fixes</a> <a href="#missing-server-fps-or-ping">Missing Server FPS or Ping</a> <a href="#unlock-live-is-unavailable">Unlock live is unavailable</a> <a href="#restore-a-paired-connection">Restore a paired connection</a></div>
+      <div class="instructions">
+        <h3 id="paired-display">Paired display</h3>
+        <ul>
+        <li><strong>View only appears on the phone.</strong> Tap the badge for instructions. On the PC, choose <strong>Flight settings → Sharing on → Allow game controls</strong>. If sharing is paused, choose <strong>Paired device → Resume</strong>. Keep the existing pairing.</li>
+        <li><strong>Controls are locked.</strong> Turn on <strong>Game Telemetry Actions</strong> under <strong>Options → Comms, FOIP, VR &amp; Head Tracking</strong> in Star Citizen. Close the game menu, return to your seat and choose <strong>Refresh</strong> if shown, then <strong>Unlock live</strong>. A reconnect or a visit to Flight or Star map locks commands again.</li>
+        <li><strong>The Star map button is missing.</strong> Expand the navigation bar. Verify that Flight settings shows 0.13 on the PC. Reload the display in the same paired browser. An older PC can still share its MFD but cannot supply the mobile map.</li>
+        <li><strong>The map cannot load.</strong> Keep the PC dashboard open. The hosted page needs internet access for the first map download. Check the local network connection and try again. You can still use the other views.</li>
+        </ul>
+        <h3 id="is-the-connection-working">Is the connection working?</h3>
+        <p>Press <strong>D</strong> in the dashboard. <strong>Fresh frames</strong> should increase. Stream rate measures new telemetry updates over two seconds. The game normally provides about 20 updates per second. This is separate from rendering FPS.</p>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">Signal</th>
+        <th scope="col">Meaning</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Frame age</td>
+        <td>Time since a new update reached the launcher</td>
+        </tr>
+        <tr>
+        <td>Repeated</td>
+        <td>Duplicate sequence numbers skipped by the recorder. A jump in sequence numbers alone does not show a dropped update.</td>
+        </tr>
+        <tr>
+        <td>Gaps</td>
+        <td>Pauses of 250 ms through 2 s between fresh deliveries to the launcher</td>
+        </tr>
+        <tr>
+        <td>Viewer gap</td>
+        <td>An update reached the launcher but this dashboard tab missed it</td>
+        </tr>
+        <tr>
+        <td>Signal lost</td>
+        <td>No fresh sequence for over two seconds or an interrupted stream. Recovery logs once when readings return.</td>
+        </tr>
+        <tr>
+        <td>Unmatched</td>
+        <td>A named target could not be resolved in the atlas. Missing names, distance or ETA have separate explanations.</td>
+        </tr>
+        </tbody>
+        </table>
+        <h3 id="common-fixes">Common fixes</h3>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">Symptom</th>
+        <th scope="col">First thing to check</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>No tab or <strong>Bridge offline</strong></td>
+        <td>Use the whole current address from the launcher window on the same PC. Restart the executable if the launcher has closed.</td>
+        </tr>
+        <tr>
+        <td><strong>Waiting</strong></td>
+        <td>Start the game and check <strong>Local Services Access → Local Only</strong> and <strong>Game Telemetry → Yes</strong>. The launcher retries automatically.</td>
+        </tr>
+        <tr>
+        <td><strong>Check key</strong></td>
+        <td>Copy the current Game Telemetry Passphrase. Regenerating it disconnects existing sessions.</td>
+        </tr>
+        <tr>
+        <td>Version mismatch</td>
+        <td>Compare your game build with the <a href="/patch-notes/">release notes</a> and <a href="https://github.com/ianarsenault-tn/Starlemetry/blob/v0.13/sdk/SDK_VERSION.md">SDK version</a>.</td>
+        </tr>
+        <tr>
+        <td>No ship instruments</td>
+        <td>Exit any active replay, take a pilot or driver seat and check the selected profile with <strong>I</strong>. A crew seat can have fewer readings.</td>
+        </tr>
+        <tr>
+        <td>Empty readings</td>
+        <td>The seat, game version or debug settings may omit a channel. A dash may also mean an estimate needs a longer sample.</td>
+        </tr>
+        <tr>
+        <td>Blank 3D view</td>
+        <td>Extract the entire ZIP, keep Resources next to the executable and verify WebGL 2 and browser graphics acceleration.</td>
+        </tr>
+        <tr>
+        <td>Unexpected landing view</td>
+        <td>Check gear state and radar height. Select <strong>Auto view</strong> to clear a manual override.</td>
+        </tr>
+        <tr>
+        <td>Missing audio</td>
+        <td>Enable callouts in Flight settings, select <strong>Play sample</strong> and check the browser tab’s mute state. Replays stay silent.</td>
+        </tr>
+        <tr>
+        <td>A recording fails to save</td>
+        <td>Cancel exit, check disk space and folder access, then inspect Saved flights. Preserve any partial file.</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>For a report, include the Starlemetry release, game build, browser, seat, vehicle, observed behavior and a short reproduction. Redact passphrases and identifying information. <a href="https://github.com/ianarsenault-tn/Starlemetry/issues/new">Open an issue</a> for reproducible bugs or use <a href="https://github.com/ianarsenault-tn/Starlemetry/discussions">Discussions</a> for questions.</p>
+        <h3 id="missing-server-fps-or-ping">Missing Server FPS or Ping</h3>
+        <p>If <strong>Server FPS</strong> and <strong>Ping</strong> are blank, enable <strong>Game Telemetry Debug Info</strong> in <strong>Options → Comms, FOIP, VR &amp; Head Tracking</strong>. <strong>Game Telemetry Actions</strong> can stay off. When the whole performance feed is missing, the live dashboard shows a setup reminder outside landing and combat. It clears when the data arrives. Hover over a blank performance reading or press <strong>I → Performance</strong> to see the instructions again.</p>
+        <h3 id="unlock-live-is-unavailable">Unlock live is unavailable</h3>
+        <p>Exit any replay. Open <strong>Connect locally</strong> if prompted. Enable both <strong>Game Telemetry</strong> and <strong>Game Telemetry Actions</strong> in Star Citizen, close the menu and return to your character. Choose <strong>Check again</strong> if needed. Once the actions appear, choose <strong>Unlock live</strong> and select a tile. After you change seats, hide the tab or lose the feed, unlock again. <strong>Accepted</strong> means the game received your request. Check the game before trying again. See <a href="#action-deck">Action Deck and sharing</a>.</p>
+        <h3 id="restore-a-paired-connection">Restore a paired connection</h3>
+        <p>If the phone waits for the PC, keep the dashboard tab open and check internet access on both devices. Allow local network access and use your home Ethernet or Wi-Fi adapter. Guest networks can block direct connections. If Safari warns about mfd.starlemetry.com, stop. See <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a> for offline instructions.</p>
+        <p>Press <strong>V</strong> for the Vehicle MFD. See <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a> to pair a phone or tablet, change button positions and troubleshoot connections. Sharing is optional. Keep Star Citizen on <strong>Local Only</strong>.</p>
+      </div>
+      <div class="pager"><a href="#shortcuts" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Keyboard shortcuts</span></a><a href="#privacy" rel="next"><span><small>Next</small>Privacy and local files</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </article>
+    <article class="chapter" id="privacy" aria-labelledby="title-privacy" tabindex="-1">
+      <p class="kicker">Reference</p>
+      <h2 id="title-privacy">Privacy and local files</h2>
+      <div class="within"><a href="#what-stays-on-the-gaming-pc">What stays on the gaming PC</a> <a href="#back-up-or-reset">Back up or reset</a> <a href="#sharing-a-download">Sharing a download</a> <a href="#paired-navigation">Paired navigation</a></div>
+      <div class="instructions">
+        <h3 id="what-stays-on-the-gaming-pc">What stays on the gaming PC</h3>
+        <p>The Windows launcher serves the dashboard over <strong>127.0.0.1</strong> on a new port each launch. It uses the official telemetry stream on the same PC. The Action Deck starts locked. To send a command, enable <strong>Game Telemetry Actions</strong>, unlock the deck and choose a supported action. Closing the deck locks it again. The passphrase stays in memory for the connection and is excluded from recordings and layouts.</p>
+        <p><strong>Optional device pairing.</strong> Only the PC dashboard can start sharing. The separate HTTPS display receives selected vehicle data, button layouts and, if allowed, access to the game action interface. The paired device can edit layouts. The PC keeps the passphrase, portrait, public profile, recording library and mission details. Choose <strong>Pause sharing</strong> to suspend access or <strong>Unpair</strong> to revoke it. Exiting stops the server. A remembered display can reconnect after restart unless sharing is paused. Do not share a screenshot of a live pairing code.</p>
+        <p><strong>Starlemetry.com pairing.</strong> Cloudflare hosts the MFD and passes encrypted WebRTC connection details between browsers. The service sees connection metadata such as IP addresses, timing and a random room identifier. The private invitation is in the QR fragment. Keep it private. The browsers close the signaling sockets after establishing a direct channel. The PIN, vehicle data, layout edits and game commands go over that encrypted channel.</p>
+        <p><strong>Remembered display.</strong> The PC protects your device settings and keys under your Windows account. The web MFD uses browser site storage. The offline method uses a PC certificate and a secure HTTP-only cookie. Both start locked on reconnection. Clearing site data, changing the PC address or switching browsers may require a fresh pairing. See <a href="#mfd">Vehicle MFD</a> and <a href="#pair">device pairing</a>.</p>
+        <p><strong>Public profile lookup.</strong> Choosing <strong>Load profile</strong> sends the entered citizen handle to the RSI website. The lookup does not use login credentials. Choose <strong>Remove profile</strong> to clear the saved snapshot.</p>
+        <p>Press <strong>Win+R</strong>, paste <code>%LOCALAPPDATA%\Starlemetry</code> and press <strong>Enter</strong>.</p>
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">Location</th>
+        <th scope="col">Contents</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><code>instruments.json</code></td>
+        <td>Shared and per-class layouts</td>
+        </tr>
+        <tr>
+        <td><code>Flights\</code></td>
+        <td>Opt-in, plain-text flight recordings in NDJSON format</td>
+        </tr>
+        <tr>
+        <td><code>action-pins.json</code></td>
+        <td>Up to nine favorite action IDs</td>
+        </tr>
+        <tr>
+        <td><code>mfd.json</code></td>
+        <td>Shared and per-vehicle MFD button layouts</td>
+        </tr>
+        <tr>
+        <td><code>touch-device.bin</code> and <code>touch-keys</code></td>
+        <td>Remembered device settings and keys protected by Windows DPAPI. Keep these files private.</td>
+        </tr>
+        <tr>
+        <td><code>pilot.json</code></td>
+        <td>Optional public RSI profile snapshot</td>
+        </tr>
+        <tr>
+        <td><code>display.json</code></td>
+        <td>Rendering quality, approach focus, day and night brightness, active display mode and optional cropped portrait</td>
+        </tr>
+        <tr>
+        <td><code>%LOCALAPPDATA%\Downlink\Flights</code></td>
+        <td>Legacy recordings shown as a read-only Downlink archive when present</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>A flight can reveal a ship name, route, timestamps, mission title and objectives, fuel, weapons, character vitals, warnings and optional performance readings. Keep recordings private. Review any file or screenshot before sharing it. The recorder excludes the telemetry passphrase, session token, account details, chat, raw RPC data and portraits.</p>
+        <h3 id="back-up-or-reset">Back up or reset</h3>
+        <p>Close the launcher before copying settings. Back up the entire Starlemetry data directory before editing anything. To move layouts, copy <code>instruments.json</code> to the corresponding folder on the other PC. If a layout file stops loading, rename it with the launcher closed to preserve the old copy.</p>
+        <p>The standalone development HTML preview uses browser storage. The launcher reads the files above, so preview settings and launcher settings are independent. Removing the extracted app leaves your local data in place.</p>
+        <h3 id="sharing-a-download">Sharing a download</h3>
+        <p><strong>Share Starlemetry</strong> copies or shares the public website link. It leaves your passphrase, local dashboard URL, portrait, layouts and recordings on this PC. If you use <strong>Share via…</strong>, your system opens its share menu for you to choose a destination. See <a href="#action-deck">Action Deck and sharing</a>.</p>
+        <h3 id="paired-navigation">Paired navigation</h3>
+        <p>The hosted display downloads the map viewer and public directory on first use. The PC sends models directly to the paired browser. While the map is open, the display receives recognized locations and quantum targets with available travel estimates. Your device waypoint belongs to this session. Reloading clears it. The phone cannot grant itself game controls. Use <strong>Flight settings → Sharing on</strong> on the PC to change permission.</p>
+      </div>
+      <div class="pager"><a href="#troubleshooting" rel="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span><small>Previous</small>Troubleshooting</span></a></div>
+    </article>
+  </div>
+</main>
+<footer class="wrap">
+  <div><a class="brand" href="/" aria-label="Starlemetry home"><img src="/media/Starlemetry-horizontal.svg" width="419" height="64" alt="Starlemetry"></a>
+    <nav aria-label="More"><a href="/guide/">User guide</a><a href="https://github.com/ianarsenault-tn/Starlemetry/discussions/3">Discussions</a><a href="https://github.com/ianarsenault-tn/Starlemetry/issues">Issues</a><a href="https://github.com/cig-oss/starcitizen-sdk/releases">Official SDK</a></nav></div>
+  <p>Starlemetry is an unofficial, independent companion for Star Citizen. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.</p>
+</footer>
+<dialog id="example-view" aria-label="Screenshot">
+  <div class="fullscreen">
+    <div class="lightHead">
+      <a id="open-example" target="_blank" rel="noopener">Open original <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+      <button type="button" aria-label="Close screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <img alt="">
+    <p></p>
+  </div>
+</dialog>
+</body>
+</html>
