@@ -17,6 +17,8 @@ A second-screen companion for Star Citizen on Windows. Track a jump, see how muc
 
 **Updating from 1.0.2?** Choose **Review** at startup or **Flight settings → Updates → Check now**. Choose **Download patch** if offered, save your flight and disconnect before **Install & restart**. If Windows does not open setup, use **Open release** and [follow the recovery steps](docs/INSTALL.md#update-or-remove). **Show file** is available for updates started in 1.0.3 or later. Your pairings, settings and flights stay on this PC. To stay portable, extract the new ZIP in a fresh folder.
 
+[See the recovery screen during a simulated future update](docs/screenshots/update-recovery.png)
+
 ## What's new in 1.0
 
 - **Start with Windows setup.** Launch from Start and choose **Get started**. [Review future updates](docs/USER-GUIDE.md#software-updates) at startup. Choose when to download and restart.
