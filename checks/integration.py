@@ -6,7 +6,9 @@ from contextlib import contextmanager
 from playwright.sync_api import sync_playwright,expect
 import os,sys,subprocess,urllib.request,urllib.error
 ROOT=Path(__file__).resolve().parents[1]
-PROOF=ROOT/'output'/'playwright'
+from xml.etree import ElementTree
+VERSION=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
+PROOF=Path(os.environ.get('STARLEMETRY_PROOF',ROOT/'output'/'playwright'))
 PROOF.mkdir(parents=True,exist_ok=True)
 CHROME=os.environ.get('CHROME',r'C:\Program Files\Google\Chrome\Application\chrome.exe')
 
@@ -29,8 +31,13 @@ def child(path,*args):
             p.wait(timeout=5)
 
 def bridge_url(proc):
+    found=None
     for line in proc.stdout:
-        if line.startswith('http://127.0.0.1:'):return line.strip()
+        if line.startswith('Starlemetry '):found=line.split()[1]
+        if line.startswith('http://127.0.0.1:'):
+            if found!=VERSION:
+                raise RuntimeError(f'Expected Starlemetry {VERSION}, got {found} from {proc.args[0]}. Check STARLEMETRY_EXE.')
+            return line.strip()
     raise RuntimeError("Bridge stopped unexpectedly")
 def check_denied(url,path,headers):
     try:urllib.request.urlopen(urllib.request.Request(url+path,headers=headers),timeout=3)

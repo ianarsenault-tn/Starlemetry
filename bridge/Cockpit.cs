@@ -48,10 +48,8 @@ sealed partial class DisplayStore
         if(!ctx.Request.HasJsonContentType()) return Results.BadRequest();
         if(ctx.Features.Get<IHttpMaxRequestBodySizeFeature>() is {IsReadOnly:false} limit)
             limit.MaxRequestBodySize=16*1024;
-        Layout? layout;
-        try { layout=await ctx.Request.ReadFromJsonAsync<Layout>(ctx.RequestAborted); }
-        catch(JsonException){ return Results.BadRequest(); }
-        catch(BadHttpRequestException e){ return Results.StatusCode(e.StatusCode); }
+        var (layout,error)=await TouchJson.Read<Layout>(ctx);
+        if(error!=null)return error;
         if(layout==null || !Valid(layout)) return Results.BadRequest();
         return Local(()=>{
             var data=Layouts();

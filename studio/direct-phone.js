@@ -32,6 +32,26 @@
   }
   let display,channel,session,stop,again,pollTimer,turn=0,failures=0,serial=0,finished=false;
   const calls=new Map();
+  const recovery=$('Recovery');
+  function forgetSaved(){
+    // Another tab may already have paired with a new PC.
+    try{
+      const saved=JSON.parse(localStorage.getItem(storage));
+      if(saved?.seed===device.seed&&saved.credential===device.credential)localStorage.removeItem(storage);
+      return true;
+    }catch{return false}
+  }
+  function ended(head,body){
+    finished=true;drop();progress(head,body);
+    document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
+    $('Pairing').hidden=false;invite.hidden=true;recovery.hidden=true;
+  }
+  $('Forget').onclick=()=>{
+    if(!confirm('Forget this PC in this browser? To reconnect, unpair on the PC and scan a new code.'))return;
+    if(!forgetSaved()){note.textContent='Could not clear this browser’s saved pairing. Check site storage.';return}
+    ended('PC forgotten','To reconnect, unpair on the PC and scan a new QR code.');
+  };
+  $('Retry').onclick=()=>{failures=0;recovery.hidden=true;connect()};
   function progress(head,body){
     title.textContent=head;note.textContent=body;
     display?.observe({status:'lost',issue:body});
@@ -47,7 +67,7 @@
   }
   async function transport(op,body,token){
     const result=await request(op==='mfd'&&body?'save':op,body,token);
-    if(result.status<200||result.status>=300)throw Error();
+    if(result.status<200||result.status>=300)throw Object.assign(Error('Request failed'),{status:result.status});
     return result.value;
   }
   function drop(){
@@ -59,6 +79,7 @@
   function offline(){
     drop();
     invite.hidden=true;
+    recovery.hidden=!device.credential;
     progress('Waiting for your PC','Open Starlemetry on the PC. Keep both devices on the same Wi-Fi and allow local network access.');
     if(!document.hidden)again=setTimeout(connect,Math.min(20000,1500*2**Math.min(4,failures++)));
   }
@@ -80,8 +101,12 @@
       if(epoch!==turn)return;
       if(result.status!==200){
         if(resuming){
-          finished=true;drop();
-          progress('Pair again','Open Pair device on your PC and scan a new QR code.');
+          // Only the current host can explicitly retire this pairing. A paused
+          // host or an older launcher can give a temporary 403 instead.
+          if(result.status===410){
+            forgetSaved();
+            ended('Pair again','This PC no longer recognizes the pairing. Open Pair device on the PC and scan a new QR code.');
+          }else offline();
         }else{
           note.textContent='Check the eight digits on your PC. If your code expired, start pairing again.';
           code.focus();code.select();
@@ -95,7 +120,7 @@
         try{localStorage.setItem(storage,JSON.stringify(device))}
         catch{alert('Safari could not save this pairing. Keep this tab open. If you close it, unpair on the PC and scan again.')}
       }
-      failures=0;code.value='';$('Pairing').hidden=true;
+      failures=0;code.value='';recovery.hidden=true;$('Pairing').hidden=true;
       if(display)await display.reconnect(session);
       else{display=setupMfd({...session,remote:true,transport});display.open()}
       poll(epoch);
@@ -127,7 +152,11 @@
     drop();
     const epoch=turn;
     progress('Finding your PC','Keep the dashboard open on your PC.');
-    stop=directMfd({seed:device.seed,ready,stage:status=>{
+    stop=directMfd({seed:device.seed,ready:data=>{
+      if(epoch===turn)ready(data);else data.close();
+    },stage:status=>{
+      if(epoch!==turn)return;
+      if(status!=='linking'&&device.credential)recovery.hidden=false;
       if(status==='linking')progress('Connecting locally','Allow local network access if prompted.');
       else progress('Waiting for your PC','Check that your PC is sharing and both devices are on the same Wi-Fi.');
     },ended:reason=>{
@@ -136,7 +165,7 @@
         progress('Browser update needed','Use a current browser with WebRTC enabled.');return;
       }
       if(session&&!session.remember){
-        finished=true;drop();progress('Session ended','Start pairing on your PC and scan a new QR code.');return;
+        ended('Session ended','Start pairing on your PC and scan a new QR code.');return;
       }
       offline();
     }});

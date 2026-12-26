@@ -51,11 +51,23 @@ export default {
         return new Response(null,{status:429});
       return env.ROOMS.getByName(room).fetch(req);
     }
-    if(!['GET','HEAD'].includes(req.method)||!['/','/app.js','/atlas.js','/mark.svg'].includes(url.pathname))
+    const versioned=/^\/(?:atlas-[a-f0-9]{64}\.js|thumbs-[a-f0-9]{64}\.json)$/.test(url.pathname);
+    if(!['GET','HEAD'].includes(req.method)||(!versioned&&!['/','/app.js','/atlas.js','/mark.svg'].includes(url.pathname)))
       return new Response(null,{status:404});
     const result=await env.ASSETS.fetch(new URL(url.pathname==='/'?'/index.html':url.pathname,url.origin));
     const headers=new Headers(result.headers);
-    headers.set('Cache-Control','no-store, no-transform');
+    headers.set('Cache-Control',versioned&&result.status===200?'public, max-age=31536000, immutable':'no-store');
+    if(result.status===200&&(url.pathname.endsWith('.js')||url.pathname.endsWith('.json'))){
+      // Workers encodes the response stream. Honor the browser's original
+      // preferences even when the edge rewrites Accept-Encoding.
+      headers.append('Vary','Accept-Encoding');
+      const accepted=req.cf?.clientAcceptEncoding??req.headers.get('Accept-Encoding')??'';
+      if(!headers.has('Content-Encoding')&&accepted.split(',').some(token=>
+          /^\s*gzip\s*(?:;\s*q=(?:1(?:\.0*)?|0?\.\d*[1-9]\d*))?\s*$/i.test(token))){
+        headers.set('Content-Encoding','gzip');
+        headers.delete('Content-Length');headers.delete('ETag');
+      }
+    }
     headers.set('Referrer-Policy','no-referrer');
     headers.set('X-Content-Type-Options','nosniff');
     headers.set('Strict-Transport-Security','max-age=31536000');

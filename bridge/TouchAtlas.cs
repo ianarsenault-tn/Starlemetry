@@ -34,9 +34,10 @@ sealed class TouchAtlas(IReadOnlyDictionary<string,string> files)
         return new {here};
     }
     public async Task<IResult> Model(HttpContext ctx){
-        if(!ctx.Request.HasJsonContentType())return Results.BadRequest();
         var ct=ctx.RequestAborted;
-        using var body=await JsonDocument.ParseAsync(ctx.Request.Body,cancellationToken:ct);
+        var (document,error)=await TouchJson.Read<JsonDocument>(ctx);
+        if(error!=null)return error;
+        using var body=document!;
         var root=body.RootElement;
         if(root.ValueKind!=JsonValueKind.Object || !root.TryGetProperty("id",out var id) ||
            id.ValueKind!=JsonValueKind.Number || !id.TryGetInt32(out var number) ||
@@ -47,7 +48,7 @@ sealed class TouchAtlas(IReadOnlyDictionary<string,string> files)
             if(index.Files[number] is {} key){
                 if(!files.TryGetValue(key,out var path))return Results.NotFound();
                 await using var file=File.OpenRead(path);
-                await using var zip=new GZipStream(bytes,CompressionLevel.Fastest,true);
+                await using var zip=new GZipStream(bytes,new ZLibCompressionOptions{CompressionLevel=2},true);
                 await file.CopyToAsync(zip,ct);
             }else{
                 using var worlds=new ZipArchive(Resource("touch-map.zip"));

@@ -164,10 +164,27 @@ function poiInfo(pick){
   return description+(nearest?' About '+Math.round(km).toLocaleString()+' km along the surface to '+nearest.name+'.':'');
 }
 
-function setupNavigation({trigger=$('openMap'),onClose}={}){
+function setupNavigation({trigger=$('openMap'),onClose,thumbnailUrl}={}){
   const dialog=$('starMap'),search=$('mapSearch'),list=$('mapResults'),scope=$('mapFilters');
   const state={system:null,focus:null,pick:null,points:false,here:null,jump:null,plan:null,filter:'',showPois:true};
   let directory,scene,decision,rows=[],limit,following=false;
+  // One public image directory keeps map selections off the hosting service.
+  // The PC and the offline client already carry their thumbnails inline.
+  let thumbnails;
+  const imageObserver=thumbnailUrl&&new IntersectionObserver(changes=>{
+    for(const {target,isIntersecting} of changes){
+      if(!isIntersecting||!target.isConnected)continue;
+      imageObserver.unobserve(target);
+      thumbnails??=fetch(thumbnailUrl,{signal:AbortSignal.timeout(10000)}).then(r=>{
+        if(!r.ok)throw Error();
+        return r.json();
+      }).catch(()=>{thumbnails=null;return null});
+      thumbnails.then(images=>{
+        const src=images?.[target.dataset.thumb];
+        if(target.isConnected&&src?.startsWith('data:image/webp;base64,'))target.src=src;
+      });
+    }
+  });
   const button=(text,fn)=>{
     const el=document.createElement('button');el.textContent=text;el.onclick=fn;return el;
   };
@@ -272,6 +289,7 @@ function setupNavigation({trigger=$('openMap'),onClose}={}){
   }
   function results(){
     const {system,focus,points,pick,filter}=state;
+    imageObserver?.disconnect();
     scope.replaceChildren();list.replaceChildren();list.scrollTop=0;
     const query=normalize(search.value);
     const tabs=!focus?['Worlds','Stations','POIs','Lagrange']:focus.type==='station'?['POIs']:
@@ -314,7 +332,9 @@ function setupNavigation({trigger=$('openMap'),onClose}={}){
       const art=document.createElement('i'),info=document.createElement('span'),name=document.createElement('strong'),sub=document.createElement('small');
       if(n.asset){
         const img=document.createElement('img');
-        img.alt='';img.src=n.asset.thumb;art.append(img);
+        img.alt='';art.append(img);
+        if(imageObserver){img.dataset.thumb=n.asset.file;imageObserver.observe(img)}
+        else img.src=n.asset.thumb;
       }else if(n.symbol){
         const ns='http://www.w3.org/2000/svg',icon=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
         icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
@@ -394,6 +414,8 @@ function setupNavigation({trigger=$('openMap'),onClose}={}){
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
     follow(false);
+    imageObserver?.disconnect();
+    if(imageObserver){thumbnails=null;list.replaceChildren()}
     scene.stop();onClose?.();
   });
   return {open,get active(){return dialog.open;},frame(now){

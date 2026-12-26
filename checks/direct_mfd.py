@@ -2,7 +2,7 @@
 from pathlib import Path
 from threading import Thread
 from queue import Queue
-import os, tempfile
+import os, re, tempfile
 from playwright.sync_api import sync_playwright, expect
 from integration import CHROME, ROOT, PROOF, child, bridge_url
 
@@ -16,6 +16,7 @@ def local(route):
     # service origin for Wrangler's local HTTP emulator.
     res=route.fetch()
     headers=dict(res.headers)
+    for name in ('content-encoding','content-length'):headers.pop(name,None)
     host='ws://127.0.0.1:52789'
     headers['content-security-policy']=headers['content-security-policy'].replace('wss://mfd.starlemetry.com',host)
     route.fulfill(response=res,headers=headers,body=res.body().replace(b'wss://mfd.starlemetry.com',host.encode()))
@@ -35,7 +36,6 @@ def run(pc_browser,phone_browser):
         pg.on('pageerror',lambda err:failures.append(str(err)[:120]))
         if os.environ.get('SL_MFD_DEBUG'):
             name='PC' if pg==desktop else 'phone'
-            import re
             pg.on('console',lambda e,n=name:print(n,re.sub('[0-9a-fA-F]{32,}', '[id]', e.text)[:160],flush=True) if e.type=='error' or e.text.startswith('TEST') else None)
             pg.add_init_script("""{
               const Real=window.RTCPeerConnection;
@@ -103,6 +103,11 @@ def run(pc_browser,phone_browser):
         phone.goto(url)
         check_page()
         print('PASS trusted MFD page, fragment removed, direct data channel established',flush=True)
+        if not LIVE:
+            headers={'X-Starlemetry':desktop.locator('meta[name=starlemetry-key]').get_attribute('content'),
+                     'X-Mfd-Link':state()['session']['link']['id'],'X-Mfd-Operation':'pair','Content-Type':'application/json'}
+            reply=desktop.request.post(desktop.evaluate('location.origin')+'/api/touch/link',headers=headers,data='{')
+            assert reply.status==400,reply.status
         phone.fill('#mfCode','00000000');phone.click('#mfJoin')
         expect(phone.locator('#mfPairNote')).to_contain_text('eight digits')
         phone.fill('#mfCode',pin);phone.click('#mfJoin')
@@ -125,11 +130,36 @@ def run(pc_browser,phone_browser):
         expect(phone.locator('#mfAccess')).to_contain_text('Allow game controls')
         phone.screenshot(path=PROOF/'paired-help.png')
         phone.tap('#mfAccess button')
+        busy=[]
+        # Measure real request intervals without emitting any frame or credential.
+        desktop.evaluate("""()=>{
+          const original=window.fetch;
+          window.mapPolls=[];
+          window.fetch=(path,init)=>{
+            if(init?.headers?.['X-Mfd-Operation']==='navigation')mapPolls.push(performance.now());
+            return original(path,init);
+          };
+        }""")
+        def busy_once(route):
+            if route.request.headers.get('x-mfd-operation')=='map/model':
+                busy.append(route.request.post_data_json['id'])
+                if len(busy)==1:return route.fulfill(status=429)
+            route.continue_()
+        if not LIVE:desktop.route('**/api/touch/link',busy_once)
         phone.tap('#mfSwitch')
         phone.tap('#mfd [data-screen=map]')
         expect(phone.locator('#mapLocation')).to_have_text('microTech')
         expect(phone.locator('#mapOverlay')).to_have_attribute('data-loaded','Stanton',timeout=25000)
         expect(phone.locator('#mapNotice')).to_be_empty()
+        if not LIVE:
+            desktop.unroute('**/api/touch/link',busy_once)
+            assert len(busy)>1 and busy[0]==busy[1],busy
+            assert phone.evaluate("performance.getEntriesByType('resource').some(e=>e.name.includes('/atlas-'))")
+            phone.tap('#mapBrowse')
+            preview=phone.locator('#mapResults img[src]').first
+            expect(preview).to_have_attribute('src',re.compile('^data:image/webp;base64,'),timeout=12000)
+            assert preview.evaluate('async img=>{await img.decode();return img.naturalWidth}')>0
+            phone.tap('#mapBrowse')
         phone.screenshot(path=PROOF/'paired-system.png')
         sim.stdin.write('station\n');sim.stdin.flush()
         expect(phone.locator('#mapTarget')).to_have_text('Port Tressler')
@@ -167,6 +197,10 @@ def run(pc_browser,phone_browser):
         expect(phone.locator('#mfGrid')).to_be_hidden()
         phone.wait_for_timeout(400)
         assert phone.locator('.mfDial').evaluate('e=>e.clientHeight>160 && e.clientWidth>240')
+        times=desktop.evaluate('mapPolls')
+        assert len(times)>2,'No navigation updates during map use'
+        intervals=sorted(b-a for a,b in zip(times,times[1:]))
+        print('Map poll intervals (ms) median',round(intervals[len(intervals)//2]),'max',round(intervals[-1]),flush=True)
         phone.screenshot(path=PROOF/'paired-flight.png')
         phone.tap('#mfd [data-screen=map]')
         expect(phone.locator('#mapPlanName')).to_have_text('Wala / Wiley Flats')
@@ -183,8 +217,19 @@ def run(pc_browser,phone_browser):
         expect(phone.locator('#mfLink')).to_have_text('Link simulator')
         assert sent.empty() and len(signals)==2 and state()['session']['controls']
         print('PASS direct map models, mobile POIs, waypoints, live target and permission changes without re-pairing',flush=True)
+        resumes=[]
+        def temporary(route):
+            if route.request.headers.get('x-mfd-operation')=='resume':
+                resumes.append(True)
+                if len(resumes)==1:return route.fulfill(status=503)
+            route.continue_()
+        if not LIVE:desktop.route('**/api/touch/link',temporary)
         phone.reload()
-        expect(phone.locator('#mfd')).to_be_visible(timeout=25000)
+        expect(phone.locator('#mfd')).to_be_visible(timeout=35000)
+        if not LIVE:
+            desktop.unroute('**/api/touch/link',temporary)
+            assert len(resumes)==2 and sent.empty()
+            print('PASS busy map retry and temporary resume failure recovered without duplicate commands',flush=True)
         expect(phone.locator('#mfBadge')).to_have_text('Locked')
         phone.wait_for_timeout(850)
         phone.tap('#mfEdit')
@@ -211,6 +256,15 @@ def run(pc_browser,phone_browser):
         desktop.click('#touchUnpair')
         expect(desktop.locator('#touchSetup')).to_be_visible()
         assert not state()['remembered'] and not state()['session']
+        if not LIVE:
+            phone.reload()
+            expect(phone.locator('#mfForget')).to_be_visible(timeout=12000)
+            assert phone.evaluate('document.body.scrollWidth<=innerWidth')
+            phone.screenshot(path=PROOF/'paired-recovery.png')
+            phone.once('dialog',lambda dialog:dialog.accept())
+            phone.tap('#mfForget')
+            expect(phone.locator('#mfPairTitle')).to_have_text('PC forgotten')
+            assert phone.evaluate("localStorage.getItem('starlemetry.device.v1')===null")
         print('PASS app restart, resume, reconnect, unpair',flush=True)
         # A previously installed 0.12 PC won't advertise the map. Its direct
         # channel must not receive operations it doesn't understand.

@@ -54,13 +54,23 @@ def thumbnails():
         browser.close()
     (HERE/'thumbs.json').write_text(json.dumps(dict(zip([e['file'] for e in entries],thumbs))),encoding='ascii')
     print('All models rendered',flush=True)
-def atlas_script(three):
+def verify_map_ids():
+    # 0.13 clients and launchers use positional IDs. Changing this contract
+    # requires negotiating a new catalog before shipping either side.
+    import hashlib
+    ids='\n'.join(e['file'] for e in entries).encode('utf8')
+    if hashlib.sha256(ids).hexdigest()!='c0d1d98058174697e1c433028692bca857ce2af66455b3e4b7d2c87ccf9d63f4':
+        raise ValueError('Mobile catalog IDs differ from 0.13. Preserve the mapping or version the protocol.')
+
+def atlas_script(three,thumb_path=None):
+    verify_map_ids()
     # Same directory, pilot notes, model renderer and projection on both transports.
-    thumbs=json.loads(read('thumbs.json'))
-    data=[dict(e,thumb=thumbs[e['file']]) for e in entries]
+    thumbs={} if thumb_path else json.loads(read('thumbs.json'))
+    data=[dict(e,thumb=thumbs.get(e['file'])) for e in entries]
     wiki=json.loads(read('wiki-positions.json'))
     credits='\n'.join([wiki['source'],wiki['attribution'],wiki['version'],json.loads(read('map-coordinates.json'))['license']])
     return '/*\n'+credits+'\n*/\n'+three+'\nfunction createTouchMap(request,fixture,onClose){\n'+'\n'.join([
+        'const thumbnailUrl='+json.dumps(thumb_path)+';',
         'const catalog='+json.dumps(data,separators=(',',':'))+';',
         read('viewer.js').split('const $=')[0],read('renderer.js'),read('flight.js'),read('map-shared.js'),
         read('navigation.js'),read('map-scene.js'),read('touch-map.js')])+'\n}\n'
@@ -69,7 +79,7 @@ def build():
     from touch_atlas import build_index,build_models
     build_index()
     build_models()
-    (ROOT/'.build/atlas.js').write_text(atlas_script(three),encoding='utf8')
+    (ROOT/'.build/atlas.js.gz').write_bytes(gzip.compress(atlas_script(three).encode('utf8'),mtime=0))
     thumbs=json.loads(read('thumbs.json'))
     for e in entries:
         assert (ROOT/e['file']).is_file()

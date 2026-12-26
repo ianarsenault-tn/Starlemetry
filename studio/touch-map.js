@@ -12,17 +12,45 @@ try{engine=makeRenderer(canvas)}catch{/* Search and the directory still work. */
 
 // Keep only a few compressed responses in memory. Serialize model transfers
 // so dragging between views never queues an entire system on the Wi-Fi link.
-const cache=new Map();
+const cache=new Map(),byteLimit=8*1024*1024;
+let cacheBytes=0,releaseTimer;
+function clearCache(){
+  clearTimeout(releaseTimer);
+  cache.clear();cacheBytes=0;
+}
+window.addEventListener('pagehide',clearCache);
+async function model(id,signal){
+  try{return await request('map/model',{id})}
+  catch(error){
+    if(error.status!==429)throw error;
+    signal.throwIfAborted();
+    await new Promise((resolve,reject)=>{
+      const abort=()=>{clearTimeout(timer);reject(signal.reason)};
+      const timer=setTimeout(()=>{signal.removeEventListener('abort',abort);resolve()},200);
+      signal.addEventListener('abort',abort,{once:true});
+    });
+    signal.throwIfAborted();
+    return request('map/model',{id});
+  }
+}
 async function binary(file,signal){
   const id=fileIds.get(file);
   if(id===undefined)throw Error('Unknown model');
   const load=chain.then(async()=>{
     signal.throwIfAborted();
     if(!cache.has(id)){
-      const {data}=await request('map/model',{id});
+      const {data}=await model(id,signal);
+      signal.throwIfAborted();
       const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(data):Uint8Array.from(atob(data),ch=>ch.charCodeAt(0));
-      if(cache.size>=10)cache.delete(cache.keys().next().value);
-      cache.set(id,bytes);
+      if(bytes.byteLength>byteLimit)throw Error('Model exceeds transfer limit');
+      while(cache.size>=10||cacheBytes+bytes.byteLength>byteLimit){
+        const oldest=cache.keys().next().value;
+        cacheBytes-=cache.get(oldest).byteLength;cache.delete(oldest);
+      }
+      cache.set(id,bytes);cacheBytes+=bytes.byteLength;
+    }else{
+      const hit=cache.get(id);
+      cache.delete(id);cache.set(id,hit);
     }
     signal.throwIfAborted();
     const stream=new Blob([cache.get(id)]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -31,10 +59,11 @@ async function binary(file,signal){
   chain=load.catch(()=>{});
   return load;
 }
-const map=setupNavigation({trigger:null,onClose(){
+const map=setupNavigation({trigger:null,thumbnailUrl,onClose(){
   cancelAnimationFrame(animation);
   canvas.remove();canvas.width=canvas.height=1;
   recent=lastDecision=null;
+  clearTimeout(releaseTimer);releaseTimer=setTimeout(clearCache,60000);
   onClose();
 }});
 const close=dialog.querySelector('.close');
@@ -79,6 +108,7 @@ function observe(frame){
 }
 return {observe,open(frame){
   if(map.active)return;
+  clearTimeout(releaseTimer);
   observe(frame);
   map.open();
   cancelAnimationFrame(animation);

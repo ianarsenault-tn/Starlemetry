@@ -64,7 +64,16 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
       lock();opening=true;paint();
       try{
         if(!atlas){
-          if(!window.createTouchMap)await new Promise((resolve,reject)=>{
+          if(!window.createTouchMap&&!transport){
+            // The offline viewer is an embedded resource on the paired PC.
+            // Use the existing session header without putting a token in a URL.
+            const result=await fetch('/atlas.js',{headers:{'X-Starlemetry':token},
+              redirect:'error',signal:AbortSignal.timeout(9000)});
+            if(!result.ok||!result.headers.get('Content-Type')?.startsWith('text/javascript'))throw Error();
+            const script=document.createElement('script');
+            script.textContent=await result.text();
+            document.head.append(script);script.remove();
+          }else if(!window.createTouchMap)await new Promise((resolve,reject)=>{
             const script=document.createElement('script');
             const timer=setTimeout(()=>finish(false),9000);
             function finish(ok){
@@ -155,7 +164,7 @@ function setupMfd({token,controls=true,remote=false,navigation=false,simulator=f
     const result=await fetch('/api/'+path,{method:body?'POST':'GET',keepalive,
       headers:{'Content-Type':'application/json','X-Starlemetry':token},body:body?JSON.stringify(body):undefined,
       signal:AbortSignal.timeout(path==='actions/trigger'?15000:5500)});
-    if(!result.ok)throw Error();
+    if(!result.ok)throw Object.assign(Error("Request failed"),{status:result.status});
     return result.status===204?null:result.json();
   }
   function forget(t){if(t)request('actions/lock',{ticket:t},true).catch(()=>{})}

@@ -5,6 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'studio'))
 from catalog import entries
+from build_live import verify_map_ids
+verify_map_ids()
 
 def decode(raw):
     magic, version, length, size = struct.unpack_from('<4sIII', raw)
@@ -32,7 +34,8 @@ with zipfile.ZipFile(ROOT/'.build/touch-map.zip') as worlds:
         source = (ROOT/path).read_bytes()
         if entry.get('style'):
             assert key == '/'+path and '/Fleet/' not in key
-            payload = gzip.compress(source,compresslevel=1)
+            payload = gzip.compress(source,compresslevel=2)
+            assert gzip.decompress(payload)==source, path
         else:
             assert key is None
             payload = worlds.read(str(i))

@@ -63,7 +63,7 @@ sealed partial class DisplayStore
         try {
             using var request=new HttpRequestMessage(HttpMethod.Get,
                 "https://robertsspaceindustries.com/en/citizens/"+input.Handle);
-            request.Headers.UserAgent.ParseAdd("Starlemetry/0.8");
+            request.Headers.UserAgent.ParseAdd($"Starlemetry/{Program.AppVersion}");
             using var reply=await dossier.SendAsync(request,cancel);
             if(reply.StatusCode==HttpStatusCode.NotFound)return Results.NotFound();
             if(!reply.IsSuccessStatusCode)return Results.StatusCode(502);

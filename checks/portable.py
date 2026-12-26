@@ -1,15 +1,19 @@
 """Check every asset, then run a sample extraction with no game or shared runtime."""
 import hashlib, json, os, subprocess, tempfile, zipfile
 from pathlib import Path
-from xml.etree import ElementTree
+import argparse, time
+from contextlib import contextmanager
 from playwright.sync_api import sync_playwright, expect
-from integration import ROOT, PROOF, CHROME, bridge_url
+from integration import ROOT, PROOF, CHROME, VERSION, bridge_url
 
-archive=ROOT/'dist/Starlemetry-Windows-x64.zip'
+DEFAULT_ARCHIVE=ROOT/'dist'/VERSION/'Starlemetry-Windows-x64.zip'
 prefix='Starlemetry/Resources/'
-def check_files(tmp):
+def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False):
     with archive.open('rb') as f:
-        assert hashlib.file_digest(f,'sha256').hexdigest()==archive.with_suffix('.zip.sha256').read_text().split()[0]
+        digest=hashlib.file_digest(f,'sha256').hexdigest()
+    if digest!=archive.with_suffix('.zip.sha256').read_text().split()[0]:
+        raise ValueError('Archive checksum mismatch')
+    print(f'Checking against Starlemetry {VERSION} | {archive} | SHA-256 {digest}',flush=True)
     expected={prefix+name:sha for sha,name in (row.split('  ',1) for row in
         (ROOT/'tools/assets.sha256').read_text('utf8').splitlines())}
     ref=json.loads((ROOT/'studio/ship-references.json').read_text('utf8'))
@@ -23,7 +27,13 @@ def check_files(tmp):
         assert prefix+'Ship-review.html' not in z.namelist()
         assert prefix+'Station-review.html' not in z.namelist()
         for file in (prefix+'Starlemetry.html','Starlemetry/START HERE.html'):
-            content=z.read(file).lower()
+            raw=z.read(file)
+            marker=(f'<title>Starlemetry {VERSION} ' if file.startswith(prefix) else
+                    f'<meta name="starlemetry-version" content="{VERSION}">')
+            if marker.encode() not in raw:raise ValueError(f'Expected version {VERSION} in {file}')
+            if full and file.startswith(prefix) and raw!=(ROOT/'Starlemetry.html').read_bytes():
+                raise ValueError('Dashboard differs from the build used by the offline flight checks')
+            content=raw.lower()
             for obsolete in (b'compare models', b'station review', b'test flight', b'end test',
                              b'test this ship', b'test vehicle', b'next phase', b'rehearsalsample', b'advancedemo', b'mfpractice', b'actionpractice'):
                 assert obsolete not in content,(file,obsolete)
@@ -40,14 +50,32 @@ def check_files(tmp):
             if n in expected:
                 with z.open(n) as model:
                     assert hashlib.file_digest(model,'sha256').hexdigest()==expected[n],n
-                if n not in sample:continue
+                if not full and n not in sample:continue
             z.extract(n,tmp)
         print('PASS ZIP digest, all',len(expected),'models and CRCs, resources and notices',flush=True)
 
-def run():
-    with tempfile.TemporaryDirectory(dir=ROOT/'.build') as tmp:
-        check_files(tmp)
+@contextmanager
+def extracted_build():
+    folder=tempfile.TemporaryDirectory(dir=ROOT/'.build')
+    try:
+        yield folder.name
+    finally:
+        # The last workerd child can still hold its SQLite file just after
+        # Wrangler exits on Windows. Never ignore a persistent cleanup error.
+        for attempt in range(30):
+            try:
+                folder.cleanup()
+                break
+            except PermissionError as error:
+                if getattr(error,'winerror',0)!=32 or attempt==29:raise
+                time.sleep(.2)
+
+def run(archive=DEFAULT_ARCHIVE,after=None):
+    (ROOT/'.build').mkdir(exist_ok=True)
+    with extracted_build() as tmp:
+        check_files(tmp,archive,full=after is not None)
         home=Path(tmp)/'Starlemetry'
+        print('Launcher:',home/'Starlemetry.exe',flush=True)
         env=dict(os.environ,TMP=tmp,TEMP=tmp,DOTNET_ROOT=tmp,DOTNET_ROOT_X64=tmp,
                  DOTNET_MULTILEVEL_LOOKUP='0',DOTNET_BUNDLE_EXTRACT_BASE_DIR=str(Path(tmp)/'runtime'))
         # The working directory is intentionally different from the folder containing the EXE.
@@ -82,7 +110,7 @@ def run():
                     expect(p.locator('#mapNotice')).to_be_empty()
                 p.keyboard.press('Escape')
                 p.locator('#flightSettings').click()
-                version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
+                version=VERSION
                 expect(p.locator('#appVersion')).to_have_text('Starlemetry '+version)
                 assert p.title().startswith('Starlemetry '+version+' · ')
                 with p.expect_popup() as popup:p.locator('#playerGuide').click()
@@ -134,4 +162,10 @@ def run():
                 proc.terminate()
                 proc.wait(timeout=10)
 
-if __name__=='__main__':run()
+        if after:
+            after(home)
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--archive',type=Path,default=DEFAULT_ARCHIVE)
+    run(parser.parse_args().archive.resolve())
