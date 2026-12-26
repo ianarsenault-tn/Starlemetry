@@ -40,6 +40,7 @@ function instrumentBars(remote=false){
     toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 7-5 5 5 5M5 5v14"/></svg>';
     toggle.onclick=()=>{
       compact=!compact;fold();
+      if(!remote)document.dispatchEvent(new Event('navchoice'));
       try{localStorage.setItem(preference,compact?'yes':'no')}catch{}
     };
     nav.append(toggle);
@@ -55,7 +56,7 @@ function instrumentBars(remote=false){
     update(active);
     return {nav,update,items};
   }
-  return {mount};
+  return {mount,get compact(){return compact},restore(value){compact=value;fold()}};
 }
 
 function setupInstrumentNavigation({mfd,map,deck}){

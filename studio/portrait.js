@@ -1,3 +1,44 @@
+// These choices used to reset on each new localhost port. Keep commands,
+// active sessions, pilot details and credentials out of this record.
+async function setupFlightChoices(bars,motion){
+  const headers={'X-Starlemetry':key,'Content-Type':'application/json'};
+  const path='/api/flight-settings';
+  const message=()=>write('preferenceError','Could not save flight settings on this PC.');
+  let pending=null,saving=false,edited=false;
+  async function save(){
+    edited=true;
+    pending=JSON.stringify({sink:+$('sinkLimit').value,calls:$('calls').checked,
+      sound:$('voiceType').value,combat:$('autoCombat').checked,motion:motion.choice,compact:bars.compact});
+    if(saving)return;
+    saving=true;
+    try{
+      while(pending){
+        const body=pending;pending=null;
+        try{if(!(await fetch(path,{headers,body,method:'POST',keepalive:true})).ok)message()}
+        catch{message()}
+      }
+    }finally{saving=false}
+  }
+  for(const id of ['sinkLimit','calls','voiceType','autoCombat','motionLevel'])$(id).addEventListener('change',save);
+  document.addEventListener('navchoice',save);
+  try{
+    const result=await fetch(path,{headers,signal:AbortSignal.timeout(5000)});
+    if(result.status===204)return;
+    if(!result.ok)throw Error();
+    const value=await result.json();
+    if(edited)return;
+    $('sinkLimit').value=value.sink;
+    $('calls').checked=value.calls;
+    $('voiceType').value=value.sound;
+    $('autoCombat').checked=value.combat;
+    motion.restore(value.motion);bars.restore(value.compact);
+    setLimit();updateVoices();redrawDeck();
+    if(value.calls)document.addEventListener('click',()=>{
+      if($('calls').checked)enableAudio();
+    },{once:true,capture:true});
+  }catch{write('preferenceError','Could not load flight settings from this PC.')}
+}
+
 // The browser decodes the chosen screenshot. Only the confirmed square JPEG
 // can cross the loopback connection, independently of any telemetry session.
 function setupDisplayPreferences(applyQuality){

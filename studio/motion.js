@@ -171,5 +171,11 @@ function createFlightMotion(){
       art.landing(height,phase==='touchdown',age,pings,clock,cinema,$('instruments').dataset.level);
     else visible('approachFX',false);
   }
-  return {observe,reset,ready,cameraMove,draw,get moving(){return enabled}};
+  function restore(level){
+    if(!Object.hasOwn(help,level))return;
+    preferred=level;
+    for(const input of controls)input.checked=input.value===preferred;
+    setLevel();
+  }
+  return {observe,reset,ready,cameraMove,draw,restore,get choice(){return preferred},get moving(){return enabled}};
 }

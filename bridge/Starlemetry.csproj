@@ -16,6 +16,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="../studio/mfd.*;../studio/flight.js;../studio/touch.html;../studio/touch.js;../studio/action-info.js" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../tools/assets.sha256" LogicalName="models.sha256" />
     <EmbeddedResource Include="../studio/touch-hulls.zip" LogicalName="touch-hulls.zip" />
     <EmbeddedResource Include="../.build/touch-map.zip;../.build/touch-index.json;../.build/atlas.js.gz;../studio/navigation.html;../studio/navigation.css;../studio/switcher.js;../studio/switcher.css" LogicalName="%(Filename)%(Extension)" />
     <PackageReference Include="Grpc.Net.Client" Version="2.85.0" />

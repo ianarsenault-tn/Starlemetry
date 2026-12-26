@@ -1,0 +1,24 @@
+<aside id="updateNotice" hidden aria-label="New version available">
+  <div role="status"><small class="label">Update available</small><strong id="updateHeadline"></strong></div>
+  <button id="reviewUpdate" class="primary" aria-haspopup="dialog">Review</button>
+  <button id="hideUpdate" class="plain">Later</button>
+</aside>
+<dialog id="updates" aria-labelledby="updateTitle">
+  <header><div><div class="label">Starlemetry · Windows</div><h2 id="updateTitle">Software updates</h2></div>
+    <button class="icon close" aria-label="Close software updates"></button>
+  </header>
+  <div id="updateBuild"></div>
+  <section class="updateSummary">
+    <div class="updateName"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v5h16v-5M12 3v11m-5-5 5 5 5-5"/></svg><strong id="updateState" role="status">Checking version…</strong></div>
+    <p id="updateDescription"></p>
+    <progress id="updateProgress" aria-label="Update download progress" max="100" value="0" hidden></progress>
+    <p id="updateError" role="alert" hidden></p>
+    <a id="updateNotes" href="https://starlemetry.com/patch-notes/" target="_blank" rel="noopener noreferrer">Patch notes ↗</a>
+  </section>
+  <label class="updateSetting" for="autoUpdates">Check at startup<input type="checkbox" id="autoUpdates" disabled></label>
+  <p class="updatePrivacy">Checks the public GitHub release when Starlemetry starts. No game data or device credentials are sent. You choose when to download and restart.</p>
+  <div class="updateButtons">
+    <button id="updateAlternate" class="plain" hidden></button>
+    <button id="updateAction" class="primary" disabled>Check now</button>
+  </div>
+</dialog>

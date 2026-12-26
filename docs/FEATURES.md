@@ -1,5 +1,11 @@
 # Features
 
+## Installation and updates
+
+- **Windows setup** adds a Start menu launcher, optional desktop shortcut and Windows uninstall entry. A portable ZIP remains available.
+- **Software updates** offers a startup notification, manual checks, patch notes and a choice of when to download and restart. Compatible patches reuse verified 3D models.
+- **Previous version** switches back to the last managed installation. Personal settings and flights stay in the Windows profile.
+
 ## Flight settings
 
 - **Five sections** organize flight instruments, display preferences, cockpit controls, devices and personalization.

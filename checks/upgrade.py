@@ -1,0 +1,134 @@
+"""Upgrade from the public ZIP in an isolated simulator profile."""
+from pathlib import Path
+import argparse, hashlib, socket, ssl, zipfile
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright, expect
+from integration import CHROME, VERSION, child, bridge_url
+from installation import run, digest
+
+def session(page,base):
+    key=page.locator('meta[name=starlemetry-key]').get_attribute('content')
+    def request(path,method='GET',data=None,status=None):
+        result=page.request.fetch(base+'api/'+path,method=method,data=data,headers={'X-Starlemetry':key})
+        assert (result.ok if status is None else result.status==status),(path,result.status)
+        if result.status==200 and result.body():return result.json()
+    return request
+
+def verify(browser,previous):
+    errors=[]
+    prev={}
+    ship='Fixture_Light'
+    slots=[dict(name='v_deploy_landing_system',label='Gear',holdMs=500,color='mint')]+[None]*11
+    routes=['mfd','instruments','action-pins','display']
+    def desktop(app,version):
+        base=bridge_url(app,version)
+        page=browser.new_page(viewport={'width':1440,'height':900})
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.set_default_timeout(9500)
+        page.goto(base)
+        return page,session(page,base)
+    def before(work):
+        assert digest(previous)=='f1ce79fe64edcd37d376a80ba0c22f4236f74cb60d8e981d420015cc62b5b225'
+        with zipfile.ZipFile(previous) as z:z.extractall(work)
+        old=work/'Starlemetry'
+        with child('checks/bin/Release/net10.0/win-x64/Simulator.exe') as sim,child(old/'Starlemetry.exe','--no-browser','--simulator') as app:
+            assert 'ready' in sim.stdout.readline()
+            p,pc=desktop(app,'0.13.1')
+            p.click('#signal')
+            p.get_by_role('button',name='Start simulator').click()
+            sim.stdin.write('parked\n');sim.stdin.flush()
+            for _ in range(80):
+                if p.evaluate("online==='online' && recent?.game===3"):break
+                p.wait_for_timeout(100)
+            else:raise AssertionError('No simulator signal')
+            pc('record/start','POST')
+            pc('mfd','POST',dict(ship=ship,slots=slots))
+            pc('instruments?ship='+ship,'POST',['ping','speed'])
+            pc('action-pins','POST',['v_deploy_landing_system'])
+            pc('display','POST',dict(quality='high',finalApproach=False,showPortrait=False,portrait=None,
+                                    nightMode=True,nightBrightness=55,dayBrightness=90))
+            for route in routes:prev[route]=pc(route)
+            p.click('#flightSettings')
+            p.click('#quickPair')
+            p.select_option('#touchTransport','local')
+            p.check('#touchRemember')
+            p.check('#touchCommands')
+            p.click('#touchStart')
+            expect(p.locator('#touchQr svg')).to_be_visible()
+            info=pc('touch')['session']
+            url=prev['url']=info['url']
+            assert url.startswith('https://127.0.0.1:')
+            with socket.create_connection(('127.0.0.1',urlparse(url).port),timeout=5) as sock:
+                with ssl._create_unverified_context().wrap_socket(sock,server_hostname='127.0.0.1') as tls:
+                    prev['fingerprint']=hashlib.sha256(tls.getpeercert(True)).hexdigest().upper()
+                    assert info['fingerprint']==prev['fingerprint']
+            phone=prev['phone']=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,ignore_https_errors=True).new_page()
+            phone.on('pageerror',lambda e:errors.append(str(e)))
+            phone.goto(url)
+            phone.fill('#mfCode',info['code'])
+            phone.tap('#mfJoin')
+            expect(phone.locator('#mfd')).to_be_visible()
+            assert pc('touch')['remembered']
+            pc('record/stop','POST')
+            pc('exit?confirm=exit','POST')
+            app.wait(10)
+            p.close()
+            phone.goto('about:blank')
+        flight,=(work/'Starlemetry-simulator/Flights').glob('flight-*.ndjson')
+        prev['log']=(flight,digest(flight))
+        print('PASS paired simulated phone and saved flight, MFD, instruments, action pins and display on 0.13.1')
+        return old
+    def after(work,exe):
+        phone=prev['phone']
+        for repeat in range(2):
+            with child(exe,'--no-browser','--simulator') as app:
+                p,pc=desktop(app,VERSION)
+                for route in routes:assert pc(route)==prev[route],route
+                saved=pc('touch')['session']
+                assert saved['url']==prev['url'] and saved['code'] is None and saved['fingerprint']==prev['fingerprint']
+                phone.goto(prev['url'])
+                expect(phone.locator('#mfd')).to_be_visible()
+                expect(phone.locator('#mfBadge')).to_have_text('Locked')
+                assert pc('touch')['session']['device']
+                assert digest(prev['log'][0])==prev['log'][1]
+                assert pc('updates')['simulator']
+                pc('updates/install','POST',status=409)
+                pc('updates/check','POST',status=409)
+                if not repeat:
+                    p.click('#flightSettings')
+                    p.locator('#sinkLimit').press('ArrowRight')
+                    p.uncheck('#autoCombat')
+                    p.select_option('#voiceType','tone')
+                    p.check('#calls')
+                    p.click('#tabDisplay')
+                    p.locator('label:has(input[value=cinematic])').click()
+                    p.keyboard.press('Escape')
+                    p.locator('.viewFold:visible').first.click()
+                    p.wait_for_timeout(400)
+                    prev['choices']=pc('flight-settings')
+                    assert prev['choices']==dict(sink=4.5,combat=False,sound='tone',calls=True,motion='cinematic',compact=True),prev['choices']
+                    pc('updates/automatic?enabled=false','POST')
+                else:
+                    expect(p.locator('#sinkLimit')).to_have_value('4.5')
+                    expect(p.locator('#calls')).to_be_checked()
+                    expect(p.locator('#autoCombat')).not_to_be_checked()
+                    expect(p.locator('#voiceType')).to_have_value('tone')
+                    expect(p.locator('input[value=cinematic]')).to_be_checked()
+                    expect(p.locator('.viewFold').first).to_have_attribute('aria-expanded','false')
+                    assert pc('updates')['enabled'] is False
+                    assert pc('flight-settings')==prev['choices']
+                pc('exit?confirm=exit','POST')
+                app.wait(10)
+                p.close();phone.goto('about:blank')
+        assert not errors,errors
+        print('PASS original device rejoined locked without a code, profile and flight retained, startup preference and choices persisted')
+    run(before,after)
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('previous',type=Path)
+    args=parser.parse_args()
+    with sync_playwright() as engine:
+        browser=engine.chromium.launch(executable_path=CHROME,headless=True)
+        try:verify(browser,args.previous)
+        finally:browser.close()

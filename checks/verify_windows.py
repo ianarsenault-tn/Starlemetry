@@ -83,7 +83,7 @@ def main():
         check(*PY,'checks/mobile_catalog.py')
         with emulator(args.wrangler.resolve(),folder,env):
             check(*PY,'checks/direct_mfd.py')
-        for name in ['mfd','mfd_motion','operations','flight_deck']:
+        for name in ['mfd','mfd_motion','operations','flight_deck','update_ui']:
             check(*PY,'checks/'+name+'.py')
     portable.run(archive,after=suite)
     print('PASS Starlemetry',VERSION,'isolated Windows release checks',flush=True)

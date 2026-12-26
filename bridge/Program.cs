@@ -39,6 +39,7 @@ var recorder = new FlightRecorder(test);
 var pins = new InstrumentPins(test);
 var display = new DisplayStore(test);
 var live = new Receiver(test,recorder);
+using var updates=new Updates(test,display,live,app.Lifetime);
 await using var touch = new TouchServer(test,live,display,new TouchAtlas(files));
 app.Use(async (ctx, next) => {
     var req = ctx.Request;
@@ -87,6 +88,12 @@ app.MapPost("/api/exit", (HttpContext c) => {
     });
     return Results.NoContent();
 });
+app.MapGet("/api/updates",updates.Status);
+app.MapPost("/api/updates/automatic",(bool enabled)=>display.AutoUpdates(enabled));
+app.MapPost("/api/updates/check",updates.Check);
+app.MapPost("/api/updates/download",(string choice)=>updates.Download(choice));
+app.MapPost("/api/updates/cancel",updates.Cancel);
+app.MapPost("/api/updates/install",(Func<HttpContext,Task<IResult>>)updates.Install);
 app.MapGet("/api/diagnostics", () => Results.Json(live.Diagnostics()));
 app.MapPost("/api/actions/catalog", live.ActionCatalog);
 app.MapPost("/api/actions/list", live.ListActions);
@@ -112,6 +119,8 @@ app.MapPost("/api/actions/lock", (ActionLock input) => live.LockActions(input));
 app.MapGet("/api/instruments", pins.Read);
 app.MapPost("/api/instruments", pins.Save);
 app.MapDelete("/api/instruments", pins.Remove);
+app.MapGet("/api/flight-settings", display.FlightSettings);
+app.MapPost("/api/flight-settings", display.SaveFlightSettings);
 app.MapGet("/api/display", display.Read);
 app.MapPost("/api/display", (Func<HttpContext,Task<IResult>>)display.Save);
 app.MapPost("/api/record/start", live.StartRecording);
@@ -138,6 +147,7 @@ app.MapGet("/api/stream", async (HttpContext c) => {
 app.Lifetime.ApplicationStopping.Register(()=>live.Stop("exit"));
 using var recorderTimer=new Timer(_=>live.Tick(),null,100,100);
 await app.StartAsync();
+updates.Start();
 await touch.Restore();
 var url=app.Urls.Single()+"/";
 Console.WriteLine($"Starlemetry {Program.AppVersion} {(test?"test simulator":"for Star Citizen")}  |  Actions locked at startup  |  SDK sc-5.0.4");
@@ -248,7 +258,7 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
         CancellationTokenSource cts;
         CancellationTokenSource? old;
         lock(sync){
-            if(json==ExitNotice)return;
+            if(json==ExitNotice||updating)return;
             cts=new CancellationTokenSource();
             recorder.Stop(Environment.TickCount64,"reconnect");
             ResetActions();

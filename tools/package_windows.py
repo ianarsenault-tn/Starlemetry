@@ -56,6 +56,8 @@ def build():
     with temp.open('rb') as f:sha=hashlib.file_digest(f,'sha256').hexdigest()
     temp.replace(ARCHIVE)
     ARCHIVE.with_suffix('.zip.sha256').write_text(sha+'  '+ARCHIVE.name+'\n',encoding='ascii')
-    print(ARCHIVE, ARCHIVE.stat().st_size,sha)
+    print(ARCHIVE, ARCHIVE.stat().st_size,sha,flush=True)
+    import build_setup
+    build_setup.build(ARCHIVE,VERSION)
 
 if __name__=='__main__':build()
