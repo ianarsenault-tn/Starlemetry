@@ -1,5 +1,13 @@
 # Features
 
+## Installation and updates
+
+- **First flight** walks through local telemetry, the passphrase and optional mobile pairing.
+- **Back up & restore** moves flight and display settings, saved layouts, action pins and personal navigation between Windows profiles. Check the comparison, cancel or restore, and undo the last restore. Pairings and recordings stay on the original PC.
+- **Windows setup** adds a Start menu launcher, optional desktop shortcut and Windows uninstall entry. A portable ZIP remains available.
+- **Software updates** offers a startup notification, manual checks, patch notes and a choice of when to download and restart. Compatible patches reuse verified 3D models.
+- **Previous version** switches back to the last managed installation. Personal settings and flights stay in the Windows profile.
+
 ## Flight settings
 
 - **Five sections** organize flight instruments, display preferences, cockpit controls, devices and personalization.
@@ -9,6 +17,9 @@
 ## Touch controls and identity
 
 - **Instrument bar** switches between Flight, MFD, Combat, Star map and the PC Action Deck. Collapse it with the chevron. The phone's Flight view enlarges speed, heading, altitude and vehicle gauges.
+- **Paired display recovery** requests fresh telemetry when you return to the browser. Controls stay locked until you deliberately link them again.
+- **MFD workspaces** support up to six named pages with 12 controls each. Start with a template, drag to rearrange or move buttons between pages by touch. Save a preset by vehicle or use a shared default.
+- **Layout sharing** exports a JSON file of button and page settings. Preview the actual actions before applying an import. Conflicting saves keep your draft open.
 - **Device permissions** can change without unpairing. Tap **View only** for help or open **Flight settings → Sharing on** on the PC to manage controls. Turning access off immediately locks the paired device.
 
 - **Cockpit mode** gives touch controls more space and opens full screen in supported browsers. Choose the corners icon to enter or exit.
@@ -20,12 +31,16 @@
 
 ## Personal navigation
 
-- **Mobile Star map** uses the same searchable directory and POI notes. Explore 3D worlds and stations, browse the location list, follow a recognized quantum target or set a waypoint on this device. The PC sends compressed models on demand.
+- **Adaptive mobile Flight** follows cruise, approach, touchdown and quantum travel in the pilot seat. Lock a view, customize gear, descent and fuel warnings, or request an awake screen. Matched destinations reuse the Star map models.
+- **Shortcut help** opens with **?** on the dashboard or from **Flight settings → Controls**.
+- **Mobile Star map** uses the same searchable directory and POI notes. Explore 3D worlds and stations, browse the location list, follow a recognized quantum target or share a personal waypoint with your PC. The PC sends compressed models on demand.
 
 - **Star map** opens with **M**. Explore Stanton, Pyro and Nyx with the same 3D models used for flight, a searchable directory and camera controls. Matching category icons and highlighted selections connect the directory to the map. Zoom in for more labels.
 - **Orbital views** show moons, stations, six orbital markers and L1–L5 reference diagrams. Select a point to see its indexed station where available.
-- **POIs** include 531 surface sites and 50 station facilities with selection details. Use **All POIs** to show or hide 489 approximate globe pins across 25 bodies. Area-only entries open the parent model.
-- **Personal waypoint** lets you keep a destination in view alongside your reported location and current quantum target. It stays in the current tab and sends no actions.
+- **POIs** include 531 surface sites and 60 station facilities with selection details. Use **All POIs** to show or hide 489 approximate globe pins across 25 bodies. Area-only entries open the parent model. Levski has 11 interior destinations with floor and service notes.
+- **Mining reference** filters 22 materials by gear, environment and system on PC and paired displays. Browse 25 worlds and five belts offline. Switch on **Mineables** below **All POIs** to compare mining ship, ground vehicle and hand tool reports for a planet or moon. These selected community reports offer a starting area. Scan in game for actual deposits.
+- **Personal waypoint** lets you keep a destination in view alongside your reported location and current quantum target. It stays on your PC and updates across paired displays. No commands go to Star Citizen.
+- **Flight plan** saves up to 64 places with favorites. Add, reorder and manually advance up to 12 stops across systems. The PC keeps the plan after exit.
 
 ## Flight deck
 
@@ -60,8 +75,14 @@
 - **Fleet** includes 175 spacecraft holograms for 178 configurations and 40 ground, suit and gravlev designs for 53 entries. Inspect the ROC-DS operator seat, Centurion turret, Cyclone equipment and gravlev profiles in 3D. Some editions share a body.
 - **Edit layout** opens the instrument settings for the selected ship or vehicle directly from Fleet, even before you connect.
 - **Diagnostics** shows frame age, update rate, gaps, repeated frames and flight events.
+- **Flight warnings** prioritize missiles and major alerts. Hide minor system advisories separately on the PC and paired Flight display without hiding power panel faults.
+- **Bookmarks** mark up to 64 moments per recording with **Shift+B**. In replay, jump directly to a mark, peak load, lowest shields, top speed outside quantum travel or the steepest observed touchdown.
 - **Flight debrief** summarizes time by activity, fuel use, combat losses, peak load and landings for the current session or a full recording.
-- **Flight recorder** stores selected telemetry locally on request. **Shift+R** starts or stops recording. **L** opens **Saved flights**. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.
+- **Flight assistant** checks telemetry, device access and recording. Choose voice alerts, automatic recording, a storage limit and streamer mode.
+- **Route sharing** lets you send up to 12 ordered stops. Preview a route before importing it on a PC or paired display.
+- **Exploration journal** keeps location notes on the PC. Mining equipment hints and suggested MFD pages adapt to your activity.
+- **Flight history** compares up to six completed flights and lets you delete selected or all saved Starlemetry recordings after confirmation.
+- **Flight recorder** stores selected telemetry locally. **Shift+R** starts or stops recording. **L** opens **Saved flights**. Replay includes event jumps, a speed trace and playback speeds from 0.5× to 8×.
 - **Exit** disconnects all dashboards using the launcher and shuts it down. **Save & exit** finishes an active recording first.
 - **Motion settings** include Minimal, Immersive and Cinematic with subtle star and station lighting effects. Rendering quality is independently adjustable. Altitude audio starts muted.
 

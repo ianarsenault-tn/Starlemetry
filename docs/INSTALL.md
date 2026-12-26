@@ -10,6 +10,15 @@ To use a phone or tablet, open **Flight settings → Pair device** on the PC aft
 
 Already extracted the ZIP? Start with [First launch](#first-launch). To finish a session, see [Close Starlemetry](#close-starlemetry).
 
+## Install from the Windows setup file
+
+1. Close Starlemetry with **Exit** on the PC, saving any open recording. Use the same Windows account as before when upgrading.
+2. Go to the [latest release](https://github.com/ianarsenault-tn/Starlemetry/releases/latest). Under **Assets**, choose **Starlemetry-Setup-x64.exe** for Windows x64. For a portable copy, use the ZIP instructions below.
+3. Run setup, leave **Add a desktop shortcut** checked if you want one, and choose **Install**. Follow your Windows security policy. Starlemetry installs for your account.
+4. Choose **Open Starlemetry**. Next time, open **Starlemetry** from Start. An old portable shortcut will still launch the old copy.
+
+Upgrading from **0.13.1** takes one manual installation. Choose **Starlemetry-Setup-x64.exe** even if you see a smaller patch in the download list. Your saved files stay under the same Windows profile. Leave the old folder in place until you have checked your new installation. Patches are for the in-app updater only.
+
 ## Download and extract
 
 1. On your gaming PC, make sure you have **64-bit Windows (x64)**, about **2 GB of free space** and a current version of **Edge or Chrome** with WebGL 2. The Windows package includes the runtime and 3D models.
@@ -24,12 +33,14 @@ Keep these files together. To move Starlemetry, move the whole extracted folder.
 
 You can check your installed version in the launcher window, the browser tab or at the top of **Flight settings**.
 
-1. Double-click **Starlemetry.exe** in the extracted folder. You can do this before starting the game. **START HERE.html** opens this guide.
+1. Open **Starlemetry** from Start or double-click **Starlemetry.exe** in the portable folder. You can do this before starting the game. **START HERE.html** opens this guide.
 2. Leave the small **launcher window** open. It shows a local address beginning with `http://127.0.0.1:` and a port number. You can minimize this window while playing.
 3. Look for a new **browser tab** showing the microTech atlas. If it does not open, copy the entire address from the launcher window into Edge or Chrome on this PC. The port can change each time you launch.
 4. Drag the tab to your second monitor. With the dashboard focused, press **F** to enter or leave full screen. The sliders icon opens **Flight settings**, where **Open the user guide** brings you back here.
 
-![The starting atlas with Flyby and Fleet below microTech, Connect in the top bar and Exit at the far right](screenshots/first-launch.jpg)
+![The simulator shows the starting atlas with Get started beside Flyby and Fleet. In normal use the top bar shows Connect.](screenshots/setup-atlas.jpg)
+
+On a fresh profile, choose **Get started** below the planet name. You can connect to the game, pair a screen or choose **Restore settings** to review a backup from another PC. Skip setup to hide this shortcut. The checklist stays available in **Flight settings → Devices**.
 
 Before connecting, you can explore **Destinations**, select **Flyby** for a camera pass or open **Fleet** to set up your instruments.
 
@@ -81,14 +92,19 @@ Open **Starlemetry.exe** once, use the new browser tab and reconnect with the cu
 
 ## Check the download
 
-The Windows launcher is unsigned. Download it from the project release page and follow your Windows security policy if it is blocked. To check the ZIP, open PowerShell in the download folder and run `(Get-FileHash .\Starlemetry-Windows-x64.zip -Algorithm SHA256).Hash`. Compare all 64 characters with the checksum on the same release. If they differ, discard the download and get a fresh copy.
+The Windows launcher and setup are unsigned. Windows may ask you to verify the publisher. Use the matching **.sha256** file for your download. Download it from the project release page and follow your Windows security policy if it is blocked. Open PowerShell in the download folder and run `(Get-FileHash .\Starlemetry-Setup-x64.exe -Algorithm SHA256).Hash`. For the portable ZIP, run `(Get-FileHash .\Starlemetry-Windows-x64.zip -Algorithm SHA256).Hash`. Compare all 64 characters with the checksum on the same release. If they differ, discard the download and get a fresh copy.
 
 ## Update or remove
 
-Touch layouts live in `mfd.json` and an optional public RSI profile lives in `pilot.json` in the data folder below. Pairing codes and unlocked controls are temporary. **Remember this device** saves the connection under your Windows account. **Pause sharing** before taking the PC to a different network. Choose **Unpair** to remove access before uninstalling.
+The PC stores saved destinations, favorites and advisory stops in `navigation.json`. Paired browsers can read and update this plan even in View only. Touch layouts live in `workspaces.json` (older layouts in `mfd.json`) and an optional public RSI profile lives in `pilot.json` in the data folder below. Pairing codes and unlocked controls are temporary. **Remember this device** saves the connection under your Windows account. **Pause sharing** before taking the PC to a different network. Choose **Unpair** to remove access before uninstalling.
 
-Close Starlemetry before updating. Extract the new ZIP into a fresh folder and launch the new executable. Keep the old folder until you have confirmed the new version opens correctly.
+1. Select **Review** in the update notice or open **Flight settings → Updates** and select **Check now**. Use **Later** to keep flying. **Check at startup** is optional and checks GitHub for a stable release without sending your game or pairing data.
+2. Read **Patch notes**. Choose **Download patch** to reuse matching models, or **Full installer** to replace the complete set. If model files have changed or are missing, download the full setup when offered. You can cancel a download.
+3. Finish recording and disconnect from the game. When ready, select **Install & restart**. The verified installer will close the launcher, install and reopen Starlemetry. Connect to the game again. On a remembered display, reopen the same browser and address. You still need to unlock live controls.
+4. To switch back after a managed update, exit Starlemetry and open **Previous version** from the Starlemetry folder in Start. This option needs a previous installed build. It changes application files only.
+
+**Portable use.** The built-in installer creates a Start menu installation. To stay portable, download the new ZIP instead, extract into a fresh folder and launch the new executable. Retain the old folder until you confirm the new copy works.
 
 Press **Win+R**, enter `%LOCALAPPDATA%\Starlemetry` and press **Enter**. This folder contains layouts in `instruments.json`, the optional portrait and display settings in `display.json` and recordings in `Flights`. Back up this folder before changing it. If layouts fail to load, close Starlemetry and rename `instruments.json` in the original folder to start fresh. You can restore it later.
 
-To uninstall, close Starlemetry and remove the extracted application folder. Your layouts, display settings, saved portrait and flights remain in the separate local data folder.
+To uninstall, exit Starlemetry and choose **Settings → Apps → Installed apps → Starlemetry → Uninstall** in Windows. For the portable version, remove the extracted application folder. Your layouts, display settings, saved portrait and flights remain in the separate local data folder.

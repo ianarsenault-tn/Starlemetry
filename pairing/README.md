@@ -6,11 +6,13 @@ Players only need Starlemetry and a browser. For setup, see [Pair a phone or tab
 
 The main website stays on GitHub Pages. A Cloudflare Worker on `mfd.starlemetry.com` serves a dedicated MFD client and introduces two WebRTC peers. Build the static files from the same sources as the desktop MFD. The map downloads its viewer on first use. A separate public thumbnail directory loads when the list becomes visible. Every device requests the same directory so these requests reveal no particular map selection. Do not publish the desktop dashboard, launcher, models, telemetry samples or user data to the Worker.
 
-Run from the repository root with Python, Node.js and Wrangler 4 installed on the maintainer PC.
+Before a release, keep a separate copy of the preceding **pairing/public** directory. **PATH_TO_PREVIOUS_MOBILE** points to this Windows build output. If needed, reproduce it from the previous tag in a separate checkout using its locked studio dependencies. Confirm the public script and both content-addressed resources match the previous build. Record their SHA-256 values in **pairing/previous.py** and keep the matching Windows ZIP for the upgrade check.
+
+Run from the repository root with Python, Node.js and Wrangler 4 installed on the maintainer PC. For local development only, a fresh checkout can omit **--previous-mobile**. A release build must include the preceding resources.
 
 ```powershell
 npm ci --prefix studio --ignore-scripts
-python -B pairing/build.py
+python -B pairing/build.py --previous-mobile PATH_TO_PREVIOUS_MOBILE
 node checks/worker.mjs
 node checks/mobile_recovery.mjs
 wrangler deploy --config pairing/wrangler.jsonc --dry-run
@@ -21,7 +23,11 @@ With the launcher and simulator built, run `python -B checks/direct_mfd.py` in a
 
 The [Windows verifier](../docs/BUILD.md#verify-a-windows-release) can run the local emulator and both browser suites for a packaged build. Stop any manual emulator before running the verifier.
 
-Only successful public files named with their SHA-256 digest receive immutable caching. The unversioned `/atlas.js` remains available to existing 0.13 tabs. The desktop and phone builds reject changes to the 0.13 model ID order until a new protocol is negotiated. Verify the two compressed map resources in a fresh browser after deployment.
+The release build verifies the old script and carries forward only the exact immutable atlas and thumbnail files it requests. A player may have opened a phone tab before the update and never visited the map. Its first visit still requests the original URLs. Shared files use one copy. Ordinary rebuilds keep the verified prior map once staged. A changed file fails validation.
+
+Run the [cross-version pairing check](../docs/BUILD.md) with **--previous-mobile**. It opens the map for the first time using old and new phone clients with each PC release. Check that a remembered display still opens locked without a new code.
+
+Only successful public files named with their SHA-256 digest receive immutable caching. The unversioned `/atlas.js` remains available to existing 0.13 tabs. The desktop and phone builds reject changes to the 0.13 model ID order until a new protocol is negotiated. Verify each current and retained map resource in a fresh browser after deployment. Compare its decoded bytes to the SHA-256 in the URL.
 
 After review, deploy with `wrangler deploy --config pairing/wrangler.jsonc`. Keep the emulator flag local. Set `SL_MFD_LIVE=1` for the same test against the published service with normal certificate validation. Also check a physical iPhone on Wi-Fi. Scan the invitation in the Camera app, open Safari, allow local network access if prompted, enter the eight digits, and confirm that the MFD reconnects after a reload. Try a view-only pairing before enabling controls.
 

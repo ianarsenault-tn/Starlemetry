@@ -1,0 +1,38 @@
+{
+  "title": "Plan a trip across your displays",
+  "changes": [
+    [
+      "Keep a personal flight plan",
+      "Save up to 64 places, star favorites and order up to 12 stops. Set a waypoint on the PC or a paired display. You decide when to move to the next stop and set your actual course in Star Citizen."
+    ],
+    [
+      "Find mining areas",
+      "Filter selected reports for 22 materials across 25 worlds and five belts. Scan in game to confirm deposits. At Levski, find floor and service notes for 11 destinations, including the refinery."
+    ],
+    [
+      "Use your phone in flight",
+      "Follow your approach or jump on a paired display. Lock a view, adjust warnings and build up to six control pages for each vehicle."
+    ],
+    [
+      "Install once",
+      "Windows setup adds a Start menu entry. Review a new release at startup or check Flight settings → Updates. Choose a smaller patch when your installed models match. The portable ZIP is still available."
+    ]
+  ],
+  "image": "saved-places",
+  "caption": "The PC keeps your saved places after you close the map. The star marks a favorite. Simulated telemetry is shown.",
+  "links": [
+    [
+      "Plan a trip",
+      "save-places-and-plan-a-trip"
+    ],
+    [
+      "Find mining areas",
+      "find-mining-areas"
+    ],
+    [
+      "Control pages",
+      "organize-control-pages"
+    ]
+  ],
+  "upgrade": "Save your flight, choose Exit and run setup once with the same Windows account. Launch Starlemetry from Start. Check your settings and flights before retiring the old folder. Reload the paired display in its original browser and keep its site data. Controls reconnect locked."
+}

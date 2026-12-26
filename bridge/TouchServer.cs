@@ -240,12 +240,12 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             token=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
             lastContact=Environment.TickCount64;
             expires=lastContact+120_000;
-            if(web)return Results.Json(new {token,controls,simulator,remember,credential,navigation=true,
+            if(web)return Results.Json(new {token,controls,simulator,remember,credential,navigation=true,workspaces=true,plans=true,
                 seed=saved==null?null:Convert.ToHexString(saved.Identity)});
             if(credential!=null)ctx.Response.Cookies.Append(Cookie(ctx),credential,new CookieOptions{
                 Path="/",HttpOnly=true,Secure=true,SameSite=SameSiteMode.Strict,MaxAge=TimeSpan.FromDays(365)
             });
-            return Results.Json(new {token,controls,simulator,remember,navigation=true});
+            return Results.Json(new {token,controls,simulator,remember,navigation=true,workspaces=true,plans=true});
         }
         private IResult Pair(PairRequest input,HttpContext ctx) {
             lock(sync) {
@@ -297,7 +297,8 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             using var doc=JsonDocument.Parse(live.Current);
             var root=doc.RootElement;
             object? Get(string name)=>root.TryGetProperty(name,out var node)?node.Clone():null;
-            lock(sync)return Results.Json(new {controls,accessVersion,status=Get("status"),seq=Get("seq"),game=Get("game"),menuOpen=Get("menuOpen"),
+            var hints=live.Suggestions;
+            lock(sync)return Results.Json(new {hints.SuggestPages,hints.MiningHints,controls,accessVersion,layoutRevision=display.ChangedWorkspace,status=Get("status"),seq=Get("seq"),game=Get("game"),menuOpen=Get("menuOpen"),
                 route=navigating?atlas.Route(root):null,
                 role=Get("role"),locomotion=Get("locomotion"),seated=Get("seated"),shipClass=Get("shipClass"),
                 ship=Get("ship"),vehicleType=Get("vehicleType"),flight=Get("flight"),systems=Get("systems")});
@@ -321,6 +322,10 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
                 case "map/model":return await atlas.Model(ctx);
                 case "hull":return Hull();
                 case "mfd":return display.ReadMfd();
+                case "plan":return display.ReadPlan();
+                case "plan/save":return await display.SavePlan(ctx);
+                case "workspace/read":return await display.ReadWorkspace(ctx);
+                case "workspace/save":return await display.SaveWorkspace(ctx);
                 case "save":return await display.SaveMfd(ctx);
                 case "close":
                     lock(sync){
@@ -385,9 +390,9 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
                 k.Listen(host.Address,saved?.Port??0,o=>o.UseHttps(certificate));
             });
             server=builder.Build();
-            var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html")+Resource("navigation.html"))
-                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.icons.css")+Resource("mfd.display.css")+Resource("navigation.css")+Resource("switcher.css"))
-                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.icons.js")+Resource("mfd.combat.js")+Resource("switcher.js")+Resource("mfd.js")+Resource("touch.js"));
+            var html=Resource("touch.html").Replace("<!--MFD-->",Resource("mfd.html")+Resource("navigation.html")+Resource("mfd.adaptive.html"))
+                .Replace("/*STYLE*/",Resource("mfd.css")+Resource("mfd.combat.css")+Resource("mfd.icons.css")+Resource("mfd.display.css")+Resource("mfd.workspace.css")+Resource("navigation.css")+Resource("switcher.css")+Resource("mfd.adaptive.css"))
+                .Replace("/*JS*/",Resource("action-info.js")+Resource("mfd.icons.js")+Resource("mfd.combat.js")+Resource("switcher.js")+Resource("flight.js")+Resource("mfd.adaptive.js")+Resource("mfd.workspace.js")+Resource("mfd.js")+Resource("mfd.poll.js")+Resource("touch.js"));
             server.Use(async(ctx,next)=>{
                 var req=ctx.Request;
                 ctx.Response.Headers["Cache-Control"]="no-store";
@@ -419,7 +424,11 @@ sealed class TouchServer(bool simulator, Receiver live, DisplayStore display, To
             server.MapPost("/api/map/model",(Func<HttpContext,Task<IResult>>)atlas.Model);
             server.MapGet("/api/hull",Hull);
             server.MapGet("/api/mfd",display.ReadMfd);
+            server.MapGet("/api/plan",display.ReadPlan);
+            server.MapPost("/api/plan/save",(Func<HttpContext,Task<IResult>>)display.SavePlan);
             server.MapPost("/api/mfd",(Func<HttpContext,Task<IResult>>)display.SaveMfd);
+            server.MapPost("/api/workspace/read",(Func<HttpContext,Task<IResult>>)display.ReadWorkspace);
+            server.MapPost("/api/workspace/save",(Func<HttpContext,Task<IResult>>)display.SaveWorkspace);
             foreach(var op in new[]{"actions/catalog","actions/list","actions/lock","actions/trigger"}){
                 server.MapPost("/api/"+op,(Func<HttpContext,Task<IResult>>)(ctx=>Actions(op,ctx)));
             }

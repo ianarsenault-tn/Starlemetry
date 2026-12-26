@@ -3,7 +3,10 @@
     <svg viewBox="0 0 24 24"><path id="transportMark" stroke-width="3" d="M8 5v14M16 5v14"/></svg>
   </button>
   <span id="elapsedFlight"></span>
-  <input type="range" id="seekFlight" min="0" step="1" aria-label="Flight position">
+  <div class="flightTimeline">
+    <input type="range" id="seekFlight" min="0" step="1" aria-label="Flight position">
+    <div id="flightTicks" aria-hidden="true"></div>
+  </div>
   <span id="lengthFlight"></span>
   <select id="flightSpeed" aria-label="Replay speed">
     <option value="0.5">0.5×</option><option value="1" selected>1×</option>
@@ -28,6 +31,7 @@
     </div>
     <div class="diagRecord">
       <span id="recordTimer" hidden></span>
+      <button id="diagMark" class="plain" hidden title="Add a replay bookmark to this recording">Mark</button>
       <button class="primary" id="recordButton"><i></i><span id="recAction">Start recording</span></button>
       <button class="primary" id="diagConnect" hidden>Connect to game</button>
     </div>
@@ -39,7 +43,13 @@
       <div><h3 id="welcomeTitle"></h3><p id="welcomeText"></p></div>
     </div>
     <div id="diagnosticData">
-      <details id="debrief"><summary>Flight debrief</summary><p id="debriefScope"></p><dl id="debriefFacts"></dl></details>
+      <details id="debrief"><summary>Flight debrief</summary><p id="debriefScope"></p><dl id="debriefFacts"></dl>
+        <div id="flightMoments" hidden>
+          <div class="label">Review a moment</div>
+          <div id="momentLinks"></div>
+          <div id="bookmarkLinks" aria-label="Bookmarks" role="group"></div>
+        </div>
+      </details>
       <div class="streamHead">
         <span class="label" id="meterStatus"></span>
         <span id="meterInfo"></span>
@@ -99,7 +109,9 @@
       <input type="file" accept=".ndjson" id="flightFile" hidden>
       <button class="plain" id="loadFlight"><svg viewBox="0 0 24 24"><path d="M3 18V5h6l3 3h9v3M3 19l3-8h16l-3 8H3Z"/></svg>Open file</button>
     </div>
+    <div class="libraryActions"><button class="plain" id="historyOpen" hidden>Compare flights</button>
+      <button class="plain" id="manageFlights" hidden>Manage flights</button></div>
     <div id="flightList"></div>
-    <p class="recPolicy" id="fileHint">Replays run locally. To remove a flight, delete its .ndjson file in File Explorer. Recordings contain your route and ship data. Keep them private.</p>
+    <p class="recPolicy" id="fileHint">Replays run locally. Use Manage flights to remove saved recordings. Downlink archives stay read-only. Recordings contain your route and ship data. Keep them private.</p>
   </section>
 </dialog>

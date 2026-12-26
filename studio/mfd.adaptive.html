@@ -1,0 +1,64 @@
+<template id="mfAdaptive">
+  <button id="mfMode" aria-haspopup="dialog" aria-controls="mfOptions" aria-label="Flight view and warnings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+    <span id="mfModeLabel">Auto</span>
+  </button>
+  <div id="mfAdvisory" role="status" hidden></div>
+  <section id="mfLanding" class="mfSpecial" aria-label="Precision landing" hidden>
+    <div class="mfAltitude">
+      <div class="mfSignal" id="mfLandingPhase">Approach</div>
+      <small>Radar altitude</small>
+      <strong id="mfAltitude">—</strong>
+      <div class="mfScale" aria-hidden="true"><i id="mfSinkMarker"></i></div>
+      <div class="mfScaleText" aria-hidden="true"><span>−10</span><span>0</span><span>+10 m/s</span></div>
+    </div>
+    <div class="mfReadouts">
+      <div><small id="mfVerticalTitle">Vertical speed</small><b id="mfVertical">—</b></div>
+      <div><small>Landing gear</small><b id="mfGear">—</b></div>
+      <div><small>Speed</small><b id="mfVelocity">—</b></div>
+      <div><small id="mfTimeTitle">To terrain · est.</small><b id="mfTerrain">—</b></div>
+    </div>
+  </section>
+  <section id="mfTransit" class="mfSpecial" aria-label="Quantum travel" hidden>
+    <div id="mfVista" aria-hidden="true"><span id="mfBodyName"></span></div>
+    <div class="mfDestination">
+      <div class="mfSignal" id="mfDrivePhase">Quantum travel</div>
+      <h3 id="mfDestination">No active jump</h3>
+      <div class="mfReadouts">
+        <div><small>Arrival in</small><b id="mfEta">—</b></div>
+        <div><small>Quantum fuel</small><b id="mfFuel">—</b></div>
+        <div><small>Distance left</small><b id="mfDistance">—</b></div>
+      </div>
+    </div>
+  </section>
+</template>
+<dialog id="mfOptions" aria-labelledby="mfOptionsTitle">
+  <form method="dialog">
+    <header><h2 id="mfOptionsTitle">Flight display</h2><button value="done">Done</button></header>
+    <fieldset><legend>View</legend>
+      <div class="mfModes">
+        <label><input name="mode" type="radio" value="auto">Auto</label>
+        <label><input name="mode" type="radio" value="cruise">Cruise</label>
+        <label><input name="mode" type="radio" value="landing">Landing</label>
+        <label><input name="mode" type="radio" value="quantum">Quantum</label>
+      </div>
+      <p>Auto follows your flight. Choose a view to keep it locked on this device. Other tabs stay where you put them.</p>
+    </fieldset>
+    <fieldset><legend>Flight warnings</legend>
+      <label>Minor system warnings<input type="checkbox" name="minor"></label>
+      <p>Missiles and major faults take priority. Turning this off keeps proximity and hit alerts.</p>
+      <label>Gear up on approach<input type="checkbox" name="gear"></label>
+      <label>Descent below 150 m<select name="sink">
+        <option value="0">Off</option><option value="3">3 m/s</option><option value="5">5 m/s</option><option value="8">8 m/s</option><option value="10">10 m/s</option>
+      </select></label>
+      <label>Low fuel<select name="fuel">
+        <option value="0">Off</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option>
+      </select></label>
+    </fieldset>
+    <fieldset><legend>Screen</legend>
+      <label>Keep screen awake<input type="checkbox" name="awake"></label>
+      <p id="mfWakeStatus" role="status"></p>
+      <p id="mfPrefsStatus" role="status" hidden>Browser storage is unavailable. Changes last until you close this page.</p>
+    </fieldset>
+  </form>
+</dialog>

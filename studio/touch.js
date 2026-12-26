@@ -1,5 +1,6 @@
 const join=document.getElementById('mfJoin'),code=document.getElementById('mfCode'),statusLine=document.getElementById('mfPairNote');
 const title=document.getElementById('mfPairTitle'),invite=document.getElementById('mfInvite');
+const polling=mobilePolling();
 let session,display;
 function resume(){
   const headers={'X-Starlemetry-Resume':session?'retry':'open'};
@@ -12,12 +13,12 @@ async function start(response){
   document.getElementById('mfPairing').hidden=true;
   display=setupMfd({...session,remote:true});
   display.open();
-  poll();
+  polling.start(poll);
 }
-async function poll(){
+async function poll(current){
   let delay=180;
   try{
-    const response=await fetch(display.mapOpen?'/api/navigation':'/api/vehicle',{headers:{'X-Starlemetry':session.token},signal:AbortSignal.timeout(2500)});
+    const response=await fetch(display.wantsNavigation?'/api/navigation':'/api/vehicle',{headers:{'X-Starlemetry':session.token},signal:AbortSignal.timeout(2500)});
     if(response.status===403){
       display.observe({status:'lost'});
       const next=session.remember?await resume():null;
@@ -25,17 +26,20 @@ async function poll(){
       if(!next?.ok){
         const issue=next?.status===409?'Active in another tab. Reload to use this one.':'Pairing ended. Open device settings on the PC.';
         display.observe({status:'lost',issue});
-        return;
+        return null;
       }
       session=await next.json();
       await display.reconnect(session);
-    }else if(response.ok)display.observe(await response.json());
+    }else if(response.ok){
+      const sample=await response.json();
+      if(current())display.observe(sample);
+    }
     else throw Error();
   }catch{
     display.observe({status:'lost'});
     delay=2000;
   }
-  setTimeout(poll,document.hidden?5000:delay);
+  return delay;
 }
 async function openDevice(){
   try{

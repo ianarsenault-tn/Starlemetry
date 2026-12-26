@@ -69,11 +69,11 @@ def atlas_script(three,thumb_path=None):
     data=[dict(e,thumb=thumbs.get(e['file'])) for e in entries]
     wiki=json.loads(read('wiki-positions.json'))
     credits='\n'.join([wiki['source'],wiki['attribution'],wiki['version'],json.loads(read('map-coordinates.json'))['license']])
-    return '/*\n'+credits+'\n*/\n'+three+'\nfunction createTouchMap(request,fixture,onClose){\n'+'\n'.join([
+    return '/*\n'+credits+'\n*/\n'+three+'\nfunction createTouchMap(request,fixture,onClose,plans){\n'+'\n'.join([
         'const thumbnailUrl='+json.dumps(thumb_path)+';',
         'const catalog='+json.dumps(data,separators=(',',':'))+';',
         read('viewer.js').split('const $=')[0],read('renderer.js'),read('flight.js'),read('map-shared.js'),
-        read('navigation.js'),read('map-scene.js'),read('touch-map.js')])+'\n}\n'
+        read('navigation.js'),read('map-plan.js'),read('map-mining.js'),read('map-scene.js'),read('touch-map.js')])+'\n}\n'
 
 def build():
     from touch_atlas import build_index,build_models
@@ -109,13 +109,15 @@ def build():
     parts['DATA']+='const fleet='+json.dumps(ships+vehicles,ensure_ascii=False,separators=(',',':'))+';const shipPreviews='+json.dumps(previews)+';'
     parts['DECK']+=read('hangar.js')+read('flight-art.js')+read('motion.js')+read('trace.js')+read('instruments.js')+read('operations.js')+read('portrait.js')+read('guidance.js')
     parts['DECK']+=read('action-info.js')+read('actions.js')+read('share.js')
-    parts['DECK']+=read('node_modules/qrcode-generator/dist/qrcode.js')+read('mfd.icons.js')+read('mfd.combat.js')+read('mfd.js')+read('direct.js')+read('direct-host.js')+read('cockpit.js')
+    parts['DECK']+=read('node_modules/qrcode-generator/dist/qrcode.js')+read('mfd.icons.js')+read('mfd.combat.js')+read('mfd.workspace.js')+read('mfd.js')+read('direct.js')+read('direct-host.js')+read('cockpit.js')
     parts['STYLE']+=read('mfd.css')+read('mfd.combat.css')+read('mfd.icons.css')+read('cockpit.css')
-    parts['DECK']+=read('map-shared.js')+read('navigation.js')+read('map-scene.js')+read('switcher.js')
-    parts['STYLE']+=read('navigation.css')+read('preferences.css')+read('mfd.display.css')
-    parts['STYLE']+=read('switcher.css')
-    parts['DECK']+=read('preferences.js')
-    for section in ('diagnostics','deck','preferences','hangar','instruments','actions','navigation','mfd','cockpit'):
+    parts['DECK']+=read('map-shared.js')+read('navigation.js')+read('map-plan.js')+read('map-mining.js')+read('map-scene.js')+read('switcher.js')
+    parts['STYLE']+=read('navigation.css')+read('preferences.css')+read('mfd.display.css')+read('mfd.workspace.css')
+    parts['STYLE']+=read('switcher.css')+read('updates.css')+read('recovery.css')
+    parts['DECK']+=read('updates.js')+read('recovery.js')
+    parts['DECK']+=read('preferences.js')+read('companion.js')
+    parts['STYLE']+=read('companion.css')
+    for section in ('diagnostics','deck','preferences','hangar','instruments','actions','navigation','mfd','cockpit','updates','recovery','companion'):
         html=html.replace('<!--'+section.upper()+'-->',read(section+'.html'))
     version=ElementTree.parse(ROOT/'bridge/Starlemetry.csproj').findtext('PropertyGroup/Version')
     html=html.replace('<!--APP_VERSION-->',escape(version))

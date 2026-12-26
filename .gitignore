@@ -18,6 +18,9 @@ instruments.json
 display.json
 action-pins.json
 mfd.json
+workspaces.json
+updates.json
+flight-settings.json
 touch-device.bin
 touch-keys/
 pilot.json

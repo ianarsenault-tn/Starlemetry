@@ -38,8 +38,16 @@ var files = Directory.EnumerateFiles(Path.Combine(root, "Models"), "*.glb", Sear
 var recorder = new FlightRecorder(test);
 var pins = new InstrumentPins(test);
 var display = new DisplayStore(test);
+recorder.Options=display.LoadAssists();
 var live = new Receiver(test,recorder);
+using var updates=new Updates(test,display,live,app.Lifetime);
 await using var touch = new TouchServer(test,live,display,new TouchAtlas(files));
+try{display.RecoverSettings(pins);}
+catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or JsonException){
+    Console.Error.WriteLine("Cannot finish settings recovery. Close other Starlemetry windows, check your profile folder and relaunch. Your recovery file was kept.");
+    Environment.ExitCode=1;
+    return;
+}
 app.Use(async (ctx, next) => {
     var req = ctx.Request;
     var origin = $"http://127.0.0.1:{ctx.Connection.LocalPort}";
@@ -58,7 +66,8 @@ app.Use(async (ctx, next) => {
     }
     await next();
 });
-app.MapGet("/", () => Results.Content(shell, "text/html", Encoding.UTF8));
+app.MapGet("/", () => Results.Content(recorder.Options.Streamer?
+    shell.Replace("<body data-mode=", "<body class=\"streamer\" data-mode="):shell, "text/html", Encoding.UTF8));
 app.MapGet("/START HERE.html", () => Results.File(Path.Combine(home,"START HERE.html"),"text/html; charset=utf-8"));
 app.MapGet("/Models/{**file}", (HttpContext c) =>
     files.TryGetValue(c.Request.Path.Value!,out var path)
@@ -87,13 +96,28 @@ app.MapPost("/api/exit", (HttpContext c) => {
     });
     return Results.NoContent();
 });
+app.MapGet("/api/updates",updates.Status);
+app.MapPost("/api/updates/automatic",(bool enabled)=>display.AutoUpdates(enabled));
+app.MapPost("/api/updates/check",updates.Check);
+app.MapPost("/api/updates/download",(string choice)=>updates.Download(choice));
+app.MapPost("/api/updates/cancel",updates.Cancel);
+app.MapPost("/api/updates/install",(Func<HttpContext,Task<IResult>>)updates.Install);
 app.MapGet("/api/diagnostics", () => Results.Json(live.Diagnostics()));
 app.MapPost("/api/actions/catalog", live.ActionCatalog);
 app.MapPost("/api/actions/list", live.ListActions);
 app.MapGet("/api/action-pins", (Func<IResult>)display.ActionPins);
 app.MapPost("/api/action-pins", (string[] pins) => display.ActionPins(pins));
 app.MapGet("/api/mfd", display.ReadMfd);
+app.MapGet("/api/companion",()=>Results.Json(recorder.Options));
+app.MapPost("/api/companion",(AssistOptions value)=>display.SaveAssists(value,recorder));
+app.MapGet("/api/journal",display.ReadNotes);
+app.MapPost("/api/journal",(Func<HttpContext,Task<IResult>>)display.SaveNote);
+app.MapGet("/api/plan",display.ReadPlan);
+app.MapPost("/api/plan/save",(Func<HttpContext,Task<IResult>>)display.SavePlan);
 app.MapPost("/api/mfd", (Func<HttpContext,Task<IResult>>)display.SaveMfd);
+app.MapGet("/api/workspace/version",()=>Results.Json(new {revision=display.ChangedWorkspace}));
+app.MapPost("/api/workspace/read",(Func<HttpContext,Task<IResult>>)display.ReadWorkspace);
+app.MapPost("/api/workspace/save",(Func<HttpContext,Task<IResult>>)display.SaveWorkspace);
 app.MapGet("/api/pilot", display.ReadPilot);
 app.MapGet("/api/pilot/current", live.CurrentHandle);
 app.MapPost("/api/pilot", display.LoadPilot);
@@ -110,10 +134,20 @@ app.MapPost("/api/actions/lock", (ActionLock input) => live.LockActions(input));
 app.MapGet("/api/instruments", pins.Read);
 app.MapPost("/api/instruments", pins.Save);
 app.MapDelete("/api/instruments", pins.Remove);
+app.MapGet("/api/settings",display.SettingsStatus);
+app.MapPost("/api/settings/started",display.FinishSetup);
+app.MapGet("/api/settings/export",()=>display.ExportSettings(pins));
+app.MapPost("/api/settings/preview",(Func<HttpContext,Task<IResult>>)(ctx=>display.ImportSettings(ctx,pins,live,false)));
+app.MapPost("/api/settings/restore",(Func<HttpContext,Task<IResult>>)(ctx=>display.ImportSettings(ctx,pins,live,true)));
+app.MapGet("/api/flight-settings", display.FlightSettings);
+app.MapPost("/api/flight-settings", display.SaveFlightSettings);
 app.MapGet("/api/display", display.Read);
 app.MapPost("/api/display", (Func<HttpContext,Task<IResult>>)display.Save);
 app.MapPost("/api/record/start", live.StartRecording);
 app.MapPost("/api/record/stop", live.StopRecording);
+app.MapPost("/api/record/bookmark", live.MarkRecording);
+app.MapGet("/api/record/storage",recorder.Storage);
+app.MapPost("/api/flights/remove",(Func<HttpContext,Task<IResult>>)recorder.Remove);
 app.MapGet("/api/flights", recorder.Library);
 app.MapGet("/api/flights/{id}", (string id) => recorder.Read(id));
 app.MapGet("/api/stream", async (HttpContext c) => {
@@ -136,6 +170,7 @@ app.MapGet("/api/stream", async (HttpContext c) => {
 app.Lifetime.ApplicationStopping.Register(()=>live.Stop("exit"));
 using var recorderTimer=new Timer(_=>live.Tick(),null,100,100);
 await app.StartAsync();
+updates.Start();
 await touch.Restore();
 var url=app.Urls.Single()+"/";
 Console.WriteLine($"Starlemetry {Program.AppVersion} {(test?"test simulator":"for Star Citizen")}  |  Actions locked at startup  |  SDK sc-5.0.4");
@@ -163,6 +198,7 @@ if(!args.Contains("--no-browser")){
 await app.WaitForShutdownAsync();
 
 sealed partial class Receiver(bool test,FlightRecorder recorder) {
+    public AssistOptions Suggestions=>recorder.Options;
     private readonly object sync = new();
     private CancellationTokenSource? active;
     private string json = "{\"status\":\"off\"}";
@@ -184,6 +220,7 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
         });
     }
     private void ResetMeter() {
+        recorder.ResetSeat();
         currentHandle=null;
         streaming=false;last=received=repeats=gaps=interruptions=0;
         arrivals.Clear();sequence=null;ForgetContract();
@@ -208,6 +245,13 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
             return recorder.Start(now,json)?Results.NoContent():Results.StatusCode(507);
         }
     }
+    public IResult MarkRecording() {
+        lock(sync) {
+            var now=Environment.TickCount64;
+            if(!streaming||now-last>2000||!recorder.Bookmark(now))return Results.Conflict();
+            return Results.NoContent();
+        }
+    }
     public IResult StopRecording() {
         lock(sync) {
             recorder.Stop(Environment.TickCount64,"stopped");
@@ -223,7 +267,10 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
     public void Tick() {
         lock(sync) {
             long now=Environment.TickCount64;
-            CheckStale(now);recorder.Tick(now);
+            CheckStale(now);
+            if(!streaming)recorder.Seat(now,false);
+            recorder.Manage(now,streaming,json);
+            recorder.Tick(now);
         }
     }
     public const string ExitNotice="{\"status\":\"exited\"}";
@@ -246,7 +293,7 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
         CancellationTokenSource cts;
         CancellationTokenSource? old;
         lock(sync){
-            if(json==ExitNotice)return;
+            if(json==ExitNotice||updating)return;
             cts=new CancellationTokenSource();
             recorder.Stop(Environment.TickCount64,"reconnect");
             ResetActions();
@@ -287,6 +334,9 @@ sealed partial class Receiver(bool test,FlightRecorder recorder) {
             sequence=seq;received++;last=now;streaming=true;
             arrivals.Enqueue(now);Trim(now);
             json=JsonSerializer.Serialize(Extract(frame,intervalMs));
+            var actor=frame.Actor?.State;
+            recorder.Seat(now,(int?)frame.Game?.State==3&&actor?.Locomotion==ActorLocomotionState.Seated&&
+                (int)actor.CrewRole==1&&(int?)frame.Vehicle?.State?.Type is 1 or 2 or 3);
             recorder.Sample(now,json,true);
             return true;
         }

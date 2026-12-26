@@ -8,24 +8,46 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 function phone(){
   let stored=saved,connection,transport;
-  const nodes={},requests=[],timers=new Map();
+  const nodes={},requests=[],timers=new Map(),visibility=[],seen=[];
   const context={
-    document:{getElementById:id=>nodes[id]??={},querySelectorAll:()=>[],addEventListener(){}},
+    document:{getElementById:id=>nodes[id]??={},querySelectorAll:()=>[],hidden:false,addEventListener(type,fn){if(type==="visibilitychange")visibility.push(fn)}},
     location:{hash:''},history:{replaceState(){}},window:{isSecureContext:true,addEventListener(){}},
     crypto:{subtle:{}},RTCPeerConnection:class{},confirm:()=>true,
     localStorage:{getItem:()=>stored,setItem:(_,v)=>stored=v,removeItem:()=>stored=null},
     setTimeout:(fn,ms)=>{timers.set(fn,ms);return fn},clearTimeout:id=>timers.delete(id),
     directMfd:opts=>{connection=opts;return ()=>{}},
-    setupMfd:opts=>{transport=opts.transport;return {open(){},observe(){}}}
+    setupMfd:opts=>{transport=opts.transport;return {open(){},observe(value){seen.push(value.seq)}}}
   };
-  vm.runInNewContext(read('direct-phone'),context);
+  vm.runInNewContext(read('mfd.poll')+read('direct-phone'),context);
   const channel={readyState:'open',bufferedAmount:0,send:data=>requests.push(JSON.parse(data))};
   connection.ready(channel);
-  return {nodes,timers,requests,stored:()=>stored,replace:v=>stored=v,transport:()=>transport,
+  return {nodes,timers,requests,seen,
+    hide(hidden){context.document.hidden=hidden;visibility.forEach(fn=>fn())},
+    stored:()=>stored,replace:v=>stored=v,transport:()=>transport,
     reply:async(status,value=null)=>{
       channel.onmessage({data:JSON.stringify([requests.at(-1).id,JSON.stringify({status,value}),true])});
       await tick();
     }};
+}
+{
+  const screen=phone();
+  await screen.reply(200,{remember:true,token:'test'});
+  screen.hide(true);screen.hide(false);
+  assert.deepEqual(screen.requests.map(v=>v.op),['resume','vehicle']);
+  await screen.reply(200,{seq:1});
+  assert.deepEqual(screen.seen,[]);
+  assert.deepEqual(screen.requests.map(v=>v.op),['resume','vehicle','vehicle']);
+  await screen.reply(200,{seq:2});
+  assert.deepEqual(screen.seen,[2]);
+  assert.deepEqual([...screen.timers.values()],[180]);
+  screen.hide(true);
+  assert.deepEqual([...screen.timers.values()],[5000]);
+  screen.hide(false);
+  assert.equal(screen.requests.length,4);
+  await screen.reply(200,{seq:3});
+  assert.deepEqual(screen.seen,[2,3]);
+  assert.deepEqual([...screen.timers.values()],[180]);
+  console.log('PASS resume drops stale reads, refreshes immediately and keeps one polling loop');
 }
 for(const code of [403,404,409,429,503]){
   const p=phone();

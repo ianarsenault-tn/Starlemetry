@@ -15,12 +15,32 @@ function createMapScene(state,visit){
     canvas.height=hud.height=Math.max(1,Math.round(H*scale));
     ctx.setTransform(scale,0,0,scale,0,0);redraw=true;
   }
-  const resize=new ResizeObserver(size);
+  // Cache the real control bounds on layout changes. The render loop can then
+  // position labels around both rows of switches without forcing a reflow.
+  const controls=[stage.querySelector('.mapTools'),$('mapLayers'),$('mineOpen'),$('planOpen')];
+  let controlBoxes=[],layoutDirty=true,canvasDirty=true;
+  // Resize canvas buffers in the next map frame, outside WebKit's layout pass.
+  const resize=new ResizeObserver(entries=>{
+    layoutDirty=true;
+    if(entries.some(e=>e.target===stage))canvasDirty=true;
+  });
+  function measure(){
+    const frame=stage.getBoundingClientRect();
+    controlBoxes=controls.map(el=>{
+      const rect=el.getBoundingClientRect();
+      return {x:rect.left-frame.left,y:rect.top-frame.top,w:rect.width,h:rect.height};
+    }).filter(b=>b.w&&b.h);
+    if(canvasDirty)size();
+    layoutDirty=canvasDirty=false;
+    refresh();
+  }
   function start(){
     active=true;
     stage.prepend(canvas);
     canvas.setAttribute('aria-hidden','true');canvas.tabIndex=-1;
-    resize.observe(stage);size();
+    resize.observe(stage);
+    for(const el of controls)resize.observe(el);
+    layoutDirty=canvasDirty=true;
   }
   function release(keep){
     request?.abort();
@@ -116,6 +136,15 @@ function createMapScene(state,visit){
     if(fill){ctx.fillStyle=color;ctx.fill();}
     else {ctx.strokeStyle=color;ctx.stroke();}
   }
+  // A perimeter marks area coverage without inventing surface coordinates.
+  function miningRing(x,y,r){
+    ctx.save();
+    ctx.setLineDash([Math.max(4,r*.13),Math.max(3,r*.035)]);
+    ctx.lineDashOffset=-tick*6;
+    ctx.lineWidth=1.5;
+    circle(x,y,r+8,'#73ecc3d9');
+    ctx.restore();
+  }
   function halo(x,y,r,color){
     const g=ctx.createRadialGradient(x,y,0,x,y,r);
     g.addColorStop(0,color+'88');g.addColorStop(.45,color+'24');g.addColorStop(1,color+'00');
@@ -170,14 +199,16 @@ function createMapScene(state,visit){
     return false;
   }
   function accent(node){
-    return belongs(state.plan,node)?gold:belongs(state.here,node)||belongs(state.jump,node)||hover===node||node===state.pick?cyan:white;
+    return belongs(state.plan,node)?gold:belongs(state.here,node)||belongs(state.jump,node)||hover===node||node===state.pick?cyan:
+      state.mining?.worlds.has(node)||state.mining?.parents.has(node)?'#73ecc3':white;
   }
   function hit(node,x,y,radius){
     targets.push({node,x,y,radius,contains:(a,b)=>Math.hypot(a-x,b-y)<=Math.max(radius,14)});
   }
   const boxes=[],pictograms=new Map();
   function label(node,x,y,r,text=node.name,mini=false,optional=false){
-    const color=accent(node),tag=belongs(state.here,node)?'YOU':belongs(state.jump,node)?'QT':belongs(state.plan,node)?'PIN':'';
+    const color=accent(node),tag=belongs(state.here,node)?'YOU':belongs(state.jump,node)?'QT':belongs(state.plan,node)?'PIN':
+      state.mining?.worlds.has(node)?'REF':state.mining?.parents.has(node)?'↳':'';
     const selected=node===state.pick,icon=node.symbol;
     const font=icon?bounded(W*.0105,12,16)+(selected?1:0):mini||W<610?11:bounded(W*.012,13,17);
     ctx.font='600 '+font+'px "Segoe UI", sans-serif';
@@ -244,6 +275,7 @@ function createMapScene(state,visit){
     if(color!==white){
       circle(x,y,r+5,color+'aa');circle(x,y,r+10+Math.sin(tick*2)*2,color+'45');
     }
+    if(state.mining?.worlds.has(node)||state.mining?.parents.has(node))miningRing(x,y,r);
     boxes.push({x:x-r,y:y-r,w:2*r,h:2*r});hit(node,x,y,r);
   }
   function systemScene(intro){
@@ -339,7 +371,7 @@ function createMapScene(state,visit){
     const markers=state.filter==='Markers',sites=state.filter==='POIs';
     const nearby=focus.children.filter(n=>n.asset&&!n.asset.status);
     // Leave space above the globe for the layer switch on short map panels.
-    const inset=!port&&H<415?Math.min(52,H*.18):0;
+    const inset=port?0:W<420&&H>=200?Math.min(102,H*.44):H<415?Math.min(52,H*.18):0;
     const radius=Math.min(W,H-inset)*zoom*(port?.425:markers?.264:sites?.354:nearby.length?.239:.309);
     const x=W*.5+((origin?.x??W*.5)-W*.5)*(1-intro);
     const cy=inset+(H-inset)*.47;
@@ -347,6 +379,7 @@ function createMapScene(state,visit){
     const r=radius*intro+(origin?.radius??radius*.58)*(1-intro);
     drawModel(focus,x,y,r,false);
     if(intro<.72)return;
+    if(state.reportWorld===focus)miningRing(x,y,r);
     if(!port&&state.showPois)surfacePins(focus,x,y,r);
     if(markers){orbitalMarkers(focus,x,y,r);return;}
     if(sites){
@@ -371,10 +404,11 @@ function createMapScene(state,visit){
           circle(p.x,p.y,2,c,true);hit(p.node,p.x,p.y,9);
         }
       }
-      for(const p of objects)label(p.node,p.x,p.y,p.r,p.node.name,W<780);
+      for(const p of objects)label(p.node,p.x,p.y,p.r,p.node.name,W<780,true);
     }
   }
   function draw(now){
+    if(layoutDirty)measure();
     if(!W||!H)return;
     const animate=motion(),diff=Math.abs(goal-zoom);
     if(!redraw&&!diff&&!aim&&(!animate||now-stamp<1000/quality.fps-1))return;
@@ -394,11 +428,7 @@ function createMapScene(state,visit){
     zoom=diff<.001||!animate?goal:zoom+(goal-zoom)*(1-Math.exp(-dt*15));
     const intro=animate?1-Math.pow(1-bounded((now-arrival)/650,0,1),3):1;
     targets.length=boxes.length=0;ctx.clearRect(0,0,W,H);
-    boxes.push({x:W-58,y:H/2-72,w:58,h:144});
-    if(view==='local'&&state.focus.type==='world'){
-      const w=W<530?166:236;
-      boxes.push({x:W-w,y:0,w,h:W<530?57:78});
-    }
+    boxes.push(...controlBoxes);
     if(view!=='local'||!cache.has(state.focus)){
       engine?.draw(null,{k:21,haze:[.12,.43,.78],angle:yaw,pitch,radius:.5,cx:.5,cy:.5,light:.4,zoom:1,time:tick});
     }

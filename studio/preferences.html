@@ -10,6 +10,10 @@
     <button role="tab" id="tabPersonalization" aria-controls="prefsPersonalization" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Personalization</button>
   </nav>
   <section id="prefsFlight" role="tabpanel" aria-labelledby="tabFlight">
+    <button id="openAssist" class="settingLink" hidden aria-haspopup="dialog" data-help="Check your connections, set recording limits, choose voice warnings and protect your stream.">
+      <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+      <span>Flight assistant<small id="assistSummary">Readiness, recording, voice &amp; privacy</small></span><i aria-hidden="true">›</i>
+    </button>
     <h3>Flight instruments</h3>
     <button id="configureMetrics" data-help="Pin up to six readings and save layouts for individual vehicles. Unpinned slots change with your flight phase." aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 8 0-1 7 4 4v1H5v-1l4-4-1-7m4 12v6" /></svg>
@@ -30,6 +34,8 @@
     <p id="callNote" role="status"></p>
     <div class="prefLine" data-help="Show shields and damage when you select gunnery or missiles, take a hit or receive a missile warning. Landing and quantum views take priority."><label for="autoCombat">Show defenses in combat</label><input type="checkbox" id="autoCombat" checked></div>
     <p>Switch on hits, missile alerts or weapon selection. Landing and quantum travel take priority.</p>
+    <div class="prefLine" data-help="Hide minor equipment warnings from the main flight cue. The power panel still shows individual faults."><label for="minorAlerts">Minor system warnings</label><input type="checkbox" id="minorAlerts" checked></div>
+    <p>Missiles, hits, proximity and major faults always remain eligible for the flight cue.</p>
     <section id="touchPanel">
       <div class="label" id="historyTitle" tabindex="0" data-help="Review up to five recent landings, newest first. Each value comes from the last airborne reading before contact.">Recent touchdowns</div>
       <div id="touchHistory"></div>
@@ -59,6 +65,7 @@
     <h3>Cockpit controls</h3>
       <button class="settingLink" data-help="Open the vehicle display with V." id="openMfd" aria-haspopup="dialog" aria-keyshortcuts="V" title="Vehicle MFD (V)"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM7 21h10M12 17v4M6 11h3l2-4 3 7 2-3h2"/></svg><span>Vehicle MFD<small>Edit buttons and save layouts by vehicle</small></span><i aria-hidden="true">›</i></button>
       <button class="settingLink" data-help="Open combat and power with C." id="openCombat" aria-haspopup="dialog" aria-keyshortcuts="C" title="Combat and power MFD (C)"><svg viewBox="0 0 24 24"><path d="m12 2 9 4v6q0 5-9 10-9-5-9-10V6zM7 12h3l2-4 2 8 1-4h2"/></svg><span>Combat &amp; power<small>Check shields, weapons and power switches</small></span><i aria-hidden="true">›</i></button>
+    <button class="settingLink" id="openShortcuts" aria-haspopup="dialog" aria-keyshortcuts="?" data-help="Press ? on the dashboard to see keyboard shortcuts."><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg><span>Keyboard shortcuts<small>Press ? from the dashboard</small></span><i aria-hidden="true">›</i></button>
     <button class="settingLink" id="prefsActions" aria-haspopup="dialog" data-help="Browse the controls available to your seat. Unlock to send commands."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 18h7m-3.5-3.5v7"/></svg><span>Action Deck<small>Browse actions and pin favorites</small></span><i aria-hidden="true">›</i></button>
   </section>
   <section id="prefsDevices" role="tabpanel" aria-labelledby="tabDevices" hidden>
@@ -66,6 +73,17 @@
       <button class="settingLink" data-help="Manage one paired phone or tablet." id="openTouch" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M6 2h12v20H6zM11 19h2"/></svg><span><span id="touchLabel">Pair device</span><small>Touch display and optional game controls</small></span><i aria-hidden="true">›</i></button>
     <button class="settingLink" id="prefsSignal" aria-haspopup="dialog" data-help="Manage local telemetry from Star Citizen."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span>Game telemetry<small id="prefsStatus">Connect</small></span><i aria-hidden="true">›</i></button>
     <p>Use Local Only in Star Citizen. Starlemetry handles the connection to your paired display.</p>
+    <div id="pcTools" hidden>
+      <h3>This PC</h3>
+      <button class="settingLink" id="openRecovery" aria-haspopup="dialog" data-help="Download your preferences or review a settings file before restoring.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 5v7H3v-7zM3 13h6l1 2h4l1-2h6M7 4h10"/></svg>
+        <span>Back up &amp; restore<small>Flight preferences, layouts and navigation</small></span><i aria-hidden="true">›</i>
+      </button>
+      <button class="settingLink" id="openSetup" aria-haspopup="dialog" data-help="Review how to connect the game and pair a phone.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 19l-9-4-9 4Z"/></svg>
+        <span>Get started<small>Connect Star Citizen and pair a display</small></span><i aria-hidden="true">›</i>
+      </button>
+    </div>
   </section>
   <section id="prefsPersonalization" role="tabpanel" aria-labelledby="tabPersonalization" hidden>
     <h3>Pilot profile</h3>
@@ -93,6 +111,7 @@
   <div class="prefLinks">
     <div id="preferenceError" role="alert"></div>
     <a id="playerGuide" data-help="Open the offline guide in another tab for setup, shortcuts and troubleshooting." href="START%20HERE.html" target="_blank" rel="noopener noreferrer">Open the user guide <span aria-hidden="true">↗</span></a>
+    <button id="manageUpdates" hidden aria-haspopup="dialog" data-help="Check for updates and choose whether to check at startup."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7M12 16V8m-4 4 4-4 4 4"/></svg>Updates</button>
     <button id="shareStarlemetry" aria-expanded="false" aria-controls="sharePanel" data-help="Share the public download and install page with a friend. Your dashboard and flight data stay private.">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg>Share Starlemetry
     </button>
@@ -108,4 +127,30 @@
     </div>
     <p role="status" id="shareResult"></p>
   </section>
+</dialog>
+<dialog id="shortcutHelp" aria-labelledby="shortcutTitle">
+  <header><div><div class="label">Dashboard</div><h2 id="shortcutTitle">Keyboard shortcuts</h2></div>
+    <button class="icon close" aria-label="Close keyboard shortcuts"></button></header>
+  <div class="shortcutGroups">
+    <section><h3>Instruments</h3><dl>
+      <div><dt>Star map</dt><dd><kbd>M</kbd></dd></div>
+      <div><dt>Vehicle MFD</dt><dd><kbd>V</kbd></dd></div>
+      <div><dt>Combat &amp; power</dt><dd><kbd>C</kbd></dd></div>
+      <div><dt>Action Deck</dt><dd><kbd>A</kbd></dd></div>
+      <div><dt>Instrument layout</dt><dd><kbd>I</kbd></dd></div>
+      <div><dt>Diagnostics</dt><dd><kbd>D</kbd></dd></div>
+      <div><dt>Shortcut help</dt><dd><kbd>?</kbd></dd></div>
+    </dl></section>
+    <section><h3>Display &amp; recordings</h3><dl>
+      <div><dt>Full screen</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>Reset camera</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Rotate</dt><dd><kbd>← ↑ ↓ →</kbd></dd></div>
+      <div><dt>Zoom</dt><dd><kbd>+</kbd> <kbd>−</kbd></dd></div>
+      <div><dt>Mark a replay moment</dt><dd><kbd>Shift</kbd> <kbd>B</kbd></dd></div>
+      <div><dt>Start or save recording</dt><dd><kbd>Shift</kbd> <kbd>R</kbd></dd></div>
+      <div><dt>Saved flights</dt><dd><kbd>L</kbd></dd></div>
+      <div><dt>Pause motion or replay</dt><dd><kbd>Space</kbd></dd></div>
+    </dl></section>
+  </div>
+  <p>Use these keys while the Starlemetry dashboard has focus. Press Esc to close this window.</p>
 </dialog>

@@ -1,6 +1,29 @@
 # User guide
 
-For your first session, open **Starlemetry.exe**, leave its launcher window open and move the browser tab to your second monitor. The **Install** section of **START HERE.html** walks through each screen. With the dashboard focused, press **F** to toggle full screen.
+For your first session, open **Starlemetry** from Start or **Starlemetry.exe** in the portable folder, leave its launcher window open and move the browser tab to your second monitor. The **Install** section of **START HERE.html** walks through each screen. With the dashboard focused, press **F** to toggle full screen.
+
+## Software updates
+
+On the PC, use **Flight settings → Updates** to check for a stable release, read its notes, or turn **Check at startup** on or off. If you see an update notice, select **Review** or **Later**. Checking does not download an installer. You can continue using the installed version offline.
+
+If you used 0.13.1, run **Starlemetry-Setup-x64.exe** once under the same Windows account. For later releases, choose the smaller patch in **Updates** when offered. A full setup download includes all the models. Finish recording and disconnect before **Install & restart**. Launch the new version from Start and reconnect to the game. A remembered display uses the same browser and reconnects with controls locked. Keep its saved site data. To stay portable, update with a fresh ZIP.
+
+Saved instrument layouts, paired device access and recordings stay in your Windows profile. The desktop remembers the descent warning threshold, callout settings, automatic combat view, animation preference and collapsed navigation. Set those choices once on the new build if your older version reset them at launch.
+
+## Set up your first flight
+
+On a new PC profile, select **Get started** in the atlas. Follow the steps to enable **Game Telemetry** with **Local Only** access. Choose **Connect to game**, enter the game telemetry passphrase on the PC and return to your character. The top bar changes to **Live** when readings arrive. The optional **Pair device** step opens the phone or tablet setup.
+
+You can browse the atlas without connecting. Choose **Skip setup** to hide the shortcut. To open the checklist again, choose **Flight settings → Devices → Get started**.
+
+## Back up and restore settings
+
+1. On the PC, go to **Flight settings → Devices → Back up & restore**. Choose **Save backup**. Keep the dated **Starlemetry-settings** JSON file somewhere private. It includes your custom button labels and saved places.
+2. On the same PC or a different PC, save any recording, disconnect from the game and finish any replay. Open **Back up & restore** and select **Choose backup**. On a new installation, **Get started → Restore settings** takes you there too.
+3. Compare the current and saved settings. The list above the counts flags changes even if the totals are the same. Select **Cancel** to keep everything as it is. Only use a file you trust. **Restore & reload** replaces display and flight preferences, instrument layouts, action pins, MFD pages, saved places, favorites and route stops. It replaces all of these together, including empty lists.
+4. Refresh any other open dashboards and paired displays. Review the restored controls before unlocking. If needed, choose **Review previous settings** to undo the last restore. The PC keeps one undo copy. Each successful restore replaces it.
+
+A normal update keeps your existing pairing and files. No settings import is needed. Backups leave your portrait, pilot profile, local update preference, flight recordings and paired-device access on the original PC. They do not include the game passphrase or grant control permissions. Pair again when moving to another PC.
 
 ## Explore the atlas and connect
 
@@ -22,10 +45,43 @@ Press **M** in Starlemetry or select the orbit icon beside the Action deck. The 
 2. Search across all systems with **/**. Try **Wiley Flats** to open Wala, or **Port Tressler** to explore the station. Press **Enter** to select the first match. Check the parent world or system when names repeat.
 3. On a world, open **Nearby** for moons and stations, **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Select a Lagrange point, then its station in the list. **Reference only** indicates geometry without an indexed station. These points may be unavailable as jump targets in the game.
 4. Use **All POIs** at the top right of a planet or moon to show or hide its surface pins. The counter shows how many sites have coordinates. Icons in the list and on the globe identify categories such as mining, medical and security. Category labels are based on names and do not confirm current services. Rotate the globe to see the far side or zoom in to reveal more names. Selecting a site highlights it in both views. The switch stays in the same position as you browse other worlds in this tab.
-5. Choose a pin or select a location in **POIs** to read its details below the map. A **Mapped** site rotates into view. Distances between sites follow an approximate surface arc. **Area only** entries, including station facilities, open their parent model. You can still look up locations and read details with pins off. Terrain and orbit spacing are illustrative.
-6. Choose **Set waypoint**. The gold waypoint stays in this tab while you browse or return to flight. Select its name to revisit it or use **Clear waypoint** to remove it. Reloading or closing the tab clears it. Choose your actual route in Star Citizen.
+5. Choose a pin or select a location in **POIs** to read its details below the map. A **Mapped** site rotates into view. Distances between sites follow an approximate surface arc. **Area only** sites open their world without a pin. **Interior** entries open their station. Try **Levski → POIs → Ore Refinery** for floor and service details. You can still look up locations and read details with pins off. Terrain and orbit spacing are illustrative.
+6. Choose **Set waypoint** to replace the active stop. Select the gold waypoint to revisit it. Choose **Clear waypoint** to remove the last stop. If you have more stops, **Next stop** advances the list. Starlemetry never changes your route in the game.
 
 When connected, select **Reported location** to focus on your last reported area. Choose **Follow** in the top bar to follow the quantum target during a jump and the reported area otherwise. Browsing, searching or closing the map turns Follow off. If the target is unknown it still appears by name. Cyan and gold arcs connect known locations in the same view. They show relationships only. Travel time and distance come from the game, and Starlemetry does not calculate a player position along the line. Replay uses recorded locations.
+
+### Save places and plan a trip
+
+1. Open a destination and select **Plan** in the upper left of the map. The sheet shows the selected location. Opening it pauses Follow so you can work on the place you chose.
+2. Choose **Save place**. Open **Saved** and tap the star beside a location to add it to **Favorites**. Choose the name to reopen it on the map. Removing a saved place also removes its star. It keeps any planned stop.
+3. Choose **Add stop** at a destination or use the plus button beside a saved place. The first of up to 12 different stops becomes the active waypoint. Use the arrows to reorder them and the cross to remove a stop. To keep your current waypoint and add another, use **Add stop**.
+4. Select the gold waypoint to see the active stop. After you arrive, choose **Next stop** or use the arrow beside the waypoint. Stops advance only when you choose. Check jump access, fuel and the actual course in Star Citizen.
+
+The PC saves up to 64 places, favorites and your route. A paired display can view and change them even when game controls are off. Updates appear within a few seconds while the map is open. If someone saves first or a connection drops, choose **Refresh** in Plan and check the saved result before editing again. If Plan is missing on a phone, update the PC and reload the paired browser. With an older PC, the phone waypoint lasts only for that tab.
+
+**Share a route.** Open **Star map → Plan → Share route**. Choose **Copy route** and send the code in chat, or choose **Share** on a supported phone. The code contains only the ordered stops. Anyone with it can see those destinations. It contains no live position, pilot, device details or journal entries.
+
+**Import a route.** Paste the whole code under **Import a route** on the same screen. Review the names in order. Choose **Use this route** or **Replace current route** to apply it to the PC and its paired display. This keeps your saved places and favorites. Close the window to cancel. If the route is rejected, check that both players have the same map version and the code includes up to 12 different destinations.
+
+![Review Wiley Flats, Area18 and Port Tressler before replacing the current route](screenshots/route-preview.png)
+
+**Exploration journal.** Select a destination on the PC, choose **Journal**, enter a note and select **Save note**. Search for a place or a word, then select a result to return there. Choose **Delete note** and confirm to remove it. The journal holds 256 notes of up to 1,200 characters on this PC. It stays separate from shared routes and settings backups.
+
+![Location notes for Wiley Flats on Wala and a saved entry for Area18](screenshots/exploration-journal.jpg)
+
+### Find mining areas
+
+Open a planet or moon and switch on **Mineables** below **All POIs**. The area report lists materials by **Mining ship** (Prospector or MOLE), **Ground vehicle** (ROC or ROC-DS) and **Hand tool** (Multi-Tool). You can hide POI pins independently. Selecting a site keeps the report for its whole planet or moon visible. If a world has no report, choose a listed moon to see its own materials.
+
+![Hadanite highlighted on Aberdeen in the hand tool section of the area report](screenshots/local-mineables.png)
+
+1. Open **Star map → Mining** on your PC or paired display. Type a material or an area. Try **Hadanite** with **Hand tool** and **Stanton**, or **Gold** with **Mining ship** and **Pyro**. Choose **Ground vehicle** for ROC mining. Filter by **Worlds** or **Belts** to narrow the list.
+2. Select a result to open its world or system. Choose **Show on map** to highlight matching areas. Opening a matching world turns on **Mineables** and highlights the search results in its report. Green **REF** labels mark matching worlds. An arrow on a parent points you to matching moons in **Nearby**. A belt report opens the system without a pin.
+3. To save a world, select it and choose **Plan → Save place**. Browsing reports leaves your route alone. Open **Mining** again and select **Clear layer** to hide the highlights.
+
+This offline selection covers 22 materials across 25 worlds and five belts in the SCMINER Alpha 5.0 directory. Coverage varies by system. An empty result means no matching report in this selection. Scan in Star Citizen for actual deposits. Resource locations can change with a patch.
+
+When telemetry identifies a mining ship or rover, choose **Use ship** or **Use rover** to filter reports for that equipment. Look for **Your vehicle** in a local report. You can still switch filters manually. These suggestions use the reported vehicle or operating mode. Check your tools and scan in game before starting work.
 
 ## Use the action deck
 
@@ -62,8 +118,24 @@ For larger touch targets, press the four corners icon in the MFD header. **Cockp
 1. Check the vehicle name and lock indicator. **Landing gear** toggles up and down. For separate buttons, assign **Deploy gear** and **Retract gear** when the seat offers them. The gear control waits for movement to finish.
 2. Choose **Edit layout**. Editing locks live commands. **All vehicles** sets your default. When Star Citizen identifies your vehicle, choose its class under **Save layout for** to make an override for that model.
 3. Tap a position. Search by action name or ID, then choose **Assigned action**. Change the label and accent color. For actions supporting a hold, choose a press duration up to 10 seconds. Connect to the game to see its full list.
-4. To rearrange buttons, tap one, choose **Move button** and tap another position. They swap. **Clear** leaves a spare position. **Reset layout** restores defaults or returns the selected vehicle to the shared layout.
-5. Choose **Save layout**. Reopen the MFD on another display to pick up changes saved there. The 12 positions wrap into three columns on narrower phones.
+4. Drag an assigned button to another position, selecting it first on a touchscreen. You can also select **Move button**, change pages if needed and tap a destination. Occupied positions swap. **Clear** leaves an empty position.
+5. Select **Save layout**. The other display refreshes the layout within a few seconds while its MFD is open. A change from another display locks live controls. **Cancel** discards your draft. **Reset layout** restores defaults or returns a vehicle to the shared layout when you save.
+
+### Organize control pages
+
+- Open **Edit layout → Pages**. Choose a page to rename it. Use the arrows to move it earlier or later. Each layout has up to six pages with 12 positions each.
+- Choose a template and select **Add page**. Start blank, duplicate an existing page or use general, flight, industry or ground controls. Star Citizen determines which actions work in the current seat.
+- Select **Done** to return to the editor, then **Save layout**. Use the arrows or page menu above the controls to switch pages. A single-page layout keeps the whole panel for your instruments.
+- Set **Save layout for** to **All vehicles** for a shared default. Select a vehicle to customize it. Starlemetry loads its preset when you take the seat. An open draft stays with its original class if you change vehicles.
+- If another display saves first, review its saved pages before reloading. **Back** keeps your draft open. Export it if you want to keep both versions.
+
+With multiple pages, the MFD can suggest a page when you approach a landing, enter combat, mine or salvage. Use descriptive names such as **Landing**, **Combat**, **Mining** or **Salvage**, or choose the **Landing** or **Mining & salvage** template. Tap the suggestion to switch. If there is no combat page, the combat suggestion opens **Combat & power**. Suggestions never activate a game control or move buttons while you are using them.
+
+### Share or import a layout
+
+Choose **Edit layout → Pages → Export** to download **Starlemetry-layout.json**. The file contains page names, labels, colors, positions, action IDs and press settings. Review custom labels before sharing. It excludes pilot details, vehicle identifiers, pairing information, recordings and live permissions.
+
+On the receiving display, choose the destination vehicle or **All vehicles**, then **Pages → Import**. Expand each page and check the actual actions under the labels. **Use these pages** replaces the draft. Select **Done → Save layout** to keep the changes. Importing a layout never unlocks or sends a command. An older paired client can only show the first page. Reload the paired page after upgrading the PC.
 
 For live input, follow the [Action Deck setup](#use-the-action-deck). Check the active vehicle, choose **Unlock live**, then tap a button once. **A tap sends the command immediately.** Some commands, including eject and power off, require confirmation. Unavailable buttons cannot send anything. Only one control panel can have permission at a time. A menu, seat change or lost signal invalidates live controls. Check the game before repeating a command.
 
@@ -114,7 +186,14 @@ Tap **View only** on the phone for instructions. Pairing gives you instruments, 
 
 ![Wiley Flats on the paired Star Map with the device waypoint highlighted](screenshots/mobile-map-wide.jpg)
 
-Choose **Flight** for larger instruments or **Star map** for the interactive map. Drag to rotate, pinch to zoom and tap a world or station to inspect it. In portrait orientation, use **Browse** or tap the search field to open the directory. Select **POIs** to read about a site. **Set waypoint** places a pin on this device until you clear it or reload. It does not change the PC waypoint or your in-game route. Use the arrow icon to follow a recognized location or quantum target.
+Choose **Flight** for adaptive instruments. Tap **Auto** at the top to open **Flight display**. Pick **Cruise**, **Landing** or **Quantum** to keep that view on this device. Tap the view name and choose **Auto** to resume following the flight. Switching tabs stays manual. Flight is read-only and leaving the controls locks them. When you return from another app, the display requests fresh readings. Check the vehicle and link controls again when ready.
+
+- **Landing** shows radar altitude, vertical speed, gear and speed. The marker moves left as you descend. **To terrain · est.** appears only during a steady descent with consistent radar and vertical speed. It estimates time to zero radar altitude at the current rate, which may differ from time to the landing pad. At touchdown the display briefly shows the last vertical speed before contact and the age of that sample at contact.
+- **Quantum** shows the destination, available travel time and distance, fuel and a 3D preview when a model matches. A surface target uses its parent world. An unknown destination can still show travel readings.
+- **Flight warnings** can flag gear up during a low approach, high descent rate below 150 m and low hydrogen or quantum fuel. Adjust each warning in **Flight display**. These messages are advisory and never send commands.
+- **Keep screen awake** is optional and applies across tabs while the page is visible. Check its status in **Flight display**. Device power settings may override it. Preferences stay in this browser when storage is available.
+
+Choose **Star map** for the interactive map. Drag to rotate, pinch to zoom and tap a world or station to inspect it. In portrait orientation, use **Browse** or tap the search field to open the directory. Select **POIs** to read about a site. **Set waypoint** updates the same personal waypoint as the PC. Open **Plan** for saved places, favorites and advisory stops. Use the arrow icon to follow a recognized location or quantum target.
 
 **How it connects.** Starting or reconnecting needs internet access. Cloudflare serves the interface and passes encrypted connection details between browsers. It can see connection metadata such as IP addresses, timing and a random room identifier. The pairing code, vehicle readings, layouts, models and commands travel directly over the encrypted WebRTC connection. While the map is open, the PC shares recognized map locations and quantum targets with available travel estimates. The first time you open the web map it downloads the viewer and directory. Reloading the page requires internet access again.
 
@@ -205,6 +284,20 @@ At 100 m of radar height the dial enlarges and shows your margin to the descent 
 
 ![Hover over the touchdown dial to see how the last airborne speed is measured](screenshots/touchdown.jpg)
 
+### Choose flight warnings
+
+Open **Flight settings → Flight** on the PC. On a paired display, open **Flight** and tap **Auto** or the locked view name. Turn off **Minor system warnings** to quiet equipment advisories on that display. Fault indicators remain visible on the power panel. The paired browser remembers its own choices.
+
+The flight cue puts an incoming missile first, followed by major equipment or threat alerts. Approach warnings about gear and descent come before lower-priority advisories. Flashing and steady indicators of the same severity have equal priority. A reported hit does not identify the weapon.
+
+On the PC, open **Flight settings → Flight → Flight assistant**. Select a readiness tile to connect telemetry, pair a display, review phone permissions or manage saved flights. The assistant shows PC authorization. Enable Game Telemetry Actions in Star Citizen and unlock the MFD separately to send commands.
+
+![Readiness, automatic recording, voice warnings and privacy options on the PC](screenshots/flight-assistant.jpg)
+
+**Voice warnings** are optional. Choose fuel below 15%, shields below 25%, hull below 50% or gear up during a low approach. Use **Play sample** to test your browser. A local English voice reads the warning or a tone sounds when no voice is available. Gear warnings require a descent below 150 m of reported radar height. Warnings pause during replay and rearm after recovery.
+
+**Context & privacy** lets you turn off mining and MFD suggestions or enable **Streamer mode**. Streamer mode masks the pilot, locations, contracts and pairing information on the PC dashboard and prevents opening the map there. Turn it off to manage paired devices or use the map. It does not anonymize paired displays, recordings, files or other windows.
+
 ## Drive, mine and salvage
 
 Open **Fleet**, filter by **Ground** or **Gravlev** and choose a vehicle. Select **Edit layout** to open its instrument settings. The vehicle readings appear when you take the appropriate seat in the game.
@@ -229,6 +322,8 @@ Press **I** and select **Vehicle** to pin speed in km/h, seat mode, mode time, d
 Closing a browser tab alone leaves the launcher running. Use its address to reopen the dashboard, or press **Ctrl+C** in the launcher window to shut it down. On your next launch, use the new tab and connect with your current game telemetry passphrase.
 
 ## Tune the display
+
+Press **?** on the PC dashboard or choose **Flight settings → Controls → Keyboard shortcuts** for the key reference.
 
 Open **Flight settings** with the sliders icon. Select a section or focus its tab and use the arrow keys. Pairing, sharing and the guide are reachable from any section.
 
@@ -256,8 +351,24 @@ Open **Diagnostics → Flight debrief** while connected to see time airborne, ju
 2. Choose **Stop & save** or press **Shift+R** again. Open **Saved flights** with the play icon or **L**. Choose **Replay** beside a flight. While connected, **Disconnect & replay** ends the live connection before playback.
 3. Pause, scrub or change playback speed. Use **Jump to event** to inspect a landing or signal interruption. **Exit replay** returns to the atlas. Reconnect to resume live telemetry.
 
+### Bookmark and review a flight
+
+During recording, select **Mark** beside the red recording button or press **Shift+B** with the dashboard focused. You can also choose **Mark** in Diagnostics. Each flight can have up to 64 bookmarks. Wait for fresh telemetry before marking another moment. Stop and save before closing the launcher.
+
+In replay, open **Jump to event → Bookmarks** or choose **Diagnostics → Flight debrief**. Select a bookmark to pause at that point. Gold ticks on the timeline show where you marked the flight. Bookmarks stay in the local flight file.
+
+**Review a moment** opens the highest recorded speed outside alignment and quantum travel, the peak measured load, the lowest recorded shield level or the steepest observed touchdown. Only highlights with readings appear. Touchdown rate uses the last airborne sample before contact. The log records changes in the leading threat or major alert. A single warning can cover multiple impacts.
+
+**Automatic recording** is off by default. In **Flight settings → Flight → Flight assistant**, enable **Record from the pilot seat** and choose a budget from 256 MiB to 8 GiB. A stable pilot seat starts a new recording. Leaving it for four seconds saves the flight. Stopping manually keeps it stopped until you leave the seat. Existing Starlemetry recordings count toward the budget. The launcher stops automatic recording at the limit and keeps your previous flights. Manual recording remains available.
+
+**Compare recordings.** Open **Saved flights → Compare flights**. Select up to six completed recordings and choose **Compare selected** to review duration, landings, fuel use and combat losses. The comparison uses recorded changes in percentage points. It skips gaps over one second.
+
+**Remove recordings.** In **Saved flights → Manage flights**, select individual entries and choose **Delete selected**, or choose **Delete all flights**. Review the count and size before choosing **Delete permanently**. Make a copy first if you want to keep a flight. Deletion also removes its bookmarks. It skips active, changed or inaccessible files, read-only Downlink archives and external files. It keeps your journal, settings, device pairings and current route.
+
+![Select individual flights or choose Delete all flights before reviewing the confirmation](screenshots/manage-flights.png)
+
 **Gaps** counts pauses of 250 milliseconds to 2 seconds between fresh updates. A longer pause counts as a signal loss. Skips in the game’s sequence numbers are common during normal flight. A **Viewer gap** means this browser tab missed an update the launcher received.
 
-Recording starts only when requested. Flights under `%LOCALAPPDATA%\Starlemetry\Flights` contain your ship, route and selected telemetry. Treat them as private. Use **Open file** for a saved flight. Back up a flight before deleting its file in File Explorer. The launcher keeps the passphrase in memory during the connection and excludes it from recordings and layouts.
+Recording starts manually unless you enable automatic recording. Flights under `%LOCALAPPDATA%\Starlemetry\Flights` contain your ship, route and selected telemetry. Treat them as private. Use **Open file** for a saved flight. The launcher keeps the passphrase in memory during the connection and excludes it from recordings and layouts.
 
 To move your layouts to another PC, close both launchers and copy `%LOCALAPPDATA%\Starlemetry\instruments.json` to the same location on the new machine. Back up any existing file first. The standalone development HTML preview uses separate browser storage.

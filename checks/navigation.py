@@ -39,7 +39,7 @@ def run(browser):
     }""")
     print('Map inventory',counts,flush=True)
     assert counts['models']==237 and counts['valid'] and counts['worlds']==32
-    assert counts['mapped']==489 and counts['facilities']==50 and counts['markers']==31*6
+    assert counts['mapped']==489 and counts['facilities']==60 and counts['markers']==31*6
     assert counts['described'] and counts['placed']
     assert counts['stations']==27 and counts['sites']>=527
     load_samples(pg)
@@ -79,6 +79,13 @@ def run(browser):
     loaded('Models/ArcCorp.glb')
     expect(elem('mapInfo')).to_contain_text('Cityflight')
     expect(elem('mapCoverage')).to_have_text('7 of 11 mapped')
+    expect(elem('mapMineables')).to_have_attribute('aria-checked','false')
+    expect(elem('mapMinerals')).to_be_hidden()
+    elem('mapMineables').click()
+    expect(elem('mapMinerals')).to_contain_text('No local reports')
+    expect(elem('mapMinerals').get_by_role('button')).to_have_text(['Lyria','Wala'])
+    expect(elem('mapInfo')).to_contain_text('Cityflight')
+    elem('mapMineables').click()
     expect(elem('mapPois')).to_have_attribute('aria-checked','true')
     pg.evaluate("""()=>{
       const c=$('mapOverlay').getContext('2d'), clear=c.clearRect.bind(c), text=c.fillText.bind(c);
@@ -116,9 +123,10 @@ def run(browser):
     choose('Port Tressler')
     loaded('Models/Stanton/Port-Tressler.glb')
     pg.locator('.mapItem').filter(has_text='Port Tressler Clinic').click()
-    expect(elem('mapKind')).to_contain_text('Area only')
+    expect(elem('mapKind')).to_contain_text('Interior')
     expect(elem('mapPois')).to_be_hidden()
     expect(elem('mapInfo')).to_contain_text('Medical facility')
+    expect(elem('mapMineables')).to_be_hidden()
     elem('mapPin').click()
     expect(elem('mapPlanName')).to_contain_text('Port Tressler Clinic')
     choose('Wiley Flats')
@@ -127,6 +135,24 @@ def run(browser):
     expect(elem('mapInfo')).to_contain_text('outpost on Wala')
     pg.wait_for_timeout(1100)
     pg.screenshot(path=PROOF/'poi-wala.jpg',type='jpeg',quality=90)
+    expect(elem('mapMineCount')).to_have_text('8 materials')
+    elem('mapMineables').click()
+    report=elem('mapMinerals')
+    expect(report).to_be_visible()
+    expect(report.locator('div').first).to_contain_text('Wala')
+    expect(report.locator('.mineMethod')).to_have_text(['Mining ship','Ground vehicle','Hand tool'])
+    expect(report.locator('div > span')).to_have_text([
+        'Copper · Laranite · Quantainium · Tungsten','Beradom · Feynmaline · Glacosite','Janalite'])
+    elem('mapPois').click()
+    expect(elem('mapPois')).to_have_attribute('aria-checked','false')
+    expect(report).to_be_visible()
+    expect(elem('mapInfo')).to_contain_text('outpost on Wala')
+    expect(elem('mapPlanName')).to_contain_text('Port Tressler Clinic')
+    elem('mapPois').click()
+    pg.screenshot(path=PROOF/'mineables-wala.png')
+    elem('mapMineables').click()
+    expect(report).to_be_hidden()
+    expect(elem('mapPois')).to_have_attribute('aria-checked','true')
     fits(390,844)
     pg.screenshot(path=PROOF/'poi-phone.jpg',type='jpeg',quality=92)
     fits(1440,900)
@@ -173,6 +199,75 @@ def run(browser):
     loaded('Nyx')
     choose('Levski')
     loaded('Models/Nyx/Levski.glb')
+    choose('Grand Barter Bazaar')
+    expect(elem('mapInfo')).to_contain_text('Sublevel 02')
+    expect(elem('mapKind')).to_contain_text('Interior')
+    choose('Ore Refinery')
+    expect(elem('mapInfo')).to_contain_text('Sublevel 03')
+    assert pg.evaluate('''()=>{
+      const d=mapDirectory(catalog,index),a=miningIndex(d);
+      return a.length===30&&a.every(r=>r.target.system===r.system&&
+        (r.region==='Belt'?r.target.type==='system':r.target.name===r.name&&!r.target.coords))&&
+        d.all.filter(n=>n.type==='facility'&&n.parent.name==='Levski'&&namedNote(n)&&!n.coords).length===11;
+    }''')
+    elem('mineOpen').click()
+    expect(elem('mineCount')).to_have_text('30 areas')
+    elem('mineSearch').fill('lindinium')
+    elem('mineList').get_by_text('Glaciem Ring').click()
+    expect(elem('mapTitle')).to_have_text('Nyx system')
+    expect(elem('mapInfo')).to_contain_text('Glaciem Ring')
+    expect(elem('mapPin')).to_be_hidden()
+    elem('mineOpen').click()
+    elem('mineSearch').fill('Hadani')
+    elem('mineGear').select_option('Vehicle')
+    expect(elem('mineShow')).to_be_disabled()
+    elem('mineGear').select_option('Hand')
+    elem('mineList').get_by_text('Aberdeen').click()
+    expect(elem('mapTitle')).to_have_text('Aberdeen')
+    expect(elem('mapMinerals').locator('mark')).to_have_text('Hadanite')
+    elem('mineOpen').click()
+    elem('mineSearch').press('m')
+    expect(elem('mineDialog')).to_be_visible()
+    elem('mineClose').click()
+    expect(elem('mapMinerals').locator('mark')).to_have_text('Hadanite')
+    elem('mineOpen').click()
+    elem('mineOff').click()
+    expect(elem('mapInfo')).to_be_hidden()
+    expect(report).to_be_hidden()
+    choose('Wiley Flats')
+    elem('mineOpen').click()
+    elem('mineSearch').fill('Laranite')
+    elem('mineShow').click()
+    expect(elem('mapMineables')).to_have_attribute('aria-checked','true')
+    expect(elem('mapTitle')).to_have_text('Wiley Flats')
+    expect(report.locator('mark')).to_have_text('Laranite')
+    choose('ArcCorp Mining Area 045')
+    expect(report.locator('mark')).to_have_text('Laranite')
+    expect(elem('mapInfo')).to_be_visible()
+    choose('ArcCorp')
+    expect(report.locator('mark')).to_have_count(0)
+    report.get_by_role('button',name='Lyria').click()
+    expect(elem('mapTitle')).to_have_text('Lyria')
+    expect(report.locator('mark')).to_have_text('Laranite')
+    expect(report).to_contain_text('Iron')
+    elem('mineOpen').click()
+    elem('mineOff').click()
+    expect(report).to_be_hidden()
+    # Exercise repeated searches and dismissal. Closed sheets must release their rows.
+    assert pg.evaluate('''async()=>{
+      const input=$('mineSearch'),list=$('mineList'),panel=$('mineDialog');
+      for(let i=0;i<16;i++){
+        $('mineOpen').click();
+        if(list.childElementCount!==30||input.value)return false;
+        input.value='gold';
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        if(list.childElementCount!==11)return false;
+        const done=new Promise(resolve=>panel.addEventListener('close',resolve,{once:true}));
+        $('mineClose').click();await done;
+        if(list.childElementCount)return false;
+      }
+      return document.querySelectorAll('#mineDialog').length===1;
+    }''')
     expect(pg.locator('.mapFade')).to_have_count(0)
     pg.keyboard.press('m')
     expect(pg.locator('body > #space')).to_be_visible()

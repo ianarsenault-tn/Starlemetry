@@ -14,6 +14,32 @@ sealed partial class DisplayStore(bool simulator)
     string FilePath => Path.Combine(directory, "display.json");
     readonly object gate = new();
 
+    // Keep desktop preferences independent from the browser's random localhost
+    // port and from older builds that rewrite display.json on portrait changes.
+    public record FlightChoices(double Sink, bool Calls, string Sound, bool Combat, string Motion, bool Compact,
+        [property:System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+        bool HideMinor=false);
+    const string FlightFile="flight-settings.json";
+    static bool Valid(FlightChoices value) => value.Sink is >=1 and <=10 && value.Sink*2%1==0 &&
+        value.Sound is "tone" or "speech" && value.Motion is "minimal" or "immersive" or "cinematic";
+    public IResult FlightSettings() => Local(()=>{
+        string path=Path.Combine(directory,FlightFile);
+        if(!File.Exists(path))return Results.NoContent();
+        if(new FileInfo(path).Length<=1024 &&
+           JsonSerializer.Deserialize<FlightChoices>(File.ReadAllBytes(path),web) is {} settings && Valid(settings))
+            return Results.Json(settings);
+        return Results.StatusCode(503);
+    });
+    public IResult SaveFlightSettings(FlightChoices settings) => Local(()=>{
+        if(!Valid(settings))return Results.BadRequest();
+        WriteLocal(FlightFile,settings);
+        return Results.NoContent();
+    });
+
+    static bool ValidPins(string[]? pins) => pins is {Length:<=9} && pins.Distinct().Count()==pins.Length &&
+        pins.All(s=>!string.IsNullOrWhiteSpace(s)&&s.Length<=160&&!s.Any(char.IsControl)) &&
+        JsonSerializer.SerializeToUtf8Bytes(pins).Length<=1024;
+
     // Store only action names. The ability to send a command is never saved.
     public IResult ActionPins() => ActionPins(null);
     public IResult ActionPins(string[]? pins)
@@ -25,11 +51,8 @@ sealed partial class DisplayStore(bool simulator)
                     if(!File.Exists(file) || new FileInfo(file).Length>1024) return Results.Json(Array.Empty<string>());
                     return Results.Json(JsonSerializer.Deserialize<string[]>(File.ReadAllBytes(file)) ?? []);
                 }
-                if(pins.Length>9 || pins.Distinct().Count()!=pins.Length ||
-                   pins.Any(s=>string.IsNullOrWhiteSpace(s) || s.Length>160 || s.Any(char.IsControl)))
-                    return Results.BadRequest();
+                if(!ValidPins(pins))return Results.BadRequest();
                 var bytes=JsonSerializer.SerializeToUtf8Bytes(pins);
-                if(bytes.Length>1024) return Results.BadRequest();
                 Directory.CreateDirectory(directory);
                 var temp=Path.Combine(directory,Path.GetRandomFileName());
                 try {

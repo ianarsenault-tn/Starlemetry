@@ -92,7 +92,31 @@ button.logEvent:hover{background:#29deff0b}
 #transport span{font:13px var(--mono);color:#d7e8f5}
 #transport button{font-size:14px;white-space:nowrap}
 #playFlight{width:32px;height:100%;color:var(--cyan)}
-#seekFlight{accent-color:var(--cyan);cursor:pointer;min-width:32px;flex:1}
+#transport .flightTimeline{position:relative;display:flex;align-items:center;min-width:32px;flex:1;height:100%}
+#seekFlight{accent-color:var(--cyan);cursor:pointer;min-width:0;width:100%;margin:0}
+#flightTicks{position:absolute;left:8px;right:8px;top:calc(50% + 7px);height:6px;pointer-events:none}
+#flightTicks i{position:absolute;width:3px;height:100%;background:#ffc175;border-radius:2px}
+#flightMoments{margin-top:18px;border-top:1px solid var(--wire);padding:15px 0 3px}
+#flightMoments .label{color:var(--cyan)}
+#momentLinks,#bookmarkLinks{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+#flightMoments button{color:#e6f4ff;background:#0a2135;border:1px solid #2c506a;border-radius:7px;text-align:left;min-height:44px;font-size:14px;padding:10px 12px}
+#flightMoments button:hover,#flightMoments button:focus-visible{border-color:var(--cyan);background:#0e2a41}
+#momentLinks:not(:empty),#bookmarkLinks:not(:empty){margin-top:12px}
+#momentLinks button{display:grid;gap:3px;justify-content:stretch}
+@media(max-width:540px){
+  #momentLinks{grid-template-columns:1fr 1fr}
+  #momentLinks button{align-content:space-between;padding:10px 8px}
+  #momentLinks button span:first-child{font-size:13px}
+  #momentLinks button span:nth-child(2){font-size:18px}
+  #bookmarkLinks button{text-align:center}
+}
+#momentLinks span:first-child{color:#adcbde;font-weight:500}
+#momentLinks span:nth-child(2){font-size:21px;font-weight:600;letter-spacing:-.025em}
+#momentLinks span:last-child{color:var(--cyan);font:600 13px var(--mono);margin-top:3px}
+#momentLinks span:last-child:before{content:'▶';font-size:10px;margin-right:7px}
+#bookmarkLinks button{color:#ffd69c;border-color:#685039;background:#28231d}
+#diagMark{color:#ffd098;font-weight:600;padding:0 8px;min-height:36px}
+@media(max-width:790px){.diagRecord{flex-wrap:wrap}#diagMark{font-size:13px}#recordTimer{white-space:normal}}
 #transport select{font-size:13px;padding:4px 5px;border:none;background:#132738}
 #jumpEvent{width:min(21vw,268px);text-overflow:ellipsis}
 @media(max-width:980px){

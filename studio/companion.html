@@ -1,0 +1,72 @@
+<dialog class="pcDialog auxPanel" id="assistPanel" aria-labelledby="assistTitle">
+  <header><div><div class="label">Starlemetry · Flight</div><h2 id="assistTitle">Flight assistant</h2></div>
+  <button class="icon close" aria-label="Close flight assistant"></button></header>
+  <h3>Live readiness</h3>
+  <div class="assistGrid">
+    <button id="checkGame"><span>Telemetry</span><b>Checking…</b></button>
+    <button id="checkPhone"><span>Paired display</span><b>Checking…</b></button>
+    <button id="checkControls"><span>Phone controls</span><b>Checking…</b></button>
+    <button id="checkRecorder"><span>Flight recorder</span><b>Checking…</b></button>
+  </div>
+  <p class="pcNote" id="assistHint"></p>
+  <fieldset id="assistOptions" disabled>
+    <h3>Flight recorder</h3>
+    <label>Record from the pilot seat<input type="checkbox" id="autoRecord"></label>
+    <label>Recording budget<select id="budgetMiB">
+      <option value="256">256 MiB</option><option value="512">512 MiB</option><option value="1024">1 GiB</option>
+      <option value="2048">2 GiB</option><option value="4096">4 GiB</option><option value="8192">8 GiB</option>
+    </select></label>
+    <p class="pcNote">Saves four seconds after leaving the seat. Existing flights count toward the budget. Automatic recording never deletes flights. Manual recording stays available.</p>
+    <h3>Voice warnings <button class="plain" id="assistTest" type="button">Play sample</button></h3>
+    <div class="assistGrid">
+      <label>Fuel below 15%<input id="fuel" type="checkbox"></label>
+      <label>Shields below 25%<input id="shields" type="checkbox"></label>
+      <label>Landing gear up<input id="gear" type="checkbox"></label>
+      <label>Hull below 50%<input id="hull" type="checkbox"></label>
+    </div>
+    <p class="pcNote" id="assistVoice"></p>
+    <h3>Context &amp; privacy</h3>
+    <label>Suggest mining equipment<input id="miningHints" type="checkbox"></label>
+    <label>Suggest MFD pages<input id="suggestPages" type="checkbox"></label>
+    <label>Streamer mode<input type="checkbox" id="streamer"></label>
+    <p class="pcNote">Hides your pilot, locations and pairing details on this PC. Turn off to open the map or manage devices. Paired displays and recordings still include flight data.</p>
+  </fieldset>
+  <p id="assistResult" role="status"></p>
+</dialog>
+<dialog class="pcDialog auxPanel" id="journalPanel" aria-labelledby="journalTitle">
+  <header><div><div class="label">Exploration journal · This PC</div><h2 id="journalTitle">Location notes</h2></div>
+    <button class="icon close" aria-label="Close exploration journal"></button></header>
+  <label id="journalPlace" for="journalNote"></label>
+  <textarea id="journalNote" maxlength="1200" rows="4" placeholder="Record a discovery, mining find or landing tip…"></textarea>
+  <div class="auxFoot"><button class="plain" id="noteClear">Delete note</button><span id="noteLength"></span><button class="primary" id="noteSave">Save note</button></div>
+  <p role="status" id="noteResult"></p>
+  <h3>Saved discoveries</h3>
+  <input type="search" id="noteSearch" placeholder="Find a place or keyword" aria-label="Search journal">
+  <div id="noteList"></div>
+</dialog>
+<dialog class="pcDialog auxPanel" id="historyPanel" aria-labelledby="comparisonTitle">
+  <header><div><div class="label">Flight recorder · This PC</div><h2 id="comparisonTitle">Flight history</h2></div>
+    <button class="icon close" aria-label="Close flight history"></button></header>
+  <p id="historyStatus" role="status"></p>
+  <div id="historyTable"></div>
+  <p class="pcNote">Fuel and combat losses show observed drops in percentage points. Gaps over one second are excluded. Select up to six flights to compare.</p>
+  <div id="historyChoices"></div>
+  <div class="auxFoot"><button class="primary" id="compareFlights">Compare selected</button></div>
+</dialog>
+<dialog class="pcDialog auxPanel" id="cleanupPanel" aria-labelledby="cleanupTitle">
+  <header><div><div class="label">Flight recorder · This PC</div><h2 id="cleanupTitle">Manage flights</h2></div>
+    <button class="icon close" aria-label="Close manage flights"></button></header>
+  <p class="pcNote">Select recordings to permanently remove. Active recordings, Downlink archives and files opened from other folders are excluded.</p>
+  <div id="cleanupList"></div>
+  <p id="cleanupStatus" role="status"></p>
+  <div class="auxFoot">
+    <button class="plain danger" id="removeAll">Delete all flights</button>
+    <button class="primary" id="removeSelected" disabled>Delete selected</button>
+  </div>
+</dialog>
+<dialog class="pcDialog auxPanel" id="confirmCleanup" aria-labelledby="removalTitle">
+  <header><h2 id="removalTitle">Delete flights?</h2></header>
+  <p id="removalDetail"></p>
+  <p class="pcNote">This permanently removes the recordings and their bookmarks from this PC. Your settings, paired devices and journal will stay intact. This cannot be undone.</p>
+  <div class="auxFoot"><button class="plain" id="keepFlights" autofocus>Cancel</button><button class="primary danger" id="confirmRemove">Delete permanently</button></div>
+</dialog>

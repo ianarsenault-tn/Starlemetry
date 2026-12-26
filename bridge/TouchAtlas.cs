@@ -6,13 +6,15 @@ using System.Text.Json;
 // a catalog ID. It cannot request a path, a fleet model or an SDK frame.
 sealed class TouchAtlas(IReadOnlyDictionary<string,string> files)
 {
-    private sealed record DirectoryIndex(string?[] Files,string[] Names);
+    private sealed record DirectoryIndex(string?[] Files,string[] Names,string[] Destinations);
     private static Stream Resource(string name)=>Assembly.GetExecutingAssembly().GetManifestResourceStream(name)!;
     private static DirectoryIndex Load(){
         using var stream=Resource("touch-index.json");
         return JsonSerializer.Deserialize<DirectoryIndex>(stream,JsonSerializerOptions.Web)!;
     }
     private static readonly DirectoryIndex index=Load();
+    private static readonly HashSet<string> destinations=new(index.Destinations,StringComparer.Ordinal);
+    public static bool IsDestination(string id)=>destinations.Contains(id);
     private static readonly HashSet<string> names=new(index.Names,StringComparer.OrdinalIgnoreCase);
     private readonly SemaphoreSlim loading=new(1);
     private static string? Name(JsonElement node){
@@ -28,9 +30,12 @@ sealed class TouchAtlas(IReadOnlyDictionary<string,string> files)
         var here=root.TryGetProperty("places",out var p) && p.ValueKind==JsonValueKind.Array
             ?p.EnumerateArray().Select(Name).OfType<string>().Take(16).ToArray():[];
         if(root.TryGetProperty("qt",out var q) && q.ValueKind==JsonValueKind.Object &&
-            q.TryGetProperty("state",out var mode) && mode.GetInt32() is 3 or 4 &&
-            q.TryGetProperty("dest",out var dest) && Name(dest) is {} name)
+            q.TryGetProperty("state",out var mode) && mode.GetInt32() is 3 or 4){
+            // Unknown names may contain private text. The phase and instruments
+            // are still useful to the mobile cockpit without a destination.
+            var name=q.TryGetProperty("dest",out var dest)?Name(dest):null;
             return new {here,jump=new {name,state=mode.GetInt32(),eta=q.GetProperty("eta").Clone(),meters=q.GetProperty("meters").Clone()}};
+        }
         return new {here};
     }
     public async Task<IResult> Model(HttpContext ctx){

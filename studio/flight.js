@@ -99,7 +99,25 @@ function descentWindow(){
   }
   return {sample,clear};
 }
-function hasAlert(value){return value>=3&&value<=6;}
+function hasAlert(value){return Number.isInteger(value)&&value>=3&&value<=6;}
+// SDK 5.0.4 distinguishes flashing and steady annunciators within a severity.
+// A steady indication never outranks a flashing one just because its enum is larger.
+const flightWarnings=[
+  ['missile','Incoming missile'],['proximity','Proximity alert'],['hit','Projectile hit'],
+  ['plant','Power warning'],['engines','Thruster warning'],['shields','Shield warning'],
+  ['cooling','Cooling warning'],['drive','Drive warning'],['weapons','Weapon warning'],['sensors','Sensor warning']
+].map(([id,text],i)=>({id,text,threat:i<3}));
+function vehicleWarning(alerts,showMinor=true){
+  if(!alerts)return null;
+  let lower=null;
+  for(const item of flightWarnings){
+    const value=alerts[item.id];
+    if(!hasAlert(value))continue;
+    if(item.id==='missile'||value>=5)return {...item,level:'danger'};
+    if(!lower&&(item.threat||showMinor))lower=item;
+  }
+  return lower?{...lower,level:'caution'}:null;
+}
 
 // Run at input time, before rendering. Replay indexing goes through the same
 // history, so seeks and playback speed cannot change an estimate.
@@ -195,6 +213,15 @@ function conditionWindow(){
     return {shield:change('shield'),health:change('health'),faces};
   }
   return {sample,clear};
+}
+// A filter suggestion, never a claim that the active loadout can extract ore.
+function miningEquipment(s){
+  if(s?.status!=='online'||s.game!==3||!s.seated)return '';
+  const id=(s.shipClass+' '+s.ship).toLowerCase().replaceAll('_',' ');
+  const mining=operatorActivity(s)==='mining';
+  if(s.vehicleType===1&&(mining||/\b(prospector|mole|golem)\b/.test(id)))return 'Ship';
+  if([2,3].includes(s.vehicleType)&&(mining||/\b(roc|atls geo)\b/.test(id)))return 'Vehicle';
+  return '';
 }
 function operatorActivity(s){
   const mode=s.operatorMode??s.systems?.seat;
@@ -338,4 +365,4 @@ function flightDirector(index){
   return {step,reset};
 }
 const operationNames={drive:'Ground vehicle',gravlev:'Gravlev',mining:'Mining',salvage:'Salvage'};
-if(typeof module!=='undefined')module.exports={normalize,directory,flightDirector,radarOf,descentWindow,instrumentRates,missionTimes,weakestShield,conditionWindow};
+if(typeof module!=='undefined')module.exports={vehicleWarning,normalize,directory,flightDirector,radarOf,descentWindow,instrumentRates,missionTimes,weakestShield,conditionWindow};

@@ -27,11 +27,11 @@ function hostMfdLink(read,report){
     function ready(channel){
       failures=0;report('connected');
       channel.onmessage=async event=>{
-        if(active!==link||typeof event.data!=='string'||event.data.length>16384||pending>=8){channel.close();return}
+        if(active!==link||typeof event.data!=='string'||event.data.length>49152||pending>=8){channel.close();return}
         pending++;
         try{
           const {id,op,body,ticket,device}=JSON.parse(event.data);
-          if(!Number.isSafeInteger(id)||!['pair','resume','mfd','save','vehicle','navigation','map/model','hull','actions/catalog',
+          if((op!=='workspace/save'&&event.data.length>16384)||!Number.isSafeInteger(id)||!['pair','resume','mfd','save','workspace/read','workspace/save','vehicle','navigation','plan','plan/save','map/model','hull','actions/catalog',
               'actions/list','actions/lock','actions/trigger'].includes(op))throw Error();
           if(token?ticket!==token:!['pair','resume'].includes(op))throw Error();
           const reply=await request(op,body,ticket,device);

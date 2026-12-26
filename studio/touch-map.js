@@ -59,7 +59,7 @@ async function binary(file,signal){
   chain=load.catch(()=>{});
   return load;
 }
-const map=setupNavigation({trigger:null,thumbnailUrl,onClose(){
+const map=setupNavigation({trigger:null,thumbnailUrl,planRequest:plans?request:null,onClose(){
   cancelAnimationFrame(animation);
   canvas.remove();canvas.width=canvas.height=1;
   recent=lastDecision=null;
@@ -70,7 +70,7 @@ const close=dialog.querySelector('.close');
 close.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg>';
 close.onclick=()=>dialog.close();
 dialog.querySelector('.mapHint').textContent='Drag to rotate · Pinch to zoom';
-dialog.querySelector('#mapWaypoint small').textContent='Device waypoint';
+if(!plans)dialog.querySelector('#mapWaypoint small').textContent='Device waypoint';
 // Keep the globe prominent in portrait. Typing reveals the directory, while
 // selecting a location returns the space to the map and dismisses the keyboard.
 const find=dialog.querySelector('.mapFind'),browse=document.createElement('button');
@@ -101,12 +101,68 @@ function draw(t){
 }
 function observe(frame){
   const route=frame.route,jump=route?.jump;
-  recent={status:frame.status,game:frame.game,qt:jump?{...jump,dest:{name:jump.name}}:null};
+  recent={status:frame.status,game:frame.game,seated:frame.seated,vehicleType:frame.vehicleType,
+    shipClass:frame.shipClass,ship:frame.ship,operatorMode:frame.systems?.seat,qt:jump?{...jump,dest:{name:jump.name}}:null};
   const at=index.locate(route?.here.map(name=>({name})));
   lastDecision=jump?{at,...index.destination(recent.qt.dest,at.system),
     mode:jump.state===3?'align':'quantum',target:jump.name}:{at};
 }
-return {observe,open(frame){
+// Only the visible page owns the canvas. Switching views or destinations
+// cancels a pending decode, releases its GPU objects and stops animation.
+async function preview(frame,host,signal){
+  if(!engine||map.active||signal.aborted)return;
+  const route=frame.route,at=index.locate(route.here.map(name=>({name})));
+  const e=index.destination({name:route.jump.name},at.system).model;
+  if(!e)return;
+  clearTimeout(releaseTimer);
+  let object,raf,observer,last=0,tick=0;
+  function stop(){
+    cancelAnimationFrame(raf);observer?.disconnect();
+    if(object){engine.dispose(object);object=null}
+    if(canvas.parentNode===host){
+      canvas.remove();canvas.width=canvas.height=1;
+      host.removeAttribute('data-model');
+    }
+    if(!map.active){clearTimeout(releaseTimer);releaseTimer=setTimeout(clearCache,60000)}
+  }
+  signal.addEventListener('abort',stop,{once:true});
+  const profile=sceneProfile(e);
+  function render(now,resize=false){
+    if(signal.aborted||map.active||!object)return;
+    const moving=flightFx.moving&&!document.hidden;
+    if(moving)raf=requestAnimationFrame(render);
+    if(!resize&&now-last<1000/quality.fps-1)return;
+    if(moving&&last)tick+=Math.min(.09,(now-last)/1000);
+    last=now;
+    const w=canvas.width,h=canvas.height;
+    engine.draw(object,{k:e.style?20:e.kind.endsWith('giant')?1:e.number<4?e.number:4,
+      haze:e.haze,angle:(profile.yaw??e.art.yaw??.51)+tick*.037,
+      tilt:profile.tilt??e.art.tilt??(e.style==='hub'?-.57:-.19),
+      pitch:profile.pitch??e.art.pitch??(e.style?.49:-.17),
+      radius:Math.min(w/h,1)*.43,cx:.5,cy:.5,zoom:1,
+      light:profile.sun??e.art.sun??(e.style?.61:.47),shift:.05+tick*.012,
+      atmosphere:e.atmosphere,clouds:e.cloudLayer&&clouds?1:0,
+      time:tick,detail:quality.detail,terrain:profile.terrain??0,nebula:!!e.style});
+    if(!host.dataset.model)host.dataset.model=e.name;
+  }
+  try{
+    const bytes=await binary(e.file,signal);
+    signal.throwIfAborted();
+    object=await engine.readModel(bytes,signal);
+    if(signal.aborted||map.active){stop();return}
+    canvas.setAttribute('aria-hidden','true');canvas.tabIndex=-1;host.prepend(canvas);
+    observer=new ResizeObserver(()=>{
+      const w=host.clientWidth,h=host.clientHeight;
+      if(!w||!h||signal.aborted)return;
+      const scale=Math.min(devicePixelRatio||1,quality.scale,Math.sqrt(quality.pixels/(w*h)));
+      canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+      cancelAnimationFrame(raf);render(performance.now(),true);
+    });
+    observer.observe(host);
+    return e.name;
+  }catch(error){stop();throw error}
+}
+return {observe,preview,open(frame){
   if(map.active)return;
   clearTimeout(releaseTimer);
   observe(frame);

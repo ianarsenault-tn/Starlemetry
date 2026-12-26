@@ -27,11 +27,26 @@
     </div>
     <div id="mapStage">
       <canvas id="mapOverlay" tabindex="0" aria-label="3D map. Drag to rotate, scroll or pinch to zoom. Arrow keys rotate, plus and minus zoom. Use the locations list to select by keyboard."></canvas>
-      <div id="mapNotice" role="status"></div>
-      <button id="mapPois" role="switch" aria-label="All POIs" aria-checked="true" aria-describedby="mapCoverage" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span>All POIs<small id="mapCoverage"></small></span><i aria-hidden="true"></i>
+      <button id="planOpen" hidden aria-label="Flight plan and saved places" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></svg>
+        <span>Plan</span><b id="planCount" hidden></b>
       </button>
+      <button id="mineOpen" aria-label="Mining reference" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l5-5h8l5 5-9 13L3 8Zm0 0h18M8 3l4 18 4-18"/></svg>
+        <span id="mineLabel">Mining</span>
+      </button>
+      <div id="mapNotice" role="status"></div>
+      <div id="planNotice" role="status" hidden></div>
+      <div id="mapLayers" hidden>
+        <button id="mapPois" role="switch" aria-label="All POIs" aria-checked="true" aria-describedby="mapCoverage" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>All POIs<small id="mapCoverage"></small></span><i aria-hidden="true"></i>
+        </button>
+        <button id="mapMineables" role="switch" aria-label="Mineables" aria-checked="false" aria-describedby="mapMineCount" aria-controls="mapMinerals">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l5-5h8l5 5-9 13L3 8Zm0 0h18M8 3l4 18 4-18"/></svg>
+          <span>Mineables<small id="mapMineCount"></small></span><i aria-hidden="true"></i>
+        </button>
+      </div>
       <div class="mapTools">
         <button id="mapPlus" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
         <button id="mapMinus" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
@@ -40,8 +55,12 @@
       <div class="mapHint">Drag to rotate <i></i> Scroll to zoom</div>
       <div class="mapScale">Schematic · Not to scale</div>
     </div>
+    <div id="mapMinerals" aria-live="polite" aria-atomic="true" hidden></div>
     <div class="mapSelection">
       <div><span id="mapKind"></span><h3 id="mapTitle"></h3><p id="mapInfo" hidden></p></div>
+      <button id="mapJournal" hidden aria-haspopup="dialog" title="Exploration journal" aria-label="Exploration journal">
+        <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 3v18M11 8h5m-5 4h4"/></svg><span>Journal</span>
+      </button>
       <button id="mapPin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 21V3m0 1c6-5 7 5 15 0v10c-8 5-9-5-15 0"/></svg><span id="mapPinText">Set waypoint</span></button>
     </div>
     <div class="mapRoute">
@@ -62,4 +81,65 @@
       </div>
     </div>
   </section>
+  <dialog id="mineDialog" aria-labelledby="mineHeading" aria-describedby="mineEvidence">
+    <div class="mineHead">
+      <h2 id="mineHeading">Mining reference</h2>
+      <button id="mineClose" aria-label="Close mining reference" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="mineFilters">
+      <input id="mineSearch" type="search" placeholder="Material or area" aria-label="Find material or area" maxlength="64" autocomplete="off" autocorrect="off" spellcheck="false">
+      <select id="mineGear" aria-label="Mining equipment">
+        <option value="">All mining equipment</option>
+        <option value="Ship">Mining ship · Prospector, MOLE</option>
+        <option value="Vehicle">Ground vehicle · ROC, ROC-DS</option>
+        <option value="Hand">Hand tool · Multi-Tool</option>
+      </select>
+      <select id="mineRegion" aria-label="Environment">
+        <option value="">All areas</option><option value="World">Worlds</option><option value="Belt">Belts</option>
+      </select>
+      <select id="mineSystem" aria-label="Star system">
+        <option value="">All systems</option><option>Stanton</option><option>Pyro</option><option>Nyx</option>
+      </select>
+      <div id="mineSummary"><span role="status" id="mineCount"></span><button id="mineSuggest" hidden></button><button id="mineReset">Reset filters</button></div>
+    </div>
+    <div id="mineList" aria-label="Matching areas" role="region" tabindex="0"></div>
+    <div class="mineFoot">
+      <p id="mineEvidence">SCMINER · Alpha 5.0 · Selected area reports only. Scan in game to find deposits.</p>
+      <div><button id="mineOff" hidden>Clear layer</button><button id="mineShow">Show on map</button></div>
+    </div>
+  </dialog>
+  <dialog id="routeShare" aria-labelledby="shareHeading">
+    <div class="planHead"><h2 id="shareHeading">Share route</h2>
+      <button id="shareClose" aria-label="Close route sharing"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="shareInner">
+      <p>Send the stops in your flight plan. No tracking, bookmarks or pilot details.</p>
+      <div class="shareRow"><button id="shareCopy">Copy route</button><button id="shareSend" hidden>Share…</button></div>
+      <textarea readonly id="shareCode" hidden rows="2" aria-label="Your route code"></textarea>
+      <label for="routeInput">Import a route</label>
+      <textarea id="routeInput" maxlength="4096" rows="3" placeholder="Paste a Starlemetry route code" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+      <ol id="routePreview"></ol>
+      <p id="routeResult" role="status"></p>
+      <button id="routeAccept" disabled>Use this route</button>
+    </div>
+  </dialog>
+  <dialog id="planDialog" aria-labelledby="planHeading">
+    <div class="planHead">
+      <h2 id="planHeading">Flight plan</h2>
+      <button id="planShare" aria-haspopup="dialog">Share route</button>
+      <button id="planClose" aria-label="Close flight plan" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="planPick">
+      <small id="planContext"></small><strong id="planPick"></strong>
+      <div id="planActions">
+        <button id="planSave"></button><button id="planAppend"></button>
+      </div>
+    </div>
+    <div class="planTabs">
+      <button id="planRoute">Route</button><button id="planSaved">Saved</button><button id="planFavorites">Favorites</button>
+    </div>
+    <div id="planList" aria-label="Destinations"></div>
+    <div class="planFoot"><span id="planStatus" role="status"></span><button id="planRetry" hidden>Refresh</button></div>
+  </dialog>
 </dialog>

@@ -8,8 +8,10 @@ function combatSwitch(sys,id){
     fault:alarm>=5?'Major':alarm>=3?'Minor':alarm===2?'Offline':''};
 }
 function combatWarnings(sys){
-  return [['missile','Incoming missile'],['hit','Projectile hit'],['proximity','Proximity']]
-    .filter(([id])=>sys?.alerts?.[id]>=3).map(([,name])=>name);
+  const live=flightWarnings.filter(item=>item.threat&&hasAlert(sys?.alerts?.[item.id]));
+  const top=vehicleWarning(sys?.alerts,false);
+  if(top?.threat)live.sort((a,b)=>Number(b.id===top.id)-Number(a.id===top.id));
+  return live.map(item=>item.id==='proximity'?'Proximity':item.text);
 }
 function combatPct(n){return Number.isFinite(n)?Math.round(n*100)+'%':'—'}
 function combatReady(w){return Number.isFinite(w?.ready)&&Number.isFinite(w.total)?w.ready+' / '+w.total:'—'}

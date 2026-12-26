@@ -1,5 +1,5 @@
 """Check every asset, then run a sample extraction with no game or shared runtime."""
-import hashlib, json, os, subprocess, tempfile, zipfile
+import hashlib, json, os, re, subprocess, tempfile, zipfile
 from pathlib import Path
 import argparse, time
 from contextlib import contextmanager
@@ -8,12 +8,12 @@ from integration import ROOT, PROOF, CHROME, VERSION, bridge_url
 
 DEFAULT_ARCHIVE=ROOT/'dist'/VERSION/'Starlemetry-Windows-x64.zip'
 prefix='Starlemetry/Resources/'
-def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False):
+def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False,version=VERSION):
     with archive.open('rb') as f:
         digest=hashlib.file_digest(f,'sha256').hexdigest()
     if digest!=archive.with_suffix('.zip.sha256').read_text().split()[0]:
         raise ValueError('Archive checksum mismatch')
-    print(f'Checking against Starlemetry {VERSION} | {archive} | SHA-256 {digest}',flush=True)
+    print(f'Checking against Starlemetry {version} | {archive} | SHA-256 {digest}',flush=True)
     expected={prefix+name:sha for sha,name in (row.split('  ',1) for row in
         (ROOT/'tools/assets.sha256').read_text('utf8').splitlines())}
     ref=json.loads((ROOT/'studio/ship-references.json').read_text('utf8'))
@@ -28,13 +28,15 @@ def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False):
         assert prefix+'Station-review.html' not in z.namelist()
         for file in (prefix+'Starlemetry.html','Starlemetry/START HERE.html'):
             raw=z.read(file)
-            marker=(f'<title>Starlemetry {VERSION} ' if file.startswith(prefix) else
-                    f'<meta name="starlemetry-version" content="{VERSION}">')
-            if marker.encode() not in raw:raise ValueError(f'Expected version {VERSION} in {file}')
+            marker=(f'<title>Starlemetry {version} ' if file.startswith(prefix) else
+                    f'<meta name="starlemetry-version" content="{version}">')
+            if marker.encode() not in raw:raise ValueError(f'Expected version {version} in {file}')
             if full and file.startswith(prefix) and raw!=(ROOT/'Starlemetry.html').read_bytes():
                 raise ValueError('Dashboard differs from the build used by the offline flight checks')
             content=raw.lower()
-            for obsolete in (b'compare models', b'station review', b'test flight', b'end test',
+            # Check the retired label without flagging "fastest flight" or "latest flight".
+            assert not re.search(rb'\btest flight',content),(file,'Test flight')
+            for obsolete in (b'compare models', b'station review', b'end test',
                              b'test this ship', b'test vehicle', b'next phase', b'rehearsalsample', b'advancedemo', b'mfpractice', b'actionpractice'):
                 assert obsolete not in content,(file,obsolete)
         scans=set(ref['classes'].values())-set(ref['sharedScans'])
@@ -46,7 +48,7 @@ def check_files(tmp,archive=DEFAULT_ARCHIVE,full=False):
         for n in z.namelist():
             assert n.startswith('Starlemetry/') and '..' not in Path(n).parts
             assert 'touch-keys/' not in n.lower()
-            assert not n.lower().endswith(('touch-device.bin','.ctm','.ndjson','instruments.json','display.json','action-pins.json','pilot.json','mfd.json','.tmp','.log','.env'))
+            assert not n.lower().endswith(('touch-device.bin','.ctm','.ndjson','instruments.json','display.json','action-pins.json','pilot.json','mfd.json','workspaces.json','flight-settings.json','companion.json','journal.json','updates.json','.tmp','.log','.env'))
             if n in expected:
                 with z.open(n) as model:
                     assert hashlib.file_digest(model,'sha256').hexdigest()==expected[n],n
@@ -118,7 +120,7 @@ def run(archive=DEFAULT_ARCHIVE,after=None):
                 help.wait_for_load_state()
                 expect(help.locator('h1')).to_have_count(3)
                 assert help.evaluate('[...document.images].every(i=>i.naturalWidth>0) && [...document.querySelectorAll("nav a")].every(a=>document.getElementById(a.hash.slice(1)))')
-                for label,anchor in [('First launch','first-launch'),('Connect','connect-to-star-citizen'),('Exit','close-starlemetry'),
+                for label,anchor in [('First launch','first-launch'),('Backup','back-up-and-restore-settings'),('Connect','connect-to-star-citizen'),('Exit','close-starlemetry'),
                                      ('Vehicle MFD','use-the-vehicle-mfd'),('Pair a device','pair-a-phone-or-tablet'),('RSI profile','load-an-rsi-profile')]:
                     help.locator('nav').get_by_text(label,exact=True).click()
                     expect(help.locator('#'+anchor)).to_be_in_viewport()

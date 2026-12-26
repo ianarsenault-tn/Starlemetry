@@ -3,6 +3,7 @@ import gzip
 import io
 import json
 import struct
+import subprocess
 import zipfile
 from pathlib import Path
 from PIL import Image
@@ -106,6 +107,18 @@ def build_index():
                       *e.get('facilities',[]),*(e.get('surface') or {}).get('sites',[])])
         if e.get('style'):
             names.update([e['name']+' Station',e['name'].removesuffix(' Station')])
+    # Build the write allowlist with exactly the same resolver and parent IDs as both displays.
+    logic = """
+    const fs=require('node:fs');
+    const entries=JSON.parse(fs.readFileSync(0,'utf8'));
+    const source=['flight','navigation'].map(n=>fs.readFileSync('studio/'+n+'.js','utf8')).join('\\n');
+    const all=eval(source+'\\nmapDirectory(entries,directory(entries)).all');
+    process.stdout.write(JSON.stringify(all.filter(n=>n.canPlan).map(n=>n.id)));
+    """
+    ids = json.loads(subprocess.run(['node','-e',logic],input=json.dumps(entries).encode(),
+                                   stdout=subprocess.PIPE,cwd=ROOT,check=True).stdout)
+    assert ids and len(set(ids))==len(ids) and all(len(x)<=96 for x in ids)
     (ROOT/'.build/touch-index.json').write_text(json.dumps(dict(
+        destinations=sorted(ids),
         names=sorted(names), files=['/'+e['file'] if e.get('style') else None for e in entries]
     )),encoding='utf8')

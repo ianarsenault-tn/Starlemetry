@@ -4,29 +4,44 @@
 
 A second-screen companion for Star Citizen on Windows. Track a jump, see how much shield you just lost and watch the landing instruments take over on approach. Save a layout for each ship or ground vehicle. Starlemetry loads it when you take the controls.
 
-**[Download Starlemetry 0.13.1 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v0.13.1/Starlemetry-Windows-x64.zip)** · [Release notes and checksum](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v0.13.1)
+**[Download Starlemetry 1.0 for Windows x64](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v1.0/Starlemetry-Setup-x64.exe)** · [Portable ZIP](https://github.com/ianarsenault-tn/Starlemetry/releases/download/v1.0/Starlemetry-Windows-x64.zip) · [Release notes and checksums](https://github.com/ianarsenault-tn/Starlemetry/releases/tag/v1.0)
 
-[Screenshot gallery](https://starlemetry.com/screenshots/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki) · [Install guide](docs/INSTALL.md) · [User guide](https://starlemetry.com/guide/) · [Features](docs/FEATURES.md)
+[Install guide](docs/INSTALL.md) · [User guide](https://starlemetry.com/guide/) · [Features](docs/FEATURES.md) · [Screenshots](https://starlemetry.com/screenshots/) · [Wiki](https://github.com/ianarsenault-tn/Starlemetry/wiki)
 
-## New in version 0.13.1
+![Simulated quantum travel to Wiley Flats on Wala in landscape Flight view](docs/screenshots/mobile-quantum.png)
 
-**Reconnect without starting over.** If the PC goes offline, the phone keeps the saved pairing and tries again. Reopen your bookmark to see [Try again or Forget this PC](docs/screenshots/paired-recovery.png). Controls lock on reconnect. Check the game before repeating an interrupted command.
+## What's new in 1.0
 
-**Load the Star Map faster.** The viewer and thumbnail directory load separately. Compressed station transfers were 30% smaller across 205 models in local tests. All 452 original models and 32 mobile globe animations are unchanged. The phone clears its compressed model cache after a minute with the map closed.
+- **Start with Windows setup.** Launch from Start and choose **Get started**. [Review future updates](docs/USER-GUIDE.md#software-updates) at startup. Choose when to download and restart.
+- **Use a phone in flight.** [Flight](docs/USER-GUIDE.md#navigate-on-a-phone-or-tablet) switches between cruise, landing and quantum. Lock a view, tune the warnings and keep the display awake on supported devices.
+- **Build a cockpit for each vehicle.** Arrange up to [six pages of controls](docs/USER-GUIDE.md#organize-control-pages). Share a layout file and review the actions before you import it.
+- **Plan a route.** Save favorites, find mining areas and [queue up to 12 stops](docs/USER-GUIDE.md#save-places-and-plan-a-trip) on either display.
+- **Review your flight.** Press **Shift+B** during a recording. Use [Flight debrief](docs/USER-GUIDE.md#bookmark-and-review-a-flight) in replay to revisit the bookmark or a touchdown.
 
-[Read the patch notes](https://starlemetry.com/patch-notes/) · [Update an existing installation](https://starlemetry.com/guide/#update-or-uninstall) · [Reconnect your phone](https://starlemetry.com/guide/#pair)
+| Precision landing | Your flight plan | Control pages |
+| --- | --- | --- |
+| ![Mobile landing instruments](docs/screenshots/mobile-landing.png) | ![Saved destinations on the paired map](docs/screenshots/mobile-plan.png) | ![Organize MFD controls](docs/screenshots/control-pages.png) |
+
+### Upgrading from 0.13.1
+
+Save your flight and exit. Run **Starlemetry-Setup-x64.exe** under the same Windows account. Open Starlemetry from Start and reload the paired display in its original browser. Keep its site data and check your saved flights and layouts before retiring the old folder. To stay portable, extract the ZIP into a new folder. Controls reconnect locked. The patch download is for the in-app updater.
+
+[Read the patch notes](https://starlemetry.com/patch-notes/) · [Reconnect your phone](https://starlemetry.com/guide/#pair) · [Back up and restore settings](docs/USER-GUIDE.md#back-up-and-restore-settings)
 
 ## Mobile Star Map and controls
 
-**Take the Star Map into the cockpit.** Tap **Star map** on a paired phone or tablet to explore Stanton, Pyro and Nyx. Drag to orbit, pinch to zoom or search for a destination. Try **Wiley Flats** on Wala to read the site notes and set a waypoint for this session. The pin stays on that display and leaves the PC waypoint and in-game route unchanged.
+**Take the Star Map into the cockpit.** Tap **Star map** on a paired phone or tablet to explore Stanton, Pyro and Nyx. Drag to orbit, pinch to zoom or search for a destination. Try **Wiley Flats** on Wala to read the site notes and set a personal waypoint. Choose your actual route in Star Citizen.
 
 | Find a surface site | Inspect a station | Enable controls |
 | --- | --- | --- |
 | ![Wiley Flats selected on Wala on a phone](docs/screenshots/mobile-map.jpg) | ![Port Tressler in the mobile Star Map](docs/screenshots/mobile-station.jpg) | ![Steps to enable live controls from View only](docs/screenshots/mobile-help.jpg) |
 
+- **Share a route.** Open **Star map → Plan → Share route** to copy the stops. Other players can paste the code and preview the route before loading it. Journal notes stay on your PC. [View route preview](docs/screenshots/route-preview.png)
+- **Check readiness.** Open **Flight settings → Flight assistant** to review telemetry and phone access, enable voice warnings or automatic recording, or hide personal information while streaming.
+- **Review saved flights.** Press **L** to compare up to six flights, delete selected recordings or clear all saved Starlemetry flights after confirmation. [View flight management](docs/screenshots/manage-flights.png)
 - **Switch views in one tap.** Go straight from Combat to the map, the MFD or the larger Flight gauges. The PC also has a Deck shortcut. Use the chevron to collapse the bar.
 - **Change permissions without pairing again.** Tap **View only** for help. On the PC, use **Flight settings → Sharing on → Allow game controls**. To send commands, enable **Game Telemetry Actions** in Star Citizen and choose **Unlock live** on the MFD or Combat panel. Turning permission off locks the device immediately.
-- **Already paired through Starlemetry.com?** Run 0.13.1, keep the PC dashboard tab open and reload [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. Keep your saved site data. The map works in View only.
+- **Already paired through Starlemetry.com?** Run 1.0, keep the PC dashboard tab open and reload [mfd.starlemetry.com](https://mfd.starlemetry.com/) in the same browser. Keep your saved site data. The map works in View only.
 
 [Mobile navigation](docs/USER-GUIDE.md#navigate-on-a-phone-or-tablet) · [Control permissions](docs/USER-GUIDE.md#enable-or-disable-phone-controls) · [Patch notes](https://starlemetry.com/patch-notes/)
 
@@ -58,11 +73,15 @@ Press **C** for [Combat & power](docs/USER-GUIDE.md#combat-and-power). Check whi
 | **Flight settings** | **Day and night brightness** |
 | ![Landing and instrument preferences](docs/screenshots/settings.jpg) | ![Brightness, motion and rendering options](docs/screenshots/display-settings.jpg) |
 
-[Read the 0.13.1 patch notes](https://starlemetry.com/patch-notes/) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
+[Read the 1.0 patch notes](https://starlemetry.com/patch-notes/) · [See the controls on a phone](docs/screenshots/combat-power-phone.jpg)
 
 ## Record and replay a flight
 
 Choose **Record** in the dashboard header or press **Shift+R** with Starlemetry focused. Choose **Stop & save** when finished. Open **Saved flights** with the play icon or **L** and select **Replay**. If still connected, **Disconnect & replay** ends live telemetry first. The player supports pause, scrubbing, speed changes and event jumps.
+
+![Review recorded flight highlights and bookmarks](docs/screenshots/flight-moments.png)
+
+**Bookmarks.** Mark a moment with **Shift+B** during recording. Open **Diagnostics → Flight debrief** in replay to revisit a bookmark or jump to the steepest touchdown, lowest shields, top speed outside quantum travel or peak load. Turn off minor system warnings independently on the PC and paired Flight display.
 
 ## Vehicle MFD and phone pairing
 
@@ -76,7 +95,7 @@ Press **V** to open the [Vehicle MFD](docs/USER-GUIDE.md#use-the-vehicle-mfd). C
 
 - **Pair a phone or tablet.** Choose **Flight settings → Pair device** on your PC. Keep Star Citizen on **Local Only**. On a trusted private network, [follow the pairing guide](docs/USER-GUIDE.md#pair-a-phone-or-tablet) to scan the QR code and enter the eight-digit code. The game passphrase stays on the PC.
 - **Safari on iPhone.** Choose **Starlemetry.com** and scan the private QR code. Safari opens [mfd.starlemetry.com](https://mfd.starlemetry.com/) with a trusted certificate. Keep the dashboard tab open and allow local network access if prompted. No extra app, account or certificate profile is needed. If you see a certificate warning on this domain, stop. For an older IP address bookmark, choose **Unpair** on the PC and pair once with the new option. Your layouts stay saved.
-- **Customize the buttons.** Choose **Edit layout** to assign actions, change labels, colors and hold times, or swap positions. Save one default or a layout for each vehicle class. Editing locks live controls.
+- **Customize the buttons.** Choose **Edit layout** to assign actions, change labels, colors and hold times, or swap positions. Save a default or a multi-page layout for each vehicle class. Editing locks live controls.
 - **Reconnect automatically.** Leave **Remember this device** checked and bookmark the MFD in the same browser. Use **Pause sharing** to temporarily stop access or **Unpair** to forget the device. Device sharing and game control permission are optional. After you enable controls and choose **Unlock live**, one tap can send a command immediately.
 - **Load a public RSI profile.** [Look up a handle](docs/USER-GUIDE.md#load-an-rsi-profile) to show the pilot on the PC MFD. The paired display and flight recorder receive no profile fields.
 
@@ -97,9 +116,10 @@ Press **M** to explore Stanton, Pyro and Nyx in 3D. Search for **Wiley Flats** t
 ![Stanton map with a simulated jump from microTech to Wiley Flats and a personal waypoint in Lorville](docs/screenshots/star-map.jpg)
 
 - **Follow your flight.** When connected, select **Follow** to see your current area and watch the map switch to your quantum destination. Time and distance appear when supplied by the game.
-- **Plan your next stop.** Set a personal waypoint in gold while the game’s target stays cyan. Your waypoint lasts for the browser tab and leaves your in-game route unchanged.
+- **Plan your next stop.** Set a personal waypoint in gold while the game’s target stays cyan. The PC saves the plan and shares it with your paired display. Advance stops manually and set the course in Star Citizen.
 - **Explore orbital markers and Lagrange points.** Select **Markers** for OM-1 through OM-6 or **Lagrange** for L1 through L5. Open any of the 27 indexed Lagrange stations from its point.
-- **Find a POI.** Browse 531 surface locations and 50 facilities across 41 stations. Toggle **All POIs** to show or hide 489 approximate surface pins. Select a location for details, including nearby landmarks where available.
+- **Find a POI.** Browse 531 surface locations and 60 facilities across 41 stations. Toggle **All POIs** to show or hide 489 approximate surface pins. Select a location for details, including nearby landmarks where available. Levski includes floor and service notes.
+- **Find mining areas.** In **Star map → Mining**, filter 22 materials by system, gear and environment. Select a world or explore a belt at system level. These offline [SCMINER](https://scminer.rocks/data/ore-by-location) references cover 30 areas. Scan in game to find deposits.
 
 The map uses the SDK’s named locations and schematic orbits. Reference points may be unavailable as jump targets. [Learn the map controls](docs/USER-GUIDE.md#navigate-with-the-star-map) or [read the patch notes](https://starlemetry.com/patch-notes/).
 
@@ -131,8 +151,10 @@ Browse **Fleet** to inspect spacecraft, ground vehicles and gravlevs. The [user 
 
 ## First flight
 
-1. On your Windows x64 gaming PC, download **Starlemetry-Windows-x64.zip** under **Assets**. Right-click the ZIP, select **Extract All** and open the extracted **Starlemetry** folder. Keep **Resources** beside **Starlemetry.exe**.
-2. Double-click **Starlemetry.exe**. Leave the launcher window open or minimized. The dashboard opens in your browser. If the tab is missing, use the full local address printed in the launcher.
+![Windows setup window with an optional desktop shortcut](docs/screenshots/windows-setup.png)
+
+1. Download **Starlemetry-Setup-x64.exe** and choose **Install**. Choose **Open Starlemetry**. The launcher opens your dashboard in a browser.
+2. Leave the launcher open or minimized. For help, choose **Get started**. If the tab is missing, use the full local address printed in the launcher.
 3. Move the tab to your second screen and press **F** for full screen.
 4. Follow the [illustrated telemetry setup](docs/INSTALL.md#connect-to-star-citizen). Choose **Connect**, enter the game telemetry passphrase and select **Connect locally**. Look for **Live** and check that **Diagnostics → Fresh frames** increases.
 5. Take the pilot seat and press **I** to view your layout. If this ship still uses the shared layout, choose **Save for this ship** to give it its own pins. Unpinned slots follow the current flight phase.
@@ -155,7 +177,7 @@ The launcher serves the dashboard on the gaming PC. Game controls start locked. 
 
 ## Project status
 
-Starlemetry targets Alpha 5.0.0 with the [official SDK sc-5.0.4](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4). A live Star Citizen flight confirmed on-foot telemetry, quantum travel and landing.
+Starlemetry targets Alpha 5.0.0 with the [official SDK sc-5.0.4](https://github.com/cig-oss/starcitizen-sdk/releases/tag/sc-5.0.4). Earlier in-game flights confirmed on-foot telemetry, quantum travel and landing. See the [release plan](docs/RELEASE-PLAN.md) for the separate simulator results for this build.
 
 The [build guide](docs/BUILD.md) explains how to restore the model library from a release, rebuild and run the tests. The [technical reference](REFERENCE.md) covers flight logic, estimates, diagnostics and storage. See [model credits and sources](SOURCES.md), [third-party notices](docs/NOTICE.md), [SDK terms](sdk/LICENSE) and [trademark guidance](sdk/TRADEMARKS.md).
 

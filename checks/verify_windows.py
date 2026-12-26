@@ -1,5 +1,5 @@
 """Check a trusted local Windows release and its staged phone bundle. Never contacts a live MFD."""
-import argparse, gzip, os, shutil, socket, subprocess, sys, time, urllib.request
+import argparse, gzip, hashlib, os, shutil, socket, subprocess, sys, time, urllib.request
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -31,8 +31,10 @@ def emulator(wrangler,folder,env):
                 time.sleep(.3)
             else:raise RuntimeError('Timed out waiting for local Wrangler')
             for pattern in ('atlas-*.js','thumbs-*.json'):
-                asset,=(ROOT/'pairing/public').glob(pattern)
-                verify_asset(local,origin,asset)
+                assets=sorted((ROOT/'pairing/public').glob(pattern))
+                require(assets,'Missing '+pattern)
+                for asset in assets:
+                    verify_asset(local,origin,asset)
             yield
         finally:
             if proc.poll() is None:
@@ -44,7 +46,9 @@ def verify_asset(local,origin,asset):
     with local.open(req,timeout=10) as r:
         data=r.read()
         assert 'immutable' in r.headers['Cache-Control'] and r.headers['Content-Encoding']=='gzip'
-        assert gzip.decompress(data)==asset.read_bytes()
+        body=gzip.decompress(data)
+        assert body==asset.read_bytes()
+        assert asset.stem.split('-')[-1]==hashlib.sha256(body).hexdigest()
         print('PASS emulator compressed',asset.suffix,len(data),'bytes from',asset.stat().st_size,flush=True)
 
 
@@ -66,7 +70,8 @@ def main():
     require(archive.is_file() and archive.with_suffix('.zip.sha256').is_file(),'Missing ZIP or checksum for '+str(archive))
     require(Path(CHROME).is_file(),'Set CHROME to a Chrome executable.')
     with sync_playwright() as pw:
-        require(Path(pw.chromium.executable_path).is_file(),'Run python -m playwright install chromium.')
+        for engine in (pw.chromium,pw.webkit):
+            require(Path(engine.executable_path).is_file(),'Run python -m playwright install chromium webkit.')
     require((ROOT/'checks/bin/Release/net10.0/win-x64/Simulator.exe').is_file(),'Build the Windows simulator first.')
     require((ROOT/'Starlemetry.html').is_file() and (ROOT/'Offline').is_dir(),'Build the dashboard and offline assets first.')
     require((ROOT/'pairing/public/app.js').is_file(),'Run python -B pairing/build.py first.')
@@ -78,12 +83,12 @@ def main():
         def check(*args):
             print('Checking',args[-1],flush=True)
             subprocess.run(args,cwd=ROOT,env=env,check=True)
-        for name in ['flight_modes.js','instrument_rates.js','operations.js','worker.mjs','mobile_recovery.mjs']:
+        for name in ['flight_modes.js','adaptive.cjs','workspaces.cjs','mining.cjs','moments.cjs','instrument_rates.js','operations.js','worker.mjs','mobile_recovery.mjs']:
             check('node','checks/'+name)
         check(*PY,'checks/mobile_catalog.py')
         with emulator(args.wrangler.resolve(),folder,env):
             check(*PY,'checks/direct_mfd.py')
-        for name in ['mfd','mfd_motion','operations','flight_deck']:
+        for name in ['mfd','mfd_motion','operations','flight_deck','workspaces','plan','display_access','settings_transfer','update_ui','recorder','rail','companion']:
             check(*PY,'checks/'+name+'.py')
     portable.run(archive,after=suite)
     print('PASS Starlemetry',VERSION,'isolated Windows release checks',flush=True)

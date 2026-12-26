@@ -1,0 +1,62 @@
+/* Secondary tools share the same touch targets and column rhythm. */
+.auxPanel{max-height:92dvh;overflow:auto;overscroll-behavior:contain;--edge:#254359;--soft:#a8c4da;color-scheme:dark}
+.auxPanel h3,.auxPanel header,.auxFoot,.auxPanel label,.libraryActions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.auxPanel h3,#journalPlace{font-size:18px;font-weight:600;color:var(--paper);margin:19px 0 8px}
+.auxPanel h3 .plain{padding:0}
+.auxPanel fieldset{margin:0;padding:0;border:none;min-width:0}
+.auxPanel label{min-height:48px;font:500 15px/1.35 'Segoe UI',sans-serif;border-bottom:1px solid #223e55;cursor:pointer}
+.auxPanel input[type=checkbox]{width:21px;height:21px;flex:none;accent-color:var(--cyan);margin:0;cursor:pointer}
+.auxPanel :is(select,textarea,input[type=search]){border:1px solid #365670;background:#051322;color:inherit;font:16px/1.45 'Segoe UI',sans-serif;border-radius:7px;padding:10px;min-height:42px}
+.auxPanel :is(textarea,input[type=search]){width:100%;resize:vertical}
+.auxPanel [role=status],#noteLength{font-size:14px;color:var(--cyan);min-height:20px}
+.auxPanel [role=status]:empty{display:none}
+.auxPanel :is(button,input,textarea,select):focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.auxPanel button:disabled{opacity:.5;cursor:default}
+.assistGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.assistGrid button{display:grid;justify-items:start;gap:6px;text-align:left;color:var(--paper);background:#0b2235;border:1px solid var(--edge);padding:12px 14px;border-radius:9px;font-size:16px}
+.assistGrid button:hover{background:#12354a;border-color:#3ebada}
+.assistGrid button span{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.assistGrid button b{font-weight:550}
+.assistGrid [data-status=ok] b{color:#7ae5c8}
+.auxFoot{margin-top:14px;flex-wrap:wrap}
+.auxFoot .primary{margin-left:auto}
+#noteList,#cleanupList,#historyChoices{max-height:36dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 8px 0 2px;margin-top:12px}
+#noteList button{display:grid;text-align:left;gap:4px;padding:12px 0;width:100%;justify-content:stretch;border-bottom:1px solid var(--edge);white-space:normal}
+#noteList small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#noteList b{color:var(--paper);font-weight:550}
+#noteList button:hover b{color:var(--cyan)}
+#historyPanel{width:min(94vw,850px)}
+#historyTable{overflow:auto;scrollbar-width:thin}
+#historyTable table{border-collapse:collapse;font-size:15px;width:100%;font-variant-numeric:tabular-nums}
+#historyTable :is(td,th){padding:11px 9px;text-align:right;border-bottom:1px solid var(--edge)}
+#historyTable th{font-weight:500;color:var(--soft);min-width:76px}
+#historyTable :is(th,td):first-child{min-width:152px;text-align:left;padding-left:0}
+#cleanupList small{display:block;margin:3px 0}
+#cleanupList label{padding-block:7px}
+.auxPanel .plain.danger{color:#ffab94}
+.auxPanel .primary.danger{background:#ffad96;color:#35140e}
+.libraryActions{justify-content:flex-start;flex-wrap:wrap;gap:0 18px}
+.libraryActions .plain{min-height:42px;color:var(--cyan)}
+#starMap #mapJournal{gap:6px;color:#9fdeee;min-height:42px;min-width:42px;margin-left:auto;border:1px solid #345971;border-radius:7px;padding:0 11px;font:600 15px 'Segoe UI',sans-serif}
+#starMap #mapJournal:hover{background:#0b3548}
+#mapJournal+#mapPin{margin-left:0}
+@media(max-width:1050px){#mapJournal span{display:none}#starMap #mapJournal{padding:0}}
+@media(max-width:480px){.auxPanel .assistGrid{gap:7px}.assistGrid button{padding:10px;font-size:14px}.assistGrid label{font-size:14px;gap:4px}.auxPanel .auxFoot{gap:5px}.auxPanel .primary{padding-inline:11px}}
+/* Keep sensitive text and models masked even during first paint and replay. */
+body.streamer :is(.pilotPortrait,#mfPilot,#pilotSettings,#missionLine,#local,#system,#sceneNote,#references,#meterPlace,#meterTarget,#meterMatch,#meterId,#eventLog,#sampleDetails,#unmatchedOnly,#meterAlert,#touchHistory,#flightMoments,#jumpEvent,#ship,#portraitPreview,#openPilot,#openTouch,#quickPair,#guidePair,#pilotSummary,#touchSummary,#workLocation,#missionData,#readingMission),
+body.streamer:not([data-mode=atlas]) :is(#space,#sceneFX,#title){visibility:hidden!important}
+body.streamer:not([data-mode=atlas]) #title{position:relative}
+body.streamer:not([data-mode=atlas]) #title::before{content:'Private flight';position:absolute;inset:0;visibility:visible;font-size:clamp(30px,4.9vw,88px);white-space:nowrap}
+body.streamer .viewBar [data-screen=map]{opacity:.45;cursor:not-allowed}
+
+#assistOptions input[type=checkbox]{appearance:none;position:relative;border-radius:16px;border:1px solid #35576c;width:40px;height:24px;background:#203c51}
+#assistOptions input[type=checkbox]::before{content:"";position:absolute;inset:3px auto auto 3px;width:16px;height:16px;border-radius:50%;background:#bdd5e6}
+#assistOptions input:checked{background:var(--cyan);border-color:transparent}
+#assistOptions input:checked::before{background:#032438;transform:translateX(16px)}
+@media(prefers-reduced-motion:no-preference){#assistOptions input::before{transition:transform .16s}}
+#assistOptions .assistGrid{column-gap:24px;row-gap:0}
+@media(max-width:530px){#assistOptions .assistGrid{grid-template-columns:minmax(0,1fr)}}
+body.streamer :is([data-metric=objective],[data-metric=title],[data-key=title],[data-key=objective],#flightTicks,#touchPanel){visibility:hidden!important}
+body.streamer [data-screen=map]{pointer-events:none}
+body.streamer #openAssist{border-color:#317b92}
+body.streamer #openAssist #assistSummary{color:var(--cyan)}

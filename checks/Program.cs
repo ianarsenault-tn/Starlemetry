@@ -122,9 +122,9 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
             vehicle.Doors=new(){OpenState=(VehicleDoorState.Types.DoorOpenState)2,LockState=(VehicleDoorState.Types.DoorLockState)1};
             i.Speed=5;i.ClearQuantumFuel();s.IsLanded=true;
             if(phase=="salvage")vehicle.Flight=null;
-        }else if(phase is "parked" or "defense" or "bubble" or "split" or "missile"){
+        }else if(phase is "parked" or "illuminated" or "defense" or "bubble" or "split" or "missile"){
             var vehicle=frame.Vehicle.State;
-            if(phase=="defense"){vehicle.ClassName="ANVL_Carrack";vehicle.Name="Anvil Carrack";}
+            if(phase is "defense" or "illuminated"){vehicle.ClassName="ANVL_Carrack";vehicle.Name="Anvil Carrack";}
             if(phase=="missile"){vehicle.ClassName="RSI_Aurora_MR";vehicle.Name="RSI Aurora Mk I MR";}
             vehicle.Shields=new(){Level=.72f};vehicle.Health=.89f;
             if(phase=="bubble")vehicle.Shields.Faces.Add(.72f);
@@ -148,11 +148,21 @@ sealed class Fixture:GameTelemetryService.GameTelemetryServiceBase {
             }
             frame.Weapons.Countermeasures.Add(new Countermeasures{Type=(Countermeasures.Types.CountermeasureType)1,Amount=10});
             frame.Weapons.Countermeasures.Add(new Countermeasures{Type=(Countermeasures.Types.CountermeasureType)1,Amount=6});
+            if(phase=="illuminated"){
+                vehicle.LightsEnabled=true;
+                s.Gear=(VehicleComponentDeploymentState)3;
+                i.Speed=12;
+            }
             if(phase=="parked"){s.IsLanded=true;s.Gear=(VehicleComponentDeploymentState)3;i.Speed=0;}
+        }else if(phase=="minor"){
+            frame.Vehicle.State.Annunciators=new(){Cool=(VehicleAnnunciator.Types.AnnunciatorState)4};
         }else if(phase=="no-instruments"){
             frame.Vehicle.State.Flight.Instruments=null;
             s.Gear=(VehicleComponentDeploymentState)3;
-        }else if(phase is "gear" or "descent" or "landed" or "climb" or "low"){
+        }else if(phase is "gear" or "descent" or "landed" or "climb" or "low" or "incoming"){
+            if(phase=="incoming")frame.Vehicle.State.Annunciators=new(){
+                Misl=(VehicleAnnunciator.Types.AnnunciatorState)3,
+                Wpn=(VehicleAnnunciator.Types.AnnunciatorState)6};
             if(phase!="gear"){i.Altitude=450;i.RadarAltitude=phase=="landed"?0:phase=="climb"?2700:126;i.AtmosphericDensity=.84f;}
             i.VerticalSpeedIndicator=phase=="landed"?0:phase=="climb"?42:-6.5f;
             i.Speed=phase=="landed"?0:46;s.IsLanded=phase=="landed";
