@@ -1,0 +1,34 @@
+{
+  "title": "Starlemetry 1.0.2 — A quieter Windows launch and clearer updates",
+  "changes": [
+    [
+      "Launch straight into the dashboard",
+      "Starlemetry opens your browser without leaving a Command Prompt window on screen. If you close the tab, open Starlemetry again to return to the same session. Use Exit on the dashboard to quit completely."
+    ],
+    [
+      "See when Windows is starting setup",
+      "Starting with updates launched from 1.0.2, the dashboard shows when it is verifying the download and when it is waiting for Windows. You can cancel while waiting. If setup fails to start within a minute, Starlemetry stays open so you can retry or open the release page."
+    ],
+    [
+      "Keep a canceled update canceled",
+      "If Windows opens setup after you cancel or the wait expires, that attempt cannot install the update."
+    ]
+  ],
+  "upgrade": "From 1.0 or 1.0.1, open Flight settings → Updates → Check now. Choose Download patch when offered. Save your flight, stop recording and disconnect before Install & restart. If the older version stays on Preparing update, check for a Windows prompt. If no setup is running, exit Starlemetry and run the full Windows setup under the same account. Reopen paired displays in the same browser. To stay portable, extract the new ZIP to a fresh folder.",
+  "image": "setup-guide",
+  "caption": "The first-flight checklist in the PC dashboard.",
+  "links": [
+    [
+      "Update Starlemetry",
+      "update-or-uninstall"
+    ],
+    [
+      "Get started",
+      "start"
+    ],
+    [
+      "Troubleshooting",
+      "troubleshooting"
+    ]
+  ]
+}

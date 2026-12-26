@@ -2,13 +2,19 @@
 
 For your first session, open **Starlemetry** from Start or **Starlemetry.exe** in the portable folder and move the browser tab to your second monitor. The **Install** section of **START HERE.html** walks through each screen. With the dashboard focused, press **F** to toggle full screen.
 
+Starlemetry runs in the background without a command window. If you close the tab, open Starlemetry again to return to the same session. To quit completely, choose **Exit** on the dashboard.
+
 ## Software updates
 
 On the PC, use **Flight settings → Updates** to check for a stable release, read its notes, or turn **Check at startup** on or off. If you see an update notice, select **Review** or **Later**. Checking does not download an installer. You can continue using the installed version offline.
 
-**From 1.0.** Choose **Review** on the startup notice or open **Flight settings → Updates → Check now**. Select **Download patch** when offered. Starlemetry reuses your models if they match. Otherwise, choose the full installer. Save your flight, stop recording and disconnect from the game before choosing **Install & restart**. Check the new version in **Updates**, then reconnect.
+**Install an update.** Choose **Review** on the startup notice or open **Flight settings → Updates → Check now**. Select **Download patch** when offered. Starlemetry reuses your models if they match. Otherwise, choose the full installer. Save your flight, stop recording and disconnect from the game before choosing **Install & restart**. Check the new version in **Updates**, then reconnect.
 
-**Remembered displays.** Reload the phone or tablet in the same browser. Keep its site data. Controls reconnect locked. The 1.0.1 mobile fix keeps your approach readings and touchdown summary together during a continuous descent.
+**Upgrading from 1.0 or 1.0.1.** If **Preparing update** stays on screen, look for a Windows prompt or an open setup window. If neither appears, save your flight, choose **Exit** in the dashboard and run **Starlemetry-Setup-x64.exe** from the latest release under the same Windows account. Keep the original folder and your saved settings.
+
+**Updates started in 1.0.2 or later.** After verification, **Waiting for Windows** means setup is starting. Check for a Windows prompt. Choose **Cancel** to stay on this version. If setup does not start within a minute, Starlemetry stays open. Retry or choose **Open release** for the full installer. An installer that arrives after cancellation or timeout cannot apply that update.
+
+**Remembered displays.** Reload the phone or tablet in the same browser. Keep its site data. Controls reconnect locked.
 
 **Portable and older versions.** The in-app installer creates a Start menu installation under your Windows account. To stay portable, extract the latest ZIP to a new folder. From 0.13.1, run **Starlemetry-Setup-x64.exe** once under the same Windows account.
 

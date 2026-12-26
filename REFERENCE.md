@@ -22,10 +22,10 @@ The fleet browser includes 262 spacecraft labels across 107 base hull designs pl
 
 ## Connect to the game
 
-1. Run `Starlemetry.exe` on the gaming PC. It opens a browser tab on a temporary local port. Keep the console window open. The Windows release includes its own x64 runtime.
+1. Run `Starlemetry.exe` on the gaming PC. It opens a browser tab on a temporary local port. The launcher runs in the background. Reopen Starlemetry to return to the same session. The Windows release includes its own x64 runtime.
 2. In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Set **Game Telemetry** to **Yes** and **Local Services Access** to **Local Only**. For the optional performance readings, enable **Game Telemetry Debug Info**. Enable **Game Telemetry Actions** only if you want live controls. See [RSI’s setup instructions](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/).
 3. In the tab opened by Starlemetry, choose **Connect** and enter the **Game Telemetry Passphrase** copied from game settings. Never enter an RSI password. The local app uses the passphrase only to authenticate the SDK stream.
-4. Move the tab to your second monitor. The display follows your surroundings on foot and switches to flight data when you take the pilot seat of a spaceship. Select **Live → Disconnect and return to atlas** to keep the launcher open. To quit, select **Exit** at the top right and confirm **Exit Starlemetry**. If recording, choose **Save & exit**. You can also press **Ctrl+C** in the console. Closing just the browser tab leaves the launcher running.
+4. Move the tab to your second monitor. The display follows your surroundings on foot and switches to flight data when you take the pilot seat of a spaceship. Select **Live → Disconnect and return to atlas** to keep the launcher open. To quit, select **Exit** at the top right and confirm **Exit Starlemetry**. If recording, choose **Save & exit**. Closing just the browser tab leaves the launcher running.
 
 If you see instructions to launch the executable instead of a passphrase field, you have the file-only version open. Use the tab opened by the launcher. If the game regenerates the passphrase, the client stops retrying the old value. Copy the new one into Starlemetry. No account, hosted service, external assets or telemetry storage is needed.
 

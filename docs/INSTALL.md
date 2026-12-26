@@ -10,6 +10,8 @@ To use a phone or tablet, open **Flight settings → Pair device** on the PC aft
 
 Already extracted the ZIP? Start with [First launch](#first-launch). To finish a session, see [Close Starlemetry](#close-starlemetry).
 
+**Upgrading from 1.0 or 1.0.1.** If **Preparing update** stays on screen, look for a Windows prompt or an open setup window. If neither appears, save your flight, choose **Exit** in the dashboard and run **Starlemetry-Setup-x64.exe** from the latest release under the same Windows account. Keep the original folder and your saved settings.
+
 ## Install from the Windows setup file
 
 1. Close Starlemetry with **Exit** on the PC, saving any open recording. Use the same Windows account as before when upgrading.
@@ -17,7 +19,7 @@ Already extracted the ZIP? Start with [First launch](#first-launch). To finish a
 3. Run setup, leave **Add a desktop shortcut** checked if you want one, and choose **Install**. Follow your Windows security policy. Starlemetry installs for your account.
 4. Choose **Open Starlemetry**. Next time, open **Starlemetry** from Start. An old portable shortcut will still launch the old copy.
 
-**Already using 1.0?** Open **Flight settings → Updates → Check now** or select **Review** when prompted at startup. Choose **Download patch** if available. Finish recording and disconnect before **Install & restart**. The installer adds Starlemetry to Start. To stay portable, extract the latest ZIP into a new folder instead.
+**Already using 1.0 or 1.0.1?** Open **Flight settings → Updates → Check now** or select **Review** when prompted at startup. Choose **Download patch** if available. Finish recording and disconnect before **Install & restart**. The installer adds Starlemetry to Start. To stay portable, extract the latest ZIP into a new folder instead.
 
 Upgrading from **0.13.1** takes one manual installation. Choose **Starlemetry-Setup-x64.exe** even if you see a smaller patch in the download list. Your saved files stay under the same Windows profile. Leave the old folder in place until you have checked your new installation. Patches are for the in-app updater only.
 
