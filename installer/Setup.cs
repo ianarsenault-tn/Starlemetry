@@ -32,30 +32,37 @@ internal sealed class Setup : Form {
             }catch(Exception e){Console.Error.WriteLine(e.Message);return 1;}
         }
         int pid=0;
-        if(args.Length==4&&args[0]=="--update"){
-            if(!int.TryParse(args[2],out pid)||pid<=0||!ConfirmLaunch(args[3]))return 1;
-        }else if(args.Length!=3||args[0]!="--update"||!int.TryParse(args[2],out pid)||pid<=0){
-            source=null;pid=0;
-        }
+        string ticket=null;
+        if(args.Length>0&&args[0]=="--update"){
+            if((args.Length!=3&&args.Length!=4)||!int.TryParse(args[2],out pid)||pid<=0)return 1;
+            if(args.Length==4)ticket=args[3];
+        }else source=Build.Patch?ManagedSource(Deployment.Root):null;
+
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new Setup(source,pid));
+        using(var window=new Setup(source,pid)){
+            // Create the real window before telling the running dashboard it can
+            // shut down. Never start installation on a stale/canceled ticket.
+            if(ticket!=null&&(window.Handle==IntPtr.Zero||!SetupTicket.ConfirmLaunch(ticket)))return 1;
+            Application.Run(window);
+        }
         return 0;
     }
-    // Older dashboards send three arguments. New ones must still be waiting
-    // for this exact attempt, even if Windows delayed its security prompt.
-    internal static bool ConfirmLaunch(string ticket){
-        Guid id;
-        if(!Guid.TryParseExact(ticket,"N",out id))return false;
-        string name=@"Local\Starlemetry.Update."+id.ToString("N");
+
+    // Opening a patch from Explorer always requires an explicit Install click.
+    // Only reuse the current managed installation. Package.Install verifies
+    // every copied model against the new package before switching versions.
+    internal static string ManagedSource(string root){
         try{
-            using(var permit=System.Threading.EventWaitHandle.OpenExisting(name+".go"))
-            using(var arrived=System.Threading.EventWaitHandle.OpenExisting(name+".ready")){
-                arrived.Set();
-                return permit.WaitOne(15000);
-            }
-        }catch(System.Threading.WaitHandleCannotBeOpenedException){return false;}
-        catch(UnauthorizedAccessException){return false;}
+            var marker=Deployment.SafePath(root,"owner.txt");
+            if(!File.Exists(marker)||File.ReadAllText(marker,Deployment.Utf8)!=Deployment.Marker)return null;
+            var current=Deployment.Versions(root).FirstOrDefault();
+            if(current==null)return null;
+            var folder=Deployment.Folder(root,current);
+            return File.Exists(Deployment.SafePath(folder,Deployment.App))?folder:null;
+        }catch(IOException){return null;}
+        catch(InvalidDataException){return null;}
+        catch(UnauthorizedAccessException){return null;}
     }
     Setup(string from,int pid) {
         SuspendLayout();
@@ -100,6 +107,10 @@ internal sealed class Setup : Form {
                 message.Text="Open Flight settings and choose Updates to use a patch. For a new installation, download the full setup file.";
                 shortcut.Visible=false;later.Text="Close";
             }else if(parent>0)await RunSetup();
+            else if(Build.Patch){
+                shortcut.Visible=false;shortcut.Checked=false;
+                message.Text="Exit Starlemetry, then choose Install to reuse your installed models. Your settings and flights stay on this PC.";
+            }
         };
     }
     void Add(Control c,int x,int y,int w,int h){c.SetBounds(x,y,w,h);Controls.Add(c);}
@@ -121,7 +132,7 @@ internal sealed class Setup : Form {
             await Task.Run(delegate{
                 if(parent>0){
                     try{using(var p=Process.GetProcessById(parent)){
-                        Deployment.Require(p.WaitForExit(30000),"Exit Starlemetry before updating.");
+                        Deployment.Require(p.WaitForExit(60000),"Exit Starlemetry before updating.");
                     }}catch(ArgumentException){}
                 }
                 int last=-1;

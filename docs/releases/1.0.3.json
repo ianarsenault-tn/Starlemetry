@@ -1,0 +1,34 @@
+{
+  "title": "Starlemetry 1.0.3 — More reliable Windows updates",
+  "changes": [
+    [
+      "Wait for setup to open",
+      "The installer creates its window before asking Starlemetry to close. Starting with updates launched from 1.0.3, the dashboard checks that Windows started setup and that the installer is ready. If setup exits early, Starlemetry stays open."
+    ],
+    [
+      "Keep control while Windows checks the file",
+      "The dashboard shows the filename, retries a briefly locked file and prevents duplicate launches while Windows is still processing a request. You can cancel the wait. A late response cannot install a canceled or expired update."
+    ],
+    [
+      "Reuse a verified download",
+      "If Show file is offered, it checks the download again and selects it in File Explorer. Dismiss any old prompt and exit Starlemetry before opening the file. A patch opened this way needs an existing managed installation and a separate Install click. Portable users can choose the full installer."
+    ]
+  ],
+  "upgrade": "From 1.0.2, open Flight settings → Updates → Check now and choose Download patch if offered. Finish recording and disconnect before Install & restart. If setup does not open within a minute, dismiss any old prompt and use Open release for the full installer. Exit Starlemetry before running it under the same account. Show file is available for updates started in 1.0.3 or later. From 1.0 or 1.0.1, use the full installer if Preparing update stalls. To stay portable, extract the ZIP to a new folder.",
+  "image": "setup-guide",
+  "caption": "The first-flight checklist in the PC dashboard.",
+  "links": [
+    [
+      "Update Starlemetry",
+      "update-or-uninstall"
+    ],
+    [
+      "Get started",
+      "start"
+    ],
+    [
+      "Troubleshooting",
+      "troubleshooting"
+    ]
+  ]
+}

@@ -17,11 +17,14 @@ def run(browser,exe):
         p.goto(base)
         expect(q('#updateNotice')).to_be_hidden()
         assert p.request.get(base+'api/updates').status==403
+        assert p.request.post(base+'api/updates/reveal').status==403
         p.click('#flightSettings');p.click('#manageUpdates')
         expect(q('#updateAction')).to_be_disabled()
         expect(q('#updateState')).to_have_text('Simulator session')
+        prefix,_,last=VERSION.rpartition('.')
+        offered=f'{prefix}.{int(last)+1}'
         saved=dict(state='available',kind='patch',size=63320064,full=True,received=0,enabled=True,
-                   available=VERSION+'.1',installed=VERSION,simulator=False,error='')
+                   available=offered,installed=VERSION,simulator=False,error='')
         commands=[]
         waiting=[]
         def handle(route):
@@ -36,8 +39,9 @@ def run(browser,exe):
                 waiting.pop().fulfill(status=409)
             elif cmd=='cancel':saved.update(state='available')
             elif cmd=='download?choice=setup':saved.update(state='downloading',received=333000000,size=666000000,kind='setup')
+            elif cmd=='reveal':saved.update(error='Exit Starlemetry before opening the selected file.',waitingForShell=False)
             elif cmd=='install' and commands.count('install')>1:
-                saved.update(state='launching',error='')
+                saved.update(state='launching',error='',package=f'Starlemetry-{offered}-Setup-7421f7c0d259491a93dd32197cb95f8e.exe')
                 waiting.append(route)
                 return
             elif cmd=='install':
@@ -49,7 +53,7 @@ def run(browser,exe):
         p.route(base+'api/updates',handle)
         p.route(base+'api/updates/**',handle)
         p.reload()
-        expect(q('#updateHeadline')).to_have_text('Starlemetry '+VERSION+'.1')
+        expect(q('#updateHeadline')).to_have_text('Starlemetry '+offered)
         expect(q('#updateNotice')).to_be_visible()
         assert not commands
         p.screenshot(path=PROOF/'update-banner.png')
@@ -83,14 +87,23 @@ def run(browser,exe):
         expect(q('#updateAction')).to_be_enabled()
         p.click('#updateAction')
         expect(q('#updateState')).to_have_text('Waiting for Windows…')
-        saved.update(state='ready',error='Windows did not start setup within a minute. Check for a Windows prompt or open the release page for manual setup.')
+        expect(q('#updateFilename')).to_have_text(saved['package'])
+        saved.update(state='ready',canReveal=True,waitingForShell=True,error='Windows did not start setup within a minute. Dismiss any old prompt before continuing.')
         waiting.pop().fulfill(status=504)
-        expect(q('#updateAction')).to_have_text('Install & restart')
+        expect(q('#updateAction')).to_have_text('Show file')
         expect(q('#updateNotes')).to_have_text('Open release ↗')
         expect(q('#updateError')).to_contain_text('within a minute')
         p.set_viewport_size(dict(width=800,height=600))
         assert q('#updates').evaluate('d=>d.scrollWidth<=d.clientWidth+1')
+        assert q('#updates').evaluate('d=>d.scrollHeight<=d.clientHeight+1')
         p.screenshot(path=PROOF/'update-timeout.png')
+        p.set_viewport_size(dict(width=360,height=740))
+        assert q('#updates').evaluate('d=>d.scrollWidth<=d.clientWidth+1')
+        p.click('#updateAction')
+        expect(q('#updateAlternate')).to_have_text('Show file')
+        expect(q('#updateAction')).to_have_text('Install & restart')
+        expect(q('#updateError')).to_contain_text('Exit Starlemetry')
+        assert commands[-1]=='reveal' and commands.count('install')==3
         print('PASS responsive cancel during a pending launch, timeout notice, retry and manual release link')
         p.click('#updates .close')
         p.keyboard.press('Escape')

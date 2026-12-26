@@ -136,17 +136,29 @@ namespace Rehearsal {
                 string saved=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"saved.txt");
                 File.WriteAllText(saved,"keep");
                 string ticket=Guid.NewGuid().ToString("N");
-                Check(!Setup.ConfirmLaunch(ticket),"Expired handoff accepted");
+                Check(!SetupTicket.ConfirmLaunch(ticket),"Expired handoff accepted");
                 string name=@"Local\Starlemetry.Update."+ticket;
                 using(var ready=new EventWaitHandle(false,EventResetMode.ManualReset,name+".ready"))
                 using(var go=new EventWaitHandle(false,EventResetMode.ManualReset,name+".go")){
-                    var waiting=System.Threading.Tasks.Task.Run(()=>Setup.ConfirmLaunch(ticket));
+                    var waiting=System.Threading.Tasks.Task.Run(()=>SetupTicket.ConfirmLaunch(ticket));
                     Check(ready.WaitOne(3000)&&!waiting.IsCompleted,"Setup started before permission");
                     go.Set();
                     Check(waiting.Result,"Setup did not accept a live handoff");
                 }
                 Console.WriteLine("PASS setup needs a live update ticket before applying changes");
+                Check(Setup.ManagedSource(root)==null,"An unmanaged folder cannot provide models");
                 Install(args[0],null);
+                Check(Setup.ManagedSource(root)==Active(),"Manual recovery did not find the installed model source");
+                Build.Read(args[1]);
+                using(var manual=(Form)Activator.CreateInstance(typeof(Setup),BindingFlags.NonPublic|BindingFlags.Instance,
+                        null,new object[]{Setup.ManagedSource(root),0},null)){
+                    var handle=manual.Handle;
+                    var current=Active();
+                    typeof(Form).GetMethod("OnShown",BindingFlags.NonPublic|BindingFlags.Instance)
+                        .Invoke(manual,new object[]{EventArgs.Empty});
+                    var install=(Button)manual.AcceptButton;
+                    Check(install.Enabled&&install.Text=="Install"&&Active()==current,"Manual recovery must wait for a click");
+                }
                 string first=Active();
                 CheckLink(Path.Combine(Deployment.Menu,"Starlemetry.lnk"),"");
                 CheckLink(Path.Combine(Deployment.Menu,"Previous version.lnk"),"--rollback");

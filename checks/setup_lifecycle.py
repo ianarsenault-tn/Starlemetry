@@ -26,7 +26,7 @@ def run(folder):
         sources = []
         aliases = ["Environment", "Process", "Registry", "MessageBox", "Assembly", "Build"]
         header = "".join(f"using {key} = Rehearsal.{key};\n" for key in aliases)
-        for name in ("Deployment.cs", "Package.cs", "Setup.cs", "Launcher.cs"):
+        for name in ("Deployment.cs", "Package.cs", "SetupTicket.cs", "Setup.cs", "Launcher.cs"):
             code = (ROOT / "installer" / name).read_text(encoding="utf-8-sig")
             source = sandbox / name
             source.write_text(header + code, encoding="utf-8")

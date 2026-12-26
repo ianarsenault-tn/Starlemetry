@@ -50,7 +50,7 @@ def build(archive=ARCHIVE,version=VERSION):
         model_id=hashlib.sha256((ROOT/'tools/assets.sha256').read_text('utf8').encode('utf8')).hexdigest()
         suffix='-'+model_id if label=='Patch' else ''
         out=archive.parent/('Starlemetry-'+label+'-x64'+suffix+'.exe')
-        compile_exe(out,[cfg,TOOLS/'Package.cs',TOOLS/'Setup.cs'],
+        compile_exe(out,[cfg,TOOLS/'Package.cs',TOOLS/'SetupTicket.cs',TOOLS/'Setup.cs'],
             [(starter,'starter.exe'),(package,'payload.zip'),(inventory,'package.sha256')])
         sha=digest(out)
         out.with_suffix('.exe.sha256').write_text(sha+'  '+out.name+'\n',encoding='ascii')
