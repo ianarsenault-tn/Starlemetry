@@ -6,15 +6,19 @@ A new Windows player can install, connect locally, pair a second display, fly, l
 
 The comparison baseline is **0.13.1** at `3fd8fb8a7002c6e1574632e0fad4729b6aae4098`. Compare each candidate with that release and its immediate predecessor under equivalent conditions. Keep the official telemetry SDK, existing model detail, animation and responsiveness. Every command requires deliberate input. Lock on reconnect and never retry a command automatically. Keep telemetry private and avoid logging session secrets. Separate observations, estimates and reference data.
 
+## Every public release
+
+Refresh [Starlemetry.com](https://starlemetry.com/) with each stable release, including maintenance releases. Follow the [website release procedure](RELEASE-SITE.md) before and after publication. The site is a separate gh-pages branch. A successful Windows upload alone does not finish a release.
+
 ## Milestones
 
 | Target | Player outcome | Evidence required |
 | --- | --- | --- |
-| 0.14 · In development | Adaptive Flight on a phone or tablet, manual lock, precision landing, quantum destination models, warning preferences, optional screen wake and keyboard help | [Cockpit verification](#cockpit-verification) |
-| 0.15 | Multiple MFD pages, touch editing, presets by vehicle and layout exchange | Migrate saved layouts, edit by touch and keyboard, round-trip an export and safely reject invalid imports without activating a command |
+| 0.14 · Locally verified | Adaptive Flight on a phone or tablet, manual lock, precision landing, quantum destination models, warning preferences, optional screen wake and keyboard help | [Cockpit verification](#cockpit-verification) |
+| 0.15 · In development | Windows setup and updates brought forward, multiple MFD pages, touch editing, presets by vehicle and layout exchange | [Installation and website checks](#installation-and-website-checks). Migrate saved layouts, edit by touch and keyboard, round-trip an export and safely reject invalid imports without activating a command |
 | 0.16 | Save favorites, plan advisory multi-stop routes and sync personal waypoints. Expand the [POI directory and mining overlay](MAP-EXPANSION.md) | Verify parent bodies, coordinate sources and resource filters, waypoint conflicts, offline access and parity across displays |
 | 0.17 | Prioritize alerts, review flight analytics, record and replay | Check alert timing, legacy recordings, interrupt recovery, time seeking and silent read-only playback |
-| 0.18 | Windows installer and portable ZIP, guided setup, update notices, patch notes and backup | Test clean install, upgrade, rollback, export and restore with disposable profiles containing existing settings, pairings and recordings |
+| 0.18 | Guided setup, settings backup, restore and packaging refinements | Test clean install, upgrade, rollback, export and restore with disposable profiles containing existing settings, pairings and recordings |
 | 0.19 | Resolve release blockers, improve accessibility and performance | Repeat the pairing and gameplay matrix, review privacy and compatibility, measure CPU, memory and telemetry cadence and document open issues |
 | 1.0 | Release candidate, approved publication and live verification | Freeze candidate and hashes, check packages and public copy, secure release approval, publish matching mobile client, packages, screenshots, notes, README, wiki, website and guide, then verify live links and pairing |
 
@@ -40,3 +44,32 @@ Run `python -B checks/paired_cadence.py <baseline-zip> <candidate-zip>` with eac
 | Flight to Wiley Flats | 182.7 | 182.2 |
 
 The maximum measured interval in the candidate was 183.8 ms. The 0.14 jump included the Wala model. The prior release displayed standard Flight instruments throughout. These observations check steady-state polling only. Startup, model transfer time, display latency, in-game FPS, network jitter, CPU, GPU and physical phone battery cost need separate checks.
+
+## Installation and website checks
+
+**0.15 development snapshot.** Installer and dashboard changes are in commit c3f5892. The test packages were built before committing in the development checkout. SHA-256 identifies the actual artifacts tested. Rebuild and recheck the final tagged candidate.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows ZIP | 666,638,378 | 0fc9a0c67ee547c4a9bba4be00447d7f5614e341f1e774c3863b83f318881e0d |
+| Setup | 666,762,752 | fb1516399e664784090273bfb1c025ceb9e1df4da41be9d9cfcf3eac75997394 |
+| Patch | 63,322,112 | 06592b5efdcbdbd2804bbfa27a3870e0abb7eea5fe32312c8f294c2212741892 |
+
+- The Windows suite passed on the extracted launcher, including both pairing transports, mobile cockpit, controls, recovery, model integrity, desktop settings and the update dialog. Simulated update states covered Later, cancellation, the full download option, restart refusal and offline use. The feed test covered stable version ordering, metadata, redirect restrictions, digest mismatch and Windows download marking. An anonymous read of the real GitHub endpoint returned v0.13.1, which has no installer or automatic upgrade path.
+- The isolated setup test matched all 469 files to the ZIP, including 452 models. Broken and missing model sources left the active installation unchanged. Rollback and the next upgrade retained unrelated files. The patch saved 90.5% of download bytes. It still needs local space for a complete installation and the previous build.
+- Starting from the verified 0.13.1 ZIP, a paired test browser reconnected without a new code with controls locked. Tested both local HTTPS and the emulated Starlemetry.com introduction service using direct WebRTC. The local profile test also checked a recording by hash, an MFD layout, instrument and action pins, display choices, a second restart, new flight preferences and disabled automatic checks. This preserves the existing single remembered pairing per Windows account.
+- The public website and gh-pages checkout at 9be27c6f57d017074ef990b88790ee51417bc119 passed all six routes against published v0.13.1. The local check intentionally rejected that site against development 0.15. The read-only release workflow is staged locally. Check it on GitHub after publication.
+- Before release, verify a real signed or unsigned installer handoff from a published test package on a disposable Windows profile, Windows publisher prompts, Start menu registration, restart, Installed apps removal and rollback. The automated installer runs in verification mode and skips OS integration. Physical iPhone and game tests remain deferred. The running installation and live services were left alone.
+
+### Paired display cadence
+
+Median request intervals in milliseconds across the same four foreground loopback simulator sequences. Each sample contained 26 or 27 intervals. These measurements cover polling cadence only.
+
+| State | 0.13.1 | 0.14 | 0.15 |
+| --- | ---: | ---: | ---: |
+| Parked MFD | 183.6 | 183.3 | 182.9 |
+| Cruise | 182.8 | 183.2 | 182.8 |
+| Approach | 183.2 | 183.0 | 182.7 |
+| Quantum | 182.8 | 182.8 | 182.7 |
+
+The observed maxima across all four samples were 186.2, 184.3 and 184.5 ms respectively. The simulator does not perform a background release lookup. Measure startup and downloads in the Windows release rehearsal as well.
