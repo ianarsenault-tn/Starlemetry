@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030c16">
+<title>Privacy policy | Starlemetry</title>
+<meta name="description" content="How the Microsoft Store and GitHub editions of Starlemetry handle game data, profiles, flight recordings and paired devices, and how to control what you share.">
+<meta property="og:title" content="Privacy policy | Starlemetry">
+<meta property="og:description" content="How the Microsoft Store and GitHub editions of Starlemetry handle game data, profiles, flight recordings and paired devices, and how to control what you share.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://starlemetry.com/privacy/">
+<meta property="og:url" content="https://starlemetry.com/privacy/">
+<link rel="icon" href="/favicon.ico?v=v1.0.3" type="image/x-icon" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/favicon-16.png?v=v1.0.3" type="image/png" sizes="16x16">
+<link rel="icon" href="/favicon-32.png?v=v1.0.3" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=v1.0.3" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=v1.0.3" sizes="256x256">
+<link rel="stylesheet" href="/style.css?v=1.0.3-guide1">
+<link rel="stylesheet" href="/privacy/privacy.css?v=1">
+<script src="/site.js?v=1.0.3-pages1" defer></script>
+</head>
+<body id="top" class="subpage">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="scintillation" aria-hidden="true"></div>
+<header class="wrap">
+  <a class="brand" href="/" aria-label="Starlemetry home"><img src="/media/Starlemetry-horizontal.svg" width="419" height="64" alt="Starlemetry"></a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/features/">Features</a>
+    <a href="/screenshots/">Screenshots</a>
+    <a href="/guide/" aria-label="User guide"><span class="long-label">User </span>guide</a>
+    <a href="/patch-notes/">Patch notes</a>
+    <a href="/download/">Download</a>
+  </nav>
+  <a class="git" aria-label="GitHub" href="https://github.com/ianarsenault-tn/Starlemetry"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .7C5.55.7.3 5.95.3 12.4c0 5.16 3.36 9.54 8 11.09.59.1.8-.26.8-.56v-2.16c-3.25.71-3.94-1.38-3.94-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.21 1.79 1.21 1.04 1.79 2.74 1.27 3.41.97.11-.76.41-1.28.74-1.57-2.59-.3-5.32-1.3-5.32-5.79 0-1.28.46-2.32 1.21-3.14-.12-.3-.52-1.49.12-3.1 0 0 .99-.31 3.23 1.2a11.17 11.17 0 0 1 5.87 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.76.82 1.21 1.86 1.21 3.14 0 4.5-2.73 5.49-5.34 5.78.42.36.8 1.08.8 2.18v3.19c0 .31.21.67.8.56a11.7 11.7 0 0 0 8-11.09C23.7 5.95 18.45.7 12 .7Z"/></svg><span>GitHub</span></a>
+</header>
+<main id="main" class="wrap policy">
+  <p class="kicker">Starlemetry for Windows</p>
+  <h1>Privacy policy</h1>
+  <p class="byline">Published by Ian Arsenault <span aria-hidden="true">·</span> Effective <time datetime="2026-12-28">December 28, 2026</time></p>
+  <p class="intro">Starlemetry reads game data on your PC to run your instruments. You can use it without a Starlemetry account. Your flight recordings stay on your PC unless you share them.</p>
+  <div class="policy-grid">
+    <nav class="contents" aria-label="On this page">
+      <a href="#local">On your PC</a>
+      <a href="#editions">Store and GitHub</a>
+      <a href="#flights">Flights and backups</a>
+      <a href="#pairing">Paired displays</a>
+      <a href="#services">Web services</a>
+      <a href="#contact">Privacy questions</a>
+    </nav>
+    <div class="policy-text">
+      <section id="local">
+        <h2>What happens on your PC</h2>
+        <p>This policy covers the Microsoft Store and GitHub editions of Starlemetry, starlemetry.com and the optional phone and tablet display.</p>
+        <p>When you connect, the Windows app reads Star Citizen’s Game Telemetry stream on the same PC. It uses your pilot handle when available, character status, vehicle readings, targets, in-game location, missions and performance data to show instruments, maps and alerts. If you enable game actions, the app can send supported commands back to the game.</p>
+        <p>The dashboard runs at <code>127.0.0.1</code> on your PC. Starlemetry keeps the telemetry passphrase in memory for the connection. It does not need your game account password. Choose <strong>Disconnect</strong> to end the stream or <strong>Exit</strong> to stop the local service.</p>
+        <p>Settings, layouts, action labels, routes, favorites, journal notes and optional profile information are saved under your Windows account. You can review them in the app. These files rely on Windows access permissions and generally remain until you change or delete them. If you choose a portrait, Starlemetry crops it locally. Use <strong>Remove profile</strong>, <strong>Remove portrait</strong> or <strong>Delete note</strong> to clear individual items. Removing a portrait leaves the original image intact.</p>
+      </section>
+      <section id="editions">
+        <h2>How the two editions differ</h2>
+        <h3>Microsoft Store</h3>
+        <p><strong>Save handle</strong> stores the handle locally. The app skips online profile lookups and GitHub update checks. Microsoft handles installation and updates. The Store edition keeps its own app data, separate from the GitHub edition. Resetting or uninstalling it can remove that data.</p>
+        <h3>GitHub</h3>
+        <p>Choosing <strong>Load profile</strong> sends the handle and app version to Roberts Space Industries (RSI) to fetch a public profile. Starlemetry saves a local copy that may include a display name, title, citizen record, enlistment date and organization. In either edition, opening a public profile in your browser sends the handle to RSI.</p>
+        <p>At startup or when you check for updates, the app asks GitHub for the latest release. If you choose to update, it downloads the update from GitHub. GitHub receives connection information such as your IP address, without your flight data or pilot profile. To stop automatic checks, turn off <strong>Check at startup</strong> under <strong>Flight settings → Updates</strong>.</p>
+        <p>You can review the GitHub edition’s files in <code>%LOCALAPPDATA%\Starlemetry</code>. These files can remain after uninstall. To clear them, exit the app and delete the folder after saving anything you want to keep.</p>
+      </section>
+      <section id="flights">
+        <h2>Flight recordings and backups</h2>
+        <p>Automatic recording is off by default. When you record a flight, the file can include times, ship, route, game readings, missions, performance, events and bookmarks. Recordings exclude the passphrase, pilot profile, portrait and chat. <strong>Streamer mode</strong> masks information on the PC display only. Recordings and paired screens are unaffected.</p>
+        <p>Use <strong>Saved flights → Manage flights</strong> to review and delete saved flights. Active recordings, read-only legacy flights and copies saved elsewhere may need separate removal. Reaching the recording storage limit can stop automatic recording without deleting older flights.</p>
+        <p>Backups include settings, labels and navigation data. They exclude profiles, portraits, journal entries, passphrases, pairing credentials and flight recordings. Restoring a backup keeps an undo copy until the next restore. Sharing a route copies its ordered stops to the clipboard or sends them to the app you select. Anyone you share a file or route with can keep a copy.</p>
+      </section>
+      <section id="pairing">
+        <h2>Pairing a phone or tablet</h2>
+        <p>Pairing is optional. Start sharing from your PC only on a trusted network. Keep the pairing link and code private. The paired display can see selected vehicle readings, controls, layouts, map position and route information. Even in <strong>View only</strong> mode, it can edit layouts and routes. Sending commands to the game requires separate permission on the PC.</p>
+        <p>For the hosted display, Cloudflare serves <code>mfd.starlemetry.com</code> and relays encrypted connection details to help the browsers connect. The service sees IP addresses, connection times, device roles and a random room identifier. It uses IP addresses to limit requests. Starlemetry’s relay does not save a room history.</p>
+        <p>With the hosted display, the browsers exchange the pairing code, readings and commands directly over an encrypted WebRTC connection. Starlemetry does not send your telemetry passphrase, profile, portrait or flight library to the paired device.</p>
+        <p>Windows protects remembered pairing credentials under your account. The hosted display keeps pairing information and preferences in browser storage. If you choose the local display instead, the device connects directly to your PC over HTTPS and uses a secure browser cookie. A remembered device can reconnect when sharing is active. Choose <strong>Pause sharing</strong> to suspend access or <strong>Unpair</strong> to revoke it. On the device, choose <strong>Forget this PC</strong> or clear site data.</p>
+      </section>
+      <section id="services">
+        <h2>Website and service providers</h2>
+        <p>GitHub Pages hosts starlemetry.com and logs visitor IP addresses for security. Pages with download buttons also check GitHub for the latest release. The app and website do not contain advertising trackers.</p>
+        <p>Each provider handles its own connection logs, account records and retention. For details and your choices, see the privacy statements from <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.microsoft.com/en-us/privacy/privacystatement">Microsoft</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://robertsspaceindustries.com/en/privacy">RSI</a>.</p>
+      </section>
+      <section id="contact">
+        <h2>Privacy questions</h2>
+        <p>For help managing local data, see the <a href="/guide/#what-stays-on-the-gaming-pc">user guide</a>. The publisher cannot access your local files remotely.</p>
+        <p class="warning"><strong>GitHub Issues is public.</strong> Your username and posts are visible to others and may remain online. Keep personal details, handles, passphrases, pairing codes and links, QR codes, screenshots, logs and recordings out of your post.</p>
+        <p>Ask a general question in <a href="https://github.com/ianarsenault-tn/Starlemetry/issues">Starlemetry GitHub Issues</a>. The publisher uses what you post to answer your question and troubleshoot problems.</p>
+        <a class="return" href="#top">Back to top ↑</a>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="wrap">
+  <div><a class="brand" href="/" aria-label="Starlemetry home"><img src="/media/Starlemetry-horizontal.svg" width="419" height="64" alt="Starlemetry"></a>
+    <nav aria-label="More"><a href="/guide/">User guide</a><a href="https://github.com/ianarsenault-tn/Starlemetry/discussions/3">Discussions</a><a href="https://github.com/ianarsenault-tn/Starlemetry/issues">Issues</a><a href="https://github.com/cig-oss/starcitizen-sdk/releases">Official SDK</a><a href="/privacy/" aria-current="page">Privacy</a></nav></div>
+  <p>Starlemetry is an unofficial, independent companion for Star Citizen. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.</p>
+</footer>
+</body>
+</html>
